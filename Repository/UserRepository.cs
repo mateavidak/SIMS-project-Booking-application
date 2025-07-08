@@ -2,6 +2,8 @@
 using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
+using System;
+using System.Xml.Linq;
 
 namespace BookingApp.Repository
 {
@@ -23,6 +25,23 @@ namespace BookingApp.Repository
         {
             _users = _serializer.FromCSV(FilePath);
             return _users.FirstOrDefault(u => u.Username == username);
+        }
+
+        public int NextId()
+        {
+            _users = _serializer.FromCSV(FilePath);
+            if (_users.Count < 1)
+            {
+                return 1;
+            }
+            return _users.Max(c => c.Id) + 1;
+        }
+
+        internal void Add(User newUser)
+        {
+            newUser.Id = NextId();
+            _users.Add(newUser);
+            _serializer.ToCSV(FilePath, _users);
         }
     }
 }

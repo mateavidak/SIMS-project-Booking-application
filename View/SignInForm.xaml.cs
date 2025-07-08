@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.View.Owner;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -48,14 +49,24 @@ namespace BookingApp.View
             if (user != null)
             {
                 if(user.Password == txtPassword.Password)
-                {
-                    CommentsOverview commentsOverview = new CommentsOverview(user);
-                    commentsOverview.Show();
-                    Close();
-                } 
+                    if (user.Type == UserType.Owner)
+                    {
+                        App.CurrentUser = user;
+                        MainWindow ownerMainWindow = new MainWindow(user);
+                        ownerMainWindow.Show();
+                        Close();
+                    }
+                    else
+                    {
+                        App.CurrentUser = user;
+                        CommentsOverview commentsOverview = new CommentsOverview(user);
+                        commentsOverview.Show();
+                        Close();
+                    }
+                
                 else
                 {
-                    MessageBox.Show("Wrong password!");
+                        MessageBox.Show("Wrong password!");
                 }
             }
             else
@@ -63,6 +74,13 @@ namespace BookingApp.View
                 MessageBox.Show("Wrong username!");
             }
             
+        }
+
+        private void SignUpView(object sender, RoutedEventArgs e)
+        {
+            SignUpForm signUpForm = new SignUpForm();
+            signUpForm.Show();
+            Close();
         }
     }
 }
