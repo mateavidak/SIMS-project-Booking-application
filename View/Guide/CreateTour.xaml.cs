@@ -30,8 +30,6 @@ namespace BookingApp.View.Guide
         public ObservableCollection<KeyPoint> KeyPoints { get; set; } = new();
         public ObservableCollection<Model.Image> Images { get; set; } = new();
 
-        public DateTime? NoviDatumTermina { get; set; } // koristi se za DatePicker
-
 
         public User LoggedInUser { get; set; }
 
@@ -59,10 +57,7 @@ namespace BookingApp.View.Guide
         {
             Close();
         }
-        private void Cancel(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+
         private void AddStartTime_Click(object sender, RoutedEventArgs e)
         {
             if (DatumPicker.SelectedDate.HasValue)
