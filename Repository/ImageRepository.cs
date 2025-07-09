@@ -40,6 +40,15 @@ namespace BookingApp.Repository
             return _images.Where(i => ids.Contains(i.Id)).ToList();
         }
 
+        public Image Save(Image image)
+        {
+            image.Id = NextId();
+            _images = _serializer.FromCSV(FilePath);
+            _images.Add(image);
+            _serializer.ToCSV(FilePath, _images);
+            return image;
+        }
+
         public Image AddFromFile(int ownerId, string sourcePath)
         {
             _images = _serializer.FromCSV(FilePath);

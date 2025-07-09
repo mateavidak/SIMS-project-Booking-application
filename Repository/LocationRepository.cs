@@ -49,5 +49,14 @@ namespace BookingApp.Repository
             _locations = _serializer.FromCSV(FilePath);
             return _locations.Find(c => c.Id == Id);
         }
+
+        public Location Save(Location location)
+        {
+            location.Id = NextId();
+            _locations = _serializer.FromCSV(FilePath);
+            _locations.Add(location);
+            _serializer.ToCSV(FilePath, _locations);
+            return location;
+        }
     }
 }

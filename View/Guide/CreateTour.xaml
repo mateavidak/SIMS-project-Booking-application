@@ -1,0 +1,82 @@
+﻿<Window x:Class="BookingApp.View.Guide.CreateTour"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View.Guide"
+        mc:Ignorable="d"
+        Title="CreateTour" Height="500" Width="1000">
+
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder x:Name="textBox" />
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" />
+            </StackPanel>
+
+        </ControlTemplate>
+    </Window.Resources>
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.2*"/>
+            <ColumnDefinition Width="1.8*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Top">
+            <TextBlock Text="Tour Name:"/>
+            <TextBox Text="{Binding Name1, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+            <TextBlock Text="City:" Margin="0,10,0,0"/>
+            <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+            <TextBlock Text="Country:" Margin="0,10,0,0"/>
+            <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+            <TextBlock Text="Description:" Margin="0,10,0,0"/>
+            <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" AcceptsReturn="True" Height="60" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+            <TextBlock Text="Language:" Margin="0,10,0,0"/>
+            <TextBox Text="{Binding Language, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+            <TextBlock Text="Max Tourists:" Margin="0,10,0,0"/>
+            <TextBox Text="{Binding MaxTourists, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+            <TextBlock Text="Duration (hours):" Margin="0,10,0,0"/>
+            <TextBox Text="{Binding DurationHours, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Top">
+            <TextBlock Text="Key Points:"/>
+            <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
+                <TextBox x:Name="KeyPointInput" Width="200" Height="25"/>
+                <Button Content="Add" Click="AddKeyPoint_Click" Margin="10,0,0,0" Width="60"/>
+            </StackPanel>
+            <ListBox ItemsSource="{Binding KeyPoints}" DisplayMemberPath="Name" Height="70"/>
+
+            <TextBlock Text="Start Times:" Margin="0,10,0,0"/>
+            <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
+                <DatePicker x:Name="DatumPicker" Width="200"/>
+                <Button Content="Add" Click="AddStartTime_Click" Margin="10,0,0,0" Width="60"/>
+            </StackPanel>
+            <ListBox ItemsSource="{Binding TourStartTimes}" DisplayMemberPath="DatumPocetka" Height="70"/>
+
+            <TextBlock Text="Images:" Margin="0,10,0,0"/>
+            <Button Content="Add Images" Click="AddImages_Click" Width="100" Margin="0,2,0,5"/>
+            <ListBox ItemsSource="{Binding Images}" Height="80">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{Binding Path}" Width="50" Height="40" Margin="0,0,10,0"/>
+                            <TextBlock Text="{Binding Path}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Create Tour" Width="120" Margin="0,0,10,0" Click="Add_Click"/>
+                <Button  Content="Cancel" Width="100" Click="Cancel_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
