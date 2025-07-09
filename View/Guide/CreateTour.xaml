@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.Guide"
         mc:Ignorable="d"
-        Title="CreateTour" Height="700" Width="1000">
+        Title="CreateTour" Height="500" Width="1000">
 
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
