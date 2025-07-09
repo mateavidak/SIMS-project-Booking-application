@@ -6,7 +6,32 @@
         xmlns:local="clr-namespace:BookingApp.View.Guide"
         mc:Ignorable="d"
         Title="GuideMainWindow" Height="450" Width="800">
-    <Grid>
-        
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="My Tours" FontSize="20" FontWeight="Bold" Margin="300,0,0,10"/>
+
+        <DataGrid ItemsSource="{Binding Tours}"
+                  SelectedItem="{Binding Path=SelectedTour}"
+                  x:Name="ToursDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,81">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Location" Binding="{Binding Location.City}" Width="*"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Location.Country}" Width="*"/>
+                <DataGridTextColumn Header="Max Tourists" Binding="{Binding MaxTourists}" Width="*"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Create Tour" Width="120" Margin="0,0,10,0" Click="AddTour_Click"/>
+            <Button Content="Delete Tour" Width="120" Click="DeleteTour_Click"/>
+        </StackPanel>
+
     </Grid>
 </Window>
