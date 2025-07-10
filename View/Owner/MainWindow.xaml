@@ -5,25 +5,63 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.Owner"
         Title="Booking app"
-        Width="450" Height="250"
+        Width="450" Height="600"
         WindowStartupLocation="CenterScreen">
 
     <Grid>
-        <Button x:Name="btnRegisterAccommodation"
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="10" Grid.Row="0">
+            <Button x:Name="btnRegisterAccommodation"
                 Content="Register accommodation"
                 Width="180" Height="40"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Margin="10,10,0,0"
+                Margin="0,0,10,0"
                 Click="RegisterAccommodation_Click"/>
-        
-        <Button x:Name="btnLogout"
-            Content="Logout"
-            Width="80" Height="30"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Top"
-            Margin="0,15,15,0"
-            Click="Logout_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="10">
+            <TextBlock Text="Accommodations:" FontSize="15" FontWeight="Bold"/>
+            <ScrollViewer Grid.Row="1" Margin="7,5,0,5" VerticalScrollBarVisibility="Auto" Height="400">
+            <ItemsControl x:Name="AccommodationList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="0,0,5,7" Padding="10" Background="White">
+                            <DockPanel>
+                                <Image Source="{Binding ImagePath}" Width="150" Height="100" Stretch="UniformToFill" Margin="0,0,7,0" DockPanel.Dock="Left"/>
+                                    <StackPanel VerticalAlignment="Top" Margin="0,2,0,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="DarkSlateGray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding LocationText}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="../../Resources/Images/Owner/Icons/accType.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding Type}" />
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal">
+                                        <Image Source="../../Resources/Images/Owner/Icons/capacity.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                        <TextBlock>
+                                            <Run Text="Max guests: "/>
+                                            <Run Text="{Binding MaxGuests}"/>
+                                        </TextBlock>
+                                        </StackPanel>
+
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        <Button Grid.Row="2" Content="Log out" Width="80" Height="30" HorizontalAlignment="Right" Margin="0,10,15,10" Click="Logout_Click"/>
     </Grid>
+
 </Window>
 
