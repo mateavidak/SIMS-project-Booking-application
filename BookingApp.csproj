@@ -11,6 +11,9 @@
     <None Remove="Resources\Images\add.png" />
     <None Remove="Resources\Images\delete.png" />
     <None Remove="Resources\Images\edit.png" />
+    <None Remove="Resources\Images\Guide\belgrade-serbia.jpg" />
+    <None Remove="Resources\Images\Guide\BG.jpg" />
+    <None Remove="Resources\Images\Guide\paris.jpg" />
     <None Remove="Resources\Images\hotelBB.jpg" />
     <None Remove="Resources\Images\Owner\Alisa.jpg" />
     <None Remove="Resources\Images\Owner\CottageMilan.jpeg" />
@@ -25,6 +28,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Resources\Images\Guide\belgrade-serbia.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Guide\paris.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="Resources\Images\add.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -34,6 +46,18 @@
     <Content Include="Resources\Images\edit.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+
+    <Content Include="Resources\Images\Guide\BG.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Owner\slika1.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Owner\slika2.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Owner\slika3.jpg">
+
     <Content Include="Resources\Images\Owner\Boom.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

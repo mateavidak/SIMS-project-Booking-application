@@ -101,7 +101,7 @@ namespace BookingApp.View.Guide
                 foreach (string fullPath in dialog.FileNames)
                 {
                     string fileName = System.IO.Path.GetFileName(fullPath);
-                    string relativePath = System.IO.Path.Combine("Resources", "Images", fileName);
+                    string relativePath = "../../Resources/Images/Guide/" + fileName;
                     Tour.Images.Add(new Model.Image { Path = relativePath });
                 }
             }
