@@ -24,7 +24,7 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            string[] values = { Id.ToString(),DatumPocetka.ToString("dd/MM/yy hh:mm") };
+            string[] values = { Id.ToString(),DatumPocetka.ToString("dd.MM.yy hh:mm") };
             return values;
         }
 
@@ -33,7 +33,7 @@ namespace BookingApp.Model
             Id = int.Parse(values[0]);
  ;
 
-            DatumPocetka = DateTime.ParseExact(values[1], "dd/MM/yy hh:mm", CultureInfo.InvariantCulture);
+            DatumPocetka = DateTime.ParseExact(values[1], "dd.MM.yy hh:mm", CultureInfo.InvariantCulture);
         }
     }
 }
