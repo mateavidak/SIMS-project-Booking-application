@@ -1,6 +1,7 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.View.Owner;
+using BookingApp.View.Guest;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -54,6 +55,13 @@ namespace BookingApp.View
                         App.CurrentUser = user;
                         MainWindow ownerMainWindow = new MainWindow(user);
                         ownerMainWindow.Show();
+                        Close();
+                    }
+                    else if (user.Type == UserType.Guest)
+                    {
+                        App.CurrentUser = user;
+                        AccommodationOverview accommodationOverview = new AccommodationOverview(user);
+                        accommodationOverview.Show();
                         Close();
                     }
                     else
