@@ -72,6 +72,13 @@ namespace BookingApp.View
                         guideMain.Show();
                         Close();
                     }
+                    else if (user.Type == UserType.Tourist)
+                    {
+                        App.CurrentUser = user;
+                        TourSearchView tourSearch = new TourSearchView(user);
+                        tourSearch.Show();
+                        Close();
+                    }
                     else
                     {
                         App.CurrentUser = user;
