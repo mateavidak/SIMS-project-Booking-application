@@ -6,7 +6,7 @@
         xmlns:model="clr-namespace:BookingApp.Model"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         mc:Ignorable="d"
-        Title="New accommodation"
+        Title="Register accommodation"
         Height="490" Width="550"
         WindowStartupLocation="CenterScreen">
 
