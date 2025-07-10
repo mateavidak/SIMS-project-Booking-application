@@ -173,6 +173,10 @@ namespace BookingApp.DTO
 
             return accommodation;
         }
+        public string LocationText => Location != null ? $"{Location.City}, {Location.Country}" : "Unknown";
+        public string ImagePath => (Images != null && Images.Any())
+                                    ? "../../" + Images.First().Path
+                                    : "../../placeholder.png";
 
         public string Error => null;
 

@@ -1,6 +1,10 @@
-﻿using System;
+﻿using BookingApp.Model;
+using BookingApp.Repository;
+using BookingApp.Repository.AccommodationRepositories;
+using System;
 using System.Windows;
-using BookingApp.Model;
+using System.Linq;
+using BookingApp.DTO;
 
 namespace BookingApp.View.Owner
 {
@@ -14,7 +18,9 @@ namespace BookingApp.View.Owner
 
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
 
-            Title = $"Booking app – {_currentUser.Username}";
+            ShowAccommodationsForOwner(_currentUser.Id);
+
+            Title = $"Owner: {_currentUser.Username}";
 
             if (_currentUser.Type != UserType.Owner)
                 btnRegisterAccommodation.Visibility = Visibility.Collapsed;
@@ -24,7 +30,10 @@ namespace BookingApp.View.Owner
         {
             var reg = new AccommodationRegistration(_currentUser.Id);
             reg.Owner = this;
-            reg.ShowDialog();
+
+            bool? result = reg.ShowDialog();
+
+            ShowAccommodationsForOwner(_currentUser.Id);
         }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
@@ -34,6 +43,22 @@ namespace BookingApp.View.Owner
             signIn.Show();
             Close();
         }
+
+        private void ShowAccommodationsForOwner(int ownerId)
+        {
+            var accommodationRepository = new AccommodationRepository();
+            var locationRepository = new LocationRepository();
+
+            var accommodations = accommodationRepository.GetByOwnerId(ownerId).Select(a =>
+                {
+                    var dto = new AccommodationDTO(a);
+                    dto.Location = new LocationDTO(locationRepository.GetById(a.LocationId));
+                    return dto;
+                }).ToList();
+
+            AccommodationList.ItemsSource = accommodations;
+        }
+
     }
 }
 
