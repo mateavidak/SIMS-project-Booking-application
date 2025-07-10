@@ -1,0 +1,46 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using BookingApp.Serializer;
+
+namespace BookingApp.Model
+{
+    public class KeyPoint : ISerializable
+    {
+        public int Id { get; set; }
+        public int TourId { get; set; }
+        public string Name { get; set; }
+        public int Order { get; set; }
+        public bool IsChecked { get; set; }
+
+
+        public KeyPoint()
+        {
+            Name = string.Empty;
+        }
+
+        public KeyPoint(int tourId, string name, int order)
+        {
+            TourId = tourId;
+            Name = name;
+            Order = order;
+            IsChecked = false;
+        }
+        public string[] ToCSV()
+        {
+            string[] values = { Id.ToString(), TourId.ToString(), Name, Order.ToString() };
+            return values;
+
+        }
+
+        public void FromCSV(string[] values)
+        {
+            Id = int.Parse(values[0]);
+            TourId = int.Parse(values[1]);
+            Name = values[2];
+            Order = int.Parse(values[3]);
+        }
+    }
+}
