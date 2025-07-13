@@ -227,6 +227,13 @@ namespace BookingApp.DTO
                 Images = new List<Image>(this.Images)
             };
         }
+
+        public string LocationText => $"{City}, {Country}";
+
+        public string ImagePath => Images != null && Images.Count > 0
+            ? Images[0].Path
+            : "../../Resources/Images/Owner/Icons/tour_default.png";
+
     }
 }
 
