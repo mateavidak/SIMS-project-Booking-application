@@ -1,0 +1,90 @@
+﻿<Window x:Class="BookingApp.View.TourSearchView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pretraga tura" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Filteri -->
+            <RowDefinition Height="*"/>
+            <!-- Lista tura -->
+            <RowDefinition Height="Auto"/>
+            <!-- Dugmad -->
+        </Grid.RowDefinitions>
+
+        <!-- Filter polja -->
+        <StackPanel Orientation="Vertical" Margin="10" Grid.Row="0">
+            <TextBlock Text="Grad:" />
+            <TextBox x:Name="CityTextBox" Margin="0,5,0,10"/>
+
+            <TextBlock Text="Država:" />
+            <TextBox x:Name="CountryTextBox" Margin="0,5,0,10"/>
+
+            <TextBlock Text="Jezik:" />
+            <TextBox x:Name="LanguageTextBox" Margin="0,5,0,10"/>
+
+            <TextBlock Text="Trajanje (u satima):" />
+            <TextBox x:Name="DurationTextBox" Margin="0,5,0,10"/>
+
+            <TextBlock Text="Broj ljudi:" />
+            <TextBox x:Name="PeopleTextBox" Margin="0,5,0,10"/>
+
+            <Button Content="Pretraži" Click="SearchButton_Click" Margin="0,10,0,0" Width="100"/>
+        </StackPanel>
+
+        <!-- Lista tura -->
+        <StackPanel Grid.Row="1" Margin="10">
+            <TextBlock Text="Rezultati pretrage:" FontSize="15" FontWeight="Bold"/>
+            <ScrollViewer Margin="0,5,0,0" VerticalScrollBarVisibility="Auto" Height="400">
+                <ItemsControl x:Name="TourList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="0,0,5,7" Padding="10" Background="White">
+                                <DockPanel>
+                                    <Image Source="{Binding ImagePath}" Width="150" Height="100" Stretch="UniformToFill" Margin="0,0,7,0" DockPanel.Dock="Left"/>
+                                    <StackPanel VerticalAlignment="Top" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="DarkSlateBlue"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding LocationText}"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="../../Resources/Images/Owner/Icons/language.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding Language}" />
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="../../Resources/Images/Owner/Icons/clock.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                            <TextBlock>
+                                                <Run Text="Trajanje: "/>
+                                                <Run Text="{Binding DurationHours}"/>
+                                                <Run Text=" h"/>
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="../../Resources/Images/Owner/Icons/people.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                            <TextBlock>
+                                                <Run Text="Max turista: "/>
+                                                <Run Text="{Binding MaxTourists}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        <!-- Donji red (možeš dodati dugme ako želiš) -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,15,10">
+            <Button Content="Zatvori" Click="Close_Click" Width="80" Height="30"/>
+        </StackPanel>
+    </Grid>
+</Window>

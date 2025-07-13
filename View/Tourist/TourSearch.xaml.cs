@@ -1,19 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using BookingApp.Model;
 using BookingApp.Repository;
-
+using BookingApp.DTO;
 
 namespace BookingApp.View
 {
@@ -24,9 +15,12 @@ namespace BookingApp.View
         public TourSearchView(User user)
         {
             InitializeComponent();
+
             var tourRepository = new TourRepository();
             allTours = tourRepository.GetAll();
-            TourDataGrid.ItemsSource = allTours;
+
+            var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
+            TourList.ItemsSource = dtoList;
         }
 
         private void SearchButton_Click(object sender, RoutedEventArgs e)
@@ -48,8 +42,13 @@ namespace BookingApp.View
                     (int.TryParse(PeopleTextBox.Text, out people) && people <= t.MaxTourists))
             ).ToList();
 
-            TourDataGrid.ItemsSource = filtered;
+            var dtoList = filtered.Select(t => new TourDTO(t)).ToList();
+            TourList.ItemsSource = dtoList;
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }
-
