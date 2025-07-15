@@ -8,7 +8,7 @@ using System.Windows;
 
 namespace BookingApp.View.Tourist
 {
-    public partial class TourReservation : Window
+    public partial class TourReservations : Window
     {
         private int maxReservationId;
         private int maxTouristId;
@@ -19,10 +19,10 @@ namespace BookingApp.View.Tourist
         private Tour selektovanaTura;
         private int brojOsoba = 0;
         private List<Tourists> uneseniTuristi = new List<Tourists>();
-        private readonly string fullPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\reservations.csv";
+        private readonly string fullPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
         private List<Tour> sveTure;
 
-        public TourReservation(Tour tura, int maxReservationId, int maxTouristId, List<Tour> sveTure)
+        public TourReservations(Tour tura, int maxReservationId, int maxTouristId, List<Tour> sveTure)
         {
             InitializeComponent();
 
@@ -135,7 +135,7 @@ namespace BookingApp.View.Tourist
 
                 if (altWindow.SelectedAlternativeTour != null)
                 {
-                    var nova = new TourReservation(altWindow.SelectedAlternativeTour, maxReservationId, maxTouristId, sveTure);
+                    var nova = new TourReservations(altWindow.SelectedAlternativeTour, maxReservationId, maxTouristId, sveTure);
                     nova.Show();
                 }
 
@@ -165,9 +165,9 @@ namespace BookingApp.View.Tourist
             var tourRepo = new TourRepository();
             tourRepo.UpdateReservedSpots(selektovanaTura.Id, brojOsoba);
 
-            var novaRezervacija = new Reservation
+            var novaRezervacija = new Model.TourReservation
             {
-                ReservationId = GenerateUniqueReservationId(),
+                TourReservationId = GenerateUniqueReservationId(),
                 TourId = selektovanaTura.Id,
                 TourName = selektovanaTura.Name,
                 DatumRezervacije = DateTime.Now,
