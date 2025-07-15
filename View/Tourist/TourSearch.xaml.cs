@@ -13,7 +13,7 @@ namespace BookingApp.View
     public partial class TourSearchView : Window
     {
         private List<Tour> allTours;
-        private readonly string reservationsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\reservations.csv";
+        private readonly string reservationsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
 
         private int maxReservationId = 0;
         private int maxTouristId = 0;
@@ -31,7 +31,7 @@ namespace BookingApp.View
                     Reservations.LoadFromFile(reservationsPath);
 
                     var sveRezervacije = Reservations.GetAll();
-                    maxReservationId = sveRezervacije.Any() ? sveRezervacije.Max(r => r.ReservationId) : 0;
+                    maxReservationId = sveRezervacije.Any() ? sveRezervacije.Max(r => r.TourReservationId) : 0;
                     maxTouristId = sveRezervacije.SelectMany(r => r.Turisti).Any()
                                     ? sveRezervacije.SelectMany(r => r.Turisti).Max(t => t.TouristId) : 0;
                 }
@@ -113,7 +113,7 @@ namespace BookingApp.View
             var tourRepo = new TourRepository();
             var sveTure = tourRepo.GetAll();
 
-            var rezervacijaProzor = new TourReservation(selectedTour, maxReservationId, maxTouristId, sveTure);
+            var rezervacijaProzor = new TourReservations(selectedTour, maxReservationId, maxTouristId, sveTure);
             rezervacijaProzor.ShowDialog();
 
             maxReservationId = rezervacijaProzor.MaxReservationId;

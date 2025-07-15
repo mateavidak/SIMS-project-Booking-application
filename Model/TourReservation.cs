@@ -8,9 +8,9 @@ using System.IO;
 
 namespace BookingApp.Model
 {
-   public class Reservation
+   public class TourReservation
     {
-        public int ReservationId { get; set; } 
+        public int TourReservationId { get; set; } 
         public int TourId { get; set; }
         public string TourName { get; set; }
         public List<Tourists> Turisti { get; set; } = new List<Tourists>();
@@ -21,21 +21,21 @@ namespace BookingApp.Model
     // Staticka klasa za cuvanje svih rezervacija u memoriji
     public class Reservations
     {
-        private static List<Reservation> sveRezervacije = new List<Reservation>();
+        private static List<TourReservation> sveRezervacije = new List<TourReservation>();
 
-        public static void DodajRezervaciju(Reservation rezervacija)
+        public static void DodajRezervaciju(TourReservation rezervacija)
         {
             sveRezervacije.Add(rezervacija);
         }
 
-        public static List<Reservation> GetAll()
+        public static List<TourReservation> GetAll()
         {
             return sveRezervacije;
         }
 
-        public static Reservation GetById(int id)
+        public static TourReservation GetById(int id)
         {
-            return sveRezervacije.FirstOrDefault(r => r.ReservationId == id);
+            return sveRezervacije.FirstOrDefault(r => r.TourReservationId == id);
         }
 
         public static List<string> ToCSV()
@@ -46,7 +46,7 @@ namespace BookingApp.Model
             {
                 foreach (var turista in rezervacija.Turisti)
                 {
-                    string line = $"{rezervacija.ReservationId} | {rezervacija.TourId} | {rezervacija.BrojTurista} | " +
+                    string line = $"{rezervacija.TourReservationId} | {rezervacija.TourId} | {rezervacija.BrojTurista} | " +
                                   $"{turista.TouristId} | {turista.FirstName} | {turista.LastName}";
                     lines.Add(line);
                 }
@@ -59,7 +59,7 @@ namespace BookingApp.Model
         {
             sveRezervacije.Clear();
 
-            Dictionary<int, Reservation> map = new Dictionary<int, Reservation>();
+            Dictionary<int, TourReservation> map = new Dictionary<int, TourReservation>();
 
             foreach (var line in csvLines)
             {
@@ -74,9 +74,9 @@ namespace BookingApp.Model
 
                 if (!map.ContainsKey(reservationId))
                 {
-                    map[reservationId] = new Reservation
+                    map[reservationId] = new TourReservation
                     {
-                        ReservationId = reservationId,
+                        TourReservationId = reservationId,
                         TourId = tourId,
                         Turisti = new List<Tourists>(),
                         DatumRezervacije = DateTime.Now // ako želiš, dodaj i u CSV pa parsiraj
@@ -110,13 +110,13 @@ namespace BookingApp.Model
             FromCSV(lines);
         }
 
-        public static List<string> ToCSV(Reservation rezervacija)
+        public static List<string> ToCSV(TourReservation rezervacija)
         {
             List<string> lines = new List<string>();
 
             foreach (var turista in rezervacija.Turisti)
             {
-                string line = $"{rezervacija.ReservationId} | {rezervacija.TourId} | {rezervacija.BrojTurista} | " +
+                string line = $"{rezervacija.TourReservationId} | {rezervacija.TourId} | {rezervacija.BrojTurista} | " +
                               $"{turista.TouristId} | {turista.FirstName} | {turista.LastName}";
                 lines.Add(line);
             }
