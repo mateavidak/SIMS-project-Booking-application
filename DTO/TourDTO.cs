@@ -13,6 +13,7 @@ namespace BookingApp.DTO
 {
     public class TourDTO : INotifyPropertyChanged, IDataErrorInfo
     {
+        private Tour originalTour;
         private int id;
         public int Id
         {
@@ -192,6 +193,7 @@ namespace BookingApp.DTO
 
         public TourDTO(Tour tour)
         {
+            originalTour = tour;  
             Id = tour.Id;
             Name1 = tour.Name;
             Description = tour.Description;
@@ -230,6 +232,21 @@ namespace BookingApp.DTO
 
         public string LocationText => $"{City}, {Country}";
 
+        public string InfoSlobodnaMesta
+        {
+            get
+            {
+                if (originalTour == null) return "";
+
+                if (originalTour.FreeSpots == 0)
+                    return "Nema slobodnih mesta 😞";
+
+                if (originalTour.FreeSpots <= 2)
+                    return $"Slobodna mesta: {originalTour.FreeSpots} ⚠️ Požuri!";
+
+                return $"Slobodna mesta: {originalTour.FreeSpots} / {originalTour.MaxTourists}";
+            }
+        }
         public string ImagePath => Images != null && Images.Count > 0
             ? Images[0].Path
             : "../../Resources/Images/Owner/Icons/tour_default.png";
