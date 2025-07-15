@@ -20,6 +20,14 @@ namespace BookingApp.Model
 
         public int GuideId { get; set; }
 
+        public int ReservedSpots { get; set; } = 0;
+
+        public int FreeSpots => MaxTourists - ReservedSpots;
+/*
+        public int FreeSpots
+        {
+            get { return MaxTourists - ReservedSpots; }
+        }*/
         public Tour()
         {
             TourStartTimes = new List<TourStartTime>();
@@ -51,9 +59,10 @@ namespace BookingApp.Model
             string tourStartTimeIds = string.Join(",", TourStartTimes.Select(t => t.Id.ToString()));
             string keyPointsIds = string.Join(",", Keypoints.Select(k => k.Id.ToString()));
             string imagesIds = string.Join(",", Images.Select(k => k.Id.ToString()));
+            ReservedSpots.ToString();
 
+            string[] values = { Id.ToString(), Name, Location?.Id.ToString() ?? "", Description, Language, MaxTourists.ToString(), DurationHours.ToString(), GuideId.ToString(), tourStartTimeIds, keyPointsIds, imagesIds, ReservedSpots.ToString() };
 
-            string[] values = { Id.ToString(), Name, Location?.Id.ToString() ?? "", Description, Language, MaxTourists.ToString(), DurationHours.ToString(), GuideId.ToString(),tourStartTimeIds,keyPointsIds,imagesIds };
             return values;
         }
 
@@ -85,6 +94,11 @@ namespace BookingApp.Model
             Images = values.Length > 10 && values[10].Length > 0
                      ? imagesRepo.GetByIds(values[10].Split(',').Select(int.Parse))
                      : new List<Image>();
+
+            if (values.Length > 11)
+                ReservedSpots = int.Parse(values[11]);
+            else
+                ReservedSpots = 0;
 
         }
     }
