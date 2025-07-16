@@ -43,5 +43,10 @@ namespace BookingApp.Repository
             _users.Add(newUser);
             _serializer.ToCSV(FilePath, _users);
         }
+        public User? GetById(int Id)
+        {
+            _users = _serializer.FromCSV(FilePath);
+            return _users.Find(c => c.Id == Id);
+        }
     }
 }
