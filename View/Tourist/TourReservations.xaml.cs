@@ -19,13 +19,13 @@ namespace BookingApp.View.Tourist
         private Tour selektovanaTura;
         private int brojOsoba = 0;
         private List<Tourists> uneseniTuristi = new List<Tourists>();
-        private readonly string fullPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
+        private readonly string reservationPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
+        private readonly string touristsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tourists.csv";
         private List<Tour> sveTure;
 
         public TourReservations(Tour tura, int maxReservationId, int maxTouristId, List<Tour> sveTure)
         {
             InitializeComponent();
-
             this.maxReservationId = maxReservationId;
             this.maxTouristId = maxTouristId;
             this.selektovanaTura = tura;
@@ -147,8 +147,7 @@ namespace BookingApp.View.Tourist
                 MessageBoxResult izbor = MessageBox.Show(
                     $"Nažalost, ima samo {slobodnaMesta} slobodnih mesta.\nDa li želite da promenite broj osoba?",
                     "Ograničen kapacitet",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
+                    MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
                 if (izbor == MessageBoxResult.Yes)
                 {
@@ -174,17 +173,11 @@ namespace BookingApp.View.Tourist
                 Turisti = new List<Tourists>(uneseniTuristi)
             };
 
-            Reservations.DodajRezervaciju(novaRezervacija);
-
-            var linijeZaUpis = Reservations.ToCSV(novaRezervacija);
+            TourReservation.DodajRezervaciju(novaRezervacija);
 
             try
             {
-                if (!File.Exists(fullPath))
-                    File.WriteAllText(fullPath, "ReservationId | TourId | BrojTurista | TouristId | TouristFirstName | TouristLastName\n");
-
-                File.AppendAllLines(fullPath, linijeZaUpis);
-
+                TourReservation.SaveToTwoFiles(reservationPath, touristsPath);
                 MessageBox.Show("Rezervacija uspešna!", "Potvrda", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -197,7 +190,6 @@ namespace BookingApp.View.Tourist
 
         private int GenerateUniqueReservationId() => ++maxReservationId;
         private int GenerateUniqueTouristId() => ++maxTouristId;
-
         private void Cancel_Click(object sender, RoutedEventArgs e) => this.Close();
     }
 }

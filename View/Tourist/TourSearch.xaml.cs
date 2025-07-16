@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.DTO;
 using BookingApp.View.Tourist;
-using System.IO;
 
 namespace BookingApp.View
 {
@@ -14,6 +14,7 @@ namespace BookingApp.View
     {
         private List<Tour> allTours;
         private readonly string reservationsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
+        private readonly string touristsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tourists.csv";
 
         private int maxReservationId = 0;
         private int maxTouristId = 0;
@@ -28,30 +29,30 @@ namespace BookingApp.View
 
                 if (lines.Length > 1)
                 {
-                    Reservations.LoadFromFile(reservationsPath);
+                    TourReservation.LoadFromTwoFiles(reservationsPath, touristsPath);
 
-                    var sveRezervacije = Reservations.GetAll();
+                    var sveRezervacije = TourReservation.GetAll();
                     maxReservationId = sveRezervacije.Any() ? sveRezervacije.Max(r => r.TourReservationId) : 0;
                     maxTouristId = sveRezervacije.SelectMany(r => r.Turisti).Any()
                                     ? sveRezervacije.SelectMany(r => r.Turisti).Max(t => t.TouristId) : 0;
                 }
                 else
                 {
-                    Reservations.Clear();
+                    TourReservation.Clear();
                     maxReservationId = 0;
                     maxTouristId = 0;
                 }
             }
             else
             {
-                Reservations.Clear();
+                TourReservation.Clear();
                 maxReservationId = 0;
                 maxTouristId = 0;
             }
 
             var tourRepository = new TourRepository();
             allTours = tourRepository.GetAll();
-            var zauzetaMesta = Reservations.GetZauzetaMestaPoTuri();
+            var zauzetaMesta = TourReservation.GetZauzetaMestaPoTuri();
 
             foreach (var tour in allTours)
             {
@@ -88,11 +89,6 @@ namespace BookingApp.View
             TourList.ItemsSource = dtoList;
         }
 
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
         private void Booking_Click(object sender, RoutedEventArgs e)
         {
             var selectedTourDTO = (TourDTO)TourList.SelectedItem;
@@ -123,6 +119,11 @@ namespace BookingApp.View
 
             var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
             TourList.ItemsSource = dtoList;
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }
