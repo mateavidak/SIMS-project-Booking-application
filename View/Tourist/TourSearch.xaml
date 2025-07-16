@@ -1,7 +1,8 @@
 ﻿<Window x:Class="BookingApp.View.TourSearchView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Pretraga tura" Height="600" Width="800"
+        Title="Pretraga tura" Height="700" Width="820"
+
         WindowStartupLocation="CenterScreen">
 
     <Grid>
@@ -14,38 +15,40 @@
             <!-- Dugmad -->
         </Grid.RowDefinitions>
 
-        <!-- Filter polja -->
-        <StackPanel Orientation="Vertical" Margin="10" Grid.Row="0">
-            <TextBlock Text="Grad:" />
+        <!-- Filteri -->
+        <StackPanel Orientation="Vertical" Margin="10,10,10,20" Grid.Row="0">
+            <TextBlock Text="City:" />
             <TextBox x:Name="CityTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Država:" />
+            <TextBlock Text="State:" />
             <TextBox x:Name="CountryTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Jezik:" />
+            <TextBlock Text="Language:" />
             <TextBox x:Name="LanguageTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Trajanje (u satima):" />
+            <TextBlock Text="Duration (in hours):" />
             <TextBox x:Name="DurationTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Broj ljudi:" />
+            <TextBlock Text="Number of people:" />
             <TextBox x:Name="PeopleTextBox" Margin="0,5,0,10"/>
 
-            <Button Content="Pretraži" Click="SearchButton_Click" Margin="0,10,0,0" Width="100"/>
+            <Button Content="Search" Click="SearchButton_Click" Margin="0,10,0,0" Width="100"/>
         </StackPanel>
 
-        <!-- Lista tura -->
+        <!-- Lista rezultata -->
         <StackPanel Grid.Row="1" Margin="10">
-            <TextBlock Text="Rezultati pretrage:" FontSize="15" FontWeight="Bold"/>
-            <ScrollViewer Margin="0,5,0,0" VerticalScrollBarVisibility="Auto" Height="400">
-                <ItemsControl x:Name="TourList">
-                    <ItemsControl.ItemTemplate>
+            <TextBlock Text="Search results:" FontSize="15" FontWeight="Bold"/>
+            <ScrollViewer Margin="0,5,0,0" VerticalScrollBarVisibility="Auto" Height="470">
+                <ListBox x:Name="TourList" SelectedItem="{Binding SelectedTour}">
+                    <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="0,0,5,7" Padding="10" Background="White">
                                 <DockPanel>
                                     <Image Source="{Binding ImagePath}" Width="150" Height="100" Stretch="UniformToFill" Margin="0,0,7,0" DockPanel.Dock="Left"/>
                                     <StackPanel VerticalAlignment="Top" Margin="0,2,0,0">
-                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="DarkSlateBlue"/>
+
+                                        <!-- ISPRAVLJENO: Prikaz naziva ture -->
+                                        <TextBlock Text="{Binding Name1}" FontSize="16" FontWeight="Bold" Foreground="DarkSlateBlue"/>
 
                                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                             <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="20" Height="20" Margin="0,0,5,0"/>
@@ -60,7 +63,7 @@
                                         <StackPanel Orientation="Horizontal">
                                             <Image Source="../../Resources/Images/Owner/Icons/clock.png" Width="20" Height="20" Margin="0,0,5,0"/>
                                             <TextBlock>
-                                                <Run Text="Trajanje: "/>
+                                                <Run Text="Duration: "/>
                                                 <Run Text="{Binding DurationHours}"/>
                                                 <Run Text=" h"/>
                                             </TextBlock>
@@ -73,18 +76,28 @@
                                                 <Run Text="{Binding MaxTourists}"/>
                                             </TextBlock>
                                         </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="../../Resources/Images/Owner/Icons/info.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding InfoSlobodnaMesta}"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="DarkGreen"
+                                        ToolTip="Broj mesta koji je trenutno slobodan na turi." />
+                                        </StackPanel>
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ListBox.ItemTemplate>
+                </ListBox>
             </ScrollViewer>
         </StackPanel>
 
-        <!-- Donji red (možeš dodati dugme ako želiš) -->
+        <!-- Dugmad ispod -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,15,10">
-            <Button Content="Zatvori" Click="Close_Click" Width="80" Height="30"/>
+            <Button Content="Book now" Click="Booking_Click" Width="80" Height="30" Margin="0,0,10,0"/>
+            <Button Content="Close" Click="Close_Click" Width="80" Height="30"/>
         </StackPanel>
+
     </Grid>
 </Window>
