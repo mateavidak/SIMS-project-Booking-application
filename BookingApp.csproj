@@ -72,9 +72,6 @@
     <Resource Include="Resources\Images\Owner\Alisa.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\Images\Owner\Icons\accType.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Resources\Images\Owner\Icons\capacity.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
