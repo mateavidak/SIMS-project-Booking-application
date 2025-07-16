@@ -110,8 +110,8 @@ namespace BookingApp.View.Guest
             var accommodation = _allAccommodations.FirstOrDefault(a => a.Name == card.Name);
             if (accommodation == null) return;
 
-            var reserveWindow = new BookAccommodation(accommodation);
-            reserveWindow.ShowDialog();
+            var bookWindow = new BookAccommodation(accommodation, _currentUser);
+            bookWindow.ShowDialog();
         }
 
     }

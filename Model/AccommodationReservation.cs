@@ -9,7 +9,7 @@ using BookingApp.Repository.AccommodationRepositories;
 
 namespace BookingApp.Model
 {
-    public class Reservation : ISerializable
+    public class AccommodationReservation : ISerializable
     {
         public int Id { get; set; }
         public Accommodation Accommodation { get; set; }
@@ -18,7 +18,7 @@ namespace BookingApp.Model
         public DateTime EndDate { get; set; }
         public int GuestsNumber { get; set; }
 
-        public Reservation()
+        public AccommodationReservation()
         {
             Id = 0;
             Accommodation = new Accommodation();
@@ -28,7 +28,7 @@ namespace BookingApp.Model
             GuestsNumber = 1;
         }
 
-        public Reservation(int id, Accommodation accommodation, User guest, DateTime startDate, DateTime endDate, int guestsNumber)
+        public AccommodationReservation(int id, Accommodation accommodation, User guest, DateTime startDate, DateTime endDate, int guestsNumber)
         {
             Id = id;
             Accommodation = accommodation ?? throw new ArgumentNullException(nameof(accommodation));

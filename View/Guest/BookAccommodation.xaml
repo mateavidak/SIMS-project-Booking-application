@@ -4,10 +4,33 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.Guest"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
-                Title="BookAccommodation" Height="450" Width="800">
+        Title="Book accommodation" Height="470" Width="800">
     <Grid>
-        
+        <StackPanel Margin="20">
+            <TextBlock Text="Select date range:" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <DatePicker x:Name="StartDatePicker" Width="150" Margin="0,0,10,0"
+                            DisplayDateStart="{x:Static sys:DateTime.Today}"
+                            SelectedDateChanged="StartDatePicker_SelectedDateChanged"/>
+                <DatePicker x:Name="EndDatePicker" Width="150"
+                            DisplayDateStart="{x:Static sys:DateTime.Today}"/>
+            </StackPanel>
+
+            <TextBlock Text="Number of days:" FontWeight="Bold" Margin="0,20,0,0"/>
+            <TextBox x:Name="DaysTextBox" Width="100" />
+
+            <Button Content="Search available dates" Click="SearchAvailableDates_Click" Margin="0,20,0,0"/>
+
+            <TextBlock Text="Available dates:" FontWeight="Bold" Margin="0,20,0,0"/>
+            <ListBox x:Name="AvailableDatesListBox" Height="100" />
+
+            <TextBlock Text="Number of guests:" FontWeight="Bold" Margin="0,20,0,0"/>
+            <TextBox x:Name="GuestsNumberTextBox" Width="100" />
+
+            <Button Content="Confirm reservation" Click="ConfirmReservation_Click" Margin="0,20,0,0"/>
+        </StackPanel>
     </Grid>
 </Window>
