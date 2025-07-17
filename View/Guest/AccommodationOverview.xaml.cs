@@ -97,5 +97,22 @@ namespace BookingApp.View.Guest
             public int MaxGuests { get; set; }
             public string ImagePath { get; set; }
         }
+
+        private void AccommodationCard_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            
+            var border = sender as Border;
+            if (border == null) return;
+
+            var card = border.DataContext as AccommodationCard;
+            if (card == null) return;
+
+            var accommodation = _allAccommodations.FirstOrDefault(a => a.Name == card.Name);
+            if (accommodation == null) return;
+
+            var bookWindow = new BookAccommodation(accommodation, _currentUser);
+            bookWindow.ShowDialog();
+        }
+
     }
 }

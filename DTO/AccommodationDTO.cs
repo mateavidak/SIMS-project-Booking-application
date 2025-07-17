@@ -205,7 +205,7 @@ namespace BookingApp.DTO
 
                     case "MaxGuests":
                         if (MaxGuests <= 0)
-                            return "Max guest numbers is required.";
+                            return "Max number of guests is required.";
                         break;
 
                     case "MinReservationDays":

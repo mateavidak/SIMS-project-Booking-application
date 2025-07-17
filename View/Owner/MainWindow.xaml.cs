@@ -19,8 +19,9 @@ namespace BookingApp.View.Owner
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
 
             ShowAccommodationsForOwner(_currentUser.Id);
+            NotifyOwnerOfPendingRatings();
 
-            Title = $"Owner: {_currentUser.Username}";
+            Title = $"Booking app - Owner: {_currentUser.Username}";
 
             if (_currentUser.Type != UserType.Owner)
                 btnRegisterAccommodation.Visibility = Visibility.Collapsed;
@@ -59,6 +60,33 @@ namespace BookingApp.View.Owner
             AccommodationList.ItemsSource = accommodations;
         }
 
+        private void RateGuests_Click(object sender, RoutedEventArgs e)
+        {
+            var ratingForm = new GuestRating(_currentUser.Id);
+            ratingForm.ShowDialog();
+        }
+
+        private void NotifyOwnerOfPendingRatings()
+        {
+            var reservationRepo = new AccommodationReservationRepository();
+            var guestRatingRepo = new GuestRatingRepository();
+
+            var allReservations = reservationRepo.GetByOwnerId(_currentUser.Id);
+
+            var pendingRatings = allReservations
+                .Where(r =>
+                    r.EndDate.AddDays(5) >= DateTime.Now &&
+                    r.EndDate <= DateTime.Now && 
+                    !guestRatingRepo.ExistsForReservation(r.Id) 
+                ).ToList();
+
+            if (pendingRatings.Any())
+            {
+                MessageBox.Show("You have guests to rate! Please rate them before the 5-day deadline.");
+            }
+        }
+
     }
+
 }
 
