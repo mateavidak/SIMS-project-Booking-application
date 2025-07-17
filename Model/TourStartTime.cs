@@ -11,29 +11,43 @@ namespace BookingApp.Model
     public class TourStartTime : ISerializable
     {
         public int Id { get; set; }
-        public DateTime DatumPocetka { get; set; }
+        public int TourId { get; set; }
+        public DateTime DateStart { get; set; }
+
+        public bool Started;
+        public bool Finished;
+        public int EmptySpots;
 
         public TourStartTime()
         {
 
         }
-        public TourStartTime(DateTime datumPocetka)
+        public TourStartTime(DateTime dateStart)
         {
-            DatumPocetka = datumPocetka;
+            DateStart = dateStart;
         }
 
         public string[] ToCSV()
         {
-            string[] values = { Id.ToString(),DatumPocetka.ToString("dd.MM.yy hh:mm") };
-            return values;
+            return new string[]
+            {
+                Id.ToString(),
+                TourId.ToString(),
+                DateStart.ToString("dd.MM.yy HH:mm"),
+                Started.ToString(),
+                Finished.ToString(),
+                EmptySpots.ToString()
+            };
         }
 
         public void FromCSV(string[] values)
         {
             Id = int.Parse(values[0]);
- ;
-
-            DatumPocetka = DateTime.ParseExact(values[1], "dd.MM.yy hh:mm", CultureInfo.InvariantCulture);
+            TourId = int.Parse(values[1]);
+            DateStart = DateTime.ParseExact(values[2], "dd.MM.yy HH:mm", CultureInfo.InvariantCulture);
+            Started = bool.Parse(values[3]);
+            Finished = bool.Parse(values[4]);
+            EmptySpots = int.Parse(values[5]);
         }
     }
 }
