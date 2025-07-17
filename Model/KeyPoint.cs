@@ -13,7 +13,7 @@ namespace BookingApp.Model
         public int TourId { get; set; }
         public string Name { get; set; }
         public int Order { get; set; }
-        public bool IsChecked { get; set; }
+        public bool IsVisited { get; set; }
 
 
         public KeyPoint()
@@ -26,7 +26,7 @@ namespace BookingApp.Model
             TourId = tourId;
             Name = name;
             Order = order;
-            IsChecked = false;
+            IsVisited = false;
         }
         public string[] ToCSV()
         {

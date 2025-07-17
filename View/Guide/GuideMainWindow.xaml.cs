@@ -116,9 +116,15 @@ namespace BookingApp.View.Guide
                 return;
             }
 
+            if(todayStartTime.Finished) {
+               
+                MessageBox.Show("Tour already finished");
+                return;
+            }
+
             if (todayStartTime.EmptySpots == SelectedTodayTour.MaxTourists)
             {
-                MessageBox.Show("You have no ereservations");
+                MessageBox.Show("You have no reservations");
                 return;
             }
 
