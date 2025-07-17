@@ -193,7 +193,7 @@ namespace BookingApp.DTO
 
         public TourDTO(Tour tour)
         {
-            originalTour = tour;  
+            originalTour = tour;
             Id = tour.Id;
             Name1 = tour.Name;
             Description = tour.Description;
@@ -238,13 +238,15 @@ namespace BookingApp.DTO
             {
                 if (originalTour == null) return "";
 
-                if (originalTour.FreeSpots == 0)
+                int ukupnoSlobodnih = originalTour.TourStartTimes
+                    .Sum(ts => ts.EmptySpots);
+                if (ukupnoSlobodnih == 0)
                     return "Nema slobodnih mesta 😞";
 
-                if (originalTour.FreeSpots <= 2)
-                    return $"Slobodna mesta: {originalTour.FreeSpots} ⚠️ Požuri!";
+                if (ukupnoSlobodnih <= 2)
+                    return $"Slobodna mesta: {ukupnoSlobodnih} ⚠️ Požuri!";
 
-                return $"Slobodna mesta: {originalTour.FreeSpots} / {originalTour.MaxTourists}";
+                return $"Slobodna mesta: {ukupnoSlobodnih} / {originalTour.MaxTourists}";
             }
         }
         public string ImagePath => Images != null && Images.Count > 0
@@ -253,4 +255,3 @@ namespace BookingApp.DTO
 
     }
 }
-

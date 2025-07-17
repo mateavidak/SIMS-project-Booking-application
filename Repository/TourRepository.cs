@@ -79,7 +79,7 @@ namespace BookingApp.Repository
             _serializer.ToCSV(FilePath, tours);
         }
 
-        public void UpdateReservedSpots(int tourId, int brojNovihRezervacija)
+      /*  public void UpdateReservedSpots(int tourId, int brojNovihRezervacija)
         {
             var tours = GetAll();
             var tour = tours.FirstOrDefault(t => t.Id == tourId);
@@ -89,6 +89,6 @@ namespace BookingApp.Repository
                 SaveAll(tours); // metoda koja upisuje sve ture u fajl
             }
         }
-
+      */
     }
 }

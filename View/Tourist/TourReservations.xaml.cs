@@ -124,7 +124,12 @@ namespace BookingApp.View.Tourist
                 return;
             }
 
-            int slobodnaMesta = selektovanaTura.MaxTourists - selektovanaTura.ReservedSpots;
+            var tourStartTimeRepo = new TourStartTimeRepository();
+            var termini = tourStartTimeRepo.GetAll();
+            var termin = termini.FirstOrDefault(t => t.TourId == selektovanaTura.Id && t.DateStart.Date == DateTime.Today);
+
+           
+            int slobodnaMesta = termin.EmptySpots;
 
             if (slobodnaMesta == 0)
             {
@@ -160,8 +165,9 @@ namespace BookingApp.View.Tourist
                 }
             }
 
-            selektovanaTura.ReservedSpots += brojOsoba;
-            tourRepo.UpdateReservedSpots(selektovanaTura.Id, brojOsoba);
+            
+            termin.EmptySpots -= brojOsoba;
+            tourStartTimeRepo.Update(termin);
 
             var novaRezervacija = new Model.TourReservation
             {

@@ -35,14 +35,6 @@ namespace BookingApp.View
             allTours = tourRepository.GetAll();
             var zauzetaMesta = TourReservation.GetZauzetaMestaPoTuri();
 
-            foreach (var tour in allTours)
-            {
-                if (zauzetaMesta.ContainsKey(tour.Id))
-                {
-                    tour.ReservedSpots = zauzetaMesta[tour.Id];
-                }
-            }
-
             var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
             TourList.ItemsSource = dtoList;
         }
@@ -68,6 +60,8 @@ namespace BookingApp.View
 
             var dtoList = filtered.Select(t => new TourDTO(t)).ToList();
             TourList.ItemsSource = dtoList;
+
+          
         }
 
         private void Booking_Click(object sender, RoutedEventArgs e)
