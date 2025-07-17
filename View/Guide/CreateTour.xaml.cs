@@ -150,9 +150,11 @@ namespace BookingApp.View.Guide
             // Start times
             foreach (var t in Tour.TourStartTimes)
             {
-                //t.TourId = tourId;
+                t.TourId = tourId;
                 var savedTime = timeRepo.Save(t);
                 savedTour.TourStartTimes.Add(savedTime);
+                timeRepo.Update(savedTime);
+
             }
 
             // Images
@@ -162,6 +164,7 @@ namespace BookingApp.View.Guide
                 var savedImg = imageRepo.Save(img);
                 savedTour.Images.Add(savedImg);
             }
+
 
             _tourRepository.Update(savedTour);
             GuideMainWindow.Tours.Add(savedTour);
