@@ -90,5 +90,12 @@ namespace BookingApp.Repository
             }
         }
 
+
+        public Tour? GetById(int id)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            return _tours.Find(i => i.Id == id);
+        }
+
     }
 }
