@@ -5,10 +5,11 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Serializer;
 
 namespace BookingApp.Model
 {
-    public class TourReservation
+    public class TourReservation : ISerializable
     {
         public int TourReservationId { get; set; }
         public int TourId { get; set; }
@@ -55,9 +56,11 @@ namespace BookingApp.Model
             return new[] { string.Join("|", values) };
         }
 
-        public void FromCSV(string line)
+        public void FromCSV(string[] lines)
         {
-            var parts = line.Split('|');
+            if (lines.Length == 0) return;
+
+            var parts = lines[0].Split('|');
 
             TourReservationId = int.Parse(parts[0]);
             TourId = int.Parse(parts[1]);
@@ -80,6 +83,11 @@ namespace BookingApp.Model
                 Turisti.Add(turista);
                 index += 4;
             }
+        }
+
+        public void FromCSV(string line)
+        {
+            FromCSV(new[] { line });
         }
 
         public static void SaveToTwoFiles(string reservationPath, string touristsPath)

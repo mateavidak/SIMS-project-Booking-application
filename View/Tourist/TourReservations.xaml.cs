@@ -2,7 +2,6 @@
 using BookingApp.Repository;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Windows;
 
@@ -19,9 +18,10 @@ namespace BookingApp.View.Tourist
         private Tour selektovanaTura;
         private int brojOsoba = 0;
         private List<Tourists> uneseniTuristi = new List<Tourists>();
-        private readonly string reservationPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
-        private readonly string touristsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tourists.csv";
         private List<Tour> sveTure;
+
+        private readonly TourRepository tourRepo = new TourRepository();
+        private readonly TourReservationRepository reservationRepo = new TourReservationRepository();
 
         public TourReservations(Tour tura, int maxReservationId, int maxTouristId, List<Tour> sveTure)
         {
@@ -161,7 +161,6 @@ namespace BookingApp.View.Tourist
             }
 
             selektovanaTura.ReservedSpots += brojOsoba;
-            var tourRepo = new TourRepository();
             tourRepo.UpdateReservedSpots(selektovanaTura.Id, brojOsoba);
 
             var novaRezervacija = new Model.TourReservation
@@ -173,11 +172,9 @@ namespace BookingApp.View.Tourist
                 Turisti = new List<Tourists>(uneseniTuristi)
             };
 
-            TourReservation.DodajRezervaciju(novaRezervacija);
-
             try
             {
-                TourReservation.SaveToTwoFiles(reservationPath, touristsPath);
+                reservationRepo.Save(novaRezervacija);
                 MessageBox.Show("Rezervacija uspešna!", "Potvrda", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -188,8 +185,8 @@ namespace BookingApp.View.Tourist
             this.Close();
         }
 
-        private int GenerateUniqueReservationId() => ++maxReservationId;
-        private int GenerateUniqueTouristId() => ++maxTouristId;
+        private int GenerateUniqueReservationId() => maxReservationId++;
+        private int GenerateUniqueTouristId() => maxTouristId++;
         private void Cancel_Click(object sender, RoutedEventArgs e) => this.Close();
     }
 }

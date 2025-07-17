@@ -13,8 +13,8 @@ namespace BookingApp.View
     public partial class TourSearchView : Window
     {
         private List<Tour> allTours;
-        private readonly string reservationsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
-        private readonly string touristsPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tourists.csv";
+        private TourRepository tourRepository;
+        private TourReservationRepository reservationRepository;
 
         private int maxReservationId = 0;
         private int maxTouristId = 0;
@@ -23,34 +23,15 @@ namespace BookingApp.View
         {
             InitializeComponent();
 
-            if (File.Exists(reservationsPath))
-            {
-                var lines = File.ReadAllLines(reservationsPath);
+            tourRepository = new TourRepository();
+            reservationRepository = new TourReservationRepository();
 
-                if (lines.Length > 1)
-                {
-                    TourReservation.LoadFromTwoFiles(reservationsPath, touristsPath);
+            var sveRezervacije = reservationRepository.GetAll();
+            maxReservationId = reservationRepository.NextId();
+            maxTouristId = sveRezervacije.SelectMany(r => r.Turisti).Any()
+                                ? sveRezervacije.SelectMany(r => r.Turisti).Max(t => t.TouristId) + 1
+                                : 1;
 
-                    var sveRezervacije = TourReservation.GetAll();
-                    maxReservationId = sveRezervacije.Any() ? sveRezervacije.Max(r => r.TourReservationId) : 0;
-                    maxTouristId = sveRezervacije.SelectMany(r => r.Turisti).Any()
-                                    ? sveRezervacije.SelectMany(r => r.Turisti).Max(t => t.TouristId) : 0;
-                }
-                else
-                {
-                    TourReservation.Clear();
-                    maxReservationId = 0;
-                    maxTouristId = 0;
-                }
-            }
-            else
-            {
-                TourReservation.Clear();
-                maxReservationId = 0;
-                maxTouristId = 0;
-            }
-
-            var tourRepository = new TourRepository();
             allTours = tourRepository.GetAll();
             var zauzetaMesta = TourReservation.GetZauzetaMestaPoTuri();
 
@@ -106,8 +87,7 @@ namespace BookingApp.View
                 return;
             }
 
-            var tourRepo = new TourRepository();
-            var sveTure = tourRepo.GetAll();
+            var sveTure = tourRepository.GetAll();
 
             var rezervacijaProzor = new TourReservations(selectedTour, maxReservationId, maxTouristId, sveTure);
             rezervacijaProzor.ShowDialog();
@@ -115,7 +95,7 @@ namespace BookingApp.View
             maxReservationId = rezervacijaProzor.MaxReservationId;
             maxTouristId = rezervacijaProzor.MaxTouristId;
 
-            tourRepo.SaveAll(allTours);
+            tourRepository.SaveAll(allTours);
 
             var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
             TourList.ItemsSource = dtoList;
