@@ -18,6 +18,7 @@
     <None Remove="Resources\Images\hotelBB.jpg" />
     <None Remove="Resources\Images\Owner\Alisa.jpg" />
     <None Remove="Resources\Images\Owner\CottageMilan.jpeg" />
+    <None Remove="Resources\Images\Owner\Icons\accommodationType.png" />
     <None Remove="Resources\Images\Owner\Icons\accType.png" />
     <None Remove="Resources\Images\Owner\Icons\capacity.png" />
     <None Remove="Resources\Images\Owner\Icons\location.png" />
@@ -70,6 +71,9 @@
 
   <ItemGroup>
     <Resource Include="Resources\Images\Owner\Alisa.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\accommodationType.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\capacity.png">
