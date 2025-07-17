@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using BookingApp.Model;
 using BookingApp.Serializer;
+using System.IO;
 
 namespace BookingApp.Repository
 {
@@ -72,5 +73,22 @@ namespace BookingApp.Repository
             _tours = _serializer.FromCSV(FilePath);
             return _tours.FindAll(c => c.GuideId == user.Id );
         }
+
+        public void SaveAll(List<Tour> tours)
+        {
+            _serializer.ToCSV(FilePath, tours);
+        }
+
+        public void UpdateReservedSpots(int tourId, int brojNovihRezervacija)
+        {
+            var tours = GetAll();
+            var tour = tours.FirstOrDefault(t => t.Id == tourId);
+            if (tour != null)
+            {
+                tour.ReservedSpots += brojNovihRezervacija;
+                SaveAll(tours); // metoda koja upisuje sve ture u fajl
+            }
+        }
+
     }
 }
