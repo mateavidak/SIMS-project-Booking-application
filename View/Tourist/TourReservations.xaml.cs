@@ -37,6 +37,10 @@ namespace BookingApp.View.Tourist
             {
                 AgeComboBox.Items.Add(i);
             }
+
+            DateComboBox.ItemsSource = selektovanaTura.TourStartTimes;
+            DateComboBox.DisplayMemberPath = "DateStart";
+            DateComboBox.SelectedIndex = 0;
         }
 
         private void AddPerson_Click(object sender, RoutedEventArgs e)
@@ -125,10 +129,15 @@ namespace BookingApp.View.Tourist
             }
 
             var tourStartTimeRepo = new TourStartTimeRepository();
-            var termini = tourStartTimeRepo.GetAll();
-            var termin = termini.FirstOrDefault(t => t.TourId == selektovanaTura.Id && t.DateStart.Date == DateTime.Today);
+            var termin = (TourStartTime)DateComboBox.SelectedItem;
 
-           
+            if (termin == null)
+            {
+                MessageBox.Show("Molimo izaberite termin ture.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // OVDJE VIŠE NE POZIVAMO GetById jer već imamo ažuriran objekat
             int slobodnaMesta = termin.EmptySpots;
 
             if (slobodnaMesta == 0)
@@ -147,7 +156,8 @@ namespace BookingApp.View.Tourist
                 this.Close();
                 return;
             }
-            else if (brojOsoba > slobodnaMesta)
+
+            if (brojOsoba > slobodnaMesta)
             {
                 MessageBoxResult izbor = MessageBox.Show(
                     $"Nažalost, ima samo {slobodnaMesta} slobodnih mesta.\nDa li želite da promenite broj osoba?",
@@ -165,9 +175,9 @@ namespace BookingApp.View.Tourist
                 }
             }
 
-            
+            // Ažuriraj broj slobodnih mesta i sačuvaj u fajl
             termin.EmptySpots -= brojOsoba;
-            tourStartTimeRepo.Update(termin);
+            tourStartTimeRepo.Update(termin); // ovo piše u CSV fajl
 
             var novaRezervacija = new Model.TourReservation
             {
@@ -177,6 +187,12 @@ namespace BookingApp.View.Tourist
                 DatumRezervacije = DateTime.Now,
                 Turisti = new List<Tourists>(uneseniTuristi)
             };
+
+            foreach (var t in uneseniTuristi)
+            {
+                t.TourSTartTimeId = termin.Id;
+                t.ReservationId = novaRezervacija.TourReservationId;
+            }
 
             try
             {

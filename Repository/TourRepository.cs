@@ -71,13 +71,21 @@ namespace BookingApp.Repository
         public List<Tour> GetByUser(User user)
         {
             _tours = _serializer.FromCSV(FilePath);
-            return _tours.FindAll(c => c.GuideId == user.Id );
+            return _tours.FindAll(c => c.GuideId == user.Id);
         }
 
         public void SaveAll(List<Tour> tours)
         {
             _serializer.ToCSV(FilePath, tours);
         }
+
+        public Tour? GetById(int id)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            return _tours.Find(i => i.Id == id);
+        }
+    }
+}
 
       /*  public void UpdateReservedSpots(int tourId, int brojNovihRezervacija)
         {
@@ -89,6 +97,13 @@ namespace BookingApp.Repository
                 SaveAll(tours); // metoda koja upisuje sve ture u fajl
             }
         }
-      */
+
+
+        public Tour? GetById(int id)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            return _tours.Find(i => i.Id == id);
+        }
+
     }
-}
+}*/

@@ -29,11 +29,10 @@ namespace BookingApp.View
             var sveRezervacije = reservationRepository.GetAll();
             maxReservationId = reservationRepository.NextId();
             maxTouristId = sveRezervacije.SelectMany(r => r.Turisti).Any()
-                                ? sveRezervacije.SelectMany(r => r.Turisti).Max(t => t.TouristId) + 1
-                                : 1;
+                                    ? sveRezervacije.SelectMany(r => r.Turisti).Max(t => t.TouristId) + 1
+                                    : 1;
 
             allTours = tourRepository.GetAll();
-            var zauzetaMesta = TourReservation.GetZauzetaMestaPoTuri();
 
             var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
             TourList.ItemsSource = dtoList;
@@ -60,8 +59,6 @@ namespace BookingApp.View
 
             var dtoList = filtered.Select(t => new TourDTO(t)).ToList();
             TourList.ItemsSource = dtoList;
-
-          
         }
 
         private void Booking_Click(object sender, RoutedEventArgs e)
@@ -74,14 +71,14 @@ namespace BookingApp.View
                 return;
             }
 
-            var selectedTour = allTours.FirstOrDefault(t => t.Id == selectedTourDTO.Id);
+            var sveTure = tourRepository.GetAll(); // osveži sve ture
+            var selectedTour = sveTure.FirstOrDefault(t => t.Id == selectedTourDTO.Id); // koristi svežu instancu
+
             if (selectedTour == null)
             {
                 MessageBox.Show("Greška: Tura nije pronađena.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-
-            var sveTure = tourRepository.GetAll();
 
             var rezervacijaProzor = new TourReservations(selectedTour, maxReservationId, maxTouristId, sveTure);
             rezervacijaProzor.ShowDialog();
@@ -89,8 +86,7 @@ namespace BookingApp.View
             maxReservationId = rezervacijaProzor.MaxReservationId;
             maxTouristId = rezervacijaProzor.MaxTouristId;
 
-            tourRepository.SaveAll(allTours);
-
+            allTours = tourRepository.GetAll(); // osveži listu nakon rezervacije
             var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
             TourList.ItemsSource = dtoList;
         }

@@ -236,19 +236,24 @@ namespace BookingApp.DTO
         {
             get
             {
-                if (originalTour == null) return "";
+                StringBuilder sb = new StringBuilder();
+                foreach (var ts in originalTour.TourStartTimes.OrderBy(t => t.DateStart))
+                {
+                    string datum = ts.DateStart.ToString("dd.MM.yyyy. HH:mm");
+                    string info = ts.EmptySpots == 0
+                        ? $"{datum} - Nema slobodnih mesta 😞"
+                        : ts.EmptySpots <= 2
+                            ? $"{datum} - Slobodnih mesta : {ts.EmptySpots}⚠️"
+                            : $"{datum} - Slobodnih mesta : {ts.EmptySpots}";
 
-                int ukupnoSlobodnih = originalTour.TourStartTimes
-                    .Sum(ts => ts.EmptySpots);
-                if (ukupnoSlobodnih == 0)
-                    return "Nema slobodnih mesta 😞";
+                    sb.AppendLine(info);
+                }
 
-                if (ukupnoSlobodnih <= 2)
-                    return $"Slobodna mesta: {ukupnoSlobodnih} ⚠️ Požuri!";
-
-                return $"Slobodna mesta: {ukupnoSlobodnih} / {originalTour.MaxTourists}";
+                return sb.ToString().TrimEnd();
             }
         }
+
+
         public string ImagePath => Images != null && Images.Count > 0
             ? Images[0].Path
             : "../../Resources/Images/Owner/Icons/tour_default.png";

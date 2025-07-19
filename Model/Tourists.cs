@@ -1,22 +1,90 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Serializer;
+using BookingApp.Repository;
 
 namespace BookingApp.Model
 {
-    public class Tourists
+    public class Tourists : ISerializable, INotifyPropertyChanged
     {
         public int TouristId { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public int Age { get; set; }
-        public int JoinedKeyPoint {  get; set; } //id key point-a na kom se turista prikljucio turi
         public int ReservationId { get; set; }
         public int TourSTartTimeId { get; set; }
-        
 
-        
+        private int joinedKeyPoint;
+        public int JoinedKeyPoint
+        {
+            get => joinedKeyPoint;
+            set
+            {
+                joinedKeyPoint = value;
+                OnPropertyChanged(nameof(JoinedKeyPoint));
+            }
+        }
+
+        private string joinedKeyPointName;
+        public string JoinedKeyPointName
+        {
+            get => joinedKeyPointName;
+            set
+            {
+                joinedKeyPointName = value;
+                OnPropertyChanged(nameof(JoinedKeyPointName));
+            }
+        }
+
+        private bool hasArrived;
+
+    
+        public bool HasArrived
+        {
+            get => hasArrived;
+            set
+            {
+                hasArrived = value;
+                OnPropertyChanged(nameof(HasArrived));
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected void OnPropertyChanged(string name)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        }
+
+
+        public string[] ToCSV()
+        {
+            string[] values = {
+        TouristId.ToString(),
+        FirstName,
+        LastName,
+        Age.ToString(),
+        JoinedKeyPoint.ToString(),
+        ReservationId.ToString(),
+        TourSTartTimeId.ToString()
+    };
+            return values;
+        }
+
+        public void FromCSV(string[] values)
+        {
+            TouristId = int.Parse(values[0]);
+            FirstName = values[1];
+            LastName = values[2];
+            Age = int.Parse(values[3]);
+            JoinedKeyPoint = int.Parse(values[4]);
+            ReservationId = int.Parse(values[5]);
+            TourSTartTimeId = int.Parse(values[6]);
+        }
+
     }
 }
