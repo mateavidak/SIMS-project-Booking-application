@@ -151,6 +151,7 @@ namespace BookingApp.View.Guide
             foreach (var t in Tour.TourStartTimes)
             {
                 t.TourId = tourId;
+                t.EmptySpots = Tour.MaxTourists;
                 var savedTime = timeRepo.Save(t);
                 savedTour.TourStartTimes.Add(savedTime);
                 timeRepo.Update(savedTime);

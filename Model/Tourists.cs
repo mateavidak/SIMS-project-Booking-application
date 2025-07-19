@@ -4,10 +4,12 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Serializer;
+using BookingApp.Repository;
 
 namespace BookingApp.Model
 {
-    public class Tourists:INotifyPropertyChanged
+    public class Tourists : ISerializable, INotifyPropertyChanged
     {
         public int TouristId { get; set; }
         public string FirstName { get; set; }
@@ -15,8 +17,6 @@ namespace BookingApp.Model
         public int Age { get; set; }
         public int ReservationId { get; set; }
         public int TourSTartTimeId { get; set; }
-
-
 
         private int joinedKeyPoint;
         public int JoinedKeyPoint
@@ -41,6 +41,8 @@ namespace BookingApp.Model
         }
 
         private bool hasArrived;
+
+    
         public bool HasArrived
         {
             get => hasArrived;
@@ -59,6 +61,30 @@ namespace BookingApp.Model
         }
 
 
+        public string[] ToCSV()
+        {
+            string[] values = {
+        TouristId.ToString(),
+        FirstName,
+        LastName,
+        Age.ToString(),
+        JoinedKeyPoint.ToString(),
+        ReservationId.ToString(),
+        TourSTartTimeId.ToString()
+    };
+            return values;
+        }
+
+        public void FromCSV(string[] values)
+        {
+            TouristId = int.Parse(values[0]);
+            FirstName = values[1];
+            LastName = values[2];
+            Age = int.Parse(values[3]);
+            JoinedKeyPoint = int.Parse(values[4]);
+            ReservationId = int.Parse(values[5]);
+            TourSTartTimeId = int.Parse(values[6]);
+        }
 
     }
 }

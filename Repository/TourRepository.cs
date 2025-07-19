@@ -71,7 +71,7 @@ namespace BookingApp.Repository
         public List<Tour> GetByUser(User user)
         {
             _tours = _serializer.FromCSV(FilePath);
-            return _tours.FindAll(c => c.GuideId == user.Id );
+            return _tours.FindAll(c => c.GuideId == user.Id);
         }
 
         public void SaveAll(List<Tour> tours)
@@ -79,7 +79,15 @@ namespace BookingApp.Repository
             _serializer.ToCSV(FilePath, tours);
         }
 
-        public void UpdateReservedSpots(int tourId, int brojNovihRezervacija)
+        public Tour? GetById(int id)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            return _tours.Find(i => i.Id == id);
+        }
+    }
+}
+
+      /*  public void UpdateReservedSpots(int tourId, int brojNovihRezervacija)
         {
             var tours = GetAll();
             var tour = tours.FirstOrDefault(t => t.Id == tourId);
@@ -98,4 +106,4 @@ namespace BookingApp.Repository
         }
 
     }
-}
+}*/

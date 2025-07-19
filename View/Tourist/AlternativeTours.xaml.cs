@@ -15,15 +15,15 @@ namespace BookingApp.View.Tourist
         public AlternativeTours(Location lokacija, List<Tour> sveTure, Tour originalTour, int brojOsoba)
         {
             InitializeComponent();
-
             alternativeTours = sveTure
                 .Where(t =>
                     t.Id != originalTour.Id &&
                     t.Location.City.Trim().ToLower() == lokacija.City.Trim().ToLower() &&
                     t.Location.Country.Trim().ToLower() == lokacija.Country.Trim().ToLower() &&
-                    (t.MaxTourists - t.ReservedSpots) >= brojOsoba
+                    t.TourStartTimes.Any(st => st.EmptySpots >= brojOsoba)
                 )
                 .ToList();
+
 
             if (alternativeTours.Count == 0)
             {

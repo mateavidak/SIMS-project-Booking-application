@@ -26,6 +26,10 @@
                    Text="Odabrana tura: {selektovanaTura.Name}"
                    Grid.Row="0" Margin="0,0,0,20"/>
 
+        <StackPanel Margin="10">
+            <TextBlock Text="Izaberite datum ture:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <ComboBox x:Name="DateComboBox" DisplayMemberPath="DateStart" SelectedIndex="0" />
+        </StackPanel>
 
 
         <!-- Broj osoba -->
