@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BookingApp.View.Guide"
         mc:Ignorable="d"
         Title="TourFollowLive" Height="450" Width="800"
-                Closing="Window_Closing">
+                >
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />

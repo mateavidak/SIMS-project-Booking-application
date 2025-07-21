@@ -42,7 +42,7 @@ namespace BookingApp.Model
 
         private bool hasArrived;
 
-    
+
         public bool HasArrived
         {
             get => hasArrived;
@@ -68,9 +68,11 @@ namespace BookingApp.Model
         FirstName,
         LastName,
         Age.ToString(),
-        JoinedKeyPoint.ToString(),
         ReservationId.ToString(),
-        TourSTartTimeId.ToString()
+         JoinedKeyPoint.ToString(),
+
+       // TourSTartTimeId.ToString(),
+        HasArrived.ToString(),
     };
             return values;
         }
@@ -81,9 +83,11 @@ namespace BookingApp.Model
             FirstName = values[1];
             LastName = values[2];
             Age = int.Parse(values[3]);
-            JoinedKeyPoint = int.Parse(values[4]);
-            ReservationId = int.Parse(values[5]);
-            TourSTartTimeId = int.Parse(values[6]);
+            ReservationId = int.Parse(values[4]);
+            JoinedKeyPoint = int.Parse(values[5]);
+
+            // TourSTartTimeId = int.Parse(values[6]);
+            HasArrived = bool.Parse(values[6]);
         }
 
     }

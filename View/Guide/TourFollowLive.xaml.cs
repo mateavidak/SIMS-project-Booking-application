@@ -38,7 +38,7 @@ namespace BookingApp.View.Guide
 
             Keypoints = new ObservableCollection<KeyPoint>(Tour.Keypoints);
 
-            
+
             Tourists = new ObservableCollection<Tourists>(
                 new TourReservationRepository().GetAll()
                     .Where(r => r.TourId == tour.Id)
@@ -86,6 +86,7 @@ namespace BookingApp.View.Guide
         {
             var checkBox = sender as CheckBox;
             var tourist = (Tourists)checkBox.DataContext;
+            var turistRepo = new TouristRepository();
 
             if (checkBox.IsChecked == true)
             {
@@ -94,18 +95,11 @@ namespace BookingApp.View.Guide
                 var currentKeypoint = Keypoints[currentKeypointIndex - 1];
                 tourist.JoinedKeyPoint = currentKeypoint.Id;
                 tourist.JoinedKeyPointName = currentKeypoint.Name;
+                turistRepo.Update(tourist);
+
             }
         }
 
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            if (TourStartTime.Started == true)
-            {
-                MessageBox.Show("You must end tour first!", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
-
-                e.Cancel = true;
-            }
-        }
 
         private void EndTourButton_Click(object sender, RoutedEventArgs e)
         {
@@ -120,13 +114,13 @@ namespace BookingApp.View.Guide
 
         private void EndTourEarlyButton_Click(object sender, RoutedEventArgs e)
         {
-            
-             if (Keypoints.All(kp => kp.IsVisited))
-                {
-                    MessageBox.Show("This is not an emergency", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
-             var result = MessageBox.Show("Do you want to end tour in emergency?", "Ending tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (Keypoints.All(kp => kp.IsVisited))
+            {
+                MessageBox.Show("This is not an emergency", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var result = MessageBox.Show("Do you want to end tour in emergency?", "Ending tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
             {
                 EndTour();

@@ -110,14 +110,11 @@ namespace BookingApp.View.Guide
                 return;
             }
 
-            if (todayStartTime.Started)
-            {
-                MessageBox.Show("Tour already started");
-                return;
-            }
 
-            if(todayStartTime.Finished) {
-               
+
+            if (todayStartTime.Finished)
+            {
+
                 MessageBox.Show("Tour already finished");
                 return;
             }
