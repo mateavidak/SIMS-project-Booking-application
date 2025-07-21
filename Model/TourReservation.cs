@@ -51,6 +51,10 @@ namespace BookingApp.Model
                 values.Add(t.FirstName);
                 values.Add(t.LastName);
                 values.Add(t.Age.ToString());
+                values.Add(t.ReservationId.ToString());
+                values.Add(t.JoinedKeyPoint.ToString());
+
+                values.Add(t.HasArrived.ToString());
             }
 
             return new[] { string.Join("|", values) };
@@ -78,7 +82,10 @@ namespace BookingApp.Model
                     FirstName = parts[index + 1],
                     LastName = parts[index + 2],
                     Age = int.Parse(parts[index + 3]),
-                    ReservationId = TourReservationId
+                    ReservationId = int.Parse(parts[index + 4]),
+                    JoinedKeyPoint = int.Parse(parts[index + 5]),
+                    HasArrived = bool.Parse(parts[index + 6]),
+
                 };
                 Turisti.Add(turista);
                 index += 4;
@@ -102,7 +109,7 @@ namespace BookingApp.Model
 
                 foreach (var t in rez.Turisti)
                 {
-                    string touristLine = $"{t.TouristId}|{t.FirstName}|{t.LastName}|{t.Age}";
+                    string touristLine = $"{t.TouristId}|{t.FirstName}|{t.LastName}|{t.Age}|{t.ReservationId}|{t.JoinedKeyPoint}|{t.HasArrived}";
                     touristLines.Add(touristLine);
                 }
             }
@@ -128,7 +135,10 @@ namespace BookingApp.Model
                     TouristId = int.Parse(parts[0]),
                     FirstName = parts[1],
                     LastName = parts[2],
-                    Age = int.Parse(parts[3])
+                    Age = int.Parse(parts[3]),
+                    ReservationId = int.Parse(parts[4]),
+                    JoinedKeyPoint = int.Parse(parts[5]),
+                    HasArrived = bool.Parse(parts[6])
                 };
                 sviTuristi.Add(t);
             }
