@@ -96,4 +96,8 @@
     </Resource>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Resources\Images\Tourist\" />
+  </ItemGroup>
+
 </Project>

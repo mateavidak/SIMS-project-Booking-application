@@ -81,6 +81,15 @@ namespace BookingApp.Repository
             return TourReservation.GetAll().FindAll(r => r.TourId == tourId);
         }
 
+        public List<TourReservation> GetReservationsByTouristId(int touristId)
+        {
+            TourReservation.LoadFromTwoFiles(ReservationPath, TouristsPath);
+            return TourReservation.GetAll()
+                .Where(r => r.Turisti.Any(t => t.TouristId == touristId))
+                .ToList();
+        }
+
+
         public void SaveAll(List<TourReservation> reservations)
         {
             TourReservation.Clear();

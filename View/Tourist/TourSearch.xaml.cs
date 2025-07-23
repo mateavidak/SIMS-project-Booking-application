@@ -91,6 +91,13 @@ namespace BookingApp.View
             TourList.ItemsSource = dtoList;
         }
 
+        private void MyTours_Click(object sender, RoutedEventArgs e)
+        {
+            var myToursWindow = new MyTours();
+            myToursWindow.Owner = this;
+            myToursWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            myToursWindow.ShowDialog();
+        }
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
