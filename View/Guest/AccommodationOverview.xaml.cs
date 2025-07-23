@@ -114,5 +114,11 @@ namespace BookingApp.View.Guest
             bookWindow.ShowDialog();
         }
 
+        private void Reservations_Click(object sender, RoutedEventArgs e)
+        {
+            var reservationsWindow = new GuestReservations(_currentUser);
+            reservationsWindow.ShowDialog();
+        }
+
     }
 }
