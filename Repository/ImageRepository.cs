@@ -53,7 +53,6 @@ namespace BookingApp.Repository
         {
             _images = _serializer.FromCSV(FilePath);
 
-            // relativna putanja kakvu upisujemo u CSV
             string fileName = Path.GetFileName(sourcePath);
             string relative = Path.Combine("Resources", "Images", "Owner", fileName)
                               .Replace('\\', '/');
@@ -72,7 +71,6 @@ namespace BookingApp.Repository
 
             return img;
         }
-
 
     }
 }

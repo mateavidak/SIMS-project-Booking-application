@@ -41,9 +41,9 @@ namespace BookingApp.View.Owner
 
             _reservations = allReservations
                 .Where(r =>
-                    !guestRatingRepository.ExistsForReservation(r.Id) && 
-                    r.EndDate < today && 
-                    (today - r.EndDate).TotalDays <= 5 
+                    !guestRatingRepository.ExistsForReservation(r.Id) &&
+                    r.EndDate < today &&
+                    (today - r.EndDate).TotalDays <= 5
                 )
                 .Select(r => new GuestReservationDisplayDTO
                 {
