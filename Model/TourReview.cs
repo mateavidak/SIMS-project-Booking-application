@@ -11,12 +11,15 @@ namespace BookingApp.Model
     {
         public int Id { get; set; }
         public int TourReservationId { get; set; }
-        public int GuideKnowledge { get; set; }
-        public int GuideLanguage { get; set; }
-        public int TourInterest { get; set; }
+        public double GuideKnowledge { get; set; }
+        public double GuideLanguage { get; set; }
+        public double TourInterest { get; set; }
         public string Comment { get; set; }
+        public List<Image> Images { get; set; }
+
         public List<int> ImageIds { get; set; } = new();
 
+        public bool IsReported { get; set; }   
         public string[] ToCSV()
         {
             string images = string.Join(",", ImageIds);
@@ -27,7 +30,8 @@ namespace BookingApp.Model
             GuideLanguage.ToString(),
             TourInterest.ToString(),
             Comment,
-            images
+            images,
+            IsReported.ToString()
             };
         }
 
@@ -40,6 +44,7 @@ namespace BookingApp.Model
             TourInterest = int.Parse(values[4]);
             Comment = values[5];
             ImageIds = values[6].Split(',').Where(s => !string.IsNullOrWhiteSpace(s)).Select(int.Parse).ToList();
+            IsReported = bool.Parse(values[7]);
         }
     }
 }

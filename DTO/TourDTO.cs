@@ -83,14 +83,13 @@ namespace BookingApp.DTO
         };
 
 
-        // ------------------------ REGEX VALIDACIJA ------------------------
+   
 
-        private readonly Regex _nameRegex = new(@"^[A-ZČĆŽŠĐ][a-zA-ZčćžšđČĆŽŠĐ\s]{2,49}$");         // Ime ture: veliko slovo + min 3
-        private readonly Regex _descRegex = new(@".{10,}");                                        // Opis: min 10 karaktera
-        private readonly Regex _languageRegex = new(@"^[A-Za-z]{2,20}$");                          // Jezik: samo slova
-        private readonly Regex _cityRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{1,30}$");         // Grad: veliko slovo + dozvoljeni karakteri
-        private readonly Regex _countryRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{2,30}$");      // Država: slično kao grad
-
+        private readonly Regex _nameRegex = new(@"^[A-ZČĆŽŠĐ][a-zA-ZčćžšđČĆŽŠĐ\s]{2,49}$");     
+        private readonly Regex _descRegex = new(@".{10,}");                                    
+        private readonly Regex _languageRegex = new(@"^[A-Za-z]{2,20}$");                        
+        private readonly Regex _cityRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{1,30}$");         
+        private readonly Regex _countryRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{2,30}$");    
         public string Error => null;
 
         public string this[string columnName]
@@ -148,15 +147,7 @@ namespace BookingApp.DTO
                 return null;
             }
         }
-        /*
-        public bool IsValid =>
-            this[nameof(Name)] == null &&
-            this[nameof(Description)] == null &&
-            this[nameof(Language)] == null &&
-            this[nameof(City)] == null &&
-            this[nameof(Country)] == null &&
-            this[nameof(MaxTourists)] == null &&
-            this[nameof(DurationHours)] == null;*/
+    
 
         public bool IsValid
         {

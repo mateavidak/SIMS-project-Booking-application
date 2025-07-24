@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net.WebSockets;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -35,6 +36,10 @@ namespace BookingApp.View.Guide
 
         private readonly TourRepository _tourRepository;
 
+        public ObservableCollection<Tour> FinishedTours { get; set; }
+        public Tour SelectedFinishedTour { get; set; }
+
+
         public GuideMainWindow(User user)
         {
             InitializeComponent();
@@ -44,9 +49,12 @@ namespace BookingApp.View.Guide
             Tours = new ObservableCollection<Tour>(_tourRepository.GetByUser(user));
             TodayTours = new ObservableCollection<Tour>(
     Tours.Where(t => t.TourStartTimes.Any(d => d.DateStart == DateTime.Today)));
-
+            FinishedTours = new ObservableCollection<Tour>();
+            Update();
 
         }
+
+
 
         void Update()
         {
@@ -55,11 +63,22 @@ namespace BookingApp.View.Guide
             {
                 Tours.Add(tour);
             }
+
             TodayTours.Clear();
             foreach (var tour in Tours.Where(t => t.TourStartTimes.Any(d => d.DateStart == DateTime.Today)))
             {
                 TodayTours.Add(tour);
             }
+
+            FinishedTours.Clear();
+            foreach (var tour in Tours)
+            {
+                if (tour.TourStartTimes.Any(st => st.Finished))
+                {
+                    FinishedTours.Add(tour);
+                }
+            }
+
         }
 
         private void AddTour_Click(object sender, RoutedEventArgs e)
@@ -130,6 +149,35 @@ namespace BookingApp.View.Guide
 
             TourFollowLive tourFollow = new TourFollowLive(SelectedTodayTour, todayStartTime);
             tourFollow.Show();
+            Update();
+        }
+
+        private void ShowReviews_Click(object sender, RoutedEventArgs e)
+        {
+
+            if (SelectedFinishedTour == null)
+            {
+                MessageBox.Show("Please select a finished tour first.");
+                return;
+            }
+
+            var reviewRepo = new TourReviewRepository();
+            var touristRepo = new TouristRepository();
+            var reservRepo = new TourReservationRepository();
+
+            var allReviews = reviewRepo.GetAll();
+            var allTourists = touristRepo.GetAll(); 
+
+            var keypoints = SelectedFinishedTour.Keypoints.ToList();
+            var allReservations = reservRepo.GetAll();
+
+            int currentTourId = SelectedFinishedTour.Id;
+
+
+            var reviewWindow = new TourReviewGuide(allReviews, allTourists,keypoints,allReservations,currentTourId);
+            reviewWindow.ShowDialog();
+            Update();
+
         }
     }
 }
