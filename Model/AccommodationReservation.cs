@@ -17,6 +17,8 @@ namespace BookingApp.Model
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public int GuestsNumber { get; set; }
+        public string ImagePath =>  Accommodation.Images.Any() ? "../../" + Accommodation.Images.First().Path : "../../placeholder.png";
+
 
         public AccommodationReservation()
         {
