@@ -72,6 +72,34 @@ namespace BookingApp.Repository
             return img;
         }
 
+        public Image AddTouristImage(string sourcePath)
+        {
+            _images = _serializer.FromCSV(FilePath);
+
+            string fileName = Path.GetFileName(sourcePath);
+            string relativePath = Path.Combine("Resources", "Images", "Tourist", fileName).Replace('\\', '/');
+
+            string absoluteFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "Tourist");
+            Directory.CreateDirectory(absoluteFolder); // osiguraj da folder postoji
+
+            string absolutePath = Path.Combine(absoluteFolder, fileName);
+            if (!File.Exists(absolutePath))
+            {
+                File.Copy(sourcePath, absolutePath, true); // fizičko kopiranje
+            }
+
+            var existing = _images.FirstOrDefault(i => i.Path.Equals(relativePath, StringComparison.OrdinalIgnoreCase));
+            if (existing != null) return existing;
+
+            int id = NextId();
+            var img = new Image(relativePath) { Id = id };
+            _images.Add(img);
+            _serializer.ToCSV(FilePath, _images);
+
+            return img;
+        }
+
+
     }
 }
 

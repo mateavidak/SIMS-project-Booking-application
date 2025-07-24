@@ -1,11 +1,13 @@
-﻿using BookingApp.View.Tourist;
+﻿using BookingApp.Model;
+using BookingApp.Repository;
+using BookingApp.Serializer;
+using BookingApp.View.Tourist;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using BookingApp.Serializer;
 
 namespace BookingApp.Model
 {
@@ -14,16 +16,17 @@ namespace BookingApp.Model
         public int TourReservationId { get; set; }
         public int TourId { get; set; }
         public string TourName { get; set; }
+        public Tour Tour { get; set; } 
         public List<Tourists> Turisti { get; set; } = new List<Tourists>();
         public DateTime DatumRezervacije { get; set; }
         public int BrojTurista => Turisti.Count;
 
         private static List<TourReservation> sveRezervacije = new List<TourReservation>();
 
-        public static void DodajRezervaciju(TourReservation rezervacija)
+        /*public static void DodajRezervaciju(TourReservation rezervacija)
         {
             sveRezervacije.Add(rezervacija);
-        }
+        }*/
 
         public static List<TourReservation> GetAll()
         {
@@ -118,6 +121,7 @@ namespace BookingApp.Model
             File.WriteAllLines(touristsPath, touristLines);
         }
 
+
         public static void LoadFromTwoFiles(string reservationPath, string touristsPath)
         {
             sveRezervacije.Clear();
@@ -126,7 +130,6 @@ namespace BookingApp.Model
             var linesRezervacije = File.ReadAllLines(reservationPath);
 
             var sviTuristi = new List<Tourists>();
-
             foreach (var line in linesTuristi)
             {
                 var parts = line.Split('|');
@@ -142,6 +145,9 @@ namespace BookingApp.Model
                 };
                 sviTuristi.Add(t);
             }
+
+            var tourRepo = new TourRepository();
+            var allTours = tourRepo.GetAll();
 
             foreach (var line in linesRezervacije)
             {
@@ -165,6 +171,22 @@ namespace BookingApp.Model
                     }
                 }
 
+                var matchedTour = allTours.FirstOrDefault(t => t.Id == rezervacija.TourId);
+                if (matchedTour != null)
+                {
+                    rezervacija.Tour = matchedTour;
+                    rezervacija.TourName = matchedTour.Name;
+                    rezervacija.DatumRezervacije = matchedTour.TourStartTimes.FirstOrDefault()?.DateStart ?? DateTime.Today;
+                }
+
+                DodajRezervaciju(rezervacija);
+            }
+        }
+
+        public static void DodajRezervaciju(TourReservation rezervacija)
+        {
+            if (!sveRezervacije.Any(r => r.TourReservationId == rezervacija.TourReservationId))
+            {
                 sveRezervacije.Add(rezervacija);
             }
         }
@@ -182,3 +204,6 @@ namespace BookingApp.Model
         }
     }
 }
+
+
+
