@@ -1,10 +1,12 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO;
+using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.Repository.AccommodationRepositories;
 using System;
-using System.Windows;
+using System.Collections.Generic;
 using System.Linq;
-using BookingApp.DTO;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.View.Owner
 {
@@ -51,14 +53,16 @@ namespace BookingApp.View.Owner
             var locationRepository = new LocationRepository();
 
             var accommodations = accommodationRepository.GetByOwnerId(ownerId).Select(a =>
-                {
-                    var dto = new AccommodationDTO(a);
-                    dto.Location = new LocationDTO(locationRepository.GetById(a.LocationId));
-                    return dto;
-                }).ToList();
+            {
+                var dto = new AccommodationDTO(a);
+                dto.Location = new LocationDTO(locationRepository.GetById(a.LocationId));
+                return dto;
+            }).ToList();
 
             AccommodationList.ItemsSource = accommodations;
         }
+
+
 
         private void RateGuests_Click(object sender, RoutedEventArgs e)
         {
@@ -84,6 +88,24 @@ namespace BookingApp.View.Owner
             {
                 MessageBox.Show("You have guests to rate! Please rate them before the 5-day deadline.");
             }
+        }
+
+        private readonly GuestRatingRepository _guestRatingRepo = new GuestRatingRepository();
+
+        private void GuestReviews_Click(object sender, RoutedEventArgs e)
+        {
+            int ownerId = _currentUser.Id;
+
+            bool hasRatedAll = _guestRatingRepo.HasOwnerRatedAllGuests(ownerId);
+
+            if (!hasRatedAll)
+            {
+                MessageBox.Show("You must rate all your guests before viewing their reviews.");
+                return;
+            }
+
+            var guestReviewsWindow = new GuestReviews(ownerId);
+            guestReviewsWindow.ShowDialog();
         }
 
     }

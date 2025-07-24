@@ -24,7 +24,7 @@ namespace BookingApp.Model
         public int MaxGuests { get; set; }
         public int MinReservationDays { get; set; }
         public int CancellationDeadlineDays { get; set; }
-        public List<Image> Images;
+        public List<Image> Images { get; set; } = new List<Image>();
         public int OwnerId { get; set; }
 
         public Accommodation()

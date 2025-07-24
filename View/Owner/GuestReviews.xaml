@@ -1,0 +1,90 @@
+﻿<Window x:Class="BookingApp.View.Owner.GuestReviews"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View.Owner"
+        mc:Ignorable="d"
+        Title="Guest reviews" Height="600" Width="920" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="GuestReviewsList">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Margin="10" Padding="10" CornerRadius="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="220"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                                <StackPanel Orientation="Horizontal" Margin="0,5">
+                                    <Image Source="../../Resources/Images/Owner/Icons/user.png" Width="15" Height="15" Margin="0,0,5,0"/>
+                                    <TextBlock Text="{Binding GuestUsername}" FontWeight="Bold"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5">
+                                    <Image Source="../../Resources/Images/Owner/Icons/accommodationType.png" Width="20" Height="20" Margin="-2,0,5,0"/>
+                                    <TextBlock Text="{Binding AccommodationName}" Margin="-2,0,5,0"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5">
+                                    <Image Source="../../Resources/Images/Owner/Icons/calendar.png" Width="15" Height="15" Margin="0,0,5,0"/>
+                                    <TextBlock Text="{Binding Period}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="10,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,5">
+                                    <TextBlock Text="Cleanliness: "/>
+                                    <TextBlock Text="{Binding CleanlinessStars}" Foreground="Goldenrod"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5">
+                                    <TextBlock Text="Correctness: "/>
+                                    <TextBlock Text="{Binding CorrectnessStars}" Foreground="Goldenrod"/>
+                                </StackPanel>
+                                <TextBlock Text="Comment:" />
+                                <Border Background="#FFF4F4F4" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="#FFD3D3D3" BorderThickness="1">
+                                    <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" FontStyle="Italic" />
+                                </Border>
+                            </StackPanel>
+
+                            <Grid Grid.Column="2">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="Images:" Margin="0,0,0,5" />
+                                    <Grid Width="220" Height="100">
+                                        <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="30"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button Content="◀" FontSize="16" Width="30" Height="100" 
+                                        Click="LeftArrow_Click"
+                                        Tag="{Binding}" 
+                                        Grid.Column="0"/>
+
+                                <Image x:Name="PreviewImage"
+                                       Source="{Binding CurrentImage}"
+                                       Width="160" Height="100" Stretch="UniformToFill"
+                                       Grid.Column="1"/>
+
+                                <Button Content="▶" FontSize="16" Width="30" Height="100"
+                                        Click="RightArrow_Click"
+                                        Tag="{Binding}"
+                                        Grid.Column="2"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</Window>
+
+

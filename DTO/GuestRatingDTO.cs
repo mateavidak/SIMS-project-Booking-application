@@ -40,5 +40,6 @@ public class GuestRatingDTO : INotifyPropertyChanged
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
     }
+
 }
 

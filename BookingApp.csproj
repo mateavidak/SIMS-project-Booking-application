@@ -20,8 +20,10 @@
     <None Remove="Resources\Images\Owner\CottageMilan.jpeg" />
     <None Remove="Resources\Images\Owner\Icons\accommodationType.png" />
     <None Remove="Resources\Images\Owner\Icons\accType.png" />
+    <None Remove="Resources\Images\Owner\Icons\calendar.png" />
     <None Remove="Resources\Images\Owner\Icons\capacity.png" />
     <None Remove="Resources\Images\Owner\Icons\location.png" />
+    <None Remove="Resources\Images\Owner\Icons\user.png" />
     <None Remove="Resources\Images\Owner\Lisa.jpg" />
     <None Remove="Resources\Images\Owner\Mara.jpg" />
     <None Remove="Resources\Images\Owner\Maria.jpg" />
@@ -76,10 +78,16 @@
     <Resource Include="Resources\Images\Owner\Icons\accommodationType.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\calendar.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\Owner\Icons\capacity.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\location.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\user.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Lisa.jpg">
