@@ -70,9 +70,5 @@ namespace BookingApp.Model
             GuestsNumber = int.Parse(values[5]);
 
         }
-        public bool IsActive()
-        {
-            return EndDate >= DateTime.Now;
-        }
     }
 }
