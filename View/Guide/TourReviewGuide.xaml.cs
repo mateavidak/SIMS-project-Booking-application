@@ -12,9 +12,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using BookingApp.DTO;
-using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Services.DTO;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 
 namespace BookingApp.View.Guide
 {
@@ -51,7 +51,7 @@ namespace BookingApp.View.Guide
                     Comment = review.Comment,
                     IsValid = tourist.HasArrived,
                     IsReported=review.IsReported,
-                    Images = review.Images?.Select(img => new Model.Image { Path = img.Path }).ToList() ?? new List<Model.Image>()
+                    Images = review.Images?.Select(img => new Domain.Models.Image { Path = img.Path }).ToList() ?? new List<Domain.Models.Image>()
 
                 });
 

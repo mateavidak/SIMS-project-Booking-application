@@ -1,5 +1,5 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -179,7 +179,7 @@ namespace BookingApp.View.Tourist
             termin.EmptySpots -= brojOsoba;
             tourStartTimeRepo.Update(termin); // ovo piše u CSV fajl
 
-            var novaRezervacija = new Model.TourReservation
+            var novaRezervacija = new Domain.Models.TourReservation
             {
                 TourReservationId = GenerateUniqueReservationId(),
                 TourId = selektovanaTura.Id,

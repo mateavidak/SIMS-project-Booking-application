@@ -1,7 +1,6 @@
-﻿using BookingApp.DTO;
-using BookingApp.Model;
-using BookingApp.Repository;
-using BookingApp.Repository.AccommodationRepositories;
+﻿using BookingApp.Services.DTO;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;

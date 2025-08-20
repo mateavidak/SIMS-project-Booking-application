@@ -13,9 +13,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using BookingApp.DTO;
-using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services.DTO;
+
 
 namespace BookingApp.View.Guide
 {

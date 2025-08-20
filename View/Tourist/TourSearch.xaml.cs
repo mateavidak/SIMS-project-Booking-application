@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows;
-using BookingApp.Model;
-using BookingApp.Repository;
-using BookingApp.DTO;
+using BookingApp.Repositories;
 using BookingApp.View.Tourist;
+using System.IO;
+using BookingApp.Domain.Models;
+using BookingApp.Services.DTO;
+
 
 namespace BookingApp.View
 {

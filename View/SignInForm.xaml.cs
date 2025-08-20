@@ -1,11 +1,11 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository;
+﻿using BookingApp.Repositories;
 using BookingApp.View.Owner;
 using BookingApp.View.Guest;
 using BookingApp.View.Guide;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using BookingApp.Domain.Models;
 
 namespace BookingApp.View
 {
