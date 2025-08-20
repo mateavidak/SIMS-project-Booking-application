@@ -1,5 +1,5 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -165,7 +165,7 @@ namespace BookingApp.View.Tourist
             var tourRepo = new TourRepository();
             tourRepo.UpdateReservedSpots(selektovanaTura.Id, brojOsoba);
 
-            var novaRezervacija = new Model.TourReservation
+            var novaRezervacija = new Domain.Models.TourReservation
             {
                 TourReservationId = GenerateUniqueReservationId(),
                 TourId = selektovanaTura.Id,

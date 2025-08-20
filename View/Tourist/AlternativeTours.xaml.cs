@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
-using BookingApp.Model;
-using BookingApp.DTO;
+using BookingApp.Domain.Models;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Tourist
 {

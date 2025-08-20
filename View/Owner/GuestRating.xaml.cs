@@ -1,7 +1,6 @@
-﻿using BookingApp.DTO;
-using BookingApp.Model;
-using BookingApp.Repository;
-using BookingApp.Repository.AccommodationRepositories;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services.DTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -73,7 +72,7 @@ namespace BookingApp.View.Owner
             int ruleCompliance = int.Parse(((ComboBoxItem)txtRuleCompliance.SelectedItem).Content.ToString());
             string comment = txtComment.Text;
 
-            var rating = new Model.GuestRating(
+            var rating = new Domain.Models.GuestRating(
                 selected.GuestId,
                 _ownerId,
                 selected.AccommodationId,

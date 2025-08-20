@@ -1,14 +1,13 @@
 ﻿using System.Windows;
 using System.Windows.Input;
-using BookingApp.DTO;
-using BookingApp.Repository.AccommodationRepositories;
-using BookingApp.Repository;
-using BookingApp.Model;
+using BookingApp.Services.DTO;
+using BookingApp.Repositories;
 using System.Data;
 using System.Xml.Linq;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Controls;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Owner
 {
@@ -92,7 +91,7 @@ namespace BookingApp.View.Owner
 
         private void DeleteImage_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn && btn.Tag is BookingApp.Model.Image img)
+            if (sender is Button btn && btn.Tag is Domain.Models.Image img)
             {
                 AccommodationDto.Images.Remove(img);
                 imagesListBox.Items.Refresh();

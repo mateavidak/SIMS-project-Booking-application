@@ -14,9 +14,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using BookingApp.DTO;
-using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services.DTO;
 using Microsoft.Win32;
 
 namespace BookingApp.View.Guide
@@ -28,7 +28,7 @@ namespace BookingApp.View.Guide
     {
         public ObservableCollection<TourStartTime> TourStartTimes { get; set; } = new();
         public ObservableCollection<KeyPoint> KeyPoints { get; set; } = new();
-        public ObservableCollection<Model.Image> Images { get; set; } = new();
+        public ObservableCollection<Domain.Models.Image> Images { get; set; } = new();
 
 
         public User LoggedInUser { get; set; }
@@ -102,7 +102,7 @@ namespace BookingApp.View.Guide
                 {
                     string fileName = System.IO.Path.GetFileName(fullPath);
                     string relativePath = "../../Resources/Images/Guide/" + fileName;
-                    Tour.Images.Add(new Model.Image { Path = relativePath });
+                    Tour.Images.Add(new Domain.Models.Image { Path = relativePath });
                 }
             }
         }
@@ -133,7 +133,7 @@ namespace BookingApp.View.Guide
                 Tour.DurationHours,
                 Tour.GuideId,
                 new List<TourStartTime>(),
-                new List<Model.Image>()
+                new List<Domain.Models.Image>()
             );
 
             var savedTour = _tourRepository.Save(newTour);

@@ -1,10 +1,9 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository;
-using BookingApp.Repository.AccommodationRepositories;
+﻿using BookingApp.Repositories;
 using System;
 using System.Windows;
 using System.Linq;
-using BookingApp.DTO;
+using BookingApp.Services.DTO;
+using BookingApp.Domain.Models;
 
 namespace BookingApp.View.Owner
 {

@@ -1,5 +1,5 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository.AccommodationRepositories;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
