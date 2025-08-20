@@ -1,0 +1,52 @@
+﻿<Window x:Class="BookingApp.View.Tourist.TourReviewView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Leave a Review" Height="600" Width="500">
+    <Grid Margin="20">
+        <StackPanel Orientation="Vertical" VerticalAlignment="Top" >
+
+            <TextBlock Text="LEAVE A REVIEW" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+            
+            <StackPanel>
+                <TextBlock Text="Tour Name:" FontWeight="Bold"/>
+                <TextBlock x:Name="TourNameText"/>
+
+                <TextBlock Text="Location:" FontWeight="Bold"/>
+                <TextBlock x:Name="LocationText"/>
+
+                <TextBlock Text="Duration:" FontWeight="Bold"/>
+                <TextBlock x:Name="DurationText"/>
+
+                <TextBlock Text="Max people:" FontWeight="Bold"/>
+                <TextBlock x:Name="MaxText"/>
+            </StackPanel>
+
+            
+            <GroupBox Header="Rate" Margin="0,10,0,0">
+                <StackPanel>
+                    <TextBlock Text="Guide Knowledge:"/>
+                    <Slider x:Name="KnowledgeSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+
+                    <TextBlock Text="Guide Language:"/>
+                    <Slider x:Name="LanguageSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+
+                    <TextBlock Text="Tour Interest:"/>
+                    <Slider x:Name="InterestSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                </StackPanel>
+            </GroupBox>
+
+            
+            <TextBlock Text="Comment:" FontWeight="Bold"/>
+            <TextBox x:Name="CommentBox" Height="60" AcceptsReturn="True" TextWrapping="Wrap"/>
+
+            
+            <TextBlock Text="Your Photos:" FontWeight="Bold"/>
+            <ListBox x:Name="ImageList" Height="100"/>
+            <Button Content="Add Photo Path" Click="AddPhoto_Click" Width="120" HorizontalAlignment="Left"/>
+
+            
+            <Button Content="Finish Review" Click="Finish_Click" HorizontalAlignment="Center" Margin="10"/>
+        </StackPanel>
+    </Grid>
+</Window>

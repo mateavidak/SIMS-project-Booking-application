@@ -83,14 +83,13 @@ namespace BookingApp.Services.DTO
         };
 
 
-        // ------------------------ REGEX VALIDACIJA ------------------------
+   
 
-        private readonly Regex _nameRegex = new(@"^[A-ZČĆŽŠĐ][a-zA-ZčćžšđČĆŽŠĐ\s]{2,49}$");         // Ime ture: veliko slovo + min 3
-        private readonly Regex _descRegex = new(@".{10,}");                                        // Opis: min 10 karaktera
-        private readonly Regex _languageRegex = new(@"^[A-Za-z]{2,20}$");                          // Jezik: samo slova
-        private readonly Regex _cityRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{1,30}$");         // Grad: veliko slovo + dozvoljeni karakteri
-        private readonly Regex _countryRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{2,30}$");      // Država: slično kao grad
-
+        private readonly Regex _nameRegex = new(@"^[A-ZČĆŽŠĐ][a-zA-ZčćžšđČĆŽŠĐ\s]{2,49}$");     
+        private readonly Regex _descRegex = new(@".{10,}");                                    
+        private readonly Regex _languageRegex = new(@"^[A-Za-z]{2,20}$");                        
+        private readonly Regex _cityRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{1,30}$");         
+        private readonly Regex _countryRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{2,30}$");    
         public string Error => null;
 
         public string this[string columnName]
@@ -148,15 +147,7 @@ namespace BookingApp.Services.DTO
                 return null;
             }
         }
-        /*
-        public bool IsValid =>
-            this[nameof(Name)] == null &&
-            this[nameof(Description)] == null &&
-            this[nameof(Language)] == null &&
-            this[nameof(City)] == null &&
-            this[nameof(Country)] == null &&
-            this[nameof(MaxTourists)] == null &&
-            this[nameof(DurationHours)] == null;*/
+    
 
         public bool IsValid
         {
@@ -193,7 +184,7 @@ namespace BookingApp.Services.DTO
 
         public TourDTO(Tour tour)
         {
-            originalTour = tour;  
+            originalTour = tour;
             Id = tour.Id;
             Name1 = tour.Name;
             Description = tour.Description;
@@ -236,21 +227,27 @@ namespace BookingApp.Services.DTO
         {
             get
             {
-                if (originalTour == null) return "";
+                StringBuilder sb = new StringBuilder();
+                foreach (var ts in originalTour.TourStartTimes.OrderBy(t => t.DateStart))
+                {
+                    string datum = ts.DateStart.ToString("dd.MM.yyyy. HH:mm");
+                    string info = ts.EmptySpots == 0
+                        ? $"{datum} - Nema slobodnih mesta 😞"
+                        : ts.EmptySpots <= 2
+                            ? $"{datum} - Slobodnih mesta : {ts.EmptySpots}⚠️"
+                            : $"{datum} - Slobodnih mesta : {ts.EmptySpots}";
 
-                if (originalTour.FreeSpots == 0)
-                    return "Nema slobodnih mesta 😞";
+                    sb.AppendLine(info);
+                }
 
-                if (originalTour.FreeSpots <= 2)
-                    return $"Slobodna mesta: {originalTour.FreeSpots} ⚠️ Požuri!";
-
-                return $"Slobodna mesta: {originalTour.FreeSpots} / {originalTour.MaxTourists}";
+                return sb.ToString().TrimEnd();
             }
         }
+
+
         public string ImagePath => Images != null && Images.Count > 0
             ? Images[0].Path
             : "../../Resources/Images/Owner/Icons/tour_default.png";
 
     }
 }
-

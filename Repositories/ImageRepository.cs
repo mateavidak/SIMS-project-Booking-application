@@ -53,7 +53,6 @@ namespace BookingApp.Repositories
         {
             _images = _serializer.FromCSV(FilePath);
 
-            // relativna putanja kakvu upisujemo u CSV
             string fileName = Path.GetFileName(sourcePath);
             string relative = Path.Combine("Resources", "Images", "Owner", fileName)
                               .Replace('\\', '/');
@@ -67,6 +66,33 @@ namespace BookingApp.Repositories
             int id = _images.Count == 0 ? 1 : _images.Max(i => i.Id) + 1;
 
             var img = new Image(relative) { Id = id };
+            _images.Add(img);
+            _serializer.ToCSV(FilePath, _images);
+
+            return img;
+        }
+
+        public Image AddTouristImage(string sourcePath)
+        {
+            _images = _serializer.FromCSV(FilePath);
+
+            string fileName = Path.GetFileName(sourcePath);
+            string relativePath = Path.Combine("Resources", "Images", "Tourist", fileName).Replace('\\', '/');
+
+            string absoluteFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "Tourist");
+            Directory.CreateDirectory(absoluteFolder); // osiguraj da folder postoji
+
+            string absolutePath = Path.Combine(absoluteFolder, fileName);
+            if (!File.Exists(absolutePath))
+            {
+                File.Copy(sourcePath, absolutePath, true); // fizičko kopiranje
+            }
+
+            var existing = _images.FirstOrDefault(i => i.Path.Equals(relativePath, StringComparison.OrdinalIgnoreCase));
+            if (existing != null) return existing;
+
+            int id = NextId();
+            var img = new Image(relativePath) { Id = id };
             _images.Add(img);
             _serializer.ToCSV(FilePath, _images);
 

@@ -47,5 +47,23 @@ namespace BookingApp.Repositories
             _ratings.Add(rating);
             _serializer.ToCSV(FilePath, _ratings);
         }
+        public bool HasOwnerRatedAllGuests(int ownerId)
+        {
+            _ratings = _serializer.FromCSV(FilePath);
+
+            var reservationRepo = new AccommodationReservationRepository();
+            var today = DateTime.Now;
+            var allReservations = reservationRepo.GetByOwnerId(ownerId);
+
+            var reservationsToBeRated = allReservations
+                .Where(r =>
+                    r.EndDate < today &&
+                    (today - r.EndDate).TotalDays <= 5 &&
+                    !_ratings.Any(gr => gr.ReservationId == r.Id && gr.IsRated)
+                )
+                .ToList();
+
+            return reservationsToBeRated.Count == 0;
+        }
     }
 }

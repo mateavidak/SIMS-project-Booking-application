@@ -2,7 +2,6 @@
 using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Windows;
 
@@ -19,13 +18,14 @@ namespace BookingApp.View.Tourist
         private Tour selektovanaTura;
         private int brojOsoba = 0;
         private List<Tourists> uneseniTuristi = new List<Tourists>();
-        private readonly string fullPath = @"C:\Users\Asus\sims-ra-2025-group-4-team-b\Resources\Data\tour_reservations.csv";
         private List<Tour> sveTure;
+
+        private readonly TourRepository tourRepo = new TourRepository();
+        private readonly TourReservationRepository reservationRepo = new TourReservationRepository();
 
         public TourReservations(Tour tura, int maxReservationId, int maxTouristId, List<Tour> sveTure)
         {
             InitializeComponent();
-
             this.maxReservationId = maxReservationId;
             this.maxTouristId = maxTouristId;
             this.selektovanaTura = tura;
@@ -37,6 +37,10 @@ namespace BookingApp.View.Tourist
             {
                 AgeComboBox.Items.Add(i);
             }
+
+            DateComboBox.ItemsSource = selektovanaTura.TourStartTimes;
+            DateComboBox.DisplayMemberPath = "DateStart";
+            DateComboBox.SelectedIndex = 0;
         }
 
         private void AddPerson_Click(object sender, RoutedEventArgs e)
@@ -124,7 +128,17 @@ namespace BookingApp.View.Tourist
                 return;
             }
 
-            int slobodnaMesta = selektovanaTura.MaxTourists - selektovanaTura.ReservedSpots;
+            var tourStartTimeRepo = new TourStartTimeRepository();
+            var termin = (TourStartTime)DateComboBox.SelectedItem;
+
+            if (termin == null)
+            {
+                MessageBox.Show("Molimo izaberite termin ture.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // OVDJE VIŠE NE POZIVAMO GetById jer već imamo ažuriran objekat
+            int slobodnaMesta = termin.EmptySpots;
 
             if (slobodnaMesta == 0)
             {
@@ -142,13 +156,13 @@ namespace BookingApp.View.Tourist
                 this.Close();
                 return;
             }
-            else if (brojOsoba > slobodnaMesta)
+
+            if (brojOsoba > slobodnaMesta)
             {
                 MessageBoxResult izbor = MessageBox.Show(
                     $"Nažalost, ima samo {slobodnaMesta} slobodnih mesta.\nDa li želite da promenite broj osoba?",
                     "Ograničen kapacitet",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
+                    MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
                 if (izbor == MessageBoxResult.Yes)
                 {
@@ -161,9 +175,9 @@ namespace BookingApp.View.Tourist
                 }
             }
 
-            selektovanaTura.ReservedSpots += brojOsoba;
-            var tourRepo = new TourRepository();
-            tourRepo.UpdateReservedSpots(selektovanaTura.Id, brojOsoba);
+            // Ažuriraj broj slobodnih mesta i sačuvaj u fajl
+            termin.EmptySpots -= brojOsoba;
+            tourStartTimeRepo.Update(termin); // ovo piše u CSV fajl
 
             var novaRezervacija = new Domain.Models.TourReservation
             {
@@ -174,17 +188,15 @@ namespace BookingApp.View.Tourist
                 Turisti = new List<Tourists>(uneseniTuristi)
             };
 
-            Reservations.DodajRezervaciju(novaRezervacija);
-
-            var linijeZaUpis = Reservations.ToCSV(novaRezervacija);
+            foreach (var t in uneseniTuristi)
+            {
+                t.TourSTartTimeId = termin.Id;
+                t.ReservationId = novaRezervacija.TourReservationId;
+            }
 
             try
             {
-                if (!File.Exists(fullPath))
-                    File.WriteAllText(fullPath, "ReservationId | TourId | BrojTurista | TouristId | TouristFirstName | TouristLastName\n");
-
-                File.AppendAllLines(fullPath, linijeZaUpis);
-
+                reservationRepo.Save(novaRezervacija);
                 MessageBox.Show("Rezervacija uspešna!", "Potvrda", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -195,9 +207,8 @@ namespace BookingApp.View.Tourist
             this.Close();
         }
 
-        private int GenerateUniqueReservationId() => ++maxReservationId;
-        private int GenerateUniqueTouristId() => ++maxTouristId;
-
+        private int GenerateUniqueReservationId() => maxReservationId++;
+        private int GenerateUniqueTouristId() => maxTouristId++;
         private void Cancel_Click(object sender, RoutedEventArgs e) => this.Close();
     }
 }

@@ -22,7 +22,7 @@ namespace BookingApp.Domain.Models
                 PropertyChanged(this, new PropertyChangedEventArgs(str));
             }
         }
-        public Image() { }
+        public Image(){}
         public Image(string path)
         {
             Path = path;

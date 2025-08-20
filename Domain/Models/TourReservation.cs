@@ -1,32 +1,31 @@
-﻿using System;
+﻿using BookingApp.Repositories;
+using BookingApp.Serializer;
+using BookingApp.View.Tourist;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.IO;
-
 
 namespace BookingApp.Domain.Models
 {
-   public class TourReservation
+    public class TourReservation : ISerializable
     {
-        public int TourReservationId { get; set; } 
+        public int TourReservationId { get; set; }
         public int TourId { get; set; }
         public string TourName { get; set; }
+        public Tour Tour { get; set; } 
         public List<Tourists> Turisti { get; set; } = new List<Tourists>();
         public DateTime DatumRezervacije { get; set; }
         public int BrojTurista => Turisti.Count;
-    }
 
-    // Staticka klasa za cuvanje svih rezervacija u memoriji
-    public class Reservations
-    {
         private static List<TourReservation> sveRezervacije = new List<TourReservation>();
 
-        public static void DodajRezervaciju(TourReservation rezervacija)
+        /*public static void DodajRezervaciju(TourReservation rezervacija)
         {
             sveRezervacije.Add(rezervacija);
-        }
+        }*/
 
         public static List<TourReservation> GetAll()
         {
@@ -38,90 +37,157 @@ namespace BookingApp.Domain.Models
             return sveRezervacije.FirstOrDefault(r => r.TourReservationId == id);
         }
 
-        public static List<string> ToCSV()
+        public string[] ToCSV()
         {
-            List<string> lines = new List<string>();
-
-            foreach (var rezervacija in sveRezervacije)
+            var values = new List<string>
             {
-                foreach (var turista in rezervacija.Turisti)
+                TourReservationId.ToString(),
+                TourId.ToString(),
+                TourName,
+                BrojTurista.ToString()
+            };
+
+            foreach (var t in Turisti)
+            {
+                values.Add(t.TouristId.ToString());
+                values.Add(t.FirstName);
+                values.Add(t.LastName);
+                values.Add(t.Age.ToString());
+                values.Add(t.ReservationId.ToString());
+                values.Add(t.JoinedKeyPoint.ToString());
+
+                values.Add(t.HasArrived.ToString());
+            }
+
+            return new[] { string.Join("|", values) };
+        }
+
+        public void FromCSV(string[] lines)
+        {
+            if (lines.Length == 0) return;
+
+            var parts = lines[0].Split('|');
+
+            TourReservationId = int.Parse(parts[0]);
+            TourId = int.Parse(parts[1]);
+            TourName = parts[2];
+            int brojTurista = int.Parse(parts[3]);
+
+            Turisti = new List<Tourists>();
+            int index = 4;
+
+            for (int i = 0; i < brojTurista; i++)
+            {
+                var turista = new Tourists
                 {
-                    string line = $"{rezervacija.TourReservationId} | {rezervacija.TourId} | {rezervacija.BrojTurista} | " +
-                                  $"{turista.TouristId} | {turista.FirstName} | {turista.LastName}";
-                    lines.Add(line);
+                    TouristId = int.Parse(parts[index]),
+                    FirstName = parts[index + 1],
+                    LastName = parts[index + 2],
+                    Age = int.Parse(parts[index + 3]),
+                    ReservationId = int.Parse(parts[index + 4]),
+                    JoinedKeyPoint = int.Parse(parts[index + 5]),
+                    HasArrived = bool.Parse(parts[index + 6]),
+
+                };
+                Turisti.Add(turista);
+                index += 4;
+            }
+        }
+
+        public void FromCSV(string line)
+        {
+            FromCSV(new[] { line });
+        }
+
+        public static void SaveToTwoFiles(string reservationPath, string touristsPath)
+        {
+            var reservationLines = new List<string>();
+            var touristLines = new List<string>();
+
+            foreach (var rez in sveRezervacije)
+            {
+                string reservationLine = $"{rez.TourReservationId}|{rez.TourId}|{rez.BrojTurista}|{string.Join(",", rez.Turisti.Select(t => t.TouristId))}";
+                reservationLines.Add(reservationLine);
+
+                foreach (var t in rez.Turisti)
+                {
+                    string touristLine = $"{t.TouristId}|{t.FirstName}|{t.LastName}|{t.Age}|{t.ReservationId}|{t.JoinedKeyPoint}|{t.HasArrived}";
+                    touristLines.Add(touristLine);
                 }
             }
 
-            return lines;
+            File.WriteAllLines(reservationPath, reservationLines);
+            File.WriteAllLines(touristsPath, touristLines);
         }
 
-        public static void FromCSV(string[] csvLines)
+
+        public static void LoadFromTwoFiles(string reservationPath, string touristsPath)
         {
             sveRezervacije.Clear();
 
-            Dictionary<int, TourReservation> map = new Dictionary<int, TourReservation>();
+            var linesTuristi = File.ReadAllLines(touristsPath);
+            var linesRezervacije = File.ReadAllLines(reservationPath);
 
-            foreach (var line in csvLines)
+            var sviTuristi = new List<Tourists>();
+            foreach (var line in linesTuristi)
             {
-                var tokens = line.Split('|').Select(t => t.Trim()).ToArray(); // razdvajamo po '|', uklanjamo razmake
-
-                int reservationId = int.Parse(tokens[0]);
-                int tourId = int.Parse(tokens[1]);
-                // int brojTurista = int.Parse(tokens[2]); // može da se ignoriše
-                int touristId = int.Parse(tokens[3]);
-                string firstName = tokens[4];
-                string lastName = tokens[5];
-
-                if (!map.ContainsKey(reservationId))
+                var parts = line.Split('|');
+                var t = new Tourists
                 {
-                    map[reservationId] = new TourReservation
-                    {
-                        TourReservationId = reservationId,
-                        TourId = tourId,
-                        Turisti = new List<Tourists>(),
-                        DatumRezervacije = DateTime.Now // ako želiš, dodaj i u CSV pa parsiraj
-                    };
-                }
-
-                map[reservationId].Turisti.Add(new Tourists
-                {
-                    TouristId = touristId,
-                    FirstName = firstName,
-                    LastName = lastName
-                });
+                    TouristId = int.Parse(parts[0]),
+                    FirstName = parts[1],
+                    LastName = parts[2],
+                    Age = int.Parse(parts[3]),
+                    ReservationId = int.Parse(parts[4]),
+                    JoinedKeyPoint = int.Parse(parts[5]),
+                    HasArrived = bool.Parse(parts[6])
+                };
+                sviTuristi.Add(t);
             }
 
-            foreach (var rezervacija in map.Values)
+            var tourRepo = new TourRepository();
+            var allTours = tourRepo.GetAll();
+
+            foreach (var line in linesRezervacije)
+            {
+                var parts = line.Split('|');
+                var rezervacija = new TourReservation
+                {
+                    TourReservationId = int.Parse(parts[0]),
+                    TourId = int.Parse(parts[1])
+                };
+
+                int brojTurista = int.Parse(parts[2]);
+                var turistIdList = parts[3].Split(',').Select(id => int.Parse(id)).ToList();
+
+                foreach (var id in turistIdList)
+                {
+                    var t = sviTuristi.FirstOrDefault(x => x.TouristId == id);
+                    if (t != null)
+                    {
+                        t.ReservationId = rezervacija.TourReservationId;
+                        rezervacija.Turisti.Add(t);
+                    }
+                }
+
+                var matchedTour = allTours.FirstOrDefault(t => t.Id == rezervacija.TourId);
+                if (matchedTour != null)
+                {
+                    rezervacija.Tour = matchedTour;
+                    rezervacija.TourName = matchedTour.Name;
+                    rezervacija.DatumRezervacije = matchedTour.TourStartTimes.FirstOrDefault()?.DateStart ?? DateTime.Today;
+                }
+
+                DodajRezervaciju(rezervacija);
+            }
+        }
+
+        public static void DodajRezervaciju(TourReservation rezervacija)
+        {
+            if (!sveRezervacije.Any(r => r.TourReservationId == rezervacija.TourReservationId))
             {
                 sveRezervacije.Add(rezervacija);
             }
-        }
-
-
-        public static void SaveToFile(string path)
-        {
-            var lines = ToCSV();
-            File.WriteAllLines(path, lines);
-        }
-
-        public static void LoadFromFile(string path)
-        {
-            var lines = File.ReadAllLines(path);
-            FromCSV(lines);
-        }
-
-        public static List<string> ToCSV(TourReservation rezervacija)
-        {
-            List<string> lines = new List<string>();
-
-            foreach (var turista in rezervacija.Turisti)
-            {
-                string line = $"{rezervacija.TourReservationId} | {rezervacija.TourId} | {rezervacija.BrojTurista} | " +
-                              $"{turista.TouristId} | {turista.FirstName} | {turista.LastName}";
-                lines.Add(line);
-            }
-
-            return lines;
         }
 
         public static Dictionary<int, int> GetZauzetaMestaPoTuri()
@@ -135,8 +201,8 @@ namespace BookingApp.Domain.Models
         {
             sveRezervacije.Clear();
         }
-
-
     }
 }
+
+
 

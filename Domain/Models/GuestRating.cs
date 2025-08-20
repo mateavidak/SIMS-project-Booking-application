@@ -21,6 +21,8 @@ namespace BookingApp.Domain.Models
 
         public string Comment { get; set; }
         public bool IsRated { get; set; } = false;
+        public User Guest { get; set; }
+        public Accommodation Accommodation { get; set; }
 
         public GuestRating() { }
 

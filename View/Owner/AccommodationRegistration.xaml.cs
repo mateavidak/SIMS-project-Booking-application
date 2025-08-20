@@ -7,7 +7,6 @@ using System.Xml.Linq;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Controls;
-using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Owner
 {

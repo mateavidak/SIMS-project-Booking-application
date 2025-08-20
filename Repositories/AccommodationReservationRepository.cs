@@ -41,5 +41,14 @@ namespace BookingApp.Repositories
         {
             _serializer.ToCSV(FilePath, _reservations);
         }
+        public AccommodationReservation GetById(int id)
+        {
+            return _reservations.FirstOrDefault(r => r.Id == id);
+        }
+        public AccommodationReservation GetByGuestAndAccommodation(int guestId, int accommodationId)
+        {
+            return _reservations.FirstOrDefault(r => r.Guest.Id == guestId && r.Accommodation.Id == accommodationId);
+        }
+
     }
 }
