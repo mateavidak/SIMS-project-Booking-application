@@ -1,5 +1,4 @@
 ﻿using BookingApp.Domain.Models;
-using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using BookingApp.Services;
 
 namespace BookingApp.View.Guest
 {
@@ -22,12 +22,14 @@ namespace BookingApp.View.Guest
     public partial class RateAccommodation : Window
     {
         private readonly AccommodationReservation _reservation;
+        private readonly RateAccommodationService _ratingService;
         private readonly List<string> _imagePaths = new List<string>();
 
-        public RateAccommodation(AccommodationReservation reservation)
+        public RateAccommodation(AccommodationReservation reservation, RateAccommodationService ratingService)
         {
             InitializeComponent();
-            _reservation = reservation;
+            _reservation = reservation ?? throw new ArgumentNullException(nameof(reservation));
+            _ratingService = ratingService ?? throw new ArgumentNullException(nameof(ratingService));
         }
 
         private void AddImage_Click(object sender, RoutedEventArgs e)
@@ -53,20 +55,8 @@ namespace BookingApp.View.Guest
             int ownerCorrectness = int.Parse(((ComboBoxItem)OwnerCorrectnessComboBox.SelectedItem).Content.ToString());
             string comment = CommentTextBox.Text;
 
-            var repository = new AccommodationRatingRepository();
-            int newId = repository.GetAll().Count + 1;
+            _ratingService.AddRating(_reservation, cleanliness, ownerCorrectness, comment, _imagePaths);
 
-            var rating = new AccommodationRating(
-                newId,
-                _reservation.Accommodation,
-                _reservation.Guest,
-                cleanliness,
-                ownerCorrectness,
-                comment,
-                _imagePaths
-            );
-
-            repository.Add(rating);
             MessageBox.Show("Rating submitted successfully!");
             this.Close();
         }
