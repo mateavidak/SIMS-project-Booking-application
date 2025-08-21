@@ -4,10 +4,11 @@ using System.Linq;
 using System;
 using System.Xml.Linq;
 using BookingApp.Domain.Models;
+using BookingApp.Domain.IRepositories;
 
 namespace BookingApp.Repositories
 {
-    public class UserRepository
+    public class UserRepository : IUserRepository
     {
         private const string FilePath = "../../../Resources/Data/users.csv";
 
@@ -37,7 +38,7 @@ namespace BookingApp.Repositories
             return _users.Max(c => c.Id) + 1;
         }
 
-        internal void Add(User newUser)
+        public void Add(User newUser)
         {
             newUser.Id = NextId();
             _users.Add(newUser);

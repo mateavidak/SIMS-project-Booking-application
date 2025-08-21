@@ -5,10 +5,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BookingApp.Domain.Models;
+using BookingApp.Domain.IRepositories;
 
 namespace BookingApp.Repositories
 {
-    public class AccommodationRatingRepository
+    public class AccommodationRatingRepository : IAccommodationRatingRepository
     {
         private const string FilePath = "../../../Resources/Data/accommodationRatings.csv";
         private readonly Serializer<AccommodationRating> _serializer = new Serializer<AccommodationRating>();

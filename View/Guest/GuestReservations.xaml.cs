@@ -1,5 +1,7 @@
-﻿using BookingApp.Domain.Models;
+﻿using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,16 +24,18 @@ namespace BookingApp.View.Guest
     public partial class GuestReservations : Window
     {
         private readonly User _currentUser;
-        private readonly AccommodationReservationRepository _reservationRepo = new AccommodationReservationRepository();
+        private readonly AccommodationReservationService _reservationService;
         private readonly List<AccommodationReservation> _userReservations;
+        private readonly RateAccommodationService _ratingService;
 
-        public GuestReservations(User user)
+        public GuestReservations(User user, AccommodationReservationService service, RateAccommodationService ratingService)
         {
             InitializeComponent();
-            _currentUser = user;
-            _userReservations = _reservationRepo.GetAll()
-                                    .Where(r => r.Guest.Id == _currentUser.Id)
-                                    .ToList();
+            _currentUser = user ?? throw new ArgumentNullException(nameof(user));
+            _reservationService = service ?? throw new ArgumentNullException(nameof(service));
+            _ratingService = ratingService ?? throw new ArgumentNullException(nameof(ratingService));
+
+            _userReservations = _reservationService.GetReservationsByGuest(_currentUser);
             LoadReservations();
         }
 
@@ -62,7 +66,13 @@ namespace BookingApp.View.Guest
                 return;
             }
 
-            var rateWindow = new RateAccommodation(reservation);
+            if (_ratingService.HasAlreadyRated(reservation))
+            {
+                MessageBox.Show("You have already rated this reservation!");
+                return;
+            }
+
+            var rateWindow = new RateAccommodation(reservation, _ratingService);
             rateWindow.ShowDialog();
         }
     }

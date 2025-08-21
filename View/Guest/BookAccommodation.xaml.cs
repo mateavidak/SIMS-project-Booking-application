@@ -1,5 +1,5 @@
 ﻿using BookingApp.Domain.Models;
-using BookingApp.Repositories;
+using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,12 +23,14 @@ namespace BookingApp.View.Guest
     {
         private readonly Accommodation _accommodation;
         private readonly User _currentUser;
+        private readonly AccommodationReservationService _reservationService;
 
-        public BookAccommodation(Accommodation accommodation, User currentUser)
+        public BookAccommodation(Accommodation accommodation, User currentUser, AccommodationReservationService service)
         {
             InitializeComponent();
-            _accommodation = accommodation;
-            _currentUser = currentUser;
+            _accommodation = accommodation ?? throw new ArgumentNullException(nameof(accommodation));
+            _currentUser = currentUser ?? throw new ArgumentNullException(nameof(currentUser));
+            _reservationService = service ?? throw new ArgumentNullException(nameof(service));
         }
 
 
@@ -69,22 +71,17 @@ namespace BookingApp.View.Guest
                 return;
             }
 
-            AccommodationReservationRepository reservationRepository = new AccommodationReservationRepository();
-            List<AccommodationReservation> reservations = reservationRepository.GetAll()
-                .Where(r => r.Accommodation.Id == _accommodation.Id)
-                .ToList();
-
-            List<DateTime> availableDates = FindAvailableStartDates(startDate, endDate, requestedDays, reservations);
-            AvailableDatesListBox.ItemsSource = availableDates.Select(d => d.ToString("yyyy-MM-dd"));
+            List<DateTime> availableDates = _reservationService.GetAvailableStartDates(_accommodation, startDate, endDate, requestedDays);
 
             if (availableDates.Any())
             {
+                AvailableDatesListBox.ItemsSource = availableDates.Select(d => d.ToString("yyyy-MM-dd"));
                 MessageBox.Show("Available dates found. Please select one.");
             }
             else
             {
                 MessageBox.Show("No available dates found in selected range. Searching alternatives...");
-                List<DateTime> alternativeDates = FindAvailableStartDates(startDate.AddDays(-30), endDate.AddDays(30), requestedDays, reservations);
+                List<DateTime> alternativeDates = _reservationService.GetAvailableStartDates(_accommodation, startDate.AddDays(-30), endDate.AddDays(30), requestedDays);
 
                 if (alternativeDates.Any())
                 {
@@ -99,32 +96,6 @@ namespace BookingApp.View.Guest
             }
 
         }
-        private List<DateTime> FindAvailableStartDates(DateTime startDate, DateTime endDate, int requestedDays, List<AccommodationReservation> reservations)
-        {
-            List<DateTime> availableDates = new List<DateTime>();
-
-            for (DateTime date = startDate; date <= endDate.AddDays(-requestedDays + 1); date = date.AddDays(1))
-            {
-                bool isFree = true;
-                for (int i = 0; i < requestedDays; i++)
-                {
-                    DateTime checkDate = date.AddDays(i);
-                    if (reservations.Any(r => checkDate >= r.StartDate && checkDate <= r.EndDate))
-                    {
-                        isFree = false;
-                        break;
-                    }
-                }
-
-                if (isFree)
-                {
-                    availableDates.Add(date);
-                }
-            }
-
-            return availableDates;
-        }
-
         private void ConfirmReservation_Click(object sender, RoutedEventArgs e)
         {
             if (AvailableDatesListBox.SelectedItem == null)
@@ -146,30 +117,14 @@ namespace BookingApp.View.Guest
             }
 
             DateTime selectedStartDate = DateTime.Parse(AvailableDatesListBox.SelectedItem.ToString());
-            DateTime selectedEndDate = selectedStartDate.AddDays(int.Parse(DaysTextBox.Text) - 1);
+            int requestedDays = int.Parse(DaysTextBox.Text);
 
-            AccommodationReservation newReservation = new AccommodationReservation(
-                GenerateNewReservationId(),
-                _accommodation,
-                _currentUser,
-                selectedStartDate,
-                selectedEndDate,
-                guestsNumber
-            );
-
-            AccommodationReservationRepository reservationRepository = new AccommodationReservationRepository();
-            reservationRepository.Add(newReservation);
-            reservationRepository.Save();
+            _reservationService.CreateReservation(_accommodation, _currentUser, selectedStartDate, requestedDays, guestsNumber);
 
             MessageBox.Show("Reservation confirmed.");
             this.Close();
         }
 
-        private int GenerateNewReservationId()
-        {
-            AccommodationReservationRepository repository = new AccommodationReservationRepository();
-            return repository.GetAll().Count + 1;
-        }
         private void StartDatePicker_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
         {
             if (StartDatePicker.SelectedDate.HasValue)
