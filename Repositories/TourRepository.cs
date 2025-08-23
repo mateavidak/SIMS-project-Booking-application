@@ -7,10 +7,11 @@ using System.Xml.Linq;
 using BookingApp.Serializer;
 using System.IO;
 using BookingApp.Domain.Models;
+using BookingApp.Domain.IRepositories;
 
 namespace BookingApp.Repositories
 {
-    public class TourRepository
+    public class TourRepository :ITourRepository
     {
         private const string FilePath = "../../../Resources/Data/tours.csv";
 
@@ -86,24 +87,3 @@ namespace BookingApp.Repositories
         }
     }
 }
-
-      /*  public void UpdateReservedSpots(int tourId, int brojNovihRezervacija)
-        {
-            var tours = GetAll();
-            var tour = tours.FirstOrDefault(t => t.Id == tourId);
-            if (tour != null)
-            {
-                tour.ReservedSpots += brojNovihRezervacija;
-                SaveAll(tours); // metoda koja upisuje sve ture u fajl
-            }
-        }
-
-
-        public Tour? GetById(int id)
-        {
-            _tours = _serializer.FromCSV(FilePath);
-            return _tours.Find(i => i.Id == id);
-        }
-
-    }
-}*/

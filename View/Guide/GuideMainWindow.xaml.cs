@@ -180,5 +180,11 @@ namespace BookingApp.View.Guide
             Update();
 
         }
+
+        private void Statistics_Click(object sender, RoutedEventArgs e)
+        {
+            TourStatistics t = new TourStatistics();
+            t.Show();
+        }
     }
 }

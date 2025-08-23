@@ -122,6 +122,8 @@
 
                 <Button Content="Show Reviews" Width="120" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                 Click="ShowReviews_Click" Grid.Row="1" Margin="0,0,0,10"/>
+                <Button Content="Statistics" Width="120" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+ Click="Statistics_Click" Grid.Row="1" Margin="0,0,0,30"/>
             </Grid>
         </TabItem>
 

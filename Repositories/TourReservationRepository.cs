@@ -1,4 +1,5 @@
-﻿using BookingApp.Domain.Models;
+﻿using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
@@ -7,7 +8,7 @@ using System.Linq;
 
 namespace BookingApp.Repositories
 {
-    public class TourReservationRepository
+    public class TourReservationRepository :ITourReservationRepository
     {
         private const string ReservationPath = "../../../Resources/Data/tour_reservations.csv";
         private const string TouristsPath = "../../../Resources/Data/tourists.csv";
