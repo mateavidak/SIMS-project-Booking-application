@@ -5,13 +5,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Serializer;
 using BookingApp.View;
 
 namespace BookingApp.Repositories
 {
-    public class TourReviewRepository
+    public class TourReviewRepository :ITourReviewRepository
     {
         private const string Path = "../../../Resources/Data/tour_reviews.csv";
 

@@ -4,10 +4,12 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services.DTO;
 using BookingApp.View;
 using static BookingApp.Services.DTO.TourSearchDTO;
 
@@ -17,12 +19,20 @@ namespace BookingApp.Services
     {
         private readonly ITourRepository _tourRepository;
         private readonly TourReservationService _tourReservationService;
+        private readonly TourStartTimeService _tourStartTimeService;
+        private readonly TourReviewService _tourReviewService;
+        private readonly TouristService _touristService;
 
 
         public TourService(ITourRepository tourRepository)
         {
             _tourRepository = tourRepository;
             _tourReservationService = new TourReservationService(Injector.Injector.CreateInstance<ITourReservationRepository>());
+            _tourStartTimeService = new TourStartTimeService(Injector.Injector.CreateInstance<ITourStartTimeRepository>());
+            _tourReviewService = new TourReviewService(Injector.Injector.CreateInstance<ITourReviewRepository>());
+            _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
+
+
 
         }
         private List<Tour> _tours;
@@ -167,6 +177,218 @@ namespace BookingApp.Services
                 .Count(t => t.HasArrived);
 
             return (startTime.DateStart, under18, between18And50, over50, attendedCount);
+        }
+
+
+        public Tour CreateTour(TourDTO tourDto)
+        {
+
+            if (!tourDto.IsValid)
+                throw new ArgumentException("TourDTO is not valid");
+
+            var locationRepo = new LocationRepository();
+            var timeRepo = new TourStartTimeRepository();
+            var keyRepo = new KeyPointRepository();
+            var imageRepo = new ImageRepository();
+
+            var savedLocation = locationRepo.Save(tourDto.Location);
+
+            var newTour = new Tour(
+                tourDto.Name1,
+                savedLocation,
+                tourDto.Description,
+                tourDto.Language,
+                tourDto.MaxTourists,
+                new List<KeyPoint>(),
+                tourDto.DurationHours,
+                tourDto.GuideId,
+                new List<TourStartTime>(),
+                new List<Domain.Models.Image>()
+            );
+
+            var savedTour = _tourRepository.Save(newTour);
+            int tourId = savedTour.Id;
+
+            foreach (var kp in tourDto.KeyPoints)
+            {
+                kp.TourId = tourId;
+                var savedKp = keyRepo.Save(kp);
+                savedTour.Keypoints.Add(savedKp);
+            }
+
+            foreach (var t in tourDto.TourStartTimes)
+            {
+                t.TourId = tourId;
+                t.EmptySpots = tourDto.MaxTourists;
+                var savedTime = timeRepo.Save(t);
+                savedTour.TourStartTimes.Add(savedTime);
+                timeRepo.Update(savedTime);
+            }
+
+            foreach (var img in tourDto.Images)
+            {
+               // img.TourId = tourId;
+                var savedImg = imageRepo.Save(img);
+                savedTour.Images.Add(savedImg);
+            }
+
+            _tourRepository.Update(savedTour);
+
+            return savedTour;
+        }
+
+        public ObservableCollection<Tour> GetToursByGuide(User guide)
+        {
+            return new ObservableCollection<Tour>(_tourRepository.GetByUser(guide));
+        }
+
+        public ObservableCollection<Tour> GetTodayTours(User guide)
+        {
+            return new ObservableCollection<Tour>(
+                _tourRepository.GetByUser(guide)
+                    .Where(t => t.TourStartTimes.Any(d => d.DateStart.Date == DateTime.Today)));
+        }
+
+        public ObservableCollection<Tour> GetFinishedTours(User guide)
+        {
+            return new ObservableCollection<Tour>(
+                _tourRepository.GetByUser(guide)
+                    .Where(t => t.TourStartTimes.Any(st => st.Finished)));
+        }
+
+        public void DeleteTour(Tour tour)
+        {
+            _tourRepository.Delete(tour);
+        }
+
+        public bool CanStartTour(User guide, Tour selectedTour, out string message)
+        {
+            message = "";
+
+            if (selectedTour == null)
+            {
+                message = "Please select tour.";
+                return false;
+            }
+
+            TourStartTime todayStartTime = selectedTour.TourStartTimes
+                .First(t => t.DateStart.Date == DateTime.Today);
+
+            var allStartTimes = _tourStartTimeService.GetAll();
+
+            bool guideAlreadyActive = allStartTimes.Any(t =>
+                t.TourId != todayStartTime.TourId &&
+                t.Started && !t.Finished &&
+                _tourRepository.GetById(t.TourId)?.GuideId == guide.Id);
+
+            if (guideAlreadyActive)
+            {
+                message = "You can't start two tours at the same time.";
+                return false;
+            }
+
+            if (todayStartTime.Finished)
+            {
+                message = "Tour already finished";
+                return false;
+            }
+
+            if (todayStartTime.EmptySpots == selectedTour.MaxTourists)
+            {
+                message = "You have no reservations";
+                return false;
+            }
+
+            return true;
+        }
+
+        public TourStartTime StartTour(Tour selectedTour)
+        {
+            TourStartTime todayStartTime = selectedTour.TourStartTimes
+                .First(t => t.DateStart.Date == DateTime.Today);
+
+            todayStartTime.Started = true;
+            _tourStartTimeService.Update(todayStartTime);
+
+            return todayStartTime;
+        }
+
+        public (List<TourReview>, List<Tourists>, List<KeyPoint>, List<TourReservation>)
+            GetTourReviewsData(Tour finishedTour)
+        {
+            var allReviews = _tourReviewService.GetAll();
+            var allTourists = _touristService.GetAll();
+            var keypoints = finishedTour.Keypoints.ToList();
+            var allReservations = _tourReservationService.GetAll();
+
+            return (allReviews, allTourists, keypoints, allReservations);
+        }
+
+
+        public ObservableCollection<KeyPoint> LoadKeypoints(Tour tour)
+        {
+            var keypoints = new ObservableCollection<KeyPoint>(tour.Keypoints);
+            if (keypoints.Count > 0)
+            {
+                keypoints[0].IsVisited = true; // prvi automatski posjećen
+            }
+            return keypoints;
+        }
+
+        public ObservableCollection<Tourists> LoadTourists(Tour tour)
+        {
+            return new ObservableCollection<Tourists>(
+                _tourReservationService.GetAll()
+                    .Where(r => r.TourId == tour.Id)
+                    .SelectMany(r => r.Turisti)
+                    .Select(t =>
+                    {
+                        var keypoint = tour.Keypoints.FirstOrDefault(k => k.Id == t.JoinedKeyPoint);
+                        t.JoinedKeyPointName = keypoint != null ? keypoint.Name : "Unknown";
+                        return t;
+                    })
+            );
+        }
+
+        public bool TryVisitKeypoint(ObservableCollection<KeyPoint> keypoints, ref int currentKeypointIndex, KeyPoint item)
+        {
+            int index = keypoints.IndexOf(item);
+
+            if (item.IsVisited)
+                return true; 
+
+            if (index == currentKeypointIndex)
+            {
+                item.IsVisited = true;
+                currentKeypointIndex++;
+                return true;
+            }
+
+            return false;
+        }
+
+        public void MarkTouristArrivedt(Tourists tourist, ObservableCollection<KeyPoint> keypoints)
+        {
+            var lastVisitedKeypoint = keypoints.LastOrDefault(kp => kp.IsVisited);
+            if (lastVisitedKeypoint != null)
+            {
+                tourist.HasArrived = true;
+                tourist.JoinedKeyPoint = lastVisitedKeypoint.Id;
+                tourist.JoinedKeyPointName = lastVisitedKeypoint.Name;
+                _touristService.Update(tourist);
+            }
+        }
+
+        public bool CanEndTour(ICollection<KeyPoint> keypoints)
+        {
+            return keypoints.All(kp => kp.IsVisited);
+        }
+
+        public void EndTour(TourStartTime tourStartTime)
+        {
+            tourStartTime.Finished = true;
+            tourStartTime.Started = false;
+            _tourStartTimeService.Update(tourStartTime);
         }
 
     }

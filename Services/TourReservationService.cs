@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 
 namespace BookingApp.Services
 {
@@ -21,6 +22,10 @@ namespace BookingApp.Services
         public List<TourReservation> GetByTourId(int tourId)
         {
             return _tourReservationRepository.GetByTourId(tourId);
+        }
+        public List<TourReservation> GetAll()
+        {
+            return _tourReservationRepository.GetAll();
         }
     }
 }

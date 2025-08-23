@@ -12,8 +12,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services;
 
 namespace BookingApp.View.Guide
 {
@@ -27,31 +29,19 @@ namespace BookingApp.View.Guide
         public TourStartTime TourStartTime;
         public ObservableCollection<KeyPoint> Keypoints { get; set; }
         public ObservableCollection<Tourists> Tourists { get; set; }
-        private int currentKeypointIndex = 0;
+        private int currentKeypointIndex = 1;
+        private readonly TourService _tourService;
 
         public TourFollowLive(Tour tour, TourStartTime tourStartTime)
         {
             InitializeComponent();
+            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
+
             Tour = tour;
             TourStartTime = tourStartTime;
 
-
-            Keypoints = new ObservableCollection<KeyPoint>(Tour.Keypoints);
-
-
-            Tourists = new ObservableCollection<Tourists>(
-                new TourReservationRepository().GetAll()
-                    .Where(r => r.TourId == tour.Id)
-                    .SelectMany(r => r.Turisti)
-                    .Select(t =>
-                    {
-                        var keypoint = Tour.Keypoints.FirstOrDefault(k => k.Id == t.JoinedKeyPoint);
-                        t.JoinedKeyPointName = keypoint != null ? keypoint.Name : "Unknown";
-                        return t;
-                    })
-            );
-            Keypoints[0].IsVisited = true;
-            currentKeypointIndex = 1;
+            Keypoints = _tourService.LoadKeypoints(Tour);
+            Tourists = _tourService.LoadTourists(Tour);
 
             DataContext = this;
         }
@@ -61,21 +51,7 @@ namespace BookingApp.View.Guide
             var checkBox = sender as CheckBox;
             var item = (KeyPoint)checkBox.DataContext;
 
-            int index = Keypoints.IndexOf(item);
-
-            if (item.IsVisited && checkBox.IsChecked == false)
-            {
-                checkBox.IsChecked = true;
-                return;
-            }
-
-            if (index == currentKeypointIndex && checkBox.IsChecked == true)
-            {
-                item.IsVisited = true;
-                currentKeypointIndex++;
-            }
-
-            else
+            if (!_tourService.TryVisitKeypoint(Keypoints, ref currentKeypointIndex, item))
             {
                 MessageBox.Show("You have to follow the order!");
                 checkBox.IsChecked = false;
@@ -86,58 +62,40 @@ namespace BookingApp.View.Guide
         {
             var checkBox = sender as CheckBox;
             var tourist = (Tourists)checkBox.DataContext;
-            var turistRepo = new TouristRepository();
 
-            if (checkBox.IsChecked == true)
-            {
-                tourist.HasArrived = true;
+            _tourService.MarkTouristArrivedt(tourist, Keypoints);
 
-                var currentKeypoint = Keypoints[currentKeypointIndex - 1];
-                tourist.JoinedKeyPoint = currentKeypoint.Id;
-                tourist.JoinedKeyPointName = currentKeypoint.Name;
-                turistRepo.Update(tourist);
-
-            }
         }
 
 
         private void EndTourButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!Keypoints.All(kp => kp.IsVisited))
+            if (!_tourService.CanEndTour(Keypoints))
             {
                 MessageBox.Show("Not all keypoints are visited.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            EndTour();
+            _tourService.EndTour(TourStartTime);
+            MessageBox.Show("Tour ended.", "Notification", MessageBoxButton.OK, MessageBoxImage.Information);
+            Close();
         }
 
         private void EndTourEarlyButton_Click(object sender, RoutedEventArgs e)
         {
-
-            if (Keypoints.All(kp => kp.IsVisited))
+            if (_tourService.CanEndTour(Keypoints))
             {
                 MessageBox.Show("This is not an emergency", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
+
             var result = MessageBox.Show("Do you want to end tour in emergency?", "Ending tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
             {
-                EndTour();
+                _tourService.EndTour(TourStartTime);
+                MessageBox.Show("Tour ended.", "Notification", MessageBoxButton.OK, MessageBoxImage.Information);
+                Close();
             }
-        }
-
-        private void EndTour()
-        {
-            TourStartTime.Finished = true;
-            TourStartTime.Started = false;
-
-            var tourStartTimeRepository = new TourStartTimeRepository();
-            tourStartTimeRepository.Update(TourStartTime);
-
-            MessageBox.Show("Tour ended.", "Notificiation", MessageBoxButton.OK, MessageBoxImage.Information);
-
-            this.Close();
         }
 
     }

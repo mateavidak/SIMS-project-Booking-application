@@ -7,10 +7,11 @@ using System.Xml.Linq;
 using BookingApp.Domain.Models;
 using BookingApp.Serializer;
 using System.IO;
+using BookingApp.Domain.IRepositories;
 
 namespace BookingApp.Repositories
 {
-    public class TouristRepository
+    public class TouristRepository :ITouristRepository
     {
         private const string FilePath = "../../../Resources/Data/tourists.csv";
 
