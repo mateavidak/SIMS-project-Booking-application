@@ -10,7 +10,7 @@ using BookingApp.Services;
 
 namespace BookingApp.View.Guide
 {
-    public partial class TourStatistics : Window, INotifyPropertyChanged
+    public partial class TourStatistics : UserControl, INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName) =>

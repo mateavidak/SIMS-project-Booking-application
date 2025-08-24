@@ -62,12 +62,30 @@ namespace BookingApp.View.Guide
 
         private void AddStartTime_Click(object sender, RoutedEventArgs e)
         {
-            if (DatumPicker.SelectedDate.HasValue)
+            if (DatumPicker.SelectedDate.HasValue && int.TryParse(HourTextBox.Text, out int hour))
             {
-                Tour.TourStartTimes.Add(new TourStartTime(DatumPicker.SelectedDate.Value));
-                DatumPicker.SelectedDate = null;
+                if (hour >= 0 && hour <= 23)
+                {
+                    DateTime dateTime = DatumPicker.SelectedDate.Value.AddHours(hour);
+
+                    Tour.TourStartTimes.Add(new TourStartTime(dateTime));
+
+                    DatumPicker.SelectedDate = null;
+                    HourTextBox.Text = string.Empty;
+                }
+                else
+                {
+                    MessageBox.Show("Hour must be between 0 and 23.",
+                                    "Invalid Hour", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select a date and enter a valid hour.",
+                                "Input Required", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
 
 
         private void AddKeyPoint_Click(object sender, RoutedEventArgs e)
@@ -126,7 +144,6 @@ namespace BookingApp.View.Guide
             try
             {
                 var savedTour = _tourService.CreateTour(Tour); 
-                GuideMainWindow.Tours.Add(savedTour);
                 Close();
             }
             catch (Exception ex)

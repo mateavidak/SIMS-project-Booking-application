@@ -1,0 +1,120 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
+using BookingApp.Services;
+using BookingApp.View.Owner;
+
+namespace BookingApp.View.Guide
+{
+    /// <summary>
+    /// Interaction logic for UpcomingTours.xaml
+    /// </summary>
+    public partial class UpcomingToursWindow : UserControl
+    {
+        public ObservableCollection<Tour> UpcomingTours { get; set; }
+
+
+
+        public Tour SelectedUpcomingTour { get; set; }
+        private MainWindowGuide _mainWindow;
+        private User LoggedInUser;
+        private readonly TourService _tourService;
+        public UpcomingToursWindow( MainWindowGuide mainWindow)
+        {
+
+            InitializeComponent();
+            _mainWindow = mainWindow;
+
+            LoggedInUser=_mainWindow.LoggedInUser;  
+            DataContext = this;
+            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
+
+            UpcomingTours = _tourService.GetUpcomingTours(LoggedInUser);
+
+        }
+
+        void Update()
+        {
+            UpcomingTours.Clear();
+            foreach (var tour in _tourService.GetUpcomingTours(LoggedInUser))
+            {
+                UpcomingTours.Add(tour);
+            }
+        }
+
+
+        private void FinishedTours_Click(object sender, RoutedEventArgs e)
+        {
+            _mainWindow.MainContent.Content = new FinishedToursWindow(_mainWindow);
+
+
+        }
+        private void AddTour_Click(object sender, RoutedEventArgs e)
+        {
+            CreateTour createTourForm = new CreateTour(LoggedInUser);
+            createTourForm.ShowDialog();
+            Update();
+
+        }
+
+        private void TourDateTextBlock_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is TextBlock tb && tb.DataContext is Tour tour)
+            {
+                var dates = tour.TourStartTimes
+                    .Where(st => st.DateStart >= DateTime.Today)
+                    .OrderBy(st => st.DateStart)
+                    .ToList();
+
+                if (dates.Count == 0) return;
+
+                var displayDate = dates[0].DateStart.Date == DateTime.Today && dates.Count > 1
+                    ? dates[1].DateStart
+                    : dates[0].DateStart;
+
+                tb.Text = displayDate.ToString("dd.MM.yyyy");
+            }
+        }
+
+
+        private void CancelTour_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedUpcomingTour == null)
+            {
+                MessageBox.Show("Please select a tour to cancel.");
+                return;
+            }
+
+            try
+            {
+                bool tourDeleted = _tourService.CancelUpcomingTour(SelectedUpcomingTour);
+
+                if (tourDeleted)
+                    UpcomingTours.Remove(SelectedUpcomingTour); 
+
+                MessageBox.Show("Tour canceled successfully.");
+                Update(); 
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Cannot cancel tour", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+    }
+
+}

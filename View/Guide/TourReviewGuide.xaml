@@ -23,11 +23,11 @@
                                     <TextBlock FontWeight="Bold" FontSize="16" Text="{Binding TouristName}"/>
                                     <TextBlock Text="{Binding JoinedKeyPointName}" FontStyle="Italic" Foreground="Gray"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
-                                        <TextBlock Text="Guide Knowledge: " FontWeight="Bold"/>
+                                        <TextBlock Text="Knowledge: " FontWeight="Bold"/>
                                         <TextBlock Text="{Binding GuideKnowledge}" Margin="0,0,10,0"/>
-                                        <TextBlock Text="Guide Language: " FontWeight="Bold"/>
+                                        <TextBlock Text="Language: " FontWeight="Bold"/>
                                         <TextBlock Text="{Binding GuideLanguage}" Margin="0,0,10,0"/>
-                                        <TextBlock Text="Tour Interest: " FontWeight="Bold"/>
+                                        <TextBlock Text="Interesting: " FontWeight="Bold"/>
                                         <TextBlock Text="{Binding TourInterest}"/>
                                     </StackPanel>
                                     <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,5,0,0"/>
