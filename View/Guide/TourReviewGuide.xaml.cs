@@ -12,9 +12,11 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using BookingApp.Services.DTO;
+using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Guide
 {
@@ -24,10 +26,12 @@ namespace BookingApp.View.Guide
     public partial class TourReviewGuide : Window
     {
         public ObservableCollection<TourReviewDTO> Reviews { get; set; }
+        private readonly TourReviewService _tourReviewService;
 
         public TourReviewGuide(List<TourReview> allReviews, List<Tourists> allTourists,List<KeyPoint> keyPoints, List<TourReservation> allReservations, int currentTourId)
         {
             InitializeComponent();
+            _tourReviewService = new TourReviewService(Injector.Injector.CreateInstance<ITourReviewRepository>());
 
 
             var reservationsForCurrentTour = allReservations
@@ -38,7 +42,8 @@ namespace BookingApp.View.Guide
             Reviews = new ObservableCollection<TourReviewDTO>(
                 from review in allReviews
                 where reservationsForCurrentTour.Contains(review.TourReservationId)
-                join tourist in allTourists on review.TourReservationId equals tourist.ReservationId
+                join tourist in allTourists.Where(t => t.HasArrived)
+                     on review.TourReservationId equals tourist.ReservationId
                 select new TourReviewDTO
                 {
                     Id = review.Id,
@@ -50,7 +55,7 @@ namespace BookingApp.View.Guide
                     TourInterest = review.TourInterest,
                     Comment = review.Comment,
                     IsValid = tourist.HasArrived,
-                    IsReported=review.IsReported,
+                    IsReported = review.IsReported,
                     Images = review.Images?.Select(img => new Domain.Models.Image { Path = img.Path }).ToList() ?? new List<Domain.Models.Image>()
 
                 });
@@ -68,18 +73,11 @@ namespace BookingApp.View.Guide
                 return;
             }
 
-            var reviewRepo = new TourReviewRepository();
-            var allReviews = reviewRepo.GetAll(); 
+            _tourReviewService.ReportReviews(selectedReviews.Select(r => r.Id).ToList());
 
             foreach (var reviewDTO in selectedReviews)
             {
-                var realReview = allReviews.FirstOrDefault(r => r.Id == reviewDTO.Id);
-                if (realReview != null)
-                {
-                    realReview.IsReported = true;
-                    reviewRepo.Update(realReview); 
-                    reviewDTO.IsReported = true;   
-                }
+                reviewDTO.IsReported = true;
             }
 
             MessageBox.Show("Review is reported");

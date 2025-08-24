@@ -46,6 +46,7 @@
                     <Button Content="Create Tour" Width="120" Margin="0,0,10,0" Click="AddTour_Click"/>
                     <Button Content="Delete Tour" Width="120" Click="DeleteTour_Click"/>
                 </StackPanel>
+                <Button Content="Log Out" HorizontalAlignment="Left" Margin="10,10,0,0" Grid.Row="2" VerticalAlignment="Top" Click="Logout_Click"/>
 
             </Grid>
         </TabItem>
@@ -122,6 +123,8 @@
 
                 <Button Content="Show Reviews" Width="120" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                 Click="ShowReviews_Click" Grid.Row="1" Margin="0,0,0,10"/>
+                <Button Content="Statistics" Width="120" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+ Click="Statistics_Click" Grid.Row="1" Margin="0,0,0,30"/>
             </Grid>
         </TabItem>
 

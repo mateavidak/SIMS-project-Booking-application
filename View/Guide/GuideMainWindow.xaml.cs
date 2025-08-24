@@ -13,8 +13,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services;
 using BookingApp.Services.DTO;
 
 
@@ -35,7 +37,7 @@ namespace BookingApp.View.Guide
 
         public User LoggedInUser { get; set; }
 
-        private readonly TourRepository _tourRepository;
+        private readonly TourService _tourService;
 
         public ObservableCollection<Tour> FinishedTours { get; set; }
         public Tour SelectedFinishedTour { get; set; }
@@ -46,12 +48,12 @@ namespace BookingApp.View.Guide
             InitializeComponent();
             DataContext = this;
             LoggedInUser = user;
-            _tourRepository = new TourRepository();
-            Tours = new ObservableCollection<Tour>(_tourRepository.GetByUser(user));
-            TodayTours = new ObservableCollection<Tour>(
-    Tours.Where(t => t.TourStartTimes.Any(d => d.DateStart == DateTime.Today)));
-            FinishedTours = new ObservableCollection<Tour>();
-            Update();
+
+            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
+
+            Tours = _tourService.GetToursByGuide(user);
+            TodayTours = _tourService.GetTodayTours(user);
+            FinishedTours = _tourService.GetFinishedTours(user);
 
         }
 
@@ -60,27 +62,24 @@ namespace BookingApp.View.Guide
         void Update()
         {
             Tours.Clear();
-            foreach (var tour in _tourRepository.GetByUser(LoggedInUser))
+            foreach (var tour in _tourService.GetToursByGuide(LoggedInUser))
             {
                 Tours.Add(tour);
             }
 
             TodayTours.Clear();
-            foreach (var tour in Tours.Where(t => t.TourStartTimes.Any(d => d.DateStart == DateTime.Today)))
+            foreach (var tour in _tourService.GetTodayTours(LoggedInUser))
             {
                 TodayTours.Add(tour);
             }
 
             FinishedTours.Clear();
-            foreach (var tour in Tours)
+            foreach (var tour in _tourService.GetFinishedTours(LoggedInUser))
             {
-                if (tour.TourStartTimes.Any(st => st.Finished))
-                {
-                    FinishedTours.Add(tour);
-                }
+                FinishedTours.Add(tour);
             }
-
         }
+
 
         private void AddTour_Click(object sender, RoutedEventArgs e)
         {
@@ -99,8 +98,7 @@ namespace BookingApp.View.Guide
                     MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes)
                 {
-                    _tourRepository.Delete(SelectedTour);
-                    Tours.Remove(SelectedTour);
+                    _tourService.DeleteTour(SelectedTour);
                     Update();
                 }
             }
@@ -108,45 +106,13 @@ namespace BookingApp.View.Guide
 
         private void StartTour_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedTodayTour == null)
+            if (!_tourService.CanStartTour(LoggedInUser, SelectedTodayTour, out string message))
             {
-                MessageBox.Show("Please select tour.");
-                return;
-            }
-            TourStartTime todayStartTime = SelectedTodayTour.TourStartTimes
-        .First(t => t.DateStart.Date == DateTime.Today);
-
-            var tourStartTimeRepository = new TourStartTimeRepository();
-            var allStartTimes = tourStartTimeRepository.GetAll();
-
-            bool guideAlreadyActive = allStartTimes.Any(t =>
-                t.TourId != todayStartTime.TourId &&
-                t.Started && !t.Finished &&
-                _tourRepository.GetById(t.TourId)?.GuideId == LoggedInUser.Id);
-
-            if (guideAlreadyActive)
-            {
-                MessageBox.Show("You can't start two tours at the same time.");
+                MessageBox.Show(message);
                 return;
             }
 
-
-
-            if (todayStartTime.Finished)
-            {
-
-                MessageBox.Show("Tour already finished");
-                return;
-            }
-
-            if (todayStartTime.EmptySpots == SelectedTodayTour.MaxTourists)
-            {
-                MessageBox.Show("You have no reservations");
-                return;
-            }
-
-            todayStartTime.Started = true;
-            tourStartTimeRepository.Update(todayStartTime);
+            var todayStartTime = _tourService.StartTour(SelectedTodayTour);
 
             TourFollowLive tourFollow = new TourFollowLive(SelectedTodayTour, todayStartTime);
             tourFollow.Show();
@@ -162,23 +128,29 @@ namespace BookingApp.View.Guide
                 return;
             }
 
-            var reviewRepo = new TourReviewRepository();
-            var touristRepo = new TouristRepository();
-            var reservRepo = new TourReservationRepository();
+            var (allReviews, allTourists, keypoints, allReservations) =
+                _tourService.GetTourReviewsData(SelectedFinishedTour);
 
-            var allReviews = reviewRepo.GetAll();
-            var allTourists = touristRepo.GetAll(); 
+            var reviewWindow = new TourReviewGuide(
+                allReviews, allTourists, keypoints, allReservations, SelectedFinishedTour.Id);
 
-            var keypoints = SelectedFinishedTour.Keypoints.ToList();
-            var allReservations = reservRepo.GetAll();
-
-            int currentTourId = SelectedFinishedTour.Id;
-
-
-            var reviewWindow = new TourReviewGuide(allReviews, allTourists,keypoints,allReservations,currentTourId);
             reviewWindow.ShowDialog();
             Update();
 
+        }
+
+        private void Statistics_Click(object sender, RoutedEventArgs e)
+        {
+            TourStatistics t = new TourStatistics();
+            t.Show();
+        }
+
+        private void Logout_Click(object sender, RoutedEventArgs e)
+        {
+            App.CurrentUser = null;
+            var signIn = new SignInForm();
+            signIn.Show();
+            Close();
         }
     }
 }

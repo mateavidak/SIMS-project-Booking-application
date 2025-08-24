@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Serializer;
 
 namespace BookingApp.Repositories
 {
-    public class TourStartTimeRepository
+    public class TourStartTimeRepository :ITourStartTimeRepository
     {
         private const string FilePath = "../../../Resources/Data/tour_start_times.csv";
 
