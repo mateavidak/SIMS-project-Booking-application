@@ -130,7 +130,7 @@ namespace BookingApp.View.Guest
             IUserRepository userRepository = new UserRepository();
             IAccommodationRepository accommodationRepository = new AccommodationRepository();
 
-            var service = new GuestReviewService(accommodationRatingRepository, guestRatingRepository, userRepository, accommodationRepository);
+            var service = new GuestReviewsService(accommodationRatingRepository, guestRatingRepository, userRepository, accommodationRepository);
             var reviewsWindow = new GuestReviews(_currentUser, service);
             reviewsWindow.ShowDialog();
             

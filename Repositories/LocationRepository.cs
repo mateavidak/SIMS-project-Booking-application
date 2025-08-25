@@ -5,10 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Domain.IRepositories;
 
 namespace BookingApp.Repositories
 {
-    public class LocationRepository
+    public class LocationRepository: ILocationRepository
     {
         private const string FilePath = "../../../Resources/Data/locations.csv";
 
@@ -32,7 +33,7 @@ namespace BookingApp.Repositories
             return _locations.Max(c => c.Id) + 1;
         }
 
-        internal void Add(Location newLocation)
+        public void Add(Location newLocation)
         {
             newLocation.Id = NextId();
             _locations.Add(newLocation);

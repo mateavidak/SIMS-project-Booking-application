@@ -1,64 +1,33 @@
 ﻿using BookingApp.Domain.Models;
-using BookingApp.Repositories;
 using BookingApp.Services.DTO;
+using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using System.Xml.Linq;
 
 namespace BookingApp.View.Owner
 {
     public partial class GuestRating : Window
     {
         private readonly int _ownerId;
+        private readonly GuestRatingService _guestRatingService;
         private List<GuestReservationDisplayDTO> _reservations;
 
-        public GuestRating(int ownerId)
+        public GuestRating(int ownerId, GuestRatingService guestRatingService)
         {
             InitializeComponent();
             _ownerId = ownerId;
+            _guestRatingService = guestRatingService;
             LoadReservations();
         }
 
         private void LoadReservations()
         {
-            var reservationRepo = new AccommodationReservationRepository();
-            var guestRatingRepository = new GuestRatingRepository();
-            var today = DateTime.Now;
-
-            var allReservations = reservationRepo.GetByOwnerId(_ownerId);
-
-            _reservations = allReservations
-                .Where(r =>
-                    !guestRatingRepository.ExistsForReservation(r.Id) &&
-                    r.EndDate < today &&
-                    (today - r.EndDate).TotalDays <= 5
-                )
-                .Select(r => new GuestReservationDisplayDTO
-                {
-                    ReservationId = r.Id,
-                    GuestId = r.Guest.Id,
-                    GuestUsername = r.Guest.Username,
-                    AccommodationId = r.Accommodation.Id,
-                    AccommodationName = r.Accommodation.Name,
-                    OwnerId = _ownerId,
-                    Period = $"{r.StartDate:dd.MM.yyyy} - {r.EndDate:dd.MM.yyyy}"
-                })
-                .ToList();
-
+            _reservations = _guestRatingService.GetPendingRatingsForOwner(_ownerId);
             ReservationComboBox.ItemsSource = _reservations;
         }
-
 
         private void SaveRating_Click(object sender, RoutedEventArgs e)
         {
@@ -72,7 +41,7 @@ namespace BookingApp.View.Owner
             int ruleCompliance = int.Parse(((ComboBoxItem)txtRuleCompliance.SelectedItem).Content.ToString());
             string comment = txtComment.Text;
 
-            var rating = new Domain.Models.GuestRating(
+            var rating = new BookingApp.Domain.Models.GuestRating(
                 selected.GuestId,
                 _ownerId,
                 selected.AccommodationId,
@@ -82,8 +51,7 @@ namespace BookingApp.View.Owner
                 comment
             );
 
-            var repo = new GuestRatingRepository();
-            repo.Save(rating);
+            _guestRatingService.SaveGuestRating(rating);
 
             MessageBox.Show("Guest successfully rated.");
             Close();
