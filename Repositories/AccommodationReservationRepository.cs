@@ -50,6 +50,20 @@ namespace BookingApp.Repositories
         {
             return _reservations.FirstOrDefault(r => r.Guest.Id == guestId && r.Accommodation.Id == accommodationId);
         }
+        public List<AccommodationReservation> GetByGuestId(int guestId)
+        {
+            return _reservations.Where(r => r.Guest.Id == guestId).ToList();
+        }
+
+        public void Update(AccommodationReservation reservation)
+        {
+            var index = _reservations.FindIndex(r => r.Id == reservation.Id);
+            if (index != -1)
+            {
+                _reservations[index] = reservation;
+                Save();
+            }
+        }
 
     }
 }

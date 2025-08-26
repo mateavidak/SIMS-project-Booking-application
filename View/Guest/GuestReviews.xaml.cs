@@ -13,9 +13,9 @@ namespace BookingApp.View.Guest
     public partial class GuestReviews : Window
     {
         private readonly User _currentUser;
-        private readonly GuestReviewService _guestReviewService;
+        private readonly GuestReviewsService _guestReviewService;
 
-        public GuestReviews(User user, GuestReviewService service)
+        public GuestReviews(User user, GuestReviewsService service)
         {
             InitializeComponent();
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));

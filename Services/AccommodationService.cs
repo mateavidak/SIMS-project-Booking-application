@@ -37,5 +37,14 @@ namespace BookingApp.Services
                 (!days.HasValue || days.Value >= a.MinReservationDays)
             ).ToList();
         }
+
+        public void AddAccommodation(Accommodation accommodation)
+        {
+            _accommodationRepository.Add(accommodation);
+        }
+        public List<Accommodation> GetByOwnerId(int ownerId)
+        {
+            return _accommodationRepository.GetByOwnerId(ownerId);
+        }
     }
 }

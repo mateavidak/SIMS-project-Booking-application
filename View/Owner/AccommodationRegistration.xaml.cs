@@ -1,12 +1,10 @@
-﻿using System.Windows;
-using System.Windows.Input;
-using BookingApp.Services.DTO;
-using BookingApp.Repositories;
-using System.Data;
-using System.Xml.Linq;
+﻿using System;
 using System.ComponentModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Services;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Owner
 {
@@ -14,13 +12,23 @@ namespace BookingApp.View.Owner
     {
         public AccommodationDTO AccommodationDto { get; }
         private readonly int _ownerId;
+        private readonly AccommodationService _accommodationService;
+        private readonly LocationService _locationService;
+        private readonly ImageService _imageService;
 
-        public AccommodationRegistration(int ownerId)
+        public AccommodationRegistration(int ownerId,
+                                         AccommodationService accommodationService,
+                                         LocationService locationService,
+                                         ImageService imageService)
         {
             InitializeComponent();
             DataContext = this;
 
             _ownerId = ownerId;
+            _accommodationService = accommodationService;
+            _locationService = locationService;
+            _imageService = imageService;
+
             AccommodationDto = new AccommodationDTO
             {
                 OwnerId = ownerId,
@@ -41,11 +49,9 @@ namespace BookingApp.View.Owner
             textCancellationDays.TextChanged += AnyTextChanged;
             cmbType.SelectionChanged += (_, __) => ValidateForm();
         }
+
         private void AnyTextChanged(object s, RoutedEventArgs e) => ValidateForm();
-        private void ValidateForm()
-        {
-            btnAdd.IsEnabled = AccommodationDto.IsValid;
-        }
+        private void ValidateForm() => btnAdd.IsEnabled = AccommodationDto.IsValid;
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
@@ -56,17 +62,15 @@ namespace BookingApp.View.Owner
                 return;
             }
 
-            var locRepo = new LocationRepository();
             var location = AccommodationDto.Location.ToLocation();
-            locRepo.Add(location);
+            _locationService.AddLocation(location);
             AccommodationDto.LocationId = location.Id;
 
-            var accRepo = new AccommodationRepository();
-            accRepo.Add(AccommodationDto.ToAccommodation());
+            _accommodationService.AddAccommodation(AccommodationDto.ToAccommodation());
 
             DialogResult = true;
         }
-       
+
         private void AddImage_Click(object sender, RoutedEventArgs e)
         {
             var dlg = new Microsoft.Win32.OpenFileDialog
@@ -77,10 +81,9 @@ namespace BookingApp.View.Owner
 
             if (dlg.ShowDialog() == true)
             {
-                var repo = new ImageRepository();
                 foreach (var src in dlg.FileNames)
                 {
-                    var img = repo.AddFromFile(_ownerId, src);
+                    var img = _imageService.AddImageFromFile(_ownerId, src);
                     if (AccommodationDto.Images.All(i => i.Id != img.Id))
                         AccommodationDto.Images.Add(img);
                 }
@@ -114,7 +117,7 @@ namespace BookingApp.View.Owner
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-
     }
 }
+
 
