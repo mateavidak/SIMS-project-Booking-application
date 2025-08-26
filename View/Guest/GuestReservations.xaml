@@ -1,52 +1,104 @@
 ﻿<Window x:Class="BookingApp.View.Guest.GuestReservations"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.View.Guest"
-        mc:Ignorable="d"
-        WindowStartupLocation="CenterScreen"
-        Title="Guest reservations" Width="800">
-    <Grid>
-        <StackPanel>
-            <TextBlock Text="Active reservations" FontSize="16" FontWeight="Bold" Margin="10,10,0,10"/>
-            <ListBox x:Name="ActiveReservationsList" Margin="0,0,0,20" Height="220">
+        Title="Guest reservations" Width="800" Height="700"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10">
+            <TextBlock Text="Active reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <ListBox x:Name="ActiveReservationsList" Height="200" Margin="0,0,0,20">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="10" Background="White">
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="White">
                             <DockPanel>
-                                <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill" Margin="0,0,10,0" DockPanel.Dock="Left"/>
+                                <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold" Foreground="DarkSlateGray"/>
+                                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
                                     <TextBlock>
-                                         <Run Text="{Binding Accommodation.Location.City}" />
-                                         <Run Text="," />
-                                         <Run Text="{Binding Accommodation.Location.Country}" />
+                                        <Run Text="{Binding Accommodation.Location.City}"/>
+                                        <Run Text=", "/>
+                                        <Run Text="{Binding Accommodation.Location.Country}"/>
                                     </TextBlock>
-                                    <TextBlock Text="{Binding Accommodation.Type}" />
+                                    <TextBlock Text="{Binding Accommodation.Type}"/>
                                     <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
                                     <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
+                                    <Button Content="Change" Margin="0,5,0,0" Click="ChangeButton_Click"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <TextBlock Text="Past reservations" FontSize="16" FontWeight="Bold" Margin="10,0,0,10"/>
-            <ListBox x:Name="PastReservationsList" Height="220">
+
+            <TextBlock Text="Requested reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <GroupBox Header="Requests In Progress" Margin="0,0,0,10">
+                <ListBox x:Name="RequestedInProgressList" Height="150">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="LightYellow">
+                                <DockPanel>
+                                    <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
+                                        <TextBlock>
+                                            <Run Text="{Binding Accommodation.Location.City}"/>
+                                            <Run Text=", "/>
+                                            <Run Text="{Binding Accommodation.Location.Country}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Accommodation.Type}"/>
+                                        <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
+                                        <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </GroupBox>
+
+            <GroupBox Header="Processed Requests" Margin="0,0,0,20">
+                <ListBox x:Name="RequestedProcessedList" Height="150">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="LightCyan">
+                                <DockPanel>
+                                    <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
+                                        <TextBlock>
+                                            <Run Text="{Binding Accommodation.Location.City}"/>
+                                            <Run Text=", "/>
+                                            <Run Text="{Binding Accommodation.Location.Country}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Accommodation.Type}"/>
+                                        <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
+                                        <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
+                                        <TextBlock Text="{Binding Status}" Foreground="DarkBlue"/>
+                                        <TextBlock Text="{Binding OwnerComment}" Foreground="Gray"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </GroupBox>
+
+            <TextBlock Text="Past reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <ListBox x:Name="PastReservationsList" Height="200">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="10" Background="White">
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="WhiteSmoke">
                             <DockPanel>
-                                <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill" Margin="0,0,10,0" DockPanel.Dock="Left"/>
+                                <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold" Foreground="DarkSlateGray"/>
+                                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
                                     <TextBlock>
-                                            <Run Text="{Binding Accommodation.Location.City}" />
-                                            <Run Text="," />
-                                            <Run Text="{Binding Accommodation.Location.Country}" />
+                                        <Run Text="{Binding Accommodation.Location.City}"/>
+                                        <Run Text=", "/>
+                                        <Run Text="{Binding Accommodation.Location.Country}"/>
                                     </TextBlock>
-                                    <TextBlock Text="{Binding Accommodation.Type}" />
+                                    <TextBlock Text="{Binding Accommodation.Type}"/>
                                     <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
                                     <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
                                     <Button Content="Rate this stay" Margin="0,5,0,0" Click="RateButton_Click"/>
@@ -57,5 +109,5 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </StackPanel>
-    </Grid>
+    </ScrollViewer>
 </Window>
