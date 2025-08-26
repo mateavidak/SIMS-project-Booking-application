@@ -5,35 +5,31 @@ using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace BookingApp.View.Guest
 {
-    /// <summary>
-    /// Interaction logic for GuestReservations.xaml
-    /// </summary>
     public partial class GuestReservations : Window
     {
         private readonly User _currentUser;
         private readonly AccommodationReservationService _reservationService;
         private readonly List<AccommodationReservation> _userReservations;
         private readonly RateAccommodationService _ratingService;
+        private readonly ReservationReschedulingRequestService _reschedulingService;
 
-        public GuestReservations(User user, AccommodationReservationService service, RateAccommodationService ratingService)
+        public GuestReservations(
+            User user,
+            AccommodationReservationService reservationService,
+            RateAccommodationService ratingService,
+            ReservationReschedulingRequestService reschedulingService)
         {
             InitializeComponent();
+
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
-            _reservationService = service ?? throw new ArgumentNullException(nameof(service));
+            _reservationService = reservationService ?? throw new ArgumentNullException(nameof(reservationService));
             _ratingService = ratingService ?? throw new ArgumentNullException(nameof(ratingService));
+            _reschedulingService = reschedulingService ?? throw new ArgumentNullException(nameof(reschedulingService));
 
             _userReservations = _reservationService.GetReservationsByGuest(_currentUser);
             LoadReservations();
@@ -42,14 +38,24 @@ namespace BookingApp.View.Guest
         private void LoadReservations()
         {
             var active = _userReservations
-                .Where(r => r.EndDate >= DateTime.Now)
+                .Where(r => r.Status == ReservationStatus.Active)
+                .ToList();
+
+            var requestedInProgress = _userReservations
+                .Where(r => r.Status == ReservationStatus.Requested)
+                .ToList();
+
+            var requestedProcessed = _userReservations
+                .Where(r => r.Status == ReservationStatus.Approved || r.Status == ReservationStatus.Rejected)
                 .ToList();
 
             var past = _userReservations
-                .Where(r => r.EndDate < DateTime.Now)
+                .Where(r => r.Status == ReservationStatus.Past)
                 .ToList();
 
             ActiveReservationsList.ItemsSource = active;
+            RequestedInProgressList.ItemsSource = requestedInProgress;
+            RequestedProcessedList.ItemsSource = requestedProcessed;
             PastReservationsList.ItemsSource = past;
         }
 
@@ -74,6 +80,24 @@ namespace BookingApp.View.Guest
 
             var rateWindow = new RateAccommodation(reservation, _ratingService);
             rateWindow.ShowDialog();
+        }
+
+        private void ChangeButton_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            var reservation = button?.DataContext as AccommodationReservation;
+
+            if (reservation == null) return;
+
+            var rescheduleWindow = new ReservationReschedulingRequest(
+                reservation,
+                _reschedulingService,
+                _reservationService);
+            rescheduleWindow.ShowDialog();
+
+            _userReservations.Clear();
+            _userReservations.AddRange(_reservationService.GetReservationsByGuest(_currentUser));
+            LoadReservations();
         }
     }
 }
