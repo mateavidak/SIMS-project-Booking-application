@@ -9,5 +9,7 @@ namespace BookingApp.Domain.IRepositories
         List<ReservationReschedulingRequest> GetByReservation(int reservationId);
         List<ReservationReschedulingRequest> GetAll();
         void Update(ReservationReschedulingRequest request);
+        ReservationReschedulingRequest GetById(int id);
+
     }
 }

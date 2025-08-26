@@ -18,6 +18,8 @@ namespace BookingApp.View.Owner
         private readonly ImageService _imageService;
         private readonly GuestRatingService _guestRatingService;
         private readonly GuestReviewService _guestReviewService;
+        private readonly ReservationReschedulingRequestService _reschedulingService;
+        private readonly AccommodationReservationService _reservationService;
 
         public MainWindow(User user)
         {
@@ -31,12 +33,15 @@ namespace BookingApp.View.Owner
             var guestRatingRepo = new GuestRatingRepository();
             var reservationRepo = new AccommodationReservationRepository();
             var ratingRepo = new AccommodationRatingRepository();
+            var reschedulingRepo = new ReservationReschedulingRequestRepository();
 
             _accommodationService = new AccommodationService(accommodationRepo);
             _locationService = new LocationService(locationRepo);
             _imageService = new ImageService(imageRepo);
             _guestRatingService = new GuestRatingService(guestRatingRepo, reservationRepo);
             _guestReviewService = new GuestReviewService(ratingRepo, accommodationRepo, reservationRepo);
+            _reservationService = new AccommodationReservationService(reservationRepo);
+            _reschedulingService = new ReservationReschedulingRequestService(reschedulingRepo, reservationRepo);
 
             ShowAccommodationsForOwner(_currentUser.Id);
             NotifyOwnerOfPendingRatings();
@@ -119,6 +124,15 @@ namespace BookingApp.View.Owner
             guestReviewsWindow.ShowDialog();
         }
 
+        private void ReservationRescheduling_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new ReservationReschedulingManagement(
+                _currentUser,
+                _reschedulingService,
+                _reservationService
+            );
+            window.ShowDialog();
+        }
 
     }
 }

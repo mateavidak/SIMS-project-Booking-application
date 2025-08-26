@@ -46,7 +46,7 @@ namespace BookingApp.View.Guest
                 .ToList();
 
             var requestedProcessed = _userReservations
-                .Where(r => r.Status == ReservationStatus.Approved || r.Status == ReservationStatus.Rejected)
+                .Where(r => r.Status == ReservationStatus.Approved || r.Status == ReservationStatus.Declined)
                 .ToList();
 
             var past = _userReservations

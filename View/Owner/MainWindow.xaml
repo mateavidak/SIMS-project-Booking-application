@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.Owner"
         Title="Booking app"
-        Width="480" Height="600"
+        Width="700" Height="600"
         WindowStartupLocation="CenterScreen">
 
     <Grid>
@@ -31,6 +31,11 @@
             Content="Guest reviews"
             Width="120" Height="40"
             Click="GuestReviews_Click"/>
+
+            <Button Content="Reservation rescheduling" 
+                    Width="210" Height="40" Margin="10" 
+                    Click="ReservationRescheduling_Click"/>
+
         </StackPanel>
 
         <StackPanel Grid.Row="1" Margin="10">
