@@ -18,10 +18,13 @@ namespace BookingApp.Services
     public class TourService
     {
         private readonly ITourRepository _tourRepository;
+        private readonly IKeyPointRepository _keyPointRepository;
+
         private readonly TourReservationService _tourReservationService;
         private readonly TourStartTimeService _tourStartTimeService;
         private readonly TourReviewService _tourReviewService;
         private readonly TouristService _touristService;
+
 
 
         public TourService(ITourRepository tourRepository)
@@ -335,6 +338,7 @@ namespace BookingApp.Services
             return keypoints;
         }
 
+       
         public ObservableCollection<Tourists> LoadTourists(Tour tour)
         {
             return new ObservableCollection<Tourists>(
@@ -389,6 +393,14 @@ namespace BookingApp.Services
             tourStartTime.Finished = true;
             tourStartTime.Started = false;
             _tourStartTimeService.Update(tourStartTime);
+        }
+
+        
+
+       
+        public void SaveKeypointVisit(KeyPoint keyPoint)
+        {
+            _keyPointRepository.Save(keyPoint); 
         }
 
     }

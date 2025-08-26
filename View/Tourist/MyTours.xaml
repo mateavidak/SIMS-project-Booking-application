@@ -29,6 +29,9 @@
                                                 Width="80"
                                                 Height="30"
                                                 IsEnabled="{Binding IsFinished}" />
+                                        <Button Content="Track" Click="Track_Click" Command="{Binding DataContext.TrackCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Margin="5,0"/>
+
+
                                     </StackPanel>
                                 </StackPanel>
                             </DockPanel>

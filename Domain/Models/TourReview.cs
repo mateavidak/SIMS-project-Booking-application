@@ -11,6 +11,8 @@ namespace BookingApp.Domain.Models
     {
         public int Id { get; set; }
         public int TourReservationId { get; set; }
+
+        //public int TouristId { get; set; }
         public double GuideKnowledge { get; set; }
         public double GuideLanguage { get; set; }
         public double TourInterest { get; set; }

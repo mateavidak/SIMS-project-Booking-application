@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -7,13 +8,27 @@ using BookingApp.Serializer;
 
 namespace BookingApp.Domain.Models
 {
-    public class KeyPoint : ISerializable
+    public class KeyPoint : ISerializable, INotifyPropertyChanged
     {
         public int Id { get; set; }
         public int TourId { get; set; }
         public string Name { get; set; }
         public int Order { get; set; }
-        public bool IsVisited { get; set; }
+        //public bool IsVisited { get; set; }
+
+        private bool _isVisited;
+        public bool IsVisited
+        {
+             get => _isVisited;
+             set
+             {
+                if (_isVisited != value)
+                {
+                     _isVisited = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsVisited)));
+                }
+             }
+    }
 
 
         public KeyPoint()
@@ -28,6 +43,9 @@ namespace BookingApp.Domain.Models
             Order = order;
             IsVisited = false;
         }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         public string[] ToCSV()
         {
             string[] values = { Id.ToString(), TourId.ToString(), Name, Order.ToString() };

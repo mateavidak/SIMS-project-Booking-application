@@ -1,13 +1,14 @@
-﻿using System;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services.DTO;
+using BookingApp.View.Tourist;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.IO;
 using System.Linq;
 using System.Windows;
-using BookingApp.Repositories;
-using BookingApp.View.Tourist;
-using System.IO;
-using BookingApp.Domain.Models;
-using BookingApp.Services.DTO;
+using System.Windows.Navigation;
 
 
 namespace BookingApp.View
@@ -100,6 +101,17 @@ namespace BookingApp.View
             myToursWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             myToursWindow.ShowDialog();
         }
+
+        private void RequestButton_Click(object sender, RoutedEventArgs e)
+        {
+            var requestsWindow = new TourRequestView();
+            requestsWindow.Show();
+            this.Close();
+        }
+
+
+
+
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();

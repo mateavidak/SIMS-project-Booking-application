@@ -16,6 +16,7 @@ using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
 using BookingApp.Services;
+using Microsoft.Win32;
 
 namespace BookingApp.View.Guide
 {
@@ -31,6 +32,7 @@ namespace BookingApp.View.Guide
         public ObservableCollection<Tourists> Tourists { get; set; }
         private int currentKeypointIndex = 1;
         private readonly TourService _tourService;
+        public ObservableCollection<KeyPoint> TrackingKeypoints { get; set; }
 
         public TourFollowLive(Tour tour, TourStartTime tourStartTime)
         {
@@ -42,6 +44,7 @@ namespace BookingApp.View.Guide
 
             Keypoints = _tourService.LoadKeypoints(Tour);
             Tourists = _tourService.LoadTourists(Tour);
+           // TrackingKeypoints = _tourService.LoadTrackingKeypoints(Tour); 
 
             DataContext = this;
         }
@@ -55,6 +58,19 @@ namespace BookingApp.View.Guide
             {
                 MessageBox.Show("You have to follow the order!");
                 checkBox.IsChecked = false;
+            }
+
+            /*var trackingPoint = TrackingKeypoints.FirstOrDefault(kp => kp.Id == item.Id);
+            if (trackingPoint != null)
+            {
+                trackingPoint.IsVisited = true;
+               
+            }*/
+            var trackingPoint = TrackingKeypoints.FirstOrDefault(kp => kp.Id == item.Id);
+            if (trackingPoint != null)
+            {
+                trackingPoint.IsVisited = true;
+                _tourService.SaveKeypointVisit(trackingPoint); 
             }
         }
 

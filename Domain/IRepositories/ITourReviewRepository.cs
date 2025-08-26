@@ -10,7 +10,12 @@ namespace BookingApp.Domain.IRepositories
     public interface ITourReviewRepository
     {
         public List<TourReview> GetAll();
+        
         public TourReview Update(TourReview tourReview);
+
+        public bool HasReview(int reservationId);
+
+        public void Save(TourReview review);
 
 
     }

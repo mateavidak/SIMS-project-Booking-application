@@ -43,6 +43,11 @@ namespace BookingApp.Repositories
             return _reviews.Any(r => r.TourReservationId == reservationId);
         }
 
+       /* public bool HasReview(int reservationId, int touristId)
+        {
+            return _reviews.Any(r => r.TourReservationId == reservationId && r.TouristId == touristId);
+        }*/
+
         public void Save(TourReview review)
         {
             _reviews.Add(review);
