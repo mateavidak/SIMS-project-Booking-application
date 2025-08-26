@@ -45,10 +45,13 @@
                             <TextBlock Text="{Binding MostVisitedTour.Language}"/>
                         </StackPanel>
 
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                            <TextBlock Text="{Binding MostVisitedTourStartTime.DateStart, StringFormat='{}{0:dd.MM.yyyy}'}"/>
-                        </StackPanel>
-
+                        <ItemsControl ItemsSource="{Binding MostVisitedTourStartTimes}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy}'}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding MostVisitedTourAttendedCount}"/>
                         </StackPanel>
@@ -90,7 +93,13 @@
 
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                                                <TextBlock x:Name="TourDateTextBlock"/>
+                                                <ItemsControl ItemsSource="{Binding TourStartTimes}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy}'}" Margin="0,3,0,0"/>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock x:Name="AttendedTextBlock"/> 

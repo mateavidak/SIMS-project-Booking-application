@@ -17,6 +17,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="100"/>
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Grid.Column="0">
@@ -32,7 +33,7 @@
                                     </StackPanel>
                                     <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,5,0,0"/>
                                 </StackPanel>
-                                <ItemsControl ItemsSource="{Binding Images}" Margin="0,5,0,0">
+                                <ItemsControl Grid.Column="1" ItemsSource="{Binding Images}" Margin="10,0,0,0">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
                                             <StackPanel Orientation="Horizontal"/>
@@ -46,7 +47,7 @@
                                 </ItemsControl>
 
 
-                                <TextBlock Grid.Column="1" Text="X" FontSize="36" Foreground="Red" VerticalAlignment="Center" Margin="20,0,0,0">
+                                <TextBlock Grid.Column="2" Text="X" FontSize="36" Foreground="Red" VerticalAlignment="Center" Margin="20,0,0,0">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Visibility" Value="Collapsed"/>

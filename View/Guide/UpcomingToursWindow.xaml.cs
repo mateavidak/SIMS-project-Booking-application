@@ -93,27 +93,47 @@ namespace BookingApp.View.Guide
 
         private void CancelTour_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedUpcomingTour == null)
-            {
-                MessageBox.Show("Please select a tour to cancel.");
-                return;
-            }
-
             try
             {
-                bool tourDeleted = _tourService.CancelUpcomingTour(SelectedUpcomingTour);
+                var upcomingStarts = SelectedUpcomingTour.TourStartTimes
+                                            .Where(st => st.DateStart > DateTime.Now && !st.Started && !st.Finished)
+                                            .ToList();
 
-                if (tourDeleted)
-                    UpcomingTours.Remove(SelectedUpcomingTour); 
+                if (upcomingStarts.Count == 0)
+                {
+                    MessageBox.Show("This tour has no upcoming starts.");
+                    return;
+                }
 
-                MessageBox.Show("Tour canceled successfully.");
-                Update(); 
+                TourStartTime selectedStart = null;
+
+                if (upcomingStarts.Count == 1)
+                {
+                    selectedStart = upcomingStarts.First();
+                }
+                else
+                {
+                    var selectWindow = new CancelTour(upcomingStarts);
+                    if (selectWindow.ShowDialog() == true)
+                        selectedStart = selectWindow.SelectedStart;
+                    else
+                        return; 
+                }
+
+                bool deleted = _tourService.CancelUpcomingTour(SelectedUpcomingTour, selectedStart);
+                Update();
+                MessageBox.Show("Tour cancelled successfully.");
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
                 MessageBox.Show(ex.Message, "Cannot cancel tour", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
+
 
     }
 

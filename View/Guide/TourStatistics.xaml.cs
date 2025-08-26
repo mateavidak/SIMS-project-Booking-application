@@ -36,6 +36,13 @@ namespace BookingApp.View.Guide
             get => _mostVisitedTourStartTime;
             set { _mostVisitedTourStartTime = value; OnPropertyChanged(nameof(MostVisitedTourStartTime)); }
         }
+        private ObservableCollection<TourStartTime> _mostVisitedTourStartTimes = new();
+        public ObservableCollection<TourStartTime> MostVisitedTourStartTimes
+        {
+            get => _mostVisitedTourStartTimes;
+            set { _mostVisitedTourStartTimes = value; OnPropertyChanged(nameof(MostVisitedTourStartTimes)); }
+        }
+
 
         private readonly TourService _tourService;
         private readonly TourReservationService _tourReservationService;
@@ -100,16 +107,21 @@ namespace BookingApp.View.Guide
             if (result != null)
             {
                 MostVisitedTour = result.Value.tour;
-                MostVisitedTourStartTime = result.Value.startTime;
                 MostVisitedTourAttendedCount = result.Value.attendedCount;
+
+                MostVisitedTourStartTimes.Clear();
+                foreach (var st in result.Value.startTimes)
+                    MostVisitedTourStartTimes.Add(st);
             }
             else
             {
                 MostVisitedTour = null;
-                MostVisitedTourStartTime = null;
                 MostVisitedTourAttendedCount = null;
+                MostVisitedTourStartTimes.Clear();
             }
         }
+
+
         private void TourItem_Loaded(object sender, RoutedEventArgs e)
         {
             if (sender is not Grid grid) return;
@@ -125,11 +137,6 @@ namespace BookingApp.View.Guide
             );
 
             (DateTime date, int under18, int between18And50, int over50, int attendedCount) = stats;
-
-            var dateTextBlock = grid.FindName("TourDateTextBlock") as TextBlock;
-            if (dateTextBlock != null)
-                dateTextBlock.Text = date.ToString("dd.MM.yyyy");
-
             var under18TextBlock = grid.FindName("Under18TextBlock") as TextBlock;
             var between18And50TextBlock = grid.FindName("Between18And50TextBlock") as TextBlock;
             var over50TextBlock = grid.FindName("Over50TextBlock") as TextBlock;

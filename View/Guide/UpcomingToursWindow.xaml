@@ -7,14 +7,14 @@
              d:DesignHeight="450" d:DesignWidth="800">
 
     <StackPanel Margin="10">
-        <TextBlock Text="UpcomingTours" FontSize="24" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,10"/>
+        <TextBlock Text="Upcoming Tours" FontSize="24" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,10"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
             <Button Content="▶ Add Tour" Width="120" Margin="10,0" Click="AddTour_Click"/>
             <Button Content="▶ Cancel Tour" Width="120" Margin="10,0" Click="CancelTour_Click"/>
         </StackPanel>
 
 
-        <Border BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Padding="5" Width="650" Height="263">
+        <Border BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Padding="5" Width="650" Height="400">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <ListBox ItemsSource="{Binding UpcomingTours}"
                  SelectedItem="{Binding SelectedUpcomingTour, Mode=TwoWay}"
@@ -46,8 +46,13 @@
                                         </TextBlock>
 
                                         <TextBlock Text="{Binding Language}" Margin="0,3,0,0"/>
-                                        <TextBlock Loaded="TourDateTextBlock_Loaded"
-           Margin="0,3,0,0"/>
+                                        <ItemsControl ItemsSource="{Binding TourStartTimes}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy}'}" Margin="0,3,0,0"/>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
                                         <TextBlock Text="{Binding MaxTourists}" Margin="0,3,0,0"/>
                                     </StackPanel>
                                 </DockPanel>

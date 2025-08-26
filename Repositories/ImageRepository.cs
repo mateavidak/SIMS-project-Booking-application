@@ -77,8 +77,7 @@ namespace BookingApp.Repositories
             _images = _serializer.FromCSV(FilePath);
 
             string fileName = Path.GetFileName(sourcePath);
-            string relativePath = Path.Combine("Resources", "Images", "Tourist", fileName).Replace('\\', '/');
-
+            string relativePath = "../../Resources/Images/Tourist/" + fileName;
             string absoluteFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "Tourist");
             Directory.CreateDirectory(absoluteFolder); // osiguraj da folder postoji
 

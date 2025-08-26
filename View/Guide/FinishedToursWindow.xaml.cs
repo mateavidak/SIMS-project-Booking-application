@@ -34,7 +34,6 @@ namespace BookingApp.View.Guide
         public ObservableCollection<Tour> FinishedTours { get; set; }
         public Tour SelectedFinishedTour { get; set; }
 
-
         public FinishedToursWindow(MainWindowGuide mainWindow)
         {
             InitializeComponent();

@@ -17,6 +17,7 @@ using BookingApp.Domain.Models;
 using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace BookingApp.View.Guide
 {
@@ -74,7 +75,7 @@ namespace BookingApp.View.Guide
             }
 
             _tourReviewService.ReportReviews(selectedReviews.Select(r => r.Id).ToList());
-
+            
             foreach (var reviewDTO in selectedReviews)
             {
                 reviewDTO.IsReported = true;

@@ -41,6 +41,8 @@
                                         <TextBlock Text="{Binding Language}" Margin="0,3,0,0"/>
                                         <TextBlock Text="{Binding TourStartTimes[0].DateStart, StringFormat='{}{0:dd.MM.yyyy}'}" Margin="0,3,0,0"/>
                                         <TextBlock Text="{Binding MaxTourists}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="{Binding Description}" Margin="0,3,0,0"/>
+
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
