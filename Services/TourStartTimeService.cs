@@ -27,5 +27,16 @@ namespace BookingApp.Services
         {
             return _tourStartTimeRepository.Update(tourStartTime);
         }
+        public void Delete(TourStartTime tourStartTime)
+        {
+            if (tourStartTime == null)
+                throw new ArgumentNullException(nameof(tourStartTime));
+
+            _tourStartTimeRepository.Delete(tourStartTime);
+        }
+        public TourStartTime GetById(int id)
+        {
+           return  _tourStartTimeRepository.GetById(id);
+        }
     }
 }

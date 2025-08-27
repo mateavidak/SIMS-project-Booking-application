@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -8,14 +9,45 @@ using BookingApp.Serializer;
 
 namespace BookingApp.Domain.Models
 {
-    public class TourStartTime : ISerializable
+    public class TourStartTime : ISerializable, INotifyPropertyChanged
     {
         public int Id { get; set; }
         public int TourId { get; set; }
         public DateTime DateStart { get; set; }
 
-        public bool Started;
-        public bool Finished;
+        private bool _finished;
+        private bool _started;
+        public bool Started
+        {
+            get => _started;
+            set
+            {
+                if (_started != value)
+                {
+                    _started = value;
+                    OnPropertyChanged(nameof(Started));
+                }
+            }
+        }
+
+        public bool Finished
+        {
+            get => _finished;
+            set
+            {
+                if (_finished != value)
+                {
+                    _finished = value;
+                    OnPropertyChanged(nameof(Finished));
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string name)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        }
         public int EmptySpots;
 
         public TourStartTime()
