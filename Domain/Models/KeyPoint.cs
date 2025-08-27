@@ -14,6 +14,7 @@ namespace BookingApp.Domain.Models
         public int TourId { get; set; }
         public string Name { get; set; }
         public int Order { get; set; }
+
         private bool _isVisited;
         public bool IsVisited
         {
@@ -34,6 +35,7 @@ namespace BookingApp.Domain.Models
         }
 
 
+
         public KeyPoint()
         {
             Name = string.Empty;
@@ -46,6 +48,9 @@ namespace BookingApp.Domain.Models
             Order = order;
             IsVisited = false;
         }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         public string[] ToCSV()
         {
             string[] values = { Id.ToString(), TourId.ToString(), Name, Order.ToString(), IsVisited.ToString() };

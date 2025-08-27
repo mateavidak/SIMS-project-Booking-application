@@ -16,6 +16,7 @@ using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
 using BookingApp.Services;
+using Microsoft.Win32;
 
 namespace BookingApp.View.Guide
 {
@@ -31,7 +32,9 @@ namespace BookingApp.View.Guide
         public ObservableCollection<Tourists> Tourists { get; set; }
         private int currentKeypointIndex = 1;
         private readonly TourService _tourService;
+
         private readonly TourStartTimeService _tourStartTimeService;
+
 
         public TourFollowLive(Tour tour, TourStartTime tourStartTime)
         {
@@ -42,7 +45,9 @@ namespace BookingApp.View.Guide
             TourStartTime = tourStartTime;
 
             Keypoints = _tourService.LoadKeypoints(Tour);
+
             Tourists = _tourService.LoadTourists(Tour, tourStartTime);
+
 
             DataContext = this;
         }
@@ -52,7 +57,9 @@ namespace BookingApp.View.Guide
         {
             var checkBox = sender as CheckBox;
             var item = (KeyPoint)checkBox.DataContext;
+
            _tourService.MarkVisitKeypoint(item);    
+
         }
 
         private void TouristCheckBox_Checked(object sender, RoutedEventArgs e)
