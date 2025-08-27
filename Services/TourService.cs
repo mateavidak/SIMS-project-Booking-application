@@ -18,8 +18,6 @@ namespace BookingApp.Services
     public class TourService
     {
         private readonly ITourRepository _tourRepository;
-        private readonly IKeyPointRepository _keyPointRepository;
-
         private readonly TourReservationService _tourReservationService;
         private readonly TourStartTimeService _tourStartTimeService;
         private readonly TourReviewService _tourReviewService;
