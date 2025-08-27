@@ -34,5 +34,9 @@ namespace BookingApp.Services
 
             _tourStartTimeRepository.Delete(tourStartTime);
         }
+        public TourStartTime GetById(int id)
+        {
+           return  _tourStartTimeRepository.GetById(id);
+        }
     }
 }

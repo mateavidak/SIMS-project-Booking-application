@@ -190,7 +190,7 @@ namespace BookingApp.View.Tourist
 
             foreach (var t in uneseniTuristi)
             {
-                t.TourSTartTimeId = termin.Id;
+                t.TourStartTimeId = termin.Id;
                 t.ReservationId = novaRezervacija.TourReservationId;
             }
 

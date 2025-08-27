@@ -43,8 +43,10 @@ namespace BookingApp.View.Guide
             Reviews = new ObservableCollection<TourReviewDTO>(
                 from review in allReviews
                 where reservationsForCurrentTour.Contains(review.TourReservationId)
-                join tourist in allTourists.Where(t => t.HasArrived)
-                     on review.TourReservationId equals tourist.ReservationId
+                let tourist = allTourists
+                    .Where(t => t.HasArrived && t.ReservationId == review.TourReservationId)
+                    .FirstOrDefault()
+                where tourist != null
                 select new TourReviewDTO
                 {
                     Id = review.Id,
@@ -57,9 +59,10 @@ namespace BookingApp.View.Guide
                     Comment = review.Comment,
                     IsValid = tourist.HasArrived,
                     IsReported = review.IsReported,
-                    Images = review.Images?.Select(img => new Domain.Models.Image { Path = img.Path }).ToList() ?? new List<Domain.Models.Image>()
-
+                    Images = review.Images?.Select(img => new Domain.Models.Image { Path = img.Path }).ToList()
+                             ?? new List<Domain.Models.Image>()
                 });
+
 
             DataContext = this;
         }

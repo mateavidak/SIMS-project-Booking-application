@@ -67,6 +67,7 @@ namespace BookingApp.View.Guide
             var todayStartTime = _tourService.StartTour(SelectedTodayTour);
 
             TourFollowLive tourFollow = new TourFollowLive(SelectedTodayTour, todayStartTime);
+
             tourFollow.Show();
             Update();
         }

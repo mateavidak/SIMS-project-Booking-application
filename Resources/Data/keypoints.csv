@@ -1,17 +1,8 @@
-1|1|Novi Sad|1
-2|1|Paris|2
-3|2|Novi Sad|1
-4|2|Belgrade|2
-5|3|Novi Sad|1
-6|3|Vienna|2
-7|4|Beograd|1
-8|4|Novi Sad|2
-9|4|Subotica|3
-10|4|Belgrade|1
-11|4|Novi Sad|2
-12|4|Subotica|3
-13|4|Belgrade|1
-14|4|Novi Sad|2
-15|4|Subotica|3
-16|5|Novi Sad|1
-17|5|Belgrade|2
+1|1|Novi Sad|1|True
+2|1|Belgrade|2|True
+3|1|Paris|3|True
+4|2|Novi Sad|1|False
+5|2|Belgrade|2|False
+6|3|Novi Sad|1|True
+7|3|Belgrade|2|True
+8|3|Vienna|3|True
