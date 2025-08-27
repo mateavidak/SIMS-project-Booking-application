@@ -16,7 +16,7 @@ namespace BookingApp.Domain.Models
         public string LastName { get; set; }
         public int Age { get; set; }
         public int ReservationId { get; set; }
-        public int TourSTartTimeId { get; set; }
+        public int TourStartTimeId { get; set; }
 
         private static List<Tourists> sviTuristi = new List<Tourists>();
 
@@ -78,7 +78,7 @@ namespace BookingApp.Domain.Models
         ReservationId.ToString(),
          JoinedKeyPoint.ToString(),
 
-       // TourSTartTimeId.ToString(),
+        TourStartTimeId.ToString(),
         HasArrived.ToString(),
     };
             return values;
@@ -93,8 +93,8 @@ namespace BookingApp.Domain.Models
             ReservationId = int.Parse(values[4]);
             JoinedKeyPoint = int.Parse(values[5]);
 
-            // TourSTartTimeId = int.Parse(values[6]);
-            HasArrived = bool.Parse(values[6]);
+             TourStartTimeId = int.Parse(values[6]);
+            HasArrived = bool.Parse(values[7]);
         }
 
     }

@@ -48,5 +48,10 @@ namespace BookingApp.Repositories
                 _serializer.ToCSV(FilePath, _requests);
             }
         }
+        public ReservationReschedulingRequest GetById(int id)
+        {
+            return _requests.FirstOrDefault(r => r.Id == id);
+        }
+
     }
 }

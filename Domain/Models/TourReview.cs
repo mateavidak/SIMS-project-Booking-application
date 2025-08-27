@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Repositories;
 using BookingApp.Serializer;
 
 namespace BookingApp.Domain.Models
@@ -11,6 +12,8 @@ namespace BookingApp.Domain.Models
     {
         public int Id { get; set; }
         public int TourReservationId { get; set; }
+
+        //public int TouristId { get; set; }
         public double GuideKnowledge { get; set; }
         public double GuideLanguage { get; set; }
         public double TourInterest { get; set; }
@@ -45,6 +48,12 @@ namespace BookingApp.Domain.Models
             Comment = values[5];
             ImageIds = values[6].Split(',').Where(s => !string.IsNullOrWhiteSpace(s)).Select(int.Parse).ToList();
             IsReported = bool.Parse(values[7]);
+
+            var imageRepo = new ImageRepository();
+            Images = ImageIds
+                .Select(id => imageRepo.GetById(id))
+                .Where(img => img != null)
+                .ToList();
         }
     }
 }

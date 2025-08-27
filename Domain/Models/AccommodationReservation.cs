@@ -13,7 +13,7 @@ namespace BookingApp.Domain.Models
         Active,
         Requested,
         Approved,
-        Rejected,
+        Declined,
         Past
     }
 

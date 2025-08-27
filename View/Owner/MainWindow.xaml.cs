@@ -1,12 +1,11 @@
-﻿using BookingApp.Repositories;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Services;
+using BookingApp.Services.DTO;
+using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BookingApp.Services.DTO;
-using BookingApp.Domain.Models;
 using System.Windows;
-using System.Windows.Controls;
-
 
 namespace BookingApp.View.Owner
 {
@@ -14,11 +13,35 @@ namespace BookingApp.View.Owner
     {
         private readonly User _currentUser;
 
+        private readonly AccommodationService _accommodationService;
+        private readonly LocationService _locationService;
+        private readonly ImageService _imageService;
+        private readonly GuestRatingService _guestRatingService;
+        private readonly GuestReviewService _guestReviewService;
+        private readonly ReservationReschedulingRequestService _reschedulingService;
+        private readonly AccommodationReservationService _reservationService;
+
         public MainWindow(User user)
         {
             InitializeComponent();
 
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
+
+            var accommodationRepo = new AccommodationRepository();
+            var locationRepo = new LocationRepository();
+            var imageRepo = new ImageRepository();
+            var guestRatingRepo = new GuestRatingRepository();
+            var reservationRepo = new AccommodationReservationRepository();
+            var ratingRepo = new AccommodationRatingRepository();
+            var reschedulingRepo = new ReservationReschedulingRequestRepository();
+
+            _accommodationService = new AccommodationService(accommodationRepo);
+            _locationService = new LocationService(locationRepo);
+            _imageService = new ImageService(imageRepo);
+            _guestRatingService = new GuestRatingService(guestRatingRepo, reservationRepo);
+            _guestReviewService = new GuestReviewService(ratingRepo, accommodationRepo, reservationRepo);
+            _reservationService = new AccommodationReservationService(reservationRepo);
+            _reschedulingService = new ReservationReschedulingRequestService(reschedulingRepo, reservationRepo);
 
             ShowAccommodationsForOwner(_currentUser.Id);
             NotifyOwnerOfPendingRatings();
@@ -31,9 +54,14 @@ namespace BookingApp.View.Owner
 
         private void RegisterAccommodation_Click(object sender, RoutedEventArgs e)
         {
-            var reg = new AccommodationRegistration(_currentUser.Id);
-            reg.Owner = this;
+            var reg = new AccommodationRegistration(
+                _currentUser.Id,
+                _accommodationService,
+                _locationService,
+                _imageService
+            );
 
+            reg.Owner = this;
             bool? result = reg.ShowDialog();
 
             ShowAccommodationsForOwner(_currentUser.Id);
@@ -49,40 +77,32 @@ namespace BookingApp.View.Owner
 
         private void ShowAccommodationsForOwner(int ownerId)
         {
-            var accommodationRepository = new AccommodationRepository();
-            var locationRepository = new LocationRepository();
-
-            var accommodations = accommodationRepository.GetByOwnerId(ownerId).Select(a =>
-            {
-                var dto = new AccommodationDTO(a);
-                dto.Location = new LocationDTO(locationRepository.GetById(a.LocationId));
-                return dto;
-            }).ToList();
+            var accommodations = _accommodationService.GetByOwnerId(ownerId)
+                .Select(a =>
+                {
+                    var dto = new AccommodationDTO(a);
+                    dto.Location = new LocationDTO(_locationService.GetById(a.LocationId));
+                    return dto;
+                })
+                .ToList();
 
             AccommodationList.ItemsSource = accommodations;
         }
 
-
-
         private void RateGuests_Click(object sender, RoutedEventArgs e)
         {
-            var ratingForm = new GuestRating(_currentUser.Id);
+            var ratingForm = new GuestRating(_currentUser.Id, _guestRatingService);
             ratingForm.ShowDialog();
         }
 
         private void NotifyOwnerOfPendingRatings()
         {
-            var reservationRepo = new AccommodationReservationRepository();
             var guestRatingRepo = new GuestRatingRepository();
+            var reservationRepo = new AccommodationReservationRepository();
 
-            var allReservations = reservationRepo.GetByOwnerId(_currentUser.Id);
+            var guestRatingService = new GuestRatingService(guestRatingRepo, reservationRepo);
 
-            var pendingRatings = allReservations
-                .Where(r =>
-                    r.EndDate.AddDays(5) >= DateTime.Now &&
-                    r.EndDate <= DateTime.Now && 
-                    !guestRatingRepo.ExistsForReservation(r.Id) 
-                ).ToList();
+            var pendingRatings = guestRatingService.GetPendingRatingsForOwner(_currentUser.Id);
 
             if (pendingRatings.Any())
             {
@@ -90,25 +110,31 @@ namespace BookingApp.View.Owner
             }
         }
 
-        private readonly GuestRatingRepository _guestRatingRepo = new GuestRatingRepository();
-
         private void GuestReviews_Click(object sender, RoutedEventArgs e)
         {
-            int ownerId = _currentUser.Id;
+            var ratedReservations = _guestRatingService.GetRatedReservationsForOwner(_currentUser.Id);
 
-            bool hasRatedAll = _guestRatingRepo.HasOwnerRatedAllGuests(ownerId);
-
-            if (!hasRatedAll)
+            if (!ratedReservations.Any())
             {
-                MessageBox.Show("You must rate all your guests before viewing their reviews.");
+                MessageBox.Show("You can view guest reviews only for guests you have already rated.");
                 return;
             }
 
-            var guestReviewsWindow = new GuestReviews(ownerId);
+            var guestReviewsWindow = new GuestReviews(_currentUser.Id, _guestReviewService);
             guestReviewsWindow.ShowDialog();
         }
 
-    }
+        private void ReservationRescheduling_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new ReservationReschedulingManagement(
+                _currentUser,
+                _reschedulingService,
+                _reservationService
+            );
+            window.ShowDialog();
+        }
 
+    }
 }
+
 

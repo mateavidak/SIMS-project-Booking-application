@@ -72,7 +72,8 @@ namespace BookingApp.View
                     else if (user.Type == UserType.Guide)
                     {
                         App.CurrentUser = user;
-                        GuideMainWindow guideMain = new GuideMainWindow(user);
+                        //GuideMainWindow guideMain = new GuideMainWindow(user);
+                        MainWindowGuide guideMain=new MainWindowGuide(user);
                         guideMain.Show();
                         Close();
                     }

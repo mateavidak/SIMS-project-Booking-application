@@ -50,6 +50,22 @@ namespace BookingApp.View
             }
         }
 
+
+        private void Track_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as FrameworkElement;
+            var selectedCard = button?.DataContext as MyTourCard;
+
+            if (selectedCard?.OriginalReservation?.Tour != null)
+            {
+                var trackingWindow = new TourTrackingView(selectedCard.OriginalReservation.Tour);
+                trackingWindow.Owner = this;
+                trackingWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                trackingWindow.ShowDialog();
+            }
+        }
+
+       
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             this.Close();

@@ -11,12 +11,15 @@ namespace BookingApp.Domain.Models
         public DateTime NewEndDate { get; set; }
         public string Status { get; set; } 
         public string OwnerComment { get; set; }
+        public AccommodationReservation Reservation { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public ReservationReschedulingRequest() { }
 
-        public ReservationReschedulingRequest(int reservationId, DateTime newStart, DateTime newEnd)
+        public ReservationReschedulingRequest(AccommodationReservation reservation, DateTime newStart, DateTime newEnd)
         {
-            ReservationId = reservationId;
+            Reservation = reservation;
+            ReservationId = reservation.Id;
             NewStartDate = newStart;
             NewEndDate = newEnd;
             Status = "Pending";

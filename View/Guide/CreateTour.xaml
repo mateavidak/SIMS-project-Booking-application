@@ -56,6 +56,8 @@
             <TextBlock Text="Start Times:" Margin="0,10,0,0"/>
             <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
                 <DatePicker x:Name="DatumPicker" Width="200"/>
+                <TextBox x:Name="HourTextBox" Width="50" Height="25" Margin="5,0,0,0"
+             ToolTip="Enter hour (0-23)"/>
                 <Button Content="Add" Click="AddStartTime_Click" Margin="10,0,0,0" Width="60"/>
             </StackPanel>
             <ListBox ItemsSource="{Binding TourStartTimes}" DisplayMemberPath="DateStart" Height="70"/>

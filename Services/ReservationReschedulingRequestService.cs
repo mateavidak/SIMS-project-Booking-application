@@ -1,6 +1,5 @@
 ﻿using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
-using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,7 +28,7 @@ namespace BookingApp.Services
             if (newStart < DateTime.Now || newEnd <= newStart)
                 throw new Exception("Invalid new reservation dates.");
 
-            var request = new ReservationReschedulingRequest(reservationId, newStart, newEnd);
+            var request = new ReservationReschedulingRequest(reservation, newStart, newEnd);
             return _requestRepo.Save(request);
         }
 
@@ -40,10 +39,15 @@ namespace BookingApp.Services
 
             foreach (var r in allReservations)
             {
-                allRequests.AddRange(_requestRepo.GetByReservation(r.Id));
+                var requests = _requestRepo.GetByReservation(r.Id);
+                foreach (var req in requests)
+                {
+                    req.Reservation = _reservationRepo.GetById(req.ReservationId);
+                }
+                allRequests.AddRange(requests);
             }
 
-            return allRequests;
+            return allRequests.OrderByDescending(r => r.Id).ToList();
         }
 
         public List<ReservationReschedulingRequest> GetRequestsForOwner(int ownerId)
@@ -53,16 +57,32 @@ namespace BookingApp.Services
 
             foreach (var r in allReservations)
             {
-                allRequests.AddRange(_requestRepo.GetByReservation(r.Id));
+                var requests = _requestRepo.GetByReservation(r.Id);
+                foreach (var req in requests)
+                {
+                    req.Reservation = _reservationRepo.GetById(req.ReservationId);
+                }
+                allRequests.AddRange(requests);
             }
 
             return allRequests.OrderByDescending(r => r.Id).ToList();
+        }
+
+        public List<ReservationReschedulingRequest> GetRequestsByReservation(int reservationId)
+        {
+            var requests = _requestRepo.GetByReservation(reservationId);
+            foreach (var req in requests)
+            {
+                req.Reservation = _reservationRepo.GetById(req.ReservationId);
+            }
+            return requests;
         }
 
         public void ApproveRequest(ReservationReschedulingRequest request, string comment = "")
         {
             request.Status = "Approved";
             request.OwnerComment = comment;
+
             var reservation = _reservationRepo.GetById(request.ReservationId);
             if (reservation != null)
             {
@@ -70,18 +90,39 @@ namespace BookingApp.Services
                 reservation.EndDate = request.NewEndDate;
                 _reservationRepo.Update(reservation);
             }
+
             _requestRepo.Update(request);
         }
 
         public void RejectRequest(ReservationReschedulingRequest request, string comment = "")
         {
-            request.Status = "Rejected";
+            request.Status = "Declined";
             request.OwnerComment = comment;
             _requestRepo.Update(request);
         }
-        public List<ReservationReschedulingRequest> GetRequestsByReservation(int reservationId)
+        public ReservationReschedulingRequest GetById(int id)
         {
-            return _requestRepo.GetByReservation(reservationId);
+            return _requestRepo.GetById(id);
         }
+
+        public bool CheckAvailability(ReservationReschedulingRequest request)
+        {
+            var reservation = _reservationRepo.GetById(request.ReservationId);
+            if (reservation == null) return false;
+
+            var reservations = _reservationRepo.GetAll()
+                .Where(r => r.Accommodation.Id == reservation.Accommodation.Id && r.Id != reservation.Id)
+                .ToList();
+
+            for (DateTime d = request.NewStartDate; d <= request.NewEndDate; d = d.AddDays(1))
+            {
+                if (reservations.Any(r => d >= r.StartDate && d <= r.EndDate))
+                    return false;
+            }
+
+            return true;
+        }
+
     }
 }
+

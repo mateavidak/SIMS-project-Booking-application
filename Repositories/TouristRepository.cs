@@ -85,7 +85,7 @@ namespace BookingApp.Repositories
         public List<Tourists> GetByTourStartTimeId(int tourStartTimeId)
         {
             _tourists = _serializer.FromCSV(FilePath);
-            return _tourists.Where(t => t.TourSTartTimeId == tourStartTimeId).ToList();
+            return _tourists.Where(t => t.TourStartTimeId == tourStartTimeId).ToList();
         }
 
         public void SaveAll(List<Tourists> tourists)

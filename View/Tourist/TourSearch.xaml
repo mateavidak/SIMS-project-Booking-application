@@ -87,6 +87,9 @@
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,20,20">
             <Button Content="My Tours" Click="MyTours_Click" Width="100" Height="35" Margin="0,0,10,0"/>
             <Button Content="Book now" Click="Booking_Click" Width="100" Height="35" Margin="0,0,10,0"/>
+            <Button Content="Request"
+                Width="97"
+                Click="RequestButton_Click" Margin="0,0,10,0"/>
             <Button Content="Close" Click="Close_Click" Width="100" Height="35"/>
         </StackPanel>
     </Grid>

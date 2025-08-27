@@ -12,6 +12,7 @@ namespace BookingApp.Domain.IRepositories
 
 
         public List<TourReservation> GetAll();
+        //public TourReservation GetById(int id);
 
         public TourReservation Save(TourReservation reservation);
 
