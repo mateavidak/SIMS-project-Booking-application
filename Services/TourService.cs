@@ -24,6 +24,7 @@ namespace BookingApp.Services
         private readonly TourStartTimeService _tourStartTimeService;
         private readonly TourReviewService _tourReviewService;
         private readonly TouristService _touristService;
+        private readonly KeyPointRepository _keyPointRepository;
 
 
 
@@ -34,6 +35,8 @@ namespace BookingApp.Services
             _tourStartTimeService = new TourStartTimeService(Injector.Injector.CreateInstance<ITourStartTimeRepository>());
             _tourReviewService = new TourReviewService(Injector.Injector.CreateInstance<ITourReviewRepository>());
             _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
+            _keyPointRepository = new KeyPointRepository();
+
 
 
 
@@ -111,13 +114,14 @@ namespace BookingApp.Services
 
             foreach (var tour in allTours)
             {
-                // filtriraj samo završene start time-ove
                 var finished = tour.TourStartTimes?
                     .Where(st => st.Finished && (!year.HasValue || st.DateStart.Year == year.Value))
                     .ToList();
 
                 if (finished != null && finished.Any())
                 {
+                    tour.TourStartTimes = finished;
+
                     finishedTours.Add(tour);
                     finishedStartTimes.AddRange(finished);
                 }
@@ -125,6 +129,7 @@ namespace BookingApp.Services
 
             return (finishedTours, finishedStartTimes);
         }
+
         public (int under18, int between18And50, int over50) GetTouristAgeCategories(Tour tour, TourStartTime startTime)
         {
             var reservations = _tourReservationService.GetByTourId(tour.Id)
@@ -142,7 +147,7 @@ namespace BookingApp.Services
             return (under18, between18And50, over50);
         }
 
-        public (Tour tour, TourStartTime startTime, int attendedCount)? GetMostVisitedTourWithStats(
+        public (Tour tour, List<TourStartTime> startTimes, int attendedCount)? GetMostVisitedTourWithStats(
             List<Tour> tours,
             List<TourStartTime> startTimes,
             ITourReservationRepository reservationRepo)
@@ -150,19 +155,22 @@ namespace BookingApp.Services
             var mostVisitedTour = GetMostVisitedTour(tours, startTimes);
             if (mostVisitedTour == null) return null;
 
-            var startTime = mostVisitedTour.TourStartTimes
-                .FirstOrDefault(st => startTimes.Contains(st));
+            var finishedStartTimes = mostVisitedTour.TourStartTimes
+                .Where(st => startTimes.Contains(st))
+                .ToList();
 
             var reservations = reservationRepo.GetByTourId(mostVisitedTour.Id)
-                .Where(r => r.Tour.TourStartTimes.Any(st => st.Id == startTime?.Id))
+                .Where(r => r.Tour.TourStartTimes.Any(st => finishedStartTimes.Any(fs => fs.Id == st.Id)))
                 .ToList();
 
             var attendedCount = reservations
                 .SelectMany(r => r.Turisti)
                 .Count(t => t.HasArrived);
 
-            return (mostVisitedTour, startTime, attendedCount);
+            return (mostVisitedTour, finishedStartTimes, attendedCount);
         }
+
+
 
         public (DateTime date, int under18, int between18And50, int over50, int attendedCount) GetTourStatistics(
             Tour tour,
@@ -186,8 +194,8 @@ namespace BookingApp.Services
         public Tour CreateTour(TourDTO tourDto)
         {
 
-            if (!tourDto.IsValid)
-                throw new ArgumentException("TourDTO is not valid");
+           if (!tourDto.IsValid)
+               throw new ArgumentException("TourDTO is not valid");
 
             var locationRepo = new LocationRepository();
             var timeRepo = new TourStartTimeRepository();
@@ -247,17 +255,63 @@ namespace BookingApp.Services
 
         public ObservableCollection<Tour> GetTodayTours(User guide)
         {
-            return new ObservableCollection<Tour>(
-                _tourRepository.GetByUser(guide)
-                    .Where(t => t.TourStartTimes.Any(d => d.DateStart.Date == DateTime.Today)));
+            var todayTours = new ObservableCollection<Tour>();
+
+            foreach (var tour in _tourRepository.GetByUser(guide))
+            {
+                var todayStartTime = tour.TourStartTimes
+                    .FirstOrDefault(d => d.DateStart.Date == DateTime.Today);
+
+                if (todayStartTime != null)
+                {
+                    tour.TourStartTimes = new List<TourStartTime> { todayStartTime };
+                    todayTours.Add(tour);
+                }
+            }
+
+            return todayTours;
         }
 
         public ObservableCollection<Tour> GetFinishedTours(User guide)
         {
-            return new ObservableCollection<Tour>(
-                _tourRepository.GetByUser(guide)
-                    .Where(t => t.TourStartTimes.Any(st => st.Finished)));
+            var finishedTours = new ObservableCollection<Tour>();
+
+            foreach (var tour in _tourRepository.GetByUser(guide))
+            {
+                var finishedStartTimes = tour.TourStartTimes
+                    .Where(st => st.Finished)
+                    .ToList();
+
+                if (finishedStartTimes.Any())
+                {
+                    tour.TourStartTimes = finishedStartTimes;
+                    finishedTours.Add(tour);
+                }
+            }
+
+            return finishedTours;
         }
+        public ObservableCollection<Tour> GetUpcomingTours(User guide)
+        {
+            var upcomingTours = new ObservableCollection<Tour>();
+
+            foreach (var tour in _tourRepository.GetByUser(guide))
+            {
+                var upcomingStartTimes = tour.TourStartTimes?
+                    .Where(st => st.DateStart.Date > DateTime.Today && !st.Started && !st.Finished)
+                    .ToList();
+
+                if (upcomingStartTimes != null && upcomingStartTimes.Any())
+                {
+                    tour.TourStartTimes = upcomingStartTimes;
+                    upcomingTours.Add(tour);
+                }
+            }
+
+            return upcomingTours;
+        }
+
+
 
         public void DeleteTour(Tour tour)
         {
@@ -333,18 +387,21 @@ namespace BookingApp.Services
             var keypoints = new ObservableCollection<KeyPoint>(tour.Keypoints);
             if (keypoints.Count > 0)
             {
-                keypoints[0].IsVisited = true; // prvi automatski posjećen
+                keypoints[0].IsVisited = true;
+                _keyPointRepository.Update(keypoints[0]);
             }
             return keypoints;
         }
 
-       
-        public ObservableCollection<Tourists> LoadTourists(Tour tour)
+
+        public ObservableCollection<Tourists> LoadTourists(Tour tour, TourStartTime tourStartTime)
+
         {
             return new ObservableCollection<Tourists>(
                 _tourReservationService.GetAll()
-                    .Where(r => r.TourId == tour.Id)
+                    .Where(r => r.TourId == tour.Id) 
                     .SelectMany(r => r.Turisti)
+                    .Where(t => t.TourStartTimeId == tourStartTime.Id) 
                     .Select(t =>
                     {
                         var keypoint = tour.Keypoints.FirstOrDefault(k => k.Id == t.JoinedKeyPoint);
@@ -365,10 +422,20 @@ namespace BookingApp.Services
             {
                 item.IsVisited = true;
                 currentKeypointIndex++;
+                _keyPointRepository.Update(item);
+
                 return true;
             }
 
             return false;
+        }
+        public void MarkVisitKeypoint(KeyPoint item)
+        {
+            if (item == null)
+                return;
+
+            item.IsVisited = true;
+            _keyPointRepository.Update(item);
         }
 
         public void MarkTouristArrivedt(Tourists tourist, ObservableCollection<KeyPoint> keypoints)
@@ -395,13 +462,40 @@ namespace BookingApp.Services
             _tourStartTimeService.Update(tourStartTime);
         }
 
-        
 
-       
-        public void SaveKeypointVisit(KeyPoint keyPoint)
+        public bool CancelUpcomingTour(Tour tour, TourStartTime? selectedStart = null)
         {
-            _keyPointRepository.Save(keyPoint); 
+            if (tour == null)
+                throw new ArgumentNullException(nameof(tour));
+
+            var upcomingStarts = tour.TourStartTimes
+                .Where(st => st.DateStart > DateTime.Now && !st.Started && !st.Finished)
+                .OrderBy(st => st.DateStart)
+                .ToList();
+
+            if (!upcomingStarts.Any())
+                throw new InvalidOperationException("This tour has no upcoming start times.");
+
+            TourStartTime startToCancel;
+
+            startToCancel = selectedStart;
+
+            if ((startToCancel.DateStart - DateTime.Now).TotalHours < 48)
+                throw new InvalidOperationException($"You can only cancel a tour at least 48 hours before it starts (Start: {startToCancel.DateStart:dd.MM.yyyy HH:mm}).");
+
+            _tourStartTimeService.Delete(startToCancel);
+            tour.TourStartTimes.Remove(startToCancel);
+
+            if (!tour.TourStartTimes.Any())
+            {
+                _tourRepository.Delete(tour);
+                return true; 
+            }
+
+            return false;
         }
+
+
 
     }
 }

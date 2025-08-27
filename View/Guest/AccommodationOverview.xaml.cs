@@ -119,7 +119,9 @@ namespace BookingApp.View.Guest
             var service = new AccommodationReservationService(repo);
             IAccommodationRatingRepository rateRepo = new AccommodationRatingRepository();
             var rateService = new RateAccommodationService(rateRepo);
-            var reservationsWindow = new GuestReservations(_currentUser, service, rateService);
+            IReservationReschedulingRequestRepository resRepo = new ReservationReschedulingRequestRepository();
+            var resService= new ReservationReschedulingRequestService(resRepo, repo);
+            var reservationsWindow = new GuestReservations(_currentUser, service, rateService, resService);
             reservationsWindow.ShowDialog();
         }
 
@@ -130,7 +132,7 @@ namespace BookingApp.View.Guest
             IUserRepository userRepository = new UserRepository();
             IAccommodationRepository accommodationRepository = new AccommodationRepository();
 
-            var service = new GuestReviewService(accommodationRatingRepository, guestRatingRepository, userRepository, accommodationRepository);
+            var service = new GuestReviewsService(accommodationRatingRepository, guestRatingRepository, userRepository, accommodationRepository);
             var reviewsWindow = new GuestReviews(_currentUser, service);
             reviewsWindow.ShowDialog();
             

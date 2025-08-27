@@ -10,14 +10,14 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Services
 {
-    public class GuestReviewService
+    public class GuestReviewsService
     {
         private readonly IAccommodationRatingRepository _accRatingsRepo;
         private readonly IGuestRatingRepository _guestRatingsRepo;
         private readonly IUserRepository _userRepo;
         private readonly IAccommodationRepository _accRepo;
 
-        public GuestReviewService( IAccommodationRatingRepository accRatingsRepo, IGuestRatingRepository guestRatingsRepo, IUserRepository userRepo, IAccommodationRepository accRepo)
+        public GuestReviewsService( IAccommodationRatingRepository accRatingsRepo, IGuestRatingRepository guestRatingsRepo, IUserRepository userRepo, IAccommodationRepository accRepo)
         {
             _accRatingsRepo = accRatingsRepo;
             _guestRatingsRepo = guestRatingsRepo;

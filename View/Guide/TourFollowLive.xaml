@@ -23,7 +23,7 @@
                     <DataTemplate>
                         <CheckBox Content="{Binding Name}" 
                                   IsChecked="{Binding IsVisited, Mode=TwoWay}" 
-                                  Click="KeypointCheckBox_Click"/>
+                                  Checked="KeypointCheckBox_Checked"/>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

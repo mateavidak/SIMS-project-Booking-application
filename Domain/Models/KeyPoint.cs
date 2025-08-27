@@ -14,21 +14,26 @@ namespace BookingApp.Domain.Models
         public int TourId { get; set; }
         public string Name { get; set; }
         public int Order { get; set; }
-        //public bool IsVisited { get; set; }
 
         private bool _isVisited;
         public bool IsVisited
         {
-             get => _isVisited;
-             set
-             {
+            get => _isVisited;
+            set
+            {
                 if (_isVisited != value)
                 {
-                     _isVisited = value;
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsVisited)));
+                    _isVisited = value;
+                    OnPropertyChanged(nameof(IsVisited));
                 }
-             }
-    }
+            }
+        }
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
 
 
         public KeyPoint()
@@ -48,7 +53,7 @@ namespace BookingApp.Domain.Models
 
         public string[] ToCSV()
         {
-            string[] values = { Id.ToString(), TourId.ToString(), Name, Order.ToString() };
+            string[] values = { Id.ToString(), TourId.ToString(), Name, Order.ToString(), IsVisited.ToString() };
             return values;
 
         }
@@ -59,6 +64,7 @@ namespace BookingApp.Domain.Models
             TourId = int.Parse(values[1]);
             Name = values[2];
             Order = int.Parse(values[3]);
+            IsVisited = bool.Parse(values[4]);
         }
     }
 }

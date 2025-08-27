@@ -15,5 +15,7 @@ namespace BookingApp.Domain.IRepositories
         void Save();
         List<AccommodationReservation> GetByOwnerId(int ownerId);
         AccommodationReservation? GetByGuestAndAccommodation(int guestId, int accommodationId);
+        void Update(AccommodationReservation reservation);
+        List<AccommodationReservation> GetByGuestId(int guestId);
     }
 }

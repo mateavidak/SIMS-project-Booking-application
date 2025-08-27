@@ -32,7 +32,9 @@ namespace BookingApp.View.Guide
         public ObservableCollection<Tourists> Tourists { get; set; }
         private int currentKeypointIndex = 1;
         private readonly TourService _tourService;
-        public ObservableCollection<KeyPoint> TrackingKeypoints { get; set; }
+
+        private readonly TourStartTimeService _tourStartTimeService;
+
 
         public TourFollowLive(Tour tour, TourStartTime tourStartTime)
         {
@@ -43,35 +45,21 @@ namespace BookingApp.View.Guide
             TourStartTime = tourStartTime;
 
             Keypoints = _tourService.LoadKeypoints(Tour);
-            Tourists = _tourService.LoadTourists(Tour);
-           // TrackingKeypoints = _tourService.LoadTrackingKeypoints(Tour); 
+
+            Tourists = _tourService.LoadTourists(Tour, tourStartTime);
+
 
             DataContext = this;
         }
 
-        private void KeypointCheckBox_Click(object sender, RoutedEventArgs e)
+
+        private void KeypointCheckBox_Checked(object sender, RoutedEventArgs e)
         {
             var checkBox = sender as CheckBox;
             var item = (KeyPoint)checkBox.DataContext;
 
-            if (!_tourService.TryVisitKeypoint(Keypoints, ref currentKeypointIndex, item))
-            {
-                MessageBox.Show("You have to follow the order!");
-                checkBox.IsChecked = false;
-            }
+           _tourService.MarkVisitKeypoint(item);    
 
-            /*var trackingPoint = TrackingKeypoints.FirstOrDefault(kp => kp.Id == item.Id);
-            if (trackingPoint != null)
-            {
-                trackingPoint.IsVisited = true;
-               
-            }*/
-            var trackingPoint = TrackingKeypoints.FirstOrDefault(kp => kp.Id == item.Id);
-            if (trackingPoint != null)
-            {
-                trackingPoint.IsVisited = true;
-                _tourService.SaveKeypointVisit(trackingPoint); 
-            }
         }
 
         private void TouristCheckBox_Checked(object sender, RoutedEventArgs e)
@@ -93,6 +81,7 @@ namespace BookingApp.View.Guide
             }
 
             _tourService.EndTour(TourStartTime);
+
             MessageBox.Show("Tour ended.", "Notification", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
         }

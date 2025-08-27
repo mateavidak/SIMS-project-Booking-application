@@ -1,16 +1,17 @@
-﻿using System;
+﻿using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
+using BookingApp.Serializer;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using BookingApp.Domain.Models;
-using BookingApp.Serializer;
 
 
 namespace BookingApp.Repositories
 {
-    public class ImageRepository
+    public class ImageRepository: IImageRepository
     {
         private const string FilePath = "../../../Resources/Data/images.csv";
         private readonly Serializer<Image> _serializer = new();
@@ -77,8 +78,7 @@ namespace BookingApp.Repositories
             _images = _serializer.FromCSV(FilePath);
 
             string fileName = Path.GetFileName(sourcePath);
-            string relativePath = Path.Combine("Resources", "Images", "Tourist", fileName).Replace('\\', '/');
-
+            string relativePath = "../../Resources/Images/Tourist/" + fileName;
             string absoluteFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "Tourist");
             Directory.CreateDirectory(absoluteFolder); // osiguraj da folder postoji
 
