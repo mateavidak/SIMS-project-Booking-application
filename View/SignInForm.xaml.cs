@@ -1,8 +1,10 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository;
-using BookingApp.View.Owner;
+﻿using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services;
 using BookingApp.View.Guest;
 using BookingApp.View.Guide;
+using BookingApp.View.Owner;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -62,13 +64,16 @@ namespace BookingApp.View
                     else if (user.Type == UserType.Guest)
                     {
                         App.CurrentUser = user;
-                        AccommodationOverview accommodationOverview = new AccommodationOverview(user);
+                        IAccommodationRepository repo = new AccommodationRepository();
+                        var service = new AccommodationService(repo);
+                        AccommodationOverview accommodationOverview = new AccommodationOverview(user, service);
                         accommodationOverview.Show();
                     }
                     else if (user.Type == UserType.Guide)
                     {
                         App.CurrentUser = user;
-                        GuideMainWindow guideMain = new GuideMainWindow(user);
+                        //GuideMainWindow guideMain = new GuideMainWindow(user);
+                        MainWindowGuide guideMain=new MainWindowGuide(user);
                         guideMain.Show();
                         Close();
                     }

@@ -1,0 +1,74 @@
+﻿<Window x:Class="BookingApp.View.Guide.TourFollowLive"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View.Guide"
+        mc:Ignorable="d"
+        Title="TourFollowLive" Height="450" Width="800"
+                >
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="KeyPoints" Grid.Column="0" Grid.Row="0" Margin="5">
+            <ListBox ItemsSource="{Binding Keypoints}" Height="300">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox Content="{Binding Name}" 
+                                  IsChecked="{Binding IsVisited, Mode=TwoWay}" 
+                                  Checked="KeypointCheckBox_Checked"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </GroupBox>
+
+        <GroupBox Header="Tourists" Grid.Column="1" Grid.Row="0" Margin="5">
+            <ListView ItemsSource="{Binding Tourists}" Height="300">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Attended" Width="70">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay}" Click="TouristCheckBox_Checked" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="First Name" DisplayMemberBinding="{Binding FirstName}" Width="120" />
+                        <GridViewColumn Header="Last Name" DisplayMemberBinding="{Binding LastName}" Width="120" />
+
+                        <GridViewColumn Header="KeyPoint" Width="120">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding JoinedKeyPointName}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </GroupBox>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="0,10,0,0" >
+            <Button Content="End Tour"
+                    Padding="15,5"
+                    Margin="10"
+
+                    Click="EndTourButton_Click"/>
+
+            <Button Content="End Tour In Emergency"
+                    Padding="15,5"
+                    Margin="10"
+
+                    Click="EndTourEarlyButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

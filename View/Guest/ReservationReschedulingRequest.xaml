@@ -1,0 +1,33 @@
+﻿<Window x:Class="BookingApp.View.Guest.ReservationReschedulingRequest"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Request Reservation Change" Width="400" Height="300"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Original reservation:" FontWeight="Bold"/>
+        <StackPanel Grid.Row="1" Margin="0,5,0,10">
+            <TextBlock Text="{Binding ReservationInfo}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5,0,10">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="New start date:"/>
+                <DatePicker x:Name="NewStartDatePicker"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="New end date:"/>
+                <DatePicker x:Name="NewEndDatePicker"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Button Grid.Row="3" Content="Send Request" Width="120" Height="30"
+                HorizontalAlignment="Right" Click="SendRequest_Click"/>
+    </Grid>
+</Window>

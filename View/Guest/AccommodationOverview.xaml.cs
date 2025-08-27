@@ -1,5 +1,7 @@
-﻿using BookingApp.Model;
-using BookingApp.Repository.AccommodationRepositories;
+﻿using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,19 +14,21 @@ namespace BookingApp.View.Guest
     public partial class AccommodationOverview : Window
     {
         private readonly User _currentUser;
-        private readonly AccommodationRepository _accommodationRepo = new AccommodationRepository();
+        private readonly AccommodationService _accommodationService;
         private List<Accommodation> _allAccommodations;
 
-        public AccommodationOverview(User user)
+        public AccommodationOverview(User user, AccommodationService service)
         {
             InitializeComponent();
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
-            GetAccommodations();
+            _accommodationService = service ?? throw new ArgumentNullException(nameof(service));
+
+            LoadAccommodations();
         }
 
-        private void GetAccommodations()
+        private void LoadAccommodations()
         {
-            _allAccommodations = _accommodationRepo.GetAll();
+            _allAccommodations = _accommodationService.GetAllAccommodations();
             ShowAccommodations(_allAccommodations);
         }
 
@@ -58,25 +62,18 @@ namespace BookingApp.View.Guest
 
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-            string name = txtName.Text.ToLower();
-            string city = txtCity.Text.ToLower();
-            string country = txtCountry.Text.ToLower();
-
+            string name = txtName.Text;
+            string city = txtCity.Text;
+            string country = txtCountry.Text;
             string selectedType = (cbType.SelectedItem as ComboBoxItem)?.Content.ToString();
-            bool hasTypeFilter = !string.IsNullOrWhiteSpace(selectedType);
 
-            bool guestsParsed = int.TryParse(txtGuestsNumber.Text, out int guests);
-            bool daysParsed = int.TryParse(txtReservationDays.Text, out int days);
+            if (selectedType == "Any")
+                selectedType = null;
 
-            var filtered = _allAccommodations.Where(a =>
-                a.Name.ToLower().Contains(name) &&
-                a.Location.City.ToLower().Contains(city) &&
-                a.Location.Country.ToLower().Contains(country) &&
-                (!hasTypeFilter || a.Type.ToString().Equals(selectedType, StringComparison.OrdinalIgnoreCase)) &&
-                (!guestsParsed || guests <= a.MaxGuests) &&
-                (!daysParsed || days >= a.MinReservationDays)
-            ).ToList();
+            int? guests = int.TryParse(txtGuestsNumber.Text, out var g) ? g : null;
+            int? days = int.TryParse(txtReservationDays.Text, out var d) ? d : null;
 
+            var filtered = _accommodationService.SearchAccommodations(name, city, country, selectedType, guests, days);
             ShowAccommodations(filtered);
         }
 
@@ -96,6 +93,49 @@ namespace BookingApp.View.Guest
             public string Type { get; set; }
             public int MaxGuests { get; set; }
             public string ImagePath { get; set; }
+        }
+
+        private void AccommodationCard_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            
+            var border = sender as Border;
+            if (border == null) return;
+
+            var card = border.DataContext as AccommodationCard;
+            if (card == null) return;
+
+            var accommodation = _allAccommodations.FirstOrDefault(a => a.Name == card.Name);
+            if (accommodation == null) return;
+
+            IAccommodationReservationRepository repo = new AccommodationReservationRepository();
+            var service = new AccommodationReservationService(repo);
+            var bookWindow = new BookAccommodation(accommodation, _currentUser, service);
+            bookWindow.ShowDialog();
+        }
+
+        private void Reservations_Click(object sender, RoutedEventArgs e)
+        {
+            IAccommodationReservationRepository repo = new AccommodationReservationRepository();
+            var service = new AccommodationReservationService(repo);
+            IAccommodationRatingRepository rateRepo = new AccommodationRatingRepository();
+            var rateService = new RateAccommodationService(rateRepo);
+            IReservationReschedulingRequestRepository resRepo = new ReservationReschedulingRequestRepository();
+            var resService= new ReservationReschedulingRequestService(resRepo, repo);
+            var reservationsWindow = new GuestReservations(_currentUser, service, rateService, resService);
+            reservationsWindow.ShowDialog();
+        }
+
+        private void Reviews_Click(object sender, RoutedEventArgs e)
+        {
+            IAccommodationRatingRepository accommodationRatingRepository = new AccommodationRatingRepository();
+            IGuestRatingRepository guestRatingRepository = new GuestRatingRepository();
+            IUserRepository userRepository = new UserRepository();
+            IAccommodationRepository accommodationRepository = new AccommodationRepository();
+
+            var service = new GuestReviewsService(accommodationRatingRepository, guestRatingRepository, userRepository, accommodationRepository);
+            var reviewsWindow = new GuestReviews(_currentUser, service);
+            reviewsWindow.ShowDialog();
+            
         }
     }
 }

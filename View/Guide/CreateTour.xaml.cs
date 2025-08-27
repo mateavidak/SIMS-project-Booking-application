@@ -14,9 +14,11 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using BookingApp.DTO;
-using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services;
+using BookingApp.Services.DTO;
 using Microsoft.Win32;
 
 namespace BookingApp.View.Guide
@@ -28,14 +30,14 @@ namespace BookingApp.View.Guide
     {
         public ObservableCollection<TourStartTime> TourStartTimes { get; set; } = new();
         public ObservableCollection<KeyPoint> KeyPoints { get; set; } = new();
-        public ObservableCollection<Model.Image> Images { get; set; } = new();
+        public ObservableCollection<Domain.Models.Image> Images { get; set; } = new();
 
 
         public User LoggedInUser { get; set; }
 
         public Tour SelectedTour { get; set; }
 
-        private readonly TourRepository _tourRepository;
+        private readonly TourService _tourService;
 
         public TourDTO Tour { get; set; } = new TourDTO();
 
@@ -48,7 +50,7 @@ namespace BookingApp.View.Guide
 
             DataContext = Tour;
             LoggedInUser = user;
-            _tourRepository = new TourRepository();
+            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
 
         }
 
@@ -60,12 +62,30 @@ namespace BookingApp.View.Guide
 
         private void AddStartTime_Click(object sender, RoutedEventArgs e)
         {
-            if (DatumPicker.SelectedDate.HasValue)
+            if (DatumPicker.SelectedDate.HasValue && int.TryParse(HourTextBox.Text, out int hour))
             {
-                Tour.TourStartTimes.Add(new TourStartTime(DatumPicker.SelectedDate.Value));
-                DatumPicker.SelectedDate = null;
+                if (hour >= 0 && hour <= 23)
+                {
+                    DateTime dateTime = DatumPicker.SelectedDate.Value.AddHours(hour);
+
+                    Tour.TourStartTimes.Add(new TourStartTime(dateTime));
+
+                    DatumPicker.SelectedDate = null;
+                    HourTextBox.Text = string.Empty;
+                }
+                else
+                {
+                    MessageBox.Show("Hour must be between 0 and 23.",
+                                    "Invalid Hour", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select a date and enter a valid hour.",
+                                "Input Required", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
 
 
         private void AddKeyPoint_Click(object sender, RoutedEventArgs e)
@@ -102,7 +122,7 @@ namespace BookingApp.View.Guide
                 {
                     string fileName = System.IO.Path.GetFileName(fullPath);
                     string relativePath = "../../Resources/Images/Guide/" + fileName;
-                    Tour.Images.Add(new Model.Image { Path = relativePath });
+                    Tour.Images.Add(new Domain.Models.Image { Path = relativePath });
                 }
             }
         }
@@ -110,62 +130,26 @@ namespace BookingApp.View.Guide
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
+            if (Tour.KeyPoints.Count < 2)
+            {
+                MessageBox.Show("You must add at least two key points.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             if (!Tour.IsValid)
             {
                 MessageBox.Show("Please fill in all required fields correctly.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            var locationRepo = new LocationRepository();
-            var timeRepo = new TourStartTimeRepository();
-            var keyRepo = new KeyPointRepository();
-            var imageRepo = new ImageRepository();
-
-            var savedLocation = locationRepo.Save(Tour.Location);
-
-            var newTour = new Tour(
-                Tour.Name1,
-                savedLocation,
-                Tour.Description,
-                Tour.Language,
-                Tour.MaxTourists,
-                new List<KeyPoint>(),
-                Tour.DurationHours,
-                Tour.GuideId,
-                new List<TourStartTime>(),
-                new List<Model.Image>()
-            );
-
-            var savedTour = _tourRepository.Save(newTour);
-            int tourId = savedTour.Id;
-
-            // KeyPoints
-            foreach (var kp in Tour.KeyPoints)
+            try
             {
-                kp.TourId = tourId;
-                var savedKp = keyRepo.Save(kp);
-                savedTour.Keypoints.Add(savedKp);
+                var savedTour = _tourService.CreateTour(Tour); 
+                Close();
             }
-
-            // Start times
-            foreach (var t in Tour.TourStartTimes)
+            catch (Exception ex)
             {
-                //t.TourId = tourId;
-                var savedTime = timeRepo.Save(t);
-                savedTour.TourStartTimes.Add(savedTime);
+                MessageBox.Show($"Error creating tour: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
-            // Images
-            foreach (var img in Tour.Images)
-            {
-                //img.TourId = tourId;
-                var savedImg = imageRepo.Save(img);
-                savedTour.Images.Add(savedImg);
-            }
-
-            _tourRepository.Update(savedTour);
-            GuideMainWindow.Tours.Add(savedTour);
-            Close();
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

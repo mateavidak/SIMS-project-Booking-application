@@ -1,0 +1,74 @@
+﻿<Window x:Class="BookingApp.View.Guide.TourReviewGuide"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View.Guide"
+        mc:Ignorable="d"
+        Title="TourReviewGuide" Height="450" Width="800">
+
+    <DockPanel Margin="10">
+        <ScrollViewer DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto" Height="350">
+            <ListBox x:Name="ReviewsListBox" ItemsSource="{Binding Reviews}" SelectionMode="Extended" DockPanel.Dock="Top" Height="350">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="Gray" BorderThickness="1" Margin="5" Padding="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock FontWeight="Bold" FontSize="16" Text="{Binding TouristName}"/>
+                                    <TextBlock Text="{Binding JoinedKeyPointName}" FontStyle="Italic" Foreground="Gray"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
+                                        <TextBlock Text="Knowledge: " FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding GuideKnowledge}" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Language: " FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding GuideLanguage}" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Interesting: " FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding TourInterest}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <ItemsControl Grid.Column="1" ItemsSource="{Binding Images}" Margin="10,0,0,0">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Image Source="{Binding Path}" Width="80" Height="60" Margin="5"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+
+                                <TextBlock Grid.Column="2" Text="X" FontSize="36" Foreground="Red" VerticalAlignment="Center" Margin="20,0,0,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsReported}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </ScrollViewer>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0" >
+            <Button Content="Report" Width="100" Margin="0,0,10,0" Click="Report_Click"/>
+            <Button Content="Close" Width="100" Click="Close_Click"/>
+        </StackPanel>
+    </DockPanel>
+</Window>
