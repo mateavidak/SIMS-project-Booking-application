@@ -16,7 +16,6 @@ namespace BookingApp.Domain.IRepositories
 
         public bool HasReview(int reservationId);
 
-        public void Save(TourReview review);
 
 
     }

@@ -49,7 +49,6 @@ namespace BookingApp.Domain.Models
             IsVisited = false;
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
 
         public string[] ToCSV()
         {

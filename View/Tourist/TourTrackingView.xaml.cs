@@ -82,6 +82,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Threading;
+using System.Xml.Linq;
 
 namespace BookingApp.View.Tourist
 {
@@ -99,7 +100,7 @@ namespace BookingApp.View.Tourist
         private readonly TourService _tourService;
         private readonly Tour _tour;
         private readonly DispatcherTimer _refreshTimer;
-
+        private readonly TourStartTime tourStartTime;
         public TourTrackingView(Tour tour)
         {
             InitializeComponent();
@@ -122,7 +123,7 @@ namespace BookingApp.View.Tourist
            // }
 
             PresentTourists = new ObservableCollection<string>(
-                _tourService.LoadTourists(tour)
+                _tourService.LoadTourists(tour,tourStartTime)
                             .Where(t => t.HasArrived)
                             .Select(t => $"{t.FirstName} {t.LastName}")
             );
