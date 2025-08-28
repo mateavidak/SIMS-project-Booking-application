@@ -23,8 +23,39 @@ namespace BookingApp.View.Guest
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
             _accommodationService = service ?? throw new ArgumentNullException(nameof(service));
 
+            CheckNotifications();
+
             LoadAccommodations();
         }
+
+        private void CheckNotifications()
+        {
+            IAccommodationReservationRepository reservationRepo = new AccommodationReservationRepository();
+            IReservationReschedulingRequestRepository resRepo = new ReservationReschedulingRequestRepository();
+            var reschedulingService = new ReservationReschedulingRequestService(resRepo, reservationRepo);
+
+            var requests = reschedulingService.GetRequestsForGuest(_currentUser.Id);
+
+            bool hasNewResponse = requests.Any(r =>
+                (r.Status == "Approved" || r.Status == "Declined") && !r.GuestNotified);
+
+            if (hasNewResponse)
+            {
+                MessageBox.Show(
+                    "The owner has responded to your rescheduling request.\nYou can view details in the Reservations section.",
+                    "Notification",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information
+                );
+
+                foreach (var req in requests.Where(r => (r.Status == "Approved" || r.Status == "Declined") && !r.GuestNotified))
+                {
+                    req.GuestNotified = true;
+                    reschedulingService.UpdateRequest(req);
+                }
+            }
+        }
+
 
         private void LoadAccommodations()
         {

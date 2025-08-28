@@ -1,12 +1,12 @@
 ﻿using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
-using BookingApp.Repositories;
 using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using DomainReschedulingRequest = BookingApp.Domain.Models.ReservationReschedulingRequest;
 
 namespace BookingApp.View.Guest
 {
@@ -14,9 +14,11 @@ namespace BookingApp.View.Guest
     {
         private readonly User _currentUser;
         private readonly AccommodationReservationService _reservationService;
-        private readonly List<AccommodationReservation> _userReservations;
         private readonly RateAccommodationService _ratingService;
         private readonly ReservationReschedulingRequestService _reschedulingService;
+
+        private readonly List<AccommodationReservation> _userReservations;
+        private readonly List<DomainReschedulingRequest> _userRequests;
 
         public GuestReservations(
             User user,
@@ -32,7 +34,9 @@ namespace BookingApp.View.Guest
             _reschedulingService = reschedulingService ?? throw new ArgumentNullException(nameof(reschedulingService));
 
             _userReservations = _reservationService.GetReservationsByGuest(_currentUser);
-            LoadReservations();
+            _userRequests = _reschedulingService.GetRequestsForGuest(_currentUser.Id).ToList();
+
+            RefreshData();
         }
 
         private void LoadReservations()
@@ -41,12 +45,12 @@ namespace BookingApp.View.Guest
                 .Where(r => r.Status == ReservationStatus.Active)
                 .ToList();
 
-            var requestedInProgress = _userReservations
-                .Where(r => r.Status == ReservationStatus.Requested)
+            var requestedInProgress = _userRequests
+                .Where(r => r.Status == "Pending")
                 .ToList();
 
-            var requestedProcessed = _userReservations
-                .Where(r => r.Status == ReservationStatus.Approved || r.Status == ReservationStatus.Declined)
+            var requestedProcessed = _userRequests
+                .Where(r => r.Status == "Approved" || r.Status == "Declined")
                 .ToList();
 
             var past = _userReservations
@@ -98,6 +102,24 @@ namespace BookingApp.View.Guest
             _userReservations.Clear();
             _userReservations.AddRange(_reservationService.GetReservationsByGuest(_currentUser));
             LoadReservations();
+        }
+
+        private void RefreshData()
+        {
+            _userReservations.Clear();
+            _userReservations.AddRange(_reservationService.GetReservationsByGuest(_currentUser));
+
+            _userRequests.Clear();
+            _userRequests.AddRange(_reschedulingService.GetRequestsForGuest(_currentUser.Id));
+
+            LoadReservations();
+           
+        }
+
+        protected override void OnActivated(EventArgs e)
+        {
+            base.OnActivated(e);
+            RefreshData();
         }
     }
 }

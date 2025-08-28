@@ -32,24 +32,6 @@ namespace BookingApp.Services
             return _requestRepo.Save(request);
         }
 
-        public List<ReservationReschedulingRequest> GetRequestsByGuest(int guestId)
-        {
-            var allReservations = _reservationRepo.GetByGuestId(guestId);
-            var allRequests = new List<ReservationReschedulingRequest>();
-
-            foreach (var r in allReservations)
-            {
-                var requests = _requestRepo.GetByReservation(r.Id);
-                foreach (var req in requests)
-                {
-                    req.Reservation = _reservationRepo.GetById(req.ReservationId);
-                }
-                allRequests.AddRange(requests);
-            }
-
-            return allRequests.OrderByDescending(r => r.Id).ToList();
-        }
-
         public List<ReservationReschedulingRequest> GetRequestsForOwner(int ownerId)
         {
             var allReservations = _reservationRepo.GetByOwnerId(ownerId);
@@ -88,18 +70,28 @@ namespace BookingApp.Services
             {
                 reservation.StartDate = request.NewStartDate;
                 reservation.EndDate = request.NewEndDate;
+                reservation.Status = ReservationStatus.Active; 
+                _reservationRepo.Update(reservation);
+            }
+
+            _requestRepo.Update(request);
+        }
+        public void RejectRequest(ReservationReschedulingRequest request, string comment = "")
+        {
+            request.Status = "Declined";
+            request.OwnerComment = comment;
+            request.GuestNotified = false;
+
+            var reservation = _reservationRepo.GetById(request.ReservationId);
+            if (reservation != null)
+            {
+                reservation.Status = ReservationStatus.Declined;
                 _reservationRepo.Update(reservation);
             }
 
             _requestRepo.Update(request);
         }
 
-        public void RejectRequest(ReservationReschedulingRequest request, string comment = "")
-        {
-            request.Status = "Declined";
-            request.OwnerComment = comment;
-            _requestRepo.Update(request);
-        }
         public ReservationReschedulingRequest GetById(int id)
         {
             return _requestRepo.GetById(id);
@@ -123,6 +115,27 @@ namespace BookingApp.Services
             return true;
         }
 
+        public IEnumerable<ReservationReschedulingRequest> GetRequestsForGuest(int guestId)
+        {
+            var allReservations = _reservationRepo.GetByGuestId(guestId);
+            var allRequests = new List<ReservationReschedulingRequest>();
+
+            foreach (var r in allReservations)
+            {
+                var requests = _requestRepo.GetByReservation(r.Id);
+                foreach (var req in requests)
+                {
+                    req.Reservation = _reservationRepo.GetById(req.ReservationId);
+                }
+                allRequests.AddRange(requests);
+            }
+
+            return allRequests.OrderByDescending(r => r.Id).ToList();
+        }
+
+        public void UpdateRequest(ReservationReschedulingRequest request)
+        {
+            _requestRepo.Update(request);
+        }
     }
 }
-
