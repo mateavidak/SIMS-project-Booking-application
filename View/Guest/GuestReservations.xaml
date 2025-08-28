@@ -5,7 +5,6 @@
         WindowStartupLocation="CenterScreen">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="10">
-            <!-- Active -->
             <TextBlock Text="Active reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
             <ListBox x:Name="ActiveReservationsList" Height="200" Margin="0,0,0,20">
                 <ListBox.ItemTemplate>
@@ -31,8 +30,6 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-
-            <!-- Requested In Progress -->
             <TextBlock Text="Requested reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
             <GroupBox Header="Requests In Progress" Margin="0,0,0,10">
                 <ListBox x:Name="RequestedInProgressList" Height="150">
@@ -59,8 +56,6 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
-
-            <!-- Processed Requests -->
             <GroupBox Header="Processed Requests" Margin="0,0,0,20">
                 <ListBox x:Name="RequestedProcessedList" Height="150">
                     <ListBox.ItemTemplate>
@@ -88,8 +83,6 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
-
-            <!-- Past -->
             <TextBlock Text="Past reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
             <ListBox x:Name="PastReservationsList" Height="200">
                 <ListBox.ItemTemplate>
