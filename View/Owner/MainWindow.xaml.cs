@@ -136,5 +136,3 @@ namespace BookingApp.View.Owner
 
     }
 }
-
-
