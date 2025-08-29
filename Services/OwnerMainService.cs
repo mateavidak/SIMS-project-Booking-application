@@ -50,7 +50,7 @@ namespace BookingApp.Services
             return pending.Any();
         }
 
-        public IEnumerable<GuestReservationDisplayDTO> GetRatedReservations(int ownerId)
+        public IEnumerable<GuestReservationsDTO> GetRatedReservations(int ownerId)
         {
             return _guestRatingService.GetRatedReservationsForOwner(ownerId);
         }

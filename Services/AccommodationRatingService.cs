@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Services
 {
-    public class RateAccommodationService
+    public class AccommodationRatingService
     {
         private readonly IAccommodationRatingRepository _repo;
 
-        public RateAccommodationService(IAccommodationRatingRepository repo)
+        public AccommodationRatingService(IAccommodationRatingRepository repo)
         {
             _repo = repo ?? throw new ArgumentNullException(nameof(repo));
         }

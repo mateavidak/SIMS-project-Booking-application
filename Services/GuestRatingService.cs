@@ -19,7 +19,7 @@ namespace BookingApp.Services
             _reservationRepository = reservationRepository;
         }
 
-        public List<GuestReservationDisplayDTO> GetPendingRatingsForOwner(int ownerId)
+        public List<GuestReservationsDTO> GetPendingRatingsForOwner(int ownerId)
         {
             var today = DateTime.Now;
             var allReservations = _reservationRepository.GetByOwnerId(ownerId);
@@ -30,7 +30,7 @@ namespace BookingApp.Services
                     r.EndDate < today &&
                     (today - r.EndDate).TotalDays <= 5
                 )
-                .Select(r => new GuestReservationDisplayDTO
+                .Select(r => new GuestReservationsDTO
                 {
                     ReservationId = r.Id,
                     GuestId = r.Guest.Id,
@@ -53,7 +53,7 @@ namespace BookingApp.Services
             var allReservations = _reservationRepository.GetByOwnerId(ownerId);
             return allReservations.All(r => _guestRatingRepository.ExistsForReservation(r.Id));
         }
-        public List<GuestReservationDisplayDTO> GetRatedReservationsForOwner(int ownerId)
+        public List<GuestReservationsDTO> GetRatedReservationsForOwner(int ownerId)
         {
             var ratedReservationIds = _guestRatingRepository.GetAll()
                 .Where(r => r.OwnerId == ownerId && r.IsRated)
@@ -62,7 +62,7 @@ namespace BookingApp.Services
 
             var reservations = _reservationRepository.GetByOwnerId(ownerId)
                 .Where(r => ratedReservationIds.Contains(r.Id))
-                .Select(r => new GuestReservationDisplayDTO
+                .Select(r => new GuestReservationsDTO
                 {
                     ReservationId = r.Id,
                     GuestId = r.Guest.Id,

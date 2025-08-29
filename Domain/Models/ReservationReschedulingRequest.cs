@@ -9,10 +9,11 @@ namespace BookingApp.Domain.Models
         public int ReservationId { get; set; }
         public DateTime NewStartDate { get; set; }
         public DateTime NewEndDate { get; set; }
-        public string Status { get; set; } 
+        public string Status { get; set; }
         public string OwnerComment { get; set; }
         public AccommodationReservation Reservation { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public bool GuestNotified { get; set; } = false;
 
         public ReservationReschedulingRequest() { }
 
@@ -35,7 +36,8 @@ namespace BookingApp.Domain.Models
                 NewStartDate.ToString("yyyy-MM-dd"),
                 NewEndDate.ToString("yyyy-MM-dd"),
                 Status,
-                OwnerComment ?? ""
+                OwnerComment ?? "",
+                GuestNotified.ToString()
             };
         }
 
@@ -47,6 +49,7 @@ namespace BookingApp.Domain.Models
             NewEndDate = DateTime.Parse(values[3]);
             Status = values[4];
             OwnerComment = values[5];
+            GuestNotified = bool.Parse(values[6]);
         }
     }
 }

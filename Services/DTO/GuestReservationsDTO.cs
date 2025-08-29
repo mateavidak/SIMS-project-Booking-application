@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Services.DTO
 {
-    public class GuestReservationDisplayDTO
+    public class GuestReservationsDTO
     {
         public int ReservationId { get; set; }
         public int GuestId { get; set; }
