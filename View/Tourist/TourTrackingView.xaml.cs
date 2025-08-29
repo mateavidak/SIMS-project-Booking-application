@@ -101,11 +101,16 @@ namespace BookingApp.View.Tourist
         private readonly Tour _tour;
         private readonly DispatcherTimer _refreshTimer;
         private readonly TourStartTime tourStartTime;
+        private readonly KeyPointService _keyPointService;
+        private readonly TouristService _touristService;
+
         public TourTrackingView(Tour tour)
         {
             InitializeComponent();
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
             _tour = tour;
+            _keyPointService = new KeyPointService(Injector.Injector.CreateInstance<IKeyPointRepository>());
+            _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
 
             TourName = tour.Name;
             Location = tour.Location?.City ?? "Nepoznata lokacija";
@@ -115,7 +120,7 @@ namespace BookingApp.View.Tourist
 
 
             
-            KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
+            KeyPoints = new ObservableCollection<KeyPoint>(_keyPointService.LoadKeypoints(tour));
 
            // foreach (var kp in KeyPoints)
            // {
@@ -123,7 +128,7 @@ namespace BookingApp.View.Tourist
            // }
 
             PresentTourists = new ObservableCollection<string>(
-                _tourService.LoadTourists(tour,tourStartTime)
+                _touristService.LoadTourists(tour,tourStartTime)
                             .Where(t => t.HasArrived)
                             .Select(t => $"{t.FirstName} {t.LastName}")
             );
@@ -141,7 +146,7 @@ namespace BookingApp.View.Tourist
 
         private void RefreshKeyPoints(object? sender, EventArgs e)
         {
-            var updatedPoints = _tourService.LoadKeypoints(_tour);
+            var updatedPoints = _keyPointService.LoadKeypoints(_tour);
 
             foreach (var point in KeyPoints)
             {

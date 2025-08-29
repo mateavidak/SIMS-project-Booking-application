@@ -23,14 +23,14 @@ namespace BookingApp.Services
             _reservationRepo = reservationRepo;
         }
 
-        public List<GuestReviewDisplayDTO> GetReviewsForOwner(int ownerId)
+        public List<GuestReviewDTO> GetReviewsForOwner(int ownerId)
         {
             var allRatings = _ratingRepo.GetAll();
             var reviewsForOwner = allRatings
                 .Where(r => r.Accommodation.OwnerId == ownerId)
                 .ToList();
 
-            var displayList = new List<GuestReviewDisplayDTO>();
+            var displayList = new List<GuestReviewDTO>();
 
             foreach (var rating in reviewsForOwner)
             {
@@ -39,7 +39,7 @@ namespace BookingApp.Services
                     ? $"{reservation.StartDate:dd.MM.yyyy} - {reservation.EndDate:dd.MM.yyyy}"
                     : "Unknown";
 
-                displayList.Add(new GuestReviewDisplayDTO
+                displayList.Add(new GuestReviewDTO
                 {
                     GuestUsername = rating.Guest.Username,
                     AccommodationName = rating.Accommodation.Name,

@@ -1,8 +1,36 @@
 1|1|Novi Sad|1|True
 2|1|Belgrade|2|True
 3|1|Paris|3|True
-4|2|Novi Sad|1|False
-5|2|Belgrade|2|False
+4|2|Novi Sad|1|True
+5|2|Belgrade|2|True
 6|3|Novi Sad|1|True
 7|3|Belgrade|2|True
 8|3|Vienna|3|True
+9|4|Novi Sad|1|False
+10|4|Belgrade|2|False
+11|4|Paris|3|False
+12|4|Novi Sad|1|False
+13|4|Belgrade|2|False
+14|4|Paris|3|False
+15|5|DSDS|1|True
+16|5|DSDS|2|True
+17|6|proba|1|True
+18|6|prob5a|2|True
+19|6|ss|1|False
+20|6|fd|2|False
+21|7|ff|1|False
+22|7|sss|2|False
+23|1|Kalemegdan Gate|1|True
+24|1|Victor Monument|2|True
+25|1|Danube Rivers|3|True
+26|2|Colosseum|1|False
+27|2|Roman Forum|2|False
+28|2|Palatine Hill|3|False
+29|3|Parliament Building|1|True
+30|3|Chain Bridge|2|True
+31|3|Buda Castle|3|True
+32|4|Louvre|1|False
+33|4|Tuileries Garden|2|False
+34|4|Seine Riverside|3|False
+35|5|Parthenon|1|True
+36|5|Erechtheion|2|True

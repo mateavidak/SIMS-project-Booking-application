@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Resources\Data\languages.csv" />
     <None Remove="Resources\Images\add.png" />
     <None Remove="Resources\Images\delete.png" />
     <None Remove="Resources\Images\edit.png" />
@@ -18,10 +19,15 @@
     <None Remove="Resources\Images\Guest\Mara.jpg" />
     <None Remove="Resources\Images\Guest\Maria.jpg" />
     <None Remove="Resources\Images\Guest\Tara.jpg" />
+    <None Remove="Resources\Images\Guide\athens.jpg" />
     <None Remove="Resources\Images\Guide\belgrade-serbia.jpg" />
     <None Remove="Resources\Images\Guide\BG.jpg" />
+    <None Remove="Resources\Images\Guide\budapest.jpg" />
+    <None Remove="Resources\Images\Guide\fortress.jpg" />
+    <None Remove="Resources\Images\Guide\louvre.jpg" />
     <None Remove="Resources\Images\Guide\nice.jpg" />
     <None Remove="Resources\Images\Guide\paris.jpg" />
+    <None Remove="Resources\Images\Guide\rome.jpg" />
     <None Remove="Resources\Images\Guide\vienna.jpg" />
     <None Remove="Resources\Images\hotelBB.jpg" />
     <None Remove="Resources\Images\Owner\Alisa.jpg" />
@@ -59,9 +65,24 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\Guest\Tara.jpg">
+     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Data\languages.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Guide\athens.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\Guide\belgrade-serbia.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Guide\budapest.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Guide\fortress.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Images\Guide\louvre.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\Guide\nice.jpg">
@@ -84,6 +105,10 @@
     </Content>
 
     <Content Include="Resources\Images\Guide\BG.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+
+    <Content Include="Resources\Images\Guide\rome.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
 
