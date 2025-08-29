@@ -9,10 +9,10 @@
         <Border BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Padding="5" Width="650" Height="400">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <ListBox ItemsSource="{Binding TodaysTours}"
-                 SelectedItem="{Binding SelectedTodayTour, Mode=TwoWay}"
-                 BorderThickness="0"
-                 Background="Transparent" VirtualizingStackPanel.IsVirtualizing="False"
-         ScrollViewer.CanContentScroll="False">
+                         SelectedItem="{Binding SelectedTodayTour, Mode=TwoWay}"
+                         BorderThickness="0"
+                         Background="Transparent" VirtualizingStackPanel.IsVirtualizing="False"
+                         ScrollViewer.CanContentScroll="False">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
                             <StackPanel/>
@@ -21,37 +21,83 @@
 
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,20" Width="600" Height="150">
-                                <DockPanel LastChildFill="True">
-                                    <Image Source="{Binding Images[0].Path}" 
-                       Width="200" Height="150" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
+                            <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8"
+                                    Padding="10" Margin="0,0,0,20" Width="600" Height="165">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="210"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
 
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <Image Grid.Column="0"
+                                           Source="{Binding Images[0].Path}"
+                                           Width="200" Height="140"
+                                           Stretch="UniformToFill"/>
 
-                                        <TextBlock>
-                                            <TextBlock.Text>
-                                                <MultiBinding StringFormat="{}{0}, {1}">
-                                                    <Binding Path="Location.City"/>
-                                                    <Binding Path="Location.Country"/>
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
+                                    <Grid Grid.Column="1" Margin="15,0,0,0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
 
-                                        <TextBlock Text="{Binding Language}" Margin="0,3,0,0"/>
-                                        <TextBlock Text="{Binding TourStartTimes[0].DateStart, StringFormat='{}{0:dd.MM.yyyy}'}" Margin="0,3,0,0"/>
-                                        <TextBlock Text="{Binding MaxTourists}" Margin="0,3,0,0"/>
-                                        <TextBlock Text="{Binding Description}" Margin="0,3,0,0"/>
+                                        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,0,15,0">
+                                                <TextBlock Text="👥" Margin="0,0,4,0"/>
+                                                <TextBlock Text="{Binding MaxTourists}"/>
+                                            </StackPanel>
 
-                                    </StackPanel>
-                                </DockPanel>
+                                            <TextBlock Text="{Binding Name}" 
+                                                       FontSize="18" FontWeight="Bold"
+                                                       HorizontalAlignment="Center"/>
+                                        </DockPanel>
+
+                                        <Grid Grid.Row="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                                <StackPanel Orientation="Horizontal" Margin="0,2,0,10">
+                                                    <TextBlock Text="📍" Margin="0,0,6,0"/>
+                                                    <TextBlock>
+                                                        <TextBlock.Text>
+                                                            <MultiBinding StringFormat="{}{0}, {1}">
+                                                                <Binding Path="Location.City"/>
+                                                                <Binding Path="Location.Country"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal" Margin="0,2,0,8">
+                                                    <TextBlock Text="🌐" Margin="0,0,6,0"/>
+                                                    <TextBlock Text="{Binding Language}"/>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                    <TextBlock Text="📅" Margin="0,0,6,0"/>
+                                                    <TextBlock Text="{Binding TourStartTimes[0].DateStart, StringFormat='{}{0:dd.MM.yyyy}'}"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Margin="-10,0,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="✏" Margin="0,0,6,0" VerticalAlignment="Top"/>
+                                                    <TextBlock Text="{Binding Description}"
+                                                               TextWrapping="Wrap"
+                                                               MaxWidth="100"
+                                                               MaxHeight="60"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
                             </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </ScrollViewer>
         </Border>
-
-
     </StackPanel>
 </UserControl>

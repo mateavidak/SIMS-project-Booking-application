@@ -1,62 +1,83 @@
 ﻿<UserControl x:Class="BookingApp.View.Guide.TourStatistics"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="800" Height="600">
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="800" Height="600">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20">
 
-            <TextBlock Text="Statistics - Finished Tours" 
+            <TextBlock Text="Statistics - Finished Tours"
                        FontSize="24" FontWeight="Bold"
                        HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
                 <TextBlock Text="MOST VISITED TOUR:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                <ComboBox Width="120" Margin="0,0,5,0"
-          SelectionChanged="YearFilter_SelectionChanged">
+                <ComboBox Width="120" Margin="0,0,10,0" SelectionChanged="YearFilter_SelectionChanged">
                     <ComboBoxItem Content="All Time" IsSelected="True"/>
                     <ComboBoxItem Content="2025"/>
                     <ComboBoxItem Content="2024"/>
                 </ComboBox>
-
                 <Button Content="Generate PDF" Width="120"/>
             </StackPanel>
 
-            <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,20" Width="491">
-                <DockPanel LastChildFill="True">
-                    <Image Source="{Binding MostVisitedTour.Images[0].Path}" 
-                           Width="200" Height="150" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
+            <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,20" Width="650">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="210"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                    <StackPanel>
-                        <TextBlock Text="{Binding MostVisitedTour.Name}" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <Image Grid.Column="0"
+                           Source="{Binding MostVisitedTour.Images[0].Path}"
+                           Width="200" Height="150"
+                           Stretch="UniformToFill"/>
 
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                            <TextBlock>
-                                <TextBlock.Text>
-                                    <MultiBinding StringFormat="{}{0}, {1}">
-                                        <Binding Path="MostVisitedTour.Location.City"/>
-                                        <Binding Path="MostVisitedTour.Location.Country"/>
-                                    </MultiBinding>
-                                </TextBlock.Text>
-                            </TextBlock>
+                    <Grid Grid.Column="1" Margin="15,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="{Binding MostVisitedTour.Name}"
+                                   FontSize="18" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,8"/>
+
+                        <StackPanel Grid.Row="1">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="📍" Margin="0,0,6,0"/>
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0}, {1}">
+                                            <Binding Path="MostVisitedTour.Location.City"/>
+                                            <Binding Path="MostVisitedTour.Location.Country"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="🌐" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding MostVisitedTour.Language}"/>
+                            </StackPanel>
+
+                            <ItemsControl ItemsSource="{Binding MostVisitedTourStartTimes}" Margin="0,0,0,6">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <TextBlock Text="📅" Margin="0,0,6,0"/>
+                                            <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy}'}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="👥" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding MostVisitedTourAttendedCount}"/>
+                            </StackPanel>
                         </StackPanel>
-
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                            <TextBlock Text="{Binding MostVisitedTour.Language}"/>
-                        </StackPanel>
-
-                        <ItemsControl ItemsSource="{Binding MostVisitedTourStartTimes}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy}'}" />
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding MostVisitedTourAttendedCount}"/>
-                        </StackPanel>
-                    </StackPanel>
-                </DockPanel>
+                    </Grid>
+                </Grid>
             </Border>
 
             <Border BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Padding="5" Width="650" Height="213">
@@ -70,8 +91,8 @@
 
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5" Padding="10" Margin="5"
-                            Width="300" Height="160">
+                                <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="10" Margin="5"
+                                        Width="300" Height="160">
                                     <Grid Loaded="TourItem_Loaded">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
@@ -79,8 +100,10 @@
                                         </Grid.ColumnDefinitions>
 
                                         <StackPanel Grid.Column="0">
-                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" Margin="0,0,0,5"/>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" Margin="0,0,0,6"/>
+
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                <TextBlock Text="📍" Margin="0,0,6,0"/>
                                                 <TextBlock>
                                                     <TextBlock.Text>
                                                         <MultiBinding StringFormat="{}{0}, {1}">
@@ -89,25 +112,27 @@
                                                         </MultiBinding>
                                                     </TextBlock.Text>
                                                 </TextBlock>
-
-
                                             </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                                                <ItemsControl ItemsSource="{Binding TourStartTimes}">
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy}'}" Margin="0,3,0,0"/>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </StackPanel>
+
+                                            <ItemsControl ItemsSource="{Binding TourStartTimes}" Margin="0,0,0,6">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                            <TextBlock Text="📅" Margin="0,0,6,0"/>
+                                                            <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy}'}"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock x:Name="AttendedTextBlock"/> 
+                                                <TextBlock Text="👥" Margin="0,0,6,0"/>
+                                                <TextBlock x:Name="AttendedTextBlock"/>
                                             </StackPanel>
                                         </StackPanel>
 
                                         <StackPanel Grid.Column="1">
-                                            <TextBlock Text="Tourist age:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                            <TextBlock Text="Tourist age:" FontWeight="Bold" Margin="0,0,0,6"/>
                                             <TextBlock x:Name="Under18TextBlock"/>
                                             <TextBlock x:Name="Between18And50TextBlock"/>
                                             <TextBlock x:Name="Over50TextBlock"/>
@@ -119,7 +144,6 @@
                     </ItemsControl>
                 </ScrollViewer>
             </Border>
-
 
         </StackPanel>
     </ScrollViewer>
