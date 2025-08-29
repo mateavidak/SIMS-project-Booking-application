@@ -80,32 +80,5 @@ namespace BookingApp.Services
                 _reservationRepository.Save();
             }
         }
-
-        public bool CheckAvailability(AccommodationReservation reservation, DateTime newStart, DateTime newEnd)
-        {
-            var reservations = _reservationRepository.GetAll()
-                .Where(r => r.Accommodation.Id == reservation.Accommodation.Id && r.Id != reservation.Id)
-                .ToList();
-
-            for (DateTime d = newStart; d <= newEnd; d = d.AddDays(1))
-            {
-                if (reservations.Any(r => d >= r.StartDate && d <= r.EndDate))
-                    return false;
-            }
-            return true;
-        }
-
-        public void UpdateReservationDates(AccommodationReservation reservation, DateTime newStart, DateTime newEnd)
-        {
-            var existing = _reservationRepository.GetById(reservation.Id);
-            if (existing != null)
-            {
-                existing.StartDate = newStart;
-                existing.EndDate = newEnd;
-                _reservationRepository.Update(existing);
-                _reservationRepository.Save();
-            }
-        }
-
     }
 }

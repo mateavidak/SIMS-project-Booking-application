@@ -1,0 +1,90 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using BookingApp.Domain.Models;
+using BookingApp.Services.DTO;
+
+namespace BookingApp.Services
+{
+    public class OwnerMainService
+    {
+        private readonly AccommodationService _accommodationService;
+        private readonly LocationService _locationService;
+        private readonly GuestRatingService _guestRatingService;
+        private readonly GuestReviewService _guestReviewService;
+        private readonly ReservationReschedulingRequestService _reschedulingService;
+        private readonly AccommodationReservationService _reservationService;
+
+        public OwnerMainService(
+            AccommodationService accommodationService,
+            LocationService locationService,
+            GuestRatingService guestRatingService,
+            GuestReviewService guestReviewService,
+            ReservationReschedulingRequestService reschedulingService,
+            AccommodationReservationService reservationService)
+        {
+            _accommodationService = accommodationService;
+            _locationService = locationService;
+            _guestRatingService = guestRatingService;
+            _guestReviewService = guestReviewService;
+            _reschedulingService = reschedulingService;
+            _reservationService = reservationService;
+        }
+
+        public IEnumerable<AccommodationDTO> GetAccommodationsForOwner(int ownerId)
+        {
+            return _accommodationService.GetByOwnerId(ownerId)
+                .Select(a =>
+                {
+                    var dto = new AccommodationDTO(a);
+                    dto.Location = new LocationDTO(_locationService.GetById(a.LocationId));
+                    return dto;
+                })
+                .ToList();
+        }
+
+        public bool HasPendingRatings(int ownerId)
+        {
+            var pending = _guestRatingService.GetPendingRatingsForOwner(ownerId);
+            return pending.Any();
+        }
+
+        public IEnumerable<GuestReservationDisplayDTO> GetRatedReservations(int ownerId)
+        {
+            return _guestRatingService.GetRatedReservationsForOwner(ownerId);
+        }
+
+
+        public ReservationReschedulingRequestService GetReschedulingService()
+        {
+            return _reschedulingService;
+        }
+
+        public AccommodationReservationService GetReservationService()
+        {
+            return _reservationService;
+        }
+
+        public GuestReviewService GetReviewService()
+        {
+            return _guestReviewService;
+        }
+
+        public GuestRatingService GetRatingService()
+        {
+            return _guestRatingService;
+        }
+
+        public AccommodationService GetAccommodationService()
+        {
+            return _accommodationService;
+        }
+
+        public LocationService GetLocationService()
+        {
+            return _locationService;
+        }
+    }
+}
+

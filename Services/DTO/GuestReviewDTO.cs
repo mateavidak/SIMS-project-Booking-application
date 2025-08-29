@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Services.DTO
 {
-    public class GuestReviewDisplayDTO
+    public class GuestReviewDTO
     {
         public string GuestUsername { get; set; }
         public string AccommodationName { get; set; }
