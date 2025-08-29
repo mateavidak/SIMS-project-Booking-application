@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.Guide"
         mc:Ignorable="d"
+        x:Name="Root"
         Title="CreateTour" Height="500" Width="1000">
 
     <Window.Resources>
@@ -34,9 +35,13 @@
 
             <TextBlock Text="Description:" Margin="0,10,0,0"/>
             <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" AcceptsReturn="True" Height="60" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
-
             <TextBlock Text="Language:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding Language, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <ComboBox ItemsSource="{Binding Languages, ElementName=Root}"
+                      SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                      IsEditable="False"
+                      Height="25"
+                      Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
+
 
             <TextBlock Text="Max Tourists:" Margin="0,10,0,0"/>
             <TextBox Text="{Binding MaxTourists, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>

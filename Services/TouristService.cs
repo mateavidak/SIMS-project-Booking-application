@@ -30,22 +30,20 @@ namespace BookingApp.Services
         {
             return _touristRepository.Update(tourists);
         }
-        public ObservableCollection<Tourists> LoadTourists(Tour tour, TourStartTime tourStartTime)
-
+        public ObservableCollection<Tourists> LoadTourists(Tour tour, TourStartTime ts)
         {
+            if (tour == null || ts == null) return new();
+            var kp = (tour.Keypoints ?? new()).ToDictionary(k => k.Id, k => k.Name);
+
             return new ObservableCollection<Tourists>(
                 _tourReservationService.GetAll()
                     .Where(r => r.TourId == tour.Id)
-                    .SelectMany(r => r.Turisti)
-                    .Where(t => t.TourStartTimeId == tourStartTime.Id)
-                    .Select(t =>
-                    {
-                        var keypoint = tour.Keypoints.FirstOrDefault(k => k.Id == t.JoinedKeyPoint);
-                        t.JoinedKeyPointName = keypoint != null ? keypoint.Name : "Unknown";
-                        return t;
-                    })
+                    .SelectMany(r => r.Turisti ?? Enumerable.Empty<Tourists>())
+                    .Where(t => t.TourStartTimeId == ts.Id)
+                    .Select(t => { t.JoinedKeyPointName = kp.TryGetValue(t.JoinedKeyPoint, out var n) ? n : "Unknown"; return t; })
             );
         }
+
         public void MarkTouristArrived(Tourists tourist, ObservableCollection<KeyPoint> keypoints)
         {
             var lastVisitedKeypoint = keypoints.LastOrDefault(kp => kp.IsVisited);

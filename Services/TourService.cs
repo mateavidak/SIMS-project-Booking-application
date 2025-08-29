@@ -20,18 +20,14 @@ namespace BookingApp.Services
         private readonly ITourRepository _tourRepository;
         private readonly TourStartTimeService _tourStartTimeService;
         private readonly TourLifecycleService _tourLifecycleService;
-        private readonly TourCreationService _tourCreationService;  
-
         public TourService(ITourRepository tourRepository)
         {
             _tourRepository = tourRepository;
             _tourStartTimeService = new TourStartTimeService(Injector.Injector.CreateInstance<ITourStartTimeRepository>(),Injector.Injector.CreateInstance<ITourRepository>());
-            _tourCreationService = new TourCreationService(Injector.Injector.CreateInstance<ITourRepository>());
             _tourLifecycleService = new TourLifecycleService(_tourStartTimeService,Injector.Injector.CreateInstance<ITourRepository>());
 
 
         }
-        public Tour CreateTour(TourDTO dto) => _tourCreationService.Create(dto);
 
         public ObservableCollection<Tour> GetToursByGuide(User guide)
         {
