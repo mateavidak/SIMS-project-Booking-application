@@ -72,7 +72,7 @@ namespace BookingApp.View
         {
             Window w = user.Type switch
             {
-                UserType.Owner => new MainWindow(user),
+                UserType.Owner => BuildOwnerWindow(user),
                 UserType.Guest => BuildGuestWindow(user),
                 UserType.Guide => new MainWindowGuide(user),
                 UserType.Tourist => new TourSearchView(user),
@@ -84,6 +84,31 @@ namespace BookingApp.View
             if (user.Type is not UserType.Guest)
                 Close();
         }
+
+        private static OwnerMainService BuildOwnerService()
+        {
+            var accommodationService = new AccommodationService(new AccommodationRepository());
+            var locationService = new LocationService(new LocationRepository());
+            var guestRatingService = new GuestRatingService(new GuestRatingRepository(), new AccommodationReservationRepository());
+            var guestReviewService = new GuestReviewService(new AccommodationRatingRepository(), new AccommodationRepository(), new AccommodationReservationRepository());
+            var reservationService = new AccommodationReservationService(new AccommodationReservationRepository());
+            var reschedulingService = new ReservationReschedulingRequestService(new ReservationReschedulingRequestRepository(), new AccommodationReservationRepository());
+
+            return new OwnerMainService(
+                accommodationService,
+                locationService,
+                guestRatingService,
+                guestReviewService,
+                reschedulingService,
+                reservationService
+            );
+        }
+
+        private static Window BuildOwnerWindow(User user)
+        {
+            return new MainWindow(user, BuildOwnerService());
+        }
+
 
         private static Window BuildGuestWindow(User user)
         {

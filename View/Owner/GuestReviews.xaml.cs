@@ -28,7 +28,7 @@ namespace BookingApp.View.Owner
         private void LeftArrow_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var dto = button?.Tag as GuestReviewDisplayDTO;
+            var dto = button?.Tag as GuestReviewDTO;
             if (dto != null && dto.Images?.Count > 0)
             {
                 dto.CurrentImageIndex = (dto.CurrentImageIndex - 1 + dto.Images.Count) % dto.Images.Count;
@@ -38,7 +38,7 @@ namespace BookingApp.View.Owner
         private void RightArrow_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var dto = button?.Tag as GuestReviewDisplayDTO;
+            var dto = button?.Tag as GuestReviewDTO;
             if (dto != null && dto.Images?.Count > 0)
             {
                 dto.CurrentImageIndex = (dto.CurrentImageIndex + 1) % dto.Images.Count;
