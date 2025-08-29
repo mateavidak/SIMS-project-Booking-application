@@ -12,11 +12,14 @@ namespace BookingApp.Services
     public class TourReviewService
     {
         private readonly ITourReviewRepository _tourReviewRepository;
-
+        private readonly TourReservationService _tourReservationService;
+        private readonly TouristService _touristService;
 
         public TourReviewService(ITourReviewRepository tourReviewRepository)
         {
             _tourReviewRepository = tourReviewRepository;
+            _tourReservationService = new TourReservationService(Injector.Injector.CreateInstance<ITourReservationRepository>());
+            _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
 
         }
         public List<TourReview> GetAll()
@@ -62,6 +65,16 @@ namespace BookingApp.Services
                 }
             }
         }
-        
+        public (List<TourReview>, List<Tourists>, List<KeyPoint>, List<TourReservation>)
+            GetTourReviewsData(Tour finishedTour)
+        {
+            var allReviews = _tourReviewRepository.GetAll();
+            var allTourists = _touristService.GetAll();
+            var keypoints = finishedTour.Keypoints.ToList();
+            var allReservations = _tourReservationService.GetAll();
+
+            return (allReviews, allTourists, keypoints, allReservations);
+        }
+
     }
 }

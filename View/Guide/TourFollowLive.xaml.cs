@@ -32,21 +32,21 @@ namespace BookingApp.View.Guide
         public ObservableCollection<Tourists> Tourists { get; set; }
         private int currentKeypointIndex = 1;
         private readonly TourService _tourService;
-
-        private readonly TourStartTimeService _tourStartTimeService;
-
-
+        private readonly KeyPointService _keyPointService;
+        private readonly TouristService _touristService;
         public TourFollowLive(Tour tour, TourStartTime tourStartTime)
         {
             InitializeComponent();
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
+            _keyPointService = new KeyPointService(Injector.Injector.CreateInstance<IKeyPointRepository>());
+            _touristService=new TouristService(Injector.Injector.CreateInstance<ITouristRepository>()); 
 
             Tour = tour;
             TourStartTime = tourStartTime;
 
-            Keypoints = _tourService.LoadKeypoints(Tour);
+            Keypoints = _keyPointService.LoadKeypoints(Tour);
 
-            Tourists = _tourService.LoadTourists(Tour, tourStartTime);
+            Tourists = _touristService.LoadTourists(Tour, tourStartTime);
 
 
             DataContext = this;
@@ -58,7 +58,7 @@ namespace BookingApp.View.Guide
             var checkBox = sender as CheckBox;
             var item = (KeyPoint)checkBox.DataContext;
 
-           _tourService.MarkVisitKeypoint(item);    
+           _keyPointService.MarkVisitKeypoint(item);    
 
         }
 
@@ -67,7 +67,7 @@ namespace BookingApp.View.Guide
             var checkBox = sender as CheckBox;
             var tourist = (Tourists)checkBox.DataContext;
 
-            _tourService.MarkTouristArrivedt(tourist, Keypoints);
+            _touristService.MarkTouristArrived(tourist, Keypoints);
 
         }
 

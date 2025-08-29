@@ -21,6 +21,10 @@ namespace BookingApp.Services
         {
             return _locationRepository.GetById(id);
         }
+        public Location Save(Location location)
+        {
+            return _locationRepository.Save(location);
+        }
     }
 }
 

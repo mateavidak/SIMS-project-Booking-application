@@ -24,7 +24,7 @@
 
         <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Top">
             <TextBlock Text="Tour Name:"/>
-            <TextBox Text="{Binding Name1, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <TextBox Text="{Binding TourName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
             <TextBlock Text="City:" Margin="0,10,0,0"/>
             <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>

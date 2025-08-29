@@ -1,8 +1,18 @@
 1|1|Novi Sad|1|True
 2|1|Belgrade|2|True
 3|1|Paris|3|True
-4|2|Novi Sad|1|False
-5|2|Belgrade|2|False
+4|2|Novi Sad|1|True
+5|2|Belgrade|2|True
 6|3|Novi Sad|1|True
 7|3|Belgrade|2|True
 8|3|Vienna|3|True
+9|4|Novi Sad|1|False
+10|4|Belgrade|2|False
+11|4|Paris|3|False
+12|4|Novi Sad|1|False
+13|4|Belgrade|2|False
+14|4|Paris|3|False
+15|5|DSDS|1|True
+16|5|DSDS|2|True
+17|6|proba|1|True
+18|6|prob5a|2|True
