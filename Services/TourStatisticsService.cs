@@ -21,7 +21,7 @@ namespace BookingApp.Services
         }
 
         private static bool MatchesYear(TourStartTime st, int? year) =>
-            st.Finished && (!year.HasValue || st.DateStart.Year == year.Value);
+       st != null && st.Finished && (!year.HasValue || st.DateStart.Year == year.Value);
 
         private static List<TourStartTime> GetFinishedStartTimesForTour(Tour tour, int? year) =>
             tour.TourStartTimes?

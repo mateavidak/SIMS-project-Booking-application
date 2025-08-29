@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 
@@ -24,7 +22,6 @@ namespace BookingApp.Services
         public bool CanStartTour(User guide, Tour selectedTour, out string message)
         {
             message = string.Empty;
-
             if (selectedTour == null) { message = "Please select tour."; return false; }
 
             var todayStartTime = _tourStartTimeService.GetTodayStartTime(selectedTour, DateTime.Today);
@@ -42,7 +39,7 @@ namespace BookingApp.Services
         public TourStartTime? StartTour(Tour selectedTour)
         {
             var todayStartTime = selectedTour?.TourStartTimes?
-                .FirstOrDefault(t => t.DateStart.Date == DateTime.Today);
+                .FirstOrDefault(t => t != null && t.DateStart.Date == DateTime.Today);
             if (todayStartTime == null) return null;
 
             if (!todayStartTime.Started)
@@ -54,7 +51,7 @@ namespace BookingApp.Services
         }
 
         public bool CanEndTour(ICollection<KeyPoint> keypoints)
-            => keypoints != null && keypoints.Count > 0 && keypoints.All(kp => kp.IsVisited);
+            => keypoints != null && keypoints.Count > 0 && keypoints.All(kp => kp != null && kp.IsVisited);
 
         public void EndTour(TourStartTime tourStartTime)
         {
@@ -63,13 +60,13 @@ namespace BookingApp.Services
             tourStartTime.Started = false;
             _tourStartTimeService.Update(tourStartTime);
         }
+
         public bool CancelUpcomingTour(Tour tour, TourStartTime? selectedStart = null)
         {
             if (tour == null) throw new ArgumentNullException(nameof(tour));
 
             var now = DateTime.Now;
             var upcoming = GetUpcomingStartTimes(tour, now);
-
             var startToCancel = PickStartToCancel(upcoming, selectedStart);
             if ((startToCancel.DateStart - now).TotalHours < 48)
                 throw new InvalidOperationException(
@@ -80,12 +77,12 @@ namespace BookingApp.Services
 
         private static List<TourStartTime> GetUpcomingStartTimes(Tour tour, DateTime now)
         {
-            var upcoming = tour.TourStartTimes
-                .Where(st => st.DateStart > now && !st.Started && !st.Finished)
+            var upcoming = (tour?.TourStartTimes ?? Enumerable.Empty<TourStartTime>())
+                .Where(st => st != null && st.DateStart > now && !st.Started && !st.Finished)
                 .OrderBy(st => st.DateStart)
                 .ToList();
 
-            if (!upcoming.Any())
+            if (upcoming.Count == 0)
                 throw new InvalidOperationException("This tour has no upcoming start times.");
 
             return upcoming;
@@ -93,11 +90,10 @@ namespace BookingApp.Services
 
         private static TourStartTime PickStartToCancel(List<TourStartTime> upcoming, TourStartTime? selectedStart)
         {
-            var chosen = selectedStart ?? upcoming.First();
-
-            if (!upcoming.Any(st => st.Id == chosen.Id))
+            var chosen = selectedStart ?? upcoming[0];
+            if (chosen == null) return upcoming[0];
+            if (!upcoming.Any(st => st != null && st.Id == chosen.Id))
                 throw new InvalidOperationException("Selected start time does not belong to this tour or is not upcoming.");
-
             return chosen;
         }
 
@@ -105,15 +101,16 @@ namespace BookingApp.Services
         {
             _tourStartTimeService.Delete(startToCancel);
 
-            var toRemove = tour.TourStartTimes.FirstOrDefault(st => st.Id == startToCancel.Id);
-            if (toRemove != null) tour.TourStartTimes.Remove(toRemove);
-
-            if (!tour.TourStartTimes.Any())
+            var list = tour?.TourStartTimes;
+            if (list != null)
             {
-                _tourRepository.Delete(tour);
-                return true; 
+                var local = list.FirstOrDefault(st => st != null && st.Id == startToCancel.Id);
+                if (local != null) list.Remove(local);
+                if (list.Any(st => st == null))
+                    tour.TourStartTimes = list.Where(st => st != null).ToList();
             }
-            return false;
+
+            return true;
         }
     }
 }
