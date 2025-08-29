@@ -15,11 +15,13 @@ namespace BookingApp.Repositories
 
         private readonly Serializer<TourStartTime> _serializer;
         private List<TourStartTime> _tourStartTimes;
+        private readonly List<TourStartTime> _startTimes;
 
         public TourStartTimeRepository()
         {
             _serializer = new Serializer<TourStartTime>();
             _tourStartTimes = _serializer.FromCSV(FilePath);
+            _startTimes = new List<TourStartTime>();
         }
 
         public List<TourStartTime> GetAll()
@@ -84,7 +86,13 @@ namespace BookingApp.Repositories
             return _tourStartTimes.Where(i => ids.Contains(i.Id)).ToList();
         }
 
-       
+        public List<TourStartTime> GetByTourId(int tourId)
+        {
+            _tourStartTimes = _serializer.FromCSV(FilePath);
+            return _tourStartTimes
+                .Where(st => st.TourId == tourId)
+                .ToList();
+        }
 
     }
 }

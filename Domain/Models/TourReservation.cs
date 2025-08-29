@@ -228,7 +228,6 @@ namespace BookingApp.Domain.Models
         public DateTime DatumRezervacije { get; set; }
         public int BrojTurista => Turisti.Count;
 
-        // --- CSV Serialization ---
         public string[] ToCSV()
         {
             var values = new List<string>

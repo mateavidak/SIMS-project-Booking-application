@@ -67,7 +67,11 @@ namespace BookingApp.View
                 return;
             }
 
-            var service = new TourReservationViewService(new TourReservationRepository(), new TourStartTimeRepository());
+            var service = new TourReservationViewService(
+                new TourReservationRepository(),
+                new TourStartTimeRepository(),
+                tourRepository
+            );
 
             var rezervacijaProzor = new TourReservations(selectedTour, service);
             rezervacijaProzor.ShowDialog();
@@ -94,6 +98,18 @@ namespace BookingApp.View
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void Logout_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                App.CurrentUser = null;
+                var signIn = new SignInForm();
+                signIn.Show();
+                Close();
+            }
         }
     }
 }

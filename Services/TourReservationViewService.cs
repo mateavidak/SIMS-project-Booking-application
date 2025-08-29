@@ -10,14 +10,18 @@ namespace BookingApp.Services
     {
         private readonly ITourReservationRepository _reservationRepo;
         private readonly ITourStartTimeRepository _tourStartRepo;
+        private readonly ITourRepository _tourRepo;
 
         private int currentReservationId;
         private int currentTouristId;
 
-        public TourReservationViewService(ITourReservationRepository reservationRepo, ITourStartTimeRepository tourStartRepo)
+        public TourReservationViewService(ITourReservationRepository reservationRepo,
+                                          ITourStartTimeRepository tourStartRepo,
+                                          ITourRepository tourRepo)
         {
             _reservationRepo = reservationRepo;
             _tourStartRepo = tourStartRepo;
+            _tourRepo = tourRepo;
 
             currentReservationId = _reservationRepo.GetAll().Count > 0 ?
                                    _reservationRepo.GetAll().Max(r => r.TourReservationId) + 1 : 1;
@@ -54,13 +58,23 @@ namespace BookingApp.Services
             }
 
             _reservationRepo.Save(novaRezervacija);
-            return (true, "Rezervacija uspešna!");
+            return (true, "Reservation successful!");
         }
 
         private bool CheckTerminCapacity(TourStartTime termin, int brojOsoba, out string message)
         {
-            if (termin.EmptySpots == 0) { message = "Tura je potpuno popunjena."; return false; }
-            if (brojOsoba > termin.EmptySpots) { message = $"Nažalost, ima samo {termin.EmptySpots} slobodnih mesta."; return false; }
+            if (termin.EmptySpots == 0)
+            {
+                message = "The tour is fully booked.";
+                return false;
+            }
+
+            if (brojOsoba > termin.EmptySpots)
+            {
+                message = $"Unfortunately, there are only {termin.EmptySpots} available spots.";
+                return false;
+            }
+
             message = null;
             return true;
         }
@@ -81,6 +95,33 @@ namespace BookingApp.Services
                 DatumRezervacije = DateTime.Now,
                 Turisti = new List<Tourists>(uneseniTuristi)
             };
+        }
+
+        public List<Tour> GetAllTours()
+        {
+            var tours = _tourRepo.GetAll();
+            foreach (var tour in tours)
+                tour.TourStartTimes = _tourStartRepo.GetByTourId(tour.Id);
+            return tours;
+        }
+
+        public List<Tour> GetAlternativeTours(Location lokacija, Tour originalTour, int brojOsoba)
+        {
+            var allTours = GetAllTours();
+
+            var city = lokacija.City?.Trim().ToLower();
+            var country = lokacija.Country?.Trim().ToLower();
+
+            return allTours
+                .Where(t =>
+                    t.Id != originalTour.Id &&
+                    t.Location != null &&
+                    string.Equals(t.Location.City?.Trim().ToLower(), city) &&
+                    string.Equals(t.Location.Country?.Trim().ToLower(), country) &&
+                    t.TourStartTimes != null &&
+                    t.TourStartTimes.Any(st => st.EmptySpots >= brojOsoba)
+                )
+                .ToList();
         }
     }
 }
