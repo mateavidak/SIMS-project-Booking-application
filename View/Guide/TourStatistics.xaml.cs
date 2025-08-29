@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -7,50 +8,25 @@ using System.Windows.Controls;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Guide
 {
     public partial class TourStatistics : UserControl, INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged(string propertyName) =>
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        private readonly TourStatisticsService _tourService;
+        private MostVisitedSummary _mostVisited;
+        public MostVisitedSummary MostVisited
+        {
+            get => _mostVisited;
+            set { _mostVisited = value; OnPropertyChanged(nameof(MostVisited)); }
+        }
         public ObservableCollection<Tour> FinishedTours { get; set; } = new();
         public ObservableCollection<TourStartTime> FinishedToursStartTimes { get; set; } = new();
 
-        private Tour _mostVisitedTour;
-        public Tour MostVisitedTour
-        {
-            get => _mostVisitedTour;
-            set { _mostVisitedTour = value; OnPropertyChanged(nameof(MostVisitedTour)); }
-        }
-        private int? _mostVisitedTourAttendedCount;
-        public int? MostVisitedTourAttendedCount
-        {
-            get => _mostVisitedTourAttendedCount;
-            set { _mostVisitedTourAttendedCount = value; OnPropertyChanged(nameof(MostVisitedTourAttendedCount)); }
-        }
-        private TourStartTime _mostVisitedTourStartTime;
-        public TourStartTime MostVisitedTourStartTime
-        {
-            get => _mostVisitedTourStartTime;
-            set { _mostVisitedTourStartTime = value; OnPropertyChanged(nameof(MostVisitedTourStartTime)); }
-        }
-        private ObservableCollection<TourStartTime> _mostVisitedTourStartTimes = new();
-        public ObservableCollection<TourStartTime> MostVisitedTourStartTimes
-        {
-            get => _mostVisitedTourStartTimes;
-            set { _mostVisitedTourStartTimes = value; OnPropertyChanged(nameof(MostVisitedTourStartTimes)); }
-        }
-
-
-        private readonly TourService _tourService;
-        private readonly TourReservationService _tourReservationService;
-
         public TourStatistics()
         {
-            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
-            _tourReservationService = new TourReservationService(Injector.Injector.CreateInstance<ITourReservationRepository>());
+            _tourService = new TourStatisticsService(Injector.Injector.CreateInstance<ITourRepository>());
 
             InitializeComponent();
             DataContext = this;
@@ -60,93 +36,75 @@ namespace BookingApp.View.Guide
 
         }
 
-        private void LoadFinishedTours(int? year = null)
+        private static void Reset<T>(ObservableCollection<T> target, IEnumerable<T> source)
         {
-            FinishedTours.Clear();
-            FinishedToursStartTimes.Clear();
-
-            var (tours, startTimes) = _tourService.GetFinishedTours(year);
-
-            foreach (var tour in tours)
-            {
-                FinishedTours.Add(tour);
-            }
-
-            foreach (var startTime in startTimes)
-            {
-                FinishedToursStartTimes.Add(startTime);
-            }
+            target.Clear();
+            foreach (var item in source) target.Add(item);
         }
 
+        private void LoadFinishedTours(int? year = null)
+        {
+            var (tours, startTimes) = _tourService.GetFinishedTours(year);
+            Reset(FinishedTours, tours);
+            Reset(FinishedToursStartTimes, startTimes);
+        }
         private void YearFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (sender is not ComboBox comboBox) return;
-            if (comboBox.SelectedItem is not ComboBoxItem selectedItem) return;
+            if (sender is not ComboBox { SelectedItem: ComboBoxItem item }) return;
 
-            string selectedYear = selectedItem.Content.ToString();
+            var text = item.Content?.ToString();
+            int? year = text == "All Time" ? (int?)null
+                      : int.TryParse(text, out var y) ? y
+                      : null;
 
-            if (selectedYear == "All Time")
-            {
-                LoadFinishedTours(null);
-            }
-            else if (int.TryParse(selectedYear, out int year))
-            {
-                LoadFinishedTours(year);
-            }
-
+            LoadFinishedTours(year);
             FindMostVisitedTour();
         }
         private void FindMostVisitedTour()
         {
             var result = _tourService.GetMostVisitedTourWithStats(
                 FinishedTours.ToList(),
-                FinishedToursStartTimes.ToList(),
-                Injector.Injector.CreateInstance<ITourReservationRepository>()
+                FinishedToursStartTimes.ToList());
+
+            if (result is null)
+            {
+                MostVisited = null;
+                return;
+            }
+
+            var (tour, startTimes, attendedCount) = result.Value;
+
+            MostVisited = new MostVisitedSummary(
+                Tour: tour,
+                AttendedCount: attendedCount,
+                StartTimes: new ObservableCollection<TourStartTime>(startTimes)
             );
-
-            if (result != null)
-            {
-                MostVisitedTour = result.Value.tour;
-                MostVisitedTourAttendedCount = result.Value.attendedCount;
-
-                MostVisitedTourStartTimes.Clear();
-                foreach (var st in result.Value.startTimes)
-                    MostVisitedTourStartTimes.Add(st);
-            }
-            else
-            {
-                MostVisitedTour = null;
-                MostVisitedTourAttendedCount = null;
-                MostVisitedTourStartTimes.Clear();
-            }
         }
-
 
         private void TourItem_Loaded(object sender, RoutedEventArgs e)
         {
-            if (sender is not Grid grid) return;
-            if (grid.DataContext is not Tour tour) return;
+            if (sender is not Grid { DataContext: Tour tour } grid) return;
 
             var startTime = tour.TourStartTimes?.FirstOrDefault(st => st.Finished);
-            if (startTime == null) return;
+            if (startTime is null) return;
 
-            var stats = _tourService.GetTourStatistics(
-                tour,
-                startTime,
-                Injector.Injector.CreateInstance<ITourReservationRepository>()
-            );
+            var (date, under18, between18And50, over50, attendedCount) =
+                _tourService.GetTourStatistics(tour, startTime);
 
-            (DateTime date, int under18, int between18And50, int over50, int attendedCount) = stats;
-            var under18TextBlock = grid.FindName("Under18TextBlock") as TextBlock;
-            var between18And50TextBlock = grid.FindName("Between18And50TextBlock") as TextBlock;
-            var over50TextBlock = grid.FindName("Over50TextBlock") as TextBlock;
-            var attendedTextBlock = grid.FindName("AttendedTextBlock") as TextBlock;
-
-            if (under18TextBlock != null) under18TextBlock.Text = $"Under 18: {under18}";
-            if (between18And50TextBlock != null) between18And50TextBlock.Text = $"Between 18 and 50: {between18And50}";
-            if (over50TextBlock != null) over50TextBlock.Text = $"Over 50: {over50}";
-            if (attendedTextBlock != null) attendedTextBlock.Text = $"{attendedCount}";
+            SetText(grid, "Under18TextBlock", $"Under 18: {under18}");
+            SetText(grid, "Between18And50TextBlock", $"Between 18 and 50: {between18And50}");
+            SetText(grid, "Over50TextBlock", $"Over 50: {over50}");
+            SetText(grid, "AttendedTextBlock", $"{attendedCount}");
         }
+
+        private static void SetText(Grid grid, string name, string text)
+        {
+            if (grid.FindName(name) is TextBlock tb)
+                tb.Text = text;
+        }
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     }
 }

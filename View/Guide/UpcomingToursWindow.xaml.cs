@@ -26,13 +26,11 @@ namespace BookingApp.View.Guide
     public partial class UpcomingToursWindow : UserControl
     {
         public ObservableCollection<Tour> UpcomingTours { get; set; }
-
-
-
         public Tour SelectedUpcomingTour { get; set; }
         private MainWindowGuide _mainWindow;
         private User LoggedInUser;
         private readonly TourService _tourService;
+        private readonly TourStartTimeService _tourStartTimeService;
         public UpcomingToursWindow( MainWindowGuide mainWindow)
         {
 
@@ -44,6 +42,8 @@ namespace BookingApp.View.Guide
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
 
             UpcomingTours = _tourService.GetUpcomingTours(LoggedInUser);
+            _tourStartTimeService = new TourStartTimeService(Injector.Injector.CreateInstance<ITourStartTimeRepository>(),Injector.Injector.CreateInstance<ITourRepository>());
+
 
         }
 
@@ -89,40 +89,39 @@ namespace BookingApp.View.Guide
                 tb.Text = displayDate.ToString("dd.MM.yyyy");
             }
         }
-
-
         private void CancelTour_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                var upcomingStarts = SelectedUpcomingTour.TourStartTimes
-                                            .Where(st => st.DateStart > DateTime.Now && !st.Started && !st.Finished)
-                                            .ToList();
-
-                if (upcomingStarts.Count == 0)
+                if (SelectedUpcomingTour == null)
                 {
-                    MessageBox.Show("This tour has no upcoming starts.");
+                    MessageBox.Show("Please select a tour first.", "Cancel tour",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
-                TourStartTime selectedStart = null;
+                var upcomingStarts = _tourStartTimeService
+                    .GetUpcomingCancelableStarts(SelectedUpcomingTour, DateTime.Now);
 
-                if (upcomingStarts.Count == 1)
+                if (upcomingStarts.Count == 0)
                 {
-                    selectedStart = upcomingStarts.First();
-                }
-                else
-                {
-                    var selectWindow = new CancelTour(upcomingStarts);
-                    if (selectWindow.ShowDialog() == true)
-                        selectedStart = selectWindow.SelectedStart;
-                    else
-                        return; 
+                    MessageBox.Show("This tour has no upcoming starts.", "Cancel tour",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
                 }
 
-                bool deleted = _tourService.CancelUpcomingTour(SelectedUpcomingTour, selectedStart);
+                var selectedStart = PickStartTime(upcomingStarts);
+                if (selectedStart == null) return;
+
+                var deleted = _tourService.CancelUpcomingTour(SelectedUpcomingTour, selectedStart);
                 Update();
-                MessageBox.Show("Tour cancelled successfully.");
+
+                MessageBox.Show(
+                    deleted ? "Tour cancelled successfully." : "Tour could not be cancelled.",
+                    "Cancel tour",
+                    MessageBoxButton.OK,
+                    deleted ? MessageBoxImage.Information : MessageBoxImage.Warning
+                );
             }
             catch (InvalidOperationException ex)
             {
@@ -135,6 +134,11 @@ namespace BookingApp.View.Guide
         }
 
 
+        private TourStartTime? PickStartTime(IReadOnlyList<TourStartTime> upcomingStarts)
+        {
+            var selectWindow = new CancelTour(upcomingStarts.ToList());
+            return selectWindow.ShowDialog() == true ? selectWindow.SelectedStart : null;
+        }
     }
 
 }

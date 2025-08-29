@@ -26,7 +26,6 @@ namespace BookingApp.View.Guide
     {
         public ObservableCollection<Tour> TodaysTours { get; set; }
 
-
         public User LoggedInUser { get; set; }
 
         public Tour SelectedTodayTour { get; set; }
