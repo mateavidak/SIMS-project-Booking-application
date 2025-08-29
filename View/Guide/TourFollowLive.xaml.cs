@@ -26,11 +26,10 @@ namespace BookingApp.View.Guide
     /// 
     public partial class TourFollowLive : Window
     {
-        public Tour Tour;
-        public TourStartTime TourStartTime;
+        public Tour Tour { get; set; }
+        public TourStartTime TourStartTime { get; set; }
         public ObservableCollection<KeyPoint> Keypoints { get; set; }
         public ObservableCollection<Tourists> Tourists { get; set; }
-        private int currentKeypointIndex = 1;
         private readonly TourService _tourService;
         private readonly KeyPointService _keyPointService;
         private readonly TouristService _touristService;
@@ -45,9 +44,7 @@ namespace BookingApp.View.Guide
             TourStartTime = tourStartTime;
 
             Keypoints = _keyPointService.LoadKeypoints(Tour);
-
             Tourists = _touristService.LoadTourists(Tour, tourStartTime);
-
 
             DataContext = this;
         }
@@ -90,17 +87,19 @@ namespace BookingApp.View.Guide
         {
             if (_tourService.CanEndTour(Keypoints))
             {
-                MessageBox.Show("This is not an emergency", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("This is not an emergency", "Warning",
+                                MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            var result = MessageBox.Show("Do you want to end tour in emergency?", "Ending tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes)
-            {
-                _tourService.EndTour(TourStartTime);
-                MessageBox.Show("Tour ended.", "Notification", MessageBoxButton.OK, MessageBoxImage.Information);
-                Close();
-            }
+            if (MessageBox.Show("Do you want to end tour in emergency?", "Ending tour",
+                                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+
+            _tourService.EndTour(TourStartTime);
+            MessageBox.Show("Tour ended.", "Notification",
+                            MessageBoxButton.OK, MessageBoxImage.Information);
+            Close();
         }
 
     }

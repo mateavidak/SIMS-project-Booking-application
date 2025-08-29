@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.Services
 {
@@ -70,11 +73,40 @@ namespace BookingApp.Services
         {
             var allReviews = _tourReviewRepository.GetAll();
             var allTourists = _touristService.GetAll();
-            var keypoints = finishedTour.Keypoints.ToList();
+            var keypoints = finishedTour.KeyPoints.ToList();    
             var allReservations = _tourReservationService.GetAll();
 
             return (allReviews, allTourists, keypoints, allReservations);
         }
+        public static IEnumerable<TourReviewDTO> MapToDtos(
+            IEnumerable<TourReview> allReviews,
+            IEnumerable<Tourists> allTourists,
+            IEnumerable<KeyPoint> keyPoints,
+            ISet<int> reservationIds)
+        {
+            foreach (var review in allReviews.Where(r => reservationIds.Contains(r.TourReservationId)))
+            {
+                var tourist = allTourists.FirstOrDefault(t => t.HasArrived && t.ReservationId == review.TourReservationId);
+                if (tourist == null) continue;
+
+                yield return new TourReviewDTO
+                {
+                    Id = review.Id,
+                    TouristName = $"{tourist.FirstName} {tourist.LastName}, {tourist.Age}",
+                    TouristAge = tourist.Age,
+                    JoinedKeyPointName = "Joined: " + (keyPoints.FirstOrDefault(kp => kp.Id == tourist.JoinedKeyPoint)?.Name ?? "Unknown"),
+                    GuideKnowledge = review.GuideKnowledge,
+                    GuideLanguage = review.GuideLanguage,
+                    TourInterest = review.TourInterest,
+                    Comment = review.Comment,
+                    IsValid = true,
+                    IsReported = review.IsReported,
+                    Images = review.Images ?? new List<Domain.Models.Image>()
+                };
+            }
+        }
+
+
 
     }
 }

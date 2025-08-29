@@ -15,7 +15,7 @@ namespace BookingApp.Domain.Models
         public string Description { get; set; }
         public string Language { get; set; }
         public int MaxTourists { get; set; }
-        public List<KeyPoint> Keypoints { get; set; }
+        public List<KeyPoint> KeyPoints { get; set; }
         public List<TourStartTime> TourStartTimes { get; set; }
         public double DurationHours { get; set; }
         public List<Image> Images { get; set; }
@@ -29,7 +29,7 @@ namespace BookingApp.Domain.Models
             Name = string.Empty;
             Description = string.Empty;
             Language = string.Empty;
-            Keypoints = new List<KeyPoint>();
+            KeyPoints = new List<KeyPoint>();
             Images = new List<Image>();
         }
 
@@ -41,7 +41,7 @@ namespace BookingApp.Domain.Models
             Description = description;
             Language = language;
             MaxTourists = maxTourists;
-            Keypoints = keypoints;
+            KeyPoints = keypoints;
             DurationHours = durationHours;
             GuideId = guideId;
             TourStartTimes = tourStartTimes;
@@ -51,7 +51,7 @@ namespace BookingApp.Domain.Models
         public string[] ToCSV()
         {
             string tourStartTimeIds = string.Join(",", TourStartTimes.Select(t => t.Id.ToString()));
-            string keyPointsIds = string.Join(",", Keypoints.Select(k => k.Id.ToString()));
+            string keyPointsIds = string.Join(",", KeyPoints.Select(k => k.Id.ToString()));
             string imagesIds = string.Join(",", Images.Select(k => k.Id.ToString()));
 
 
@@ -80,7 +80,7 @@ namespace BookingApp.Domain.Models
             var imgRepo = new ImageRepository();
 
             TourStartTimes = GetIds(values, 8).Select(stRepo.GetById).ToList();
-            Keypoints = GetIds(values, 9).Select(kpRepo.GetById).ToList();
+            KeyPoints = GetIds(values, 9).Select(kpRepo.GetById).ToList();
             Images = GetIds(values, 10).Select(imgRepo.GetById).ToList();
         }
 

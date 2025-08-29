@@ -28,9 +28,9 @@
                     </Grid.ColumnDefinitions>
 
                     <Image Grid.Column="0"
-                           Source="{Binding MostVisitedTour.Images[0].Path}"
-                           Width="200" Height="150"
-                           Stretch="UniformToFill"/>
+               Source="{Binding MostVisited.Tour.Images[0].Path}"
+               Width="200" Height="150"
+               Stretch="UniformToFill"/>
 
                     <Grid Grid.Column="1" Margin="15,0,0,0">
                         <Grid.RowDefinitions>
@@ -38,9 +38,9 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Text="{Binding MostVisitedTour.Name}"
-                                   FontSize="18" FontWeight="Bold"
-                                   HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="0" Text="{Binding MostVisited.Tour.Name}"
+                       FontSize="18" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,8"/>
 
                         <StackPanel Grid.Row="1">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
@@ -48,8 +48,8 @@
                                 <TextBlock>
                                     <TextBlock.Text>
                                         <MultiBinding StringFormat="{}{0}, {1}">
-                                            <Binding Path="MostVisitedTour.Location.City"/>
-                                            <Binding Path="MostVisitedTour.Location.Country"/>
+                                            <Binding Path="MostVisited.Tour.Location.City"/>
+                                            <Binding Path="MostVisited.Tour.Location.Country"/>
                                         </MultiBinding>
                                     </TextBlock.Text>
                                 </TextBlock>
@@ -57,10 +57,10 @@
 
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                 <TextBlock Text="🌐" Margin="0,0,6,0"/>
-                                <TextBlock Text="{Binding MostVisitedTour.Language}"/>
+                                <TextBlock Text="{Binding MostVisited.Tour.Language}"/>
                             </StackPanel>
 
-                            <ItemsControl ItemsSource="{Binding MostVisitedTourStartTimes}" Margin="0,0,0,6">
+                            <ItemsControl ItemsSource="{Binding MostVisited.StartTimes}" Margin="0,0,0,6">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
@@ -73,12 +73,13 @@
 
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="👥" Margin="0,0,6,0"/>
-                                <TextBlock Text="{Binding MostVisitedTourAttendedCount}"/>
+                                <TextBlock Text="{Binding MostVisited.AttendedCount}"/>
                             </StackPanel>
                         </StackPanel>
                     </Grid>
                 </Grid>
             </Border>
+
 
             <Border BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Padding="5" Width="650" Height="213">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">

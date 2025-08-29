@@ -45,12 +45,9 @@ namespace BookingApp.View.Guide
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
             _tourReviewService = new TourReviewService(Injector.Injector.CreateInstance<ITourReviewRepository>());
 
-
             FinishedTours = _tourService.GetFinishedTours(LoggedInUser);
 
         }
-
-
 
         void Update()
         {
@@ -70,16 +67,12 @@ namespace BookingApp.View.Guide
                 MessageBox.Show("Please select a finished tour first.");
                 return;
             }
-
-            var (allReviews, allTourists, keypoints, allReservations) =
+            var (reviews, tourists, keypoints, reservations) =
                 _tourReviewService.GetTourReviewsData(SelectedFinishedTour);
 
-            var reviewWindow = new TourReviewGuide(
-                allReviews, allTourists, keypoints, allReservations, SelectedFinishedTour.Id);
-
-            reviewWindow.ShowDialog();
+            new TourReviewGuide(reviews, tourists, keypoints, reservations, SelectedFinishedTour.Id)
+                .ShowDialog();
             Update();
-
         }
 
         private void UpcomingTours_Click(object sender, RoutedEventArgs e)

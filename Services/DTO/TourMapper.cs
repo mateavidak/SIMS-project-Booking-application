@@ -23,7 +23,7 @@ namespace BookingApp.Services.DTO
             dto.GuideId = tour.GuideId;
 
             dto.TourStartTimes = new ObservableCollection<TourStartTime>(tour.TourStartTimes);
-            dto.KeyPoints = new ObservableCollection<KeyPoint>(tour.Keypoints);
+            dto.KeyPoints = new ObservableCollection<KeyPoint>(tour.KeyPoints);
             dto.Images = new ObservableCollection<Image>(tour.Images);
         }
 
@@ -40,7 +40,7 @@ namespace BookingApp.Services.DTO
                 GuideId = dto.GuideId,
                 Location = new Location { City = dto.City, Country = dto.Country },
                 TourStartTimes = new List<TourStartTime>(dto.TourStartTimes),
-                Keypoints = new List<KeyPoint>(dto.KeyPoints),
+                KeyPoints = new List<KeyPoint>(dto.KeyPoints),
                 Images = new List<Image>(dto.Images)
             };
         }

@@ -26,37 +26,47 @@ namespace BookingApp.Services
             _tourStartTimeService = new TourStartTimeService(Injector.Injector.CreateInstance<ITourStartTimeRepository>(), Injector.Injector.CreateInstance<ITourRepository>());
 
         }
-        public Tour CreateTour(TourDTO dto)
+        public Tour CreateTour(TourDTO tourDto)
         {
-            if (dto is null) throw new ArgumentNullException(nameof(dto), "TourDTO is null.");
-            if (!dto.IsValid) throw new ArgumentException("TourDTO is not valid", nameof(dto));
+            ValidateDto(tourDto);
 
-            var savedLocation = _locationService.Save(dto.Location);
-
-            var tour = new Tour(
-                dto.TourName,
-                savedLocation,
-                dto.Description,
-                dto.Language,
-                dto.MaxTourists,
-                new List<KeyPoint>(),
-                dto.DurationHours,
-                dto.GuideId,
-                new List<TourStartTime>(),
-                new List<Image>());
+            var savedLocation = _locationService.Save(tourDto.Location);
+            var tour = BuildTour(tourDto, savedLocation);
 
             var savedTour = _tourRepository.Save(tour);
             var tourId = savedTour.Id;
 
-            savedTour.Keypoints = _keyPointService.AddToTour(tourId, dto.KeyPoints ?? Enumerable.Empty<KeyPoint>()).ToList();
-
-            savedTour.TourStartTimes = _tourStartTimeService.AddToTour(tourId, dto.MaxTourists, dto.TourStartTimes ?? Enumerable.Empty<TourStartTime>()).ToList();
-
-            savedTour.Images = _imageService.SaveAll(dto.Images ?? Enumerable.Empty<Image>()).ToList();
+            savedTour.KeyPoints = _keyPointService.AddToTour(tourId, tourDto.KeyPoints ?? Enumerable.Empty<KeyPoint>()).ToList();
+            savedTour.TourStartTimes = _tourStartTimeService.AddToTour(tourId, tourDto.MaxTourists, tourDto.TourStartTimes ?? Enumerable.Empty<TourStartTime>()).ToList();
+            savedTour.Images = _imageService.SaveAll(tourDto.Images ?? Enumerable.Empty<Image>()).ToList();
 
             _tourRepository.Update(savedTour);
             return savedTour;
         }
+
+        private static void ValidateDto(TourDTO dto)
+        {
+            if (dto is null)
+                throw new ArgumentNullException(nameof(dto), "TourDTO is null.");
+            if (!dto.IsValid)
+                throw new ArgumentException("TourDTO is not valid", nameof(dto));
+        }
+
+        private static Tour BuildTour(TourDTO tourDto, Location savedLocation)
+        {
+            return new Tour(
+                tourDto.TourName,
+                savedLocation,
+                tourDto.Description,
+                tourDto.Language,
+                tourDto.MaxTourists,
+                new List<KeyPoint>(),
+                tourDto.DurationHours,
+                tourDto.GuideId,
+                new List<TourStartTime>(),
+                new List<Image>());
+        }
+
 
         public IEnumerable<string> LoadLanguages(string csvPath)
         {
@@ -81,25 +91,11 @@ namespace BookingApp.Services
             });
         }
 
-        public void RemoveKeyPoint(TourDTO tour, KeyPoint keyPoint)
-        {
-            if (keyPoint == null) return;
-            tour.KeyPoints.Remove(keyPoint);
-
-            for (int i = 0; i < tour.KeyPoints.Count; i++)
-                tour.KeyPoints[i].Order = i + 1;
-        }
-
         public void AddStartTime(TourDTO tour, DateTime dateTime)
         {
             tour.TourStartTimes.Add(new TourStartTime(dateTime));
         }
 
-        public void RemoveStartTime(TourDTO tour, TourStartTime startTime)
-        {
-            if (startTime == null) return;
-            tour.TourStartTimes.Remove(startTime);
-        }
 
         public void AddImages(TourDTO tour, IEnumerable<string> fileNames, string relativePrefix)
         {

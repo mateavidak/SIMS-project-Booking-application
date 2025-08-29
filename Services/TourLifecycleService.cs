@@ -27,13 +27,13 @@ namespace BookingApp.Services
 
             if (selectedTour == null) { message = "Please select tour."; return false; }
 
-            var todaySt = _tourStartTimeService.GetTodayStartTime(selectedTour, DateTime.Today);
-            if (todaySt == null) { message = "No start time available for today."; return false; }
+            var todayStartTime = _tourStartTimeService.GetTodayStartTime(selectedTour, DateTime.Today);
+            if (todayStartTime == null) { message = "No start time available for today."; return false; }
 
-            var statusError = _tourStartTimeService.ValidateStartTimeStatus(todaySt, selectedTour);
+            var statusError = _tourStartTimeService.ValidateStartTimeStatus(todayStartTime, selectedTour);
             if (!string.IsNullOrWhiteSpace(statusError)) { message = statusError; return false; }
 
-            if (_tourStartTimeService.IsGuideActiveElsewhere(guide, todaySt.TourId))
+            if (_tourStartTimeService.IsGuideActiveElsewhere(guide, todayStartTime.TourId))
             { message = "You can't start two tours at the same time."; return false; }
 
             return true;
@@ -41,16 +41,16 @@ namespace BookingApp.Services
 
         public TourStartTime? StartTour(Tour selectedTour)
         {
-            var todaySt = selectedTour?.TourStartTimes?
+            var todayStartTime = selectedTour?.TourStartTimes?
                 .FirstOrDefault(t => t.DateStart.Date == DateTime.Today);
-            if (todaySt == null) return null;
+            if (todayStartTime == null) return null;
 
-            if (!todaySt.Started)
+            if (!todayStartTime.Started)
             {
-                todaySt.Started = true;
-                _tourStartTimeService.Update(todaySt);
+                todayStartTime.Started = true;
+                _tourStartTimeService.Update(todayStartTime);
             }
-            return todaySt;
+            return todayStartTime;
         }
 
         public bool CanEndTour(ICollection<KeyPoint> keypoints)
@@ -63,12 +63,23 @@ namespace BookingApp.Services
             tourStartTime.Started = false;
             _tourStartTimeService.Update(tourStartTime);
         }
-
         public bool CancelUpcomingTour(Tour tour, TourStartTime? selectedStart = null)
         {
             if (tour == null) throw new ArgumentNullException(nameof(tour));
 
             var now = DateTime.Now;
+            var upcoming = GetUpcomingStartTimes(tour, now);
+
+            var startToCancel = PickStartToCancel(upcoming, selectedStart);
+            if ((startToCancel.DateStart - now).TotalHours < 48)
+                throw new InvalidOperationException(
+                    $"You can only cancel a tour at least 48 hours before it starts (Start: {startToCancel.DateStart:dd.MM.yyyy HH:mm}).");
+
+            return ApplyCancellation(tour, startToCancel);
+        }
+
+        private static List<TourStartTime> GetUpcomingStartTimes(Tour tour, DateTime now)
+        {
             var upcoming = tour.TourStartTimes
                 .Where(st => st.DateStart > now && !st.Started && !st.Finished)
                 .OrderBy(st => st.DateStart)
@@ -77,15 +88,21 @@ namespace BookingApp.Services
             if (!upcoming.Any())
                 throw new InvalidOperationException("This tour has no upcoming start times.");
 
-            var startToCancel = selectedStart ?? upcoming.First();
+            return upcoming;
+        }
 
-            if (!upcoming.Any(st => st.Id == startToCancel.Id))
+        private static TourStartTime PickStartToCancel(List<TourStartTime> upcoming, TourStartTime? selectedStart)
+        {
+            var chosen = selectedStart ?? upcoming.First();
+
+            if (!upcoming.Any(st => st.Id == chosen.Id))
                 throw new InvalidOperationException("Selected start time does not belong to this tour or is not upcoming.");
 
-            if ((startToCancel.DateStart - now).TotalHours < 48)
-                throw new InvalidOperationException(
-                    $"You can only cancel a tour at least 48 hours before it starts (Start: {startToCancel.DateStart:dd.MM.yyyy HH:mm}).");
+            return chosen;
+        }
 
+        private bool ApplyCancellation(Tour tour, TourStartTime startToCancel)
+        {
             _tourStartTimeService.Delete(startToCancel);
 
             var toRemove = tour.TourStartTimes.FirstOrDefault(st => st.Id == startToCancel.Id);
@@ -94,7 +111,7 @@ namespace BookingApp.Services
             if (!tour.TourStartTimes.Any())
             {
                 _tourRepository.Delete(tour);
-                return true;
+                return true; 
             }
             return false;
         }

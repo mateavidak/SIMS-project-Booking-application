@@ -33,7 +33,7 @@ namespace BookingApp.Services
         public ObservableCollection<Tourists> LoadTourists(Tour tour, TourStartTime ts)
         {
             if (tour == null || ts == null) return new();
-            var kp = (tour.Keypoints ?? new()).ToDictionary(k => k.Id, k => k.Name);
+            var kp = (tour.KeyPoints ?? new()).ToDictionary(k => k.Id, k => k.Name);
 
             return new ObservableCollection<Tourists>(
                 _tourReservationService.GetAll()

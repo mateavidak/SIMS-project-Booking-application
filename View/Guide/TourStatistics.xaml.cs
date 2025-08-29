@@ -8,46 +8,22 @@ using System.Windows.Controls;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Guide
 {
     public partial class TourStatistics : UserControl, INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged(string propertyName) =>
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        public ObservableCollection<Tour> FinishedTours { get; set; } = new();
-        public ObservableCollection<TourStartTime> FinishedToursStartTimes { get; set; } = new();
-
-        private Tour _mostVisitedTour;
-        public Tour MostVisitedTour
-        {
-            get => _mostVisitedTour;
-            set { _mostVisitedTour = value; OnPropertyChanged(nameof(MostVisitedTour)); }
-        }
-        private int? _mostVisitedTourAttendedCount;
-        public int? MostVisitedTourAttendedCount
-        {
-            get => _mostVisitedTourAttendedCount;
-            set { _mostVisitedTourAttendedCount = value; OnPropertyChanged(nameof(MostVisitedTourAttendedCount)); }
-        }
-        private TourStartTime _mostVisitedTourStartTime;
-        public TourStartTime MostVisitedTourStartTime
-        {
-            get => _mostVisitedTourStartTime;
-            set { _mostVisitedTourStartTime = value; OnPropertyChanged(nameof(MostVisitedTourStartTime)); }
-        }
-        private ObservableCollection<TourStartTime> _mostVisitedTourStartTimes = new();
-        public ObservableCollection<TourStartTime> MostVisitedTourStartTimes
-        {
-            get => _mostVisitedTourStartTimes;
-            set { _mostVisitedTourStartTimes = value; OnPropertyChanged(nameof(MostVisitedTourStartTimes)); }
-        }
-
-
         private readonly TourStatisticsService _tourService;
         private readonly TourReservationService _tourReservationService;
-        private readonly ITourReservationRepository _reservationRepo;
+        private MostVisitedSummary _mostVisited;
+        public MostVisitedSummary MostVisited
+        {
+            get => _mostVisited;
+            set { _mostVisited = value; OnPropertyChanged(nameof(MostVisited)); }
+        }
+        public ObservableCollection<Tour> FinishedTours { get; set; } = new();
+        public ObservableCollection<TourStartTime> FinishedToursStartTimes { get; set; } = new();
 
         public TourStatistics()
         {
@@ -56,7 +32,6 @@ namespace BookingApp.View.Guide
 
             InitializeComponent();
             DataContext = this;
-            _reservationRepo = Injector.Injector.CreateInstance<ITourReservationRepository>();
 
             LoadFinishedTours();
             FindMostVisitedTour();
@@ -91,26 +66,23 @@ namespace BookingApp.View.Guide
         {
             var result = _tourService.GetMostVisitedTourWithStats(
                 FinishedTours.ToList(),
-                FinishedToursStartTimes.ToList(),
-                Injector.Injector.CreateInstance<ITourReservationRepository>()
+                FinishedToursStartTimes.ToList());
+
+            if (result is null)
+            {
+                MostVisited = null;
+                return;
+            }
+
+            var (tour, startTimes, attendedCount) = result.Value;
+
+            MostVisited = new MostVisitedSummary(
+                Tour: tour,
+                AttendedCount: attendedCount,
+                StartTimes: new ObservableCollection<TourStartTime>(startTimes)
             );
-
-            if (result != null)
-            {
-                MostVisitedTour = result.Value.tour;
-                MostVisitedTourAttendedCount = result.Value.attendedCount;
-
-                MostVisitedTourStartTimes.Clear();
-                foreach (var st in result.Value.startTimes)
-                    MostVisitedTourStartTimes.Add(st);
-            }
-            else
-            {
-                MostVisitedTour = null;
-                MostVisitedTourAttendedCount = null;
-                MostVisitedTourStartTimes.Clear();
-            }
         }
+
 
 
         private void TourItem_Loaded(object sender, RoutedEventArgs e)
@@ -121,7 +93,7 @@ namespace BookingApp.View.Guide
             if (startTime is null) return;
 
             var (date, under18, between18And50, over50, attendedCount) =
-                _tourService.GetTourStatistics(tour, startTime, _reservationRepo);
+                _tourService.GetTourStatistics(tour, startTime);
 
             SetText(grid, "Under18TextBlock", $"Under 18: {under18}");
             SetText(grid, "Between18And50TextBlock", $"Between 18 and 50: {between18And50}");
@@ -134,6 +106,11 @@ namespace BookingApp.View.Guide
             if (grid.FindName(name) is TextBlock tb)
                 tb.Text = text;
         }
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+
 
     }
 }

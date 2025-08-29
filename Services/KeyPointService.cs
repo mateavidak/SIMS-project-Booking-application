@@ -30,6 +30,10 @@ namespace BookingApp.Services
             }
             return saved;
         }
+        public List<KeyPoint> GetAll()
+        {
+            return _keyPointRepository.GetAll();
+        }
 
         public KeyPoint Update(KeyPoint keyPoint)
         {
@@ -37,7 +41,7 @@ namespace BookingApp.Services
         }
         public ObservableCollection<KeyPoint> LoadKeypoints(Tour tour)
         {
-            var keypoints = new ObservableCollection<KeyPoint>(tour.Keypoints);
+            var keypoints = new ObservableCollection<KeyPoint>(tour.KeyPoints);
             if (keypoints.Count > 0)
             {
                 keypoints[0].IsVisited = true;

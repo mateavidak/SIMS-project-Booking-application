@@ -20,7 +20,6 @@ using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
 using Microsoft.Win32;
-using System.IO; 
 
 namespace BookingApp.View.Guide
 {
