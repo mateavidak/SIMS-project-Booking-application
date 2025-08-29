@@ -17,16 +17,13 @@ using Microsoft.Win32;
 
 namespace BookingApp.View.Guest
 {
-    /// <summary>
-    /// Interaction logic for RateAccommodation.xaml
-    /// </summary>
-    public partial class RateAccommodation : Window
+    public partial class AccommodationRating : Window
     {
         private readonly AccommodationReservation _reservation;
-        private readonly RateAccommodationService _ratingService;
+        private readonly AccommodationRatingService _ratingService;
         private readonly List<string> _imagePaths = new List<string>();
 
-        public RateAccommodation(AccommodationReservation reservation, RateAccommodationService ratingService)
+        public AccommodationRating(AccommodationReservation reservation, AccommodationRatingService ratingService)
         {
             InitializeComponent();
             _reservation = reservation ?? throw new ArgumentNullException(nameof(reservation));

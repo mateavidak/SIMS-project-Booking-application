@@ -14,7 +14,7 @@ namespace BookingApp.View.Guest
     {
         private readonly User _currentUser;
         private readonly AccommodationReservationService _reservationService;
-        private readonly RateAccommodationService _ratingService;
+        private readonly AccommodationRatingService _ratingService;
         private readonly ReservationReschedulingRequestService _reschedulingService;
 
         private readonly List<AccommodationReservation> _userReservations;
@@ -23,7 +23,7 @@ namespace BookingApp.View.Guest
         public GuestReservations(
             User user,
             AccommodationReservationService reservationService,
-            RateAccommodationService ratingService,
+            AccommodationRatingService ratingService,
             ReservationReschedulingRequestService reschedulingService)
         {
             InitializeComponent();
@@ -38,23 +38,23 @@ namespace BookingApp.View.Guest
 
             RefreshData();
         }
-        
+
         private void LoadReservations()
         {
             var active = _userReservations
-                .Where(r => r.Status == ReservationStatus.Active)
+                .Where(IsActiveReservation)
                 .ToList();
-            
+
             var requestedInProgress = _userRequests
-                .Where(r => r.Status == "Pending")
+                .Where(IsPendingRequest)
                 .ToList();
-            
+
             var requestedProcessed = _userRequests
-                .Where(r => r.Status == "Approved" || r.Status == "Declined")
+                .Where(IsProcessedRequest)
                 .ToList();
 
             var past = _userReservations
-                .Where(r => r.Status == ReservationStatus.Past)
+                .Where(IsPastReservation)
                 .ToList();
 
             ActiveReservationsList.ItemsSource = active;
@@ -62,7 +62,20 @@ namespace BookingApp.View.Guest
             RequestedProcessedList.ItemsSource = requestedProcessed;
             PastReservationsList.ItemsSource = past;
         }
-        
+
+        private bool IsActiveReservation(AccommodationReservation r)
+            => r.Status == ReservationStatus.Active;
+
+        private bool IsPastReservation(AccommodationReservation r)
+            => r.Status == ReservationStatus.Past;
+
+        private bool IsPendingRequest(DomainReschedulingRequest r)
+            => r.Status == "Pending";
+
+        private bool IsProcessedRequest(DomainReschedulingRequest r)
+            => r.Status == "Approved" || r.Status == "Declined";
+
+
         private void RateButton_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -82,7 +95,7 @@ namespace BookingApp.View.Guest
                 return;
             }
 
-            var rateWindow = new RateAccommodation(reservation, _ratingService);
+            var rateWindow = new AccommodationRating(reservation, _ratingService);
             rateWindow.ShowDialog();
         }
 

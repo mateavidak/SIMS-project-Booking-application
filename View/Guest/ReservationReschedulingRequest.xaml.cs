@@ -31,29 +31,51 @@ namespace BookingApp.View.Guest
 
         private void SendRequest_Click(object sender, RoutedEventArgs e)
         {
-            if (!NewStartDatePicker.SelectedDate.HasValue || !NewEndDatePicker.SelectedDate.HasValue)
-            {
-                MessageBox.Show("Please select both start and end dates.");
-                return;
-            }
+            if (!AreDatesSelected()) return;
 
             var newStart = NewStartDatePicker.SelectedDate.Value;
             var newEnd = NewEndDatePicker.SelectedDate.Value;
 
+            if (!IsDateRangeValid(newStart, newEnd)) return;
+            if (!MeetsMinDaysRequirement(newStart, newEnd)) return;
+
+            TrySendRequest(newStart, newEnd);
+        }
+
+        private bool AreDatesSelected()
+        {
+            if (!NewStartDatePicker.SelectedDate.HasValue || !NewEndDatePicker.SelectedDate.HasValue)
+            {
+                MessageBox.Show("Please select both start and end dates.");
+                return false;
+            }
+            return true;
+        }
+
+        private bool IsDateRangeValid(DateTime newStart, DateTime newEnd)
+        {
             if (newStart >= newEnd)
             {
                 MessageBox.Show("Start date must be before end date.");
-                return;
+                return false;
             }
+            return true;
+        }
 
+        private bool MeetsMinDaysRequirement(DateTime newStart, DateTime newEnd)
+        {
             int days = (newEnd - newStart).Days;
 
             if (days < _reservation.Accommodation.MinReservationDays)
             {
                 MessageBox.Show($"This accommodation requires a minimum stay of {_reservation.Accommodation.MinReservationDays} days.");
-                return;
+                return false;
             }
+            return true;
+        }
 
+        private void TrySendRequest(DateTime newStart, DateTime newEnd)
+        {
             try
             {
                 _reservation.Status = ReservationStatus.Requested;
@@ -67,6 +89,7 @@ namespace BookingApp.View.Guest
                 MessageBox.Show($"Error sending request: {ex.Message}");
             }
         }
+
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {

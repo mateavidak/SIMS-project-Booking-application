@@ -16,16 +16,13 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View.Guest
 {
-    /// <summary>
-    /// Interaction logic for BookAccommodation.xaml
-    /// </summary>
-    public partial class BookAccommodation : Window
+    public partial class AccommodationBooking : Window
     {
         private readonly Accommodation _accommodation;
         private readonly User _currentUser;
         private readonly AccommodationReservationService _reservationService;
 
-        public BookAccommodation(Accommodation accommodation, User currentUser, AccommodationReservationService service)
+        public AccommodationBooking(Accommodation accommodation, User currentUser, AccommodationReservationService service)
         {
             InitializeComponent();
             _accommodation = accommodation ?? throw new ArgumentNullException(nameof(accommodation));
@@ -33,76 +30,97 @@ namespace BookingApp.View.Guest
             _reservationService = service ?? throw new ArgumentNullException(nameof(service));
         }
 
-
         private void SearchAvailableDates_Click(object sender, RoutedEventArgs e)
         {
+            if (!ValidateInputs(out int requestedDays, out DateTime startDate, out DateTime endDate))
+                return;
+
+            List<DateTime> availableDates = _reservationService.GetAvailableStartDates(
+                _accommodation, startDate, endDate, requestedDays);
+
+            if (availableDates.Any())
+            {
+                ShowAvailableDates(availableDates, requestedDays);
+            }
+            else
+            {
+                SearchAndShowAlternativeDates(startDate, endDate, requestedDays);
+            }
+        }
+
+        private bool ValidateInputs(out int requestedDays, out DateTime startDate, out DateTime endDate)
+        {
+            requestedDays = 0;
+            startDate = DateTime.MinValue;
+            endDate = DateTime.MinValue;
+
             if (StartDatePicker.SelectedDate == null || EndDatePicker.SelectedDate == null)
             {
                 MessageBox.Show("Please select both start and end dates.");
-                return;
+                return false;
             }
 
-            if (!int.TryParse(DaysTextBox.Text, out int requestedDays) || requestedDays <= 0)
+            if (!int.TryParse(DaysTextBox.Text, out requestedDays) || requestedDays <= 0)
             {
                 MessageBox.Show("Please enter a valid number of reservation days.");
-                return;
+                return false;
             }
 
-            DateTime startDate = StartDatePicker.SelectedDate.Value;
-            DateTime endDate = EndDatePicker.SelectedDate.Value;
+            startDate = StartDatePicker.SelectedDate.Value;
+            endDate = EndDatePicker.SelectedDate.Value;
 
             if (startDate > endDate)
             {
                 MessageBox.Show("Start date must be before end date.");
-                return;
+                return false;
             }
 
             if (requestedDays < _accommodation.MinReservationDays)
             {
                 MessageBox.Show($"Minimum reservation days for this accommodation is {_accommodation.MinReservationDays}.");
-                return;
+                return false;
             }
 
             int totalRangeDays = (endDate - startDate).Days + 1;
-
             if (requestedDays > totalRangeDays)
             {
                 MessageBox.Show("Requested days exceed the selected date range.");
-                return;
+                return false;
             }
 
-            List<DateTime> availableDates = _reservationService.GetAvailableStartDates(_accommodation, startDate, endDate, requestedDays);
+            return true;
+        }
 
-            if (availableDates.Any())
+        private void ShowAvailableDates(List<DateTime> dates, int requestedDays)
+        {
+            AvailableDatesListBox.ItemsSource = dates
+                .Select(d => $"{d:MM/dd/yyyy} - {d.AddDays(requestedDays - 1):MM/dd/yyyy}");
+        }
+
+        private void SearchAndShowAlternativeDates(DateTime startDate, DateTime endDate, int requestedDays)
+        {
+            MessageBox.Show("No available dates found in selected range. Searching alternatives...");
+
+            DateTime minStart = startDate.AddDays(-30);
+            if (minStart < DateTime.Today)
             {
-                AvailableDatesListBox.ItemsSource = availableDates.Select(d => $"{d:MM/dd/yyyy} - {d.AddDays(requestedDays - 1):MM/dd/yyyy}"
-    );
+                minStart = DateTime.Today;
+            }
+
+            List<DateTime> alternativeDates = _reservationService.GetAvailableStartDates(
+                _accommodation, minStart, endDate.AddDays(30), requestedDays);
+
+            if (alternativeDates.Any())
+            {
+                ShowAvailableDates(alternativeDates, requestedDays);
+                MessageBox.Show("Alternative dates found. Please select one.");
             }
             else
             {
-                MessageBox.Show("No available dates found in selected range. Searching alternatives...");
-
-                DateTime minStart = startDate.AddDays(-30);
-                if (minStart < DateTime.Today)
-                {
-                    minStart = DateTime.Today;
-                }
-
-                List<DateTime> alternativeDates = _reservationService.GetAvailableStartDates(_accommodation, minStart, endDate.AddDays(30), requestedDays);
-
-                if (alternativeDates.Any())
-                {
-                    AvailableDatesListBox.ItemsSource = alternativeDates.Select(d => $"{d:MM/dd/yyyy} - {d.AddDays(requestedDays - 1):MM/dd/yyyy}"
-        );
-                    MessageBox.Show("Alternative dates found. Please select one.");
-                }
-                else
-                {
-                    MessageBox.Show("No dates available within the alternative search range.");
-                }
+                MessageBox.Show("No dates available within the alternative search range.");
             }
-
         }
+
         private void ConfirmReservation_Click(object sender, RoutedEventArgs e)
         {
             if (AvailableDatesListBox.SelectedItem == null)
