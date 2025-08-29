@@ -15,7 +15,6 @@ namespace BookingApp.View.Guide
     public partial class TourStatistics : UserControl, INotifyPropertyChanged
     {
         private readonly TourStatisticsService _tourService;
-        private readonly TourReservationService _tourReservationService;
         private MostVisitedSummary _mostVisited;
         public MostVisitedSummary MostVisited
         {
@@ -28,7 +27,6 @@ namespace BookingApp.View.Guide
         public TourStatistics()
         {
             _tourService = new TourStatisticsService(Injector.Injector.CreateInstance<ITourRepository>());
-            _tourReservationService = new TourReservationService(Injector.Injector.CreateInstance<ITourReservationRepository>());
 
             InitializeComponent();
             DataContext = this;
@@ -83,8 +81,6 @@ namespace BookingApp.View.Guide
             );
         }
 
-
-
         private void TourItem_Loaded(object sender, RoutedEventArgs e)
         {
             if (sender is not Grid { DataContext: Tour tour } grid) return;
@@ -109,8 +105,6 @@ namespace BookingApp.View.Guide
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-
-
 
     }
 }

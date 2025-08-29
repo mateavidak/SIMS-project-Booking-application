@@ -87,19 +87,17 @@ namespace BookingApp.View.Guide
         {
             if (_tourService.CanEndTour(Keypoints))
             {
-                MessageBox.Show("This is not an emergency", "Warning",
-                                MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("This is not an emergency", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            if (MessageBox.Show("Do you want to end tour in emergency?", "Ending tour",
-                                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
-                return;
-
-            _tourService.EndTour(TourStartTime);
-            MessageBox.Show("Tour ended.", "Notification",
-                            MessageBoxButton.OK, MessageBoxImage.Information);
-            Close();
+            var result = MessageBox.Show("Do you want to end tour in emergency?", "Ending tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                _tourService.EndTour(TourStartTime);
+                MessageBox.Show("Tour ended.", "Notification", MessageBoxButton.OK, MessageBoxImage.Information);
+                Close();
+            }
         }
 
     }
