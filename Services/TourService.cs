@@ -157,9 +157,11 @@ namespace BookingApp.Services
                 .Where(st => startTimes.Contains(st))
                 .ToList();
 
-            var reservations = reservationRepo.GetByTourId(mostVisitedTour.Id)
-                .Where(r => r.Tour.TourStartTimes.Any(st => finishedStartTimes.Any(fs => fs.Id == st.Id)))
-                .ToList();
+            var reservations = _tourReservationService.GetByTourId(mostVisitedTour.Id);
+
+            //var reservations = reservationRepo.GetByTourId(mostVisitedTour.Id)
+            //  .Where(r => r.Tour.TourStartTimes.Any(st => finishedStartTimes.Any(fs => fs.Id == st.Id)))
+            // .ToList();
 
             var attendedCount = reservations
                 .SelectMany(r => r.Turisti)
@@ -177,9 +179,11 @@ namespace BookingApp.Services
         {
             var (under18, between18And50, over50) = GetTouristAgeCategories(tour, startTime);
 
-            var reservations = reservationRepo.GetByTourId(tour.Id)
-                .Where(r => r.Tour.TourStartTimes.Any(st => st.Id == startTime.Id))
-                .ToList();
+            var reservations = _tourReservationService.GetByTourId(tour.Id);
+
+            //var reservations = reservationRepo.GetByTourId(tour.Id)
+            //    .Where(r => r.Tour.TourStartTimes.Any(st => st.Id == startTime.Id))
+            //   .ToList();
 
             var attendedCount = reservations
                 .SelectMany(r => r.Turisti)

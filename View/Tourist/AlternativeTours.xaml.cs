@@ -24,11 +24,10 @@ namespace BookingApp.View.Tourist
                 )
                 .ToList();
 
-
             if (alternativeTours.Count == 0)
             {
-                MessageBox.Show("Nažalost, nema dostupnih alternativa za ovu destinaciju.",
-                                "Obaveštenje", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Unfortunately, there are no available alternatives for this destination.",
+                                "Notice", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.Close();
                 return;
             }
@@ -46,7 +45,7 @@ namespace BookingApp.View.Tourist
             }
             else
             {
-                MessageBox.Show("Molimo selektujte alternativnu turu.", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Please select an alternative tour.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

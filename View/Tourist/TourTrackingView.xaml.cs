@@ -108,29 +108,22 @@ namespace BookingApp.View.Tourist
             _tour = tour;
 
             TourName = tour.Name;
-            Location = tour.Location?.City ?? "Nepoznata lokacija";
+            Location = tour.Location?.City ?? "Unknown location";
             Duration = $"{tour.DurationHours}h";
             MaxPeople = tour.MaxTourists.ToString();
             Description = tour.Description;
 
-
-            
             KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
 
-           // foreach (var kp in KeyPoints)
-           // {
-            //    kp.IsVisited = true;
-           // }
-
             PresentTourists = new ObservableCollection<string>(
-                _tourService.LoadTourists(tour,tourStartTime)
+                _tourService.LoadTourists(tour, tourStartTime)
                             .Where(t => t.HasArrived)
                             .Select(t => $"{t.FirstName} {t.LastName}")
             );
 
             DataContext = this;
 
-            // Pokretanje tajmera za osvežavanje ključnih tačaka
+
             _refreshTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(5)

@@ -1,4 +1,4 @@
-﻿using System;
+﻿/*using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -30,3 +30,27 @@ namespace BookingApp.Domain.IRepositories
         public int GetUkupanBrojTuristaZaTuru(int tourId);
     }
 }
+staro */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using BookingApp.Domain.Models;
+
+
+namespace BookingApp.Domain.IRepositories
+{
+    public interface ITourReservationRepository
+    {
+        TourReservation Save(TourReservation reservation);
+        TourReservation Update(TourReservation reservation);
+        void Delete(TourReservation reservation);
+        void SaveAll(List<TourReservation> reservations);
+
+        List<TourReservation> GetAll();
+        TourReservation GetById(int id);
+    }
+}
+
