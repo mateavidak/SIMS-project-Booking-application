@@ -25,9 +25,6 @@ namespace BookingApp.Services
             if (reservation == null)
                 throw new Exception("Reservation not found.");
 
-            if (newStart < DateTime.Now || newEnd <= newStart)
-                throw new Exception("Invalid new reservation dates.");
-
             var request = new ReservationReschedulingRequest(reservation, newStart, newEnd);
             return _requestRepo.Save(request);
         }

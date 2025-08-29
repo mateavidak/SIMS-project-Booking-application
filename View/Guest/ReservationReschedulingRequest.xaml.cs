@@ -1,7 +1,7 @@
-﻿using BookingApp.Domain.Models;
-using BookingApp.Services;
-using System;
+﻿using System;
 using System.Windows;
+using BookingApp.Domain.Models;
+using BookingApp.Services;
 
 namespace BookingApp.View.Guest
 {
@@ -11,8 +11,6 @@ namespace BookingApp.View.Guest
         private readonly ReservationReschedulingRequestService _service;
         private readonly AccommodationReservationService _reservationService;
 
-        public string ReservationInfo => $"{_reservation.Accommodation.Name} ({_reservation.StartDate:yyyy-MM-dd} - {_reservation.EndDate:yyyy-MM-dd})";
-
         public ReservationReschedulingRequest(AccommodationReservation reservation, ReservationReschedulingRequestService service, AccommodationReservationService reservationService)
         {
             InitializeComponent();
@@ -20,6 +18,15 @@ namespace BookingApp.View.Guest
             _service = service ?? throw new ArgumentNullException(nameof(service));
             _reservationService = reservationService ?? throw new ArgumentNullException(nameof(reservationService));
             DataContext = this;
+
+            NewStartDatePicker.DisplayDateStart = DateTime.Today;
+            NewStartDatePicker.SelectedDateChanged += (s, e) =>
+            {
+                if (NewStartDatePicker.SelectedDate.HasValue)
+                {
+                    NewEndDatePicker.DisplayDateStart = NewStartDatePicker.SelectedDate.Value.AddDays(1);
+                }
+            };
         }
 
         private void SendRequest_Click(object sender, RoutedEventArgs e)
@@ -39,6 +46,14 @@ namespace BookingApp.View.Guest
                 return;
             }
 
+            int days = (newEnd - newStart).Days;
+
+            if (days < _reservation.Accommodation.MinReservationDays)
+            {
+                MessageBox.Show($"This accommodation requires a minimum stay of {_reservation.Accommodation.MinReservationDays} days.");
+                return;
+            }
+
             try
             {
                 _reservation.Status = ReservationStatus.Requested;
@@ -51,6 +66,11 @@ namespace BookingApp.View.Guest
             {
                 MessageBox.Show($"Error sending request: {ex.Message}");
             }
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
         }
     }
 }

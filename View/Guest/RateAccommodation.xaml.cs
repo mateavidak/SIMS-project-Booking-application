@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BookingApp.Services;
+using Microsoft.Win32;
 
 namespace BookingApp.View.Guest
 {
@@ -34,14 +35,34 @@ namespace BookingApp.View.Guest
 
         private void AddImage_Click(object sender, RoutedEventArgs e)
         {
-            string path = ImagePathTextBox.Text.Trim();
-            if (!string.IsNullOrWhiteSpace(path))
+            OpenFileDialog openFileDialog = new OpenFileDialog
             {
-                _imagePaths.Add(path);
-                ImagesListBox.Items.Add(path);
-                ImagePathTextBox.Clear();
+                Title = "Select an image",
+                Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp",
+                InitialDirectory = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "Guest")
+            };
+
+            if (openFileDialog.ShowDialog() == true)
+            {
+                string absolutePath = openFileDialog.FileName;
+
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+
+                string relativePath;
+                if (absolutePath.StartsWith(baseDir))
+                {
+                    relativePath = absolutePath.Substring(baseDir.Length);
+                }
+                else
+                {
+                    relativePath = absolutePath;
+                }
+
+                _imagePaths.Add(relativePath);
+                ImagesListBox.Items.Add(relativePath);
             }
         }
+
 
         private void SubmitRating_Click(object sender, RoutedEventArgs e)
         {

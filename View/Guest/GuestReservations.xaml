@@ -14,7 +14,7 @@
                                 <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill"
                                        DockPanel.Dock="Left" Margin="0,0,10,0"/>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Accommodation.Name}" Width="100" FontSize="14" FontWeight="Bold"/>
                                     <TextBlock>
                                         <Run Text="{Binding Accommodation.Location.City}"/>
                                         <Run Text=", "/>
@@ -40,7 +40,7 @@
                                     <Image Source="{Binding Reservation.ImagePath}" Width="100" Height="80" Stretch="UniformToFill"
                                            DockPanel.Dock="Left" Margin="0,0,10,0"/>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Reservation.Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Reservation.Accommodation.Name}" Width="100" FontSize="14" FontWeight="Bold"/>
                                         <TextBlock>
                                             <Run Text="{Binding Reservation.Accommodation.Location.City}"/>
                                             <Run Text=", "/>
@@ -65,7 +65,7 @@
                                     <Image Source="{Binding Reservation.ImagePath}" Width="100" Height="80" Stretch="UniformToFill"
                                            DockPanel.Dock="Left" Margin="0,0,10,0"/>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Reservation.Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Reservation.Accommodation.Name}" Width="100" FontSize="14" FontWeight="Bold"/>
                                         <TextBlock>
                                             <Run Text="{Binding Reservation.Accommodation.Location.City}"/>
                                             <Run Text=", "/>
@@ -92,7 +92,7 @@
                                 <Image Source="{Binding ImagePath}" Width="100" Height="80" Stretch="UniformToFill"
                                        DockPanel.Dock="Left" Margin="0,0,10,0"/>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Accommodation.Name}" Width="100" FontSize="14" FontWeight="Bold"/>
                                     <TextBlock>
                                         <Run Text="{Binding Accommodation.Location.City}"/>
                                         <Run Text=", "/>

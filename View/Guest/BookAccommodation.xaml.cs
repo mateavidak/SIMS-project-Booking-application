@@ -75,18 +75,25 @@ namespace BookingApp.View.Guest
 
             if (availableDates.Any())
             {
-                AvailableDatesListBox.ItemsSource = availableDates.Select(d => d.ToString("yyyy-MM-dd"));
-                MessageBox.Show("Available dates found. Please select one.");
+                AvailableDatesListBox.ItemsSource = availableDates.Select(d => $"{d:MM/dd/yyyy} - {d.AddDays(requestedDays - 1):MM/dd/yyyy}"
+    );
             }
             else
             {
                 MessageBox.Show("No available dates found in selected range. Searching alternatives...");
-                List<DateTime> alternativeDates = _reservationService.GetAvailableStartDates(_accommodation, startDate.AddDays(-30), endDate.AddDays(30), requestedDays);
+
+                DateTime minStart = startDate.AddDays(-30);
+                if (minStart < DateTime.Today)
+                {
+                    minStart = DateTime.Today;
+                }
+
+                List<DateTime> alternativeDates = _reservationService.GetAvailableStartDates(_accommodation, minStart, endDate.AddDays(30), requestedDays);
 
                 if (alternativeDates.Any())
                 {
-                    availableDates = alternativeDates;
-                    AvailableDatesListBox.ItemsSource = availableDates.Select(d => d.ToString("yyyy-MM-dd"));
+                    AvailableDatesListBox.ItemsSource = alternativeDates.Select(d => $"{d:MM/dd/yyyy} - {d.AddDays(requestedDays - 1):MM/dd/yyyy}"
+        );
                     MessageBox.Show("Alternative dates found. Please select one.");
                 }
                 else
@@ -100,7 +107,7 @@ namespace BookingApp.View.Guest
         {
             if (AvailableDatesListBox.SelectedItem == null)
             {
-                MessageBox.Show("Please select a date from the list.");
+                MessageBox.Show("Please select a date range from the list.");
                 return;
             }
 
@@ -116,7 +123,10 @@ namespace BookingApp.View.Guest
                 return;
             }
 
-            DateTime selectedStartDate = DateTime.Parse(AvailableDatesListBox.SelectedItem.ToString());
+            string selectedRange = AvailableDatesListBox.SelectedItem.ToString();
+            string startDateString = selectedRange.Split('-')[0].Trim();
+            DateTime selectedStartDate = DateTime.Parse(startDateString);
+
             int requestedDays = int.Parse(DaysTextBox.Text);
 
             _reservationService.CreateReservation(_accommodation, _currentUser, selectedStartDate, requestedDays, guestsNumber);

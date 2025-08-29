@@ -42,6 +42,7 @@ namespace BookingApp.View.Guest
             if (hasNewResponse)
             {
                 MessageBox.Show(
+                    this,
                     "The owner has responded to your rescheduling request.\nYou can view details in the Reservations section.",
                     "Notification",
                     MessageBoxButton.OK,

@@ -38,17 +38,17 @@ namespace BookingApp.View.Guest
 
             RefreshData();
         }
-
+        
         private void LoadReservations()
         {
             var active = _userReservations
                 .Where(r => r.Status == ReservationStatus.Active)
                 .ToList();
-
+            
             var requestedInProgress = _userRequests
                 .Where(r => r.Status == "Pending")
                 .ToList();
-
+            
             var requestedProcessed = _userRequests
                 .Where(r => r.Status == "Approved" || r.Status == "Declined")
                 .ToList();
@@ -62,7 +62,7 @@ namespace BookingApp.View.Guest
             RequestedProcessedList.ItemsSource = requestedProcessed;
             PastReservationsList.ItemsSource = past;
         }
-
+        
         private void RateButton_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -93,7 +93,7 @@ namespace BookingApp.View.Guest
 
             if (reservation == null) return;
 
-            var rescheduleWindow = new ReservationReschedulingRequest(
+            var rescheduleWindow = new BookingApp.View.Guest.ReservationReschedulingRequest(
                 reservation,
                 _reschedulingService,
                 _reservationService);
