@@ -58,8 +58,8 @@ namespace BookingApp.View
                 return;
             }
 
-            var sveTure = tourRepository.GetAll();
-            var selectedTour = sveTure.FirstOrDefault(t => t.Id == selectedTourDTO.Id);
+            var allTours = tourRepository.GetAll();
+            var selectedTour = allTours.FirstOrDefault(t => t.Id == selectedTourDTO.Id);
 
             if (selectedTour == null)
             {

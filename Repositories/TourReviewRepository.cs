@@ -33,7 +33,7 @@ namespace BookingApp.Repositories
 
         public void Save(TourReview review)
         {
-            // dodeljuje sledeći slobodan ID
+           
             review.Id = GenerateNextId();
 
             _reviews.Add(review);

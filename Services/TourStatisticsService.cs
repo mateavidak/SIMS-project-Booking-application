@@ -52,7 +52,7 @@ namespace BookingApp.Services
             return reservations
                 .Where(r => r.Tour?.TourStartTimes != null &&
                             r.Tour.TourStartTimes.Any(st => targetStartTimeIds.Contains(st.Id)))
-                .SelectMany(r => r.Turisti ?? Enumerable.Empty<Tourists>())
+                .SelectMany(r => r.Tourists ?? Enumerable.Empty<Tourists>())
                 .Count(t => t.HasArrived);
         }
 
@@ -101,7 +101,7 @@ namespace BookingApp.Services
             var tourists = _tourReservationService.GetByTourId(tour.Id)
                 .Where(r => r.Tour?.TourStartTimes != null &&
                             r.Tour.TourStartTimes.Any(st => st.Id == startTime.Id))
-                .SelectMany(r => r.Turisti ?? Enumerable.Empty<Tourists>())
+                .SelectMany(r => r.Tourists ?? Enumerable.Empty<Tourists>())
                 .Where(t => t.HasArrived);
 
             return BucketAgeCounts(tourists);

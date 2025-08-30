@@ -12,7 +12,7 @@ namespace BookingApp.View.Tourist
     {
         public Tour SelectedAlternativeTour { get; private set; }
 
-        public AlternativeTours(TourReservationViewService service, Location lokacija, Tour originalTour, int brojOsoba)
+        public AlternativeTours(TourReservationViewService service, Location lokacija, Tour originalTour, int numberOfPeople)
         {
             InitializeComponent();
 
@@ -24,7 +24,7 @@ namespace BookingApp.View.Tourist
                 return;
             }
 
-            var alternativeTours = service.GetAlternativeTours(lokacija, originalTour, brojOsoba);
+            var alternativeTours = service.GetAlternativeTours(lokacija, originalTour, numberOfPeople);
 
             if (!alternativeTours.Any())
             {

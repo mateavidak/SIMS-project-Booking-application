@@ -24,8 +24,8 @@ namespace BookingApp.View
             var tourCards = allReservations.Select(r => new MyTourCard
             {
                 TourName = r.TourName,
-                ReservationDate = r.DatumRezervacije.ToString("dd.MM.yyyy HH:mm"),
-                TouristName = r.Turisti.FirstOrDefault() is Tourists t
+                ReservationDate = r.ReservationDate.ToString("dd.MM.yyyy HH:mm"),
+                TouristName = r.Tourists.FirstOrDefault() is Tourists t
                     ? $"{t.FirstName} {t.LastName}"
                     : "Unknown",
                 ImagePath = r.Tour.Images.FirstOrDefault()?.Path ?? "",

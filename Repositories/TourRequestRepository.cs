@@ -25,9 +25,9 @@ namespace BookingApp.Repositories
         {
             foreach (var req in _requests)
             {
-                if (req.Status == "na čekanju" && DateTime.Now > req.StartDate.AddDays(-2))
+                if (req.Status == "pending" && DateTime.Now > req.StartDate.AddDays(-2))
                 {
-                    req.Status = "nevažeći";
+                    req.Status = "invalid";
                 }
             }
         }

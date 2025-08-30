@@ -42,7 +42,7 @@ namespace BookingApp.Repositories
                 {
                     TourReservationId = int.Parse(parts[0]),
                     TourId = int.Parse(parts[1]),
-                    Turisti = parts[3].Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    Tourists = parts[3].Split(',', StringSplitOptions.RemoveEmptyEntries)
                                       .Select(id => _tourists.FirstOrDefault(t => t.TouristId == int.Parse(id)))
                                       .Where(t => t != null)
                                       .Select(t => { t.ReservationId = int.Parse(parts[0]); return t; })
@@ -51,7 +51,7 @@ namespace BookingApp.Repositories
                 var tour = allTours.FirstOrDefault(t => t.Id == res.TourId);
                 res.Tour = tour;
                 res.TourName = tour?.Name;
-                res.DatumRezervacije = tour?.TourStartTimes.FirstOrDefault()?.DateStart ?? DateTime.Today;
+                res.ReservationDate = tour?.TourStartTimes.FirstOrDefault()?.DateStart ?? DateTime.Today;
                 return res;
             });
         }
@@ -71,14 +71,14 @@ namespace BookingApp.Repositories
             ));
 
             File.WriteAllLines(ReservationPath, _reservations.Select(r =>
-                $"{r.TourReservationId}|{r.TourId}|{r.BrojTurista}|{string.Join(",", r.Turisti.Select(t => t.TouristId))}"
+                $"{r.TourReservationId}|{r.TourId}|{r.TouristNumber}|{string.Join(",", r.Tourists.Select(t => t.TouristId))}"
             ));
         }
 
         private void CommitChanges(Action<List<TourReservation>> action)
         {
             action(_reservations);
-            _tourists = _reservations.SelectMany(r => r.Turisti).ToList();
+            _tourists = _reservations.SelectMany(r => r.Tourists).ToList();
             SaveData();
         }
 

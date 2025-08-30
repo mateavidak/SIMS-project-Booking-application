@@ -18,11 +18,11 @@ namespace BookingApp.Domain.Models
         public int ReservationId { get; set; }
         public int TourStartTimeId { get; set; }
 
-        private static List<Tourists> sviTuristi = new List<Tourists>();
+        private static List<Tourists> allTourists = new List<Tourists>();
 
         public static List<Tourists> GetAll()
         {
-            return sviTuristi;
+            return allTourists;
         }
 
         private int joinedKeyPoint;

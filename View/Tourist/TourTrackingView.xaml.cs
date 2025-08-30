@@ -44,7 +44,7 @@ namespace BookingApp.View.Tourist
 
             if (_tourStartTime == null)
             {
-                MessageBox.Show("Nema aktivnog vremena za početak ture.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("There is no active ime for tour begining.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 Close();
                 return;
             }

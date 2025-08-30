@@ -65,7 +65,7 @@ namespace BookingApp.Repositories
             var current = _tourists.Find(t => t.TouristId == tourist.TouristId);
             int index = _tourists.IndexOf(current);
             _tourists.Remove(current);
-            _tourists.Insert(index, tourist);  // Zadrži redosled
+            _tourists.Insert(index, tourist);  
             _serializer.ToCSV(FilePath, _tourists);
             return tourist;
         }
