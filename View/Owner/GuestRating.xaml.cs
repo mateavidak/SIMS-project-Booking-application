@@ -13,7 +13,7 @@ namespace BookingApp.View.Owner
     {
         private readonly int _ownerId;
         private readonly GuestRatingService _guestRatingService;
-        private List<GuestReservationDisplayDTO> _reservations;
+        private List<GuestReservationsDTO> _reservations;
 
         public GuestRating(int ownerId, GuestRatingService guestRatingService)
         {
@@ -31,7 +31,7 @@ namespace BookingApp.View.Owner
 
         private void SaveRating_Click(object sender, RoutedEventArgs e)
         {
-            if (ReservationComboBox.SelectedItem is not GuestReservationDisplayDTO selected)
+            if (ReservationComboBox.SelectedItem is not GuestReservationsDTO selected)
             {
                 MessageBox.Show("Please select a reservation.");
                 return;

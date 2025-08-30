@@ -23,15 +23,19 @@ namespace BookingApp.View.Tourist
         private readonly TourService _tourService;
         private readonly Tour _tour;
         private readonly DispatcherTimer _refreshTimer;
+
         private readonly TourStartTime _tourStartTime;
+
 
         public TourTrackingView(Tour tour)
         {
             InitializeComponent();
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
             _tour = tour;
+            _keyPointService = new KeyPointService(Injector.Injector.CreateInstance<IKeyPointRepository>());
+            _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
 
-            // uzmi trenutno aktivan TourStartTime (ako ga ima)
+           
             _tourStartTime = _tour.TourStartTimes
                                   .FirstOrDefault(ts => !ts.Finished)
                               ?? _tour.TourStartTimes.LastOrDefault();
@@ -49,18 +53,20 @@ namespace BookingApp.View.Tourist
             MaxPeople = tour.MaxTourists.ToString();
             Description = tour.Description;
 
-            // Učitaj početne podatke
+
             KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
 
             PresentTourists = new ObservableCollection<string>(
+
                 _tourService.LoadTourists(tour, _tourStartTime)
+
                             .Where(t => t.HasArrived)
                             .Select(t => $"{t.FirstName} {t.LastName}")
             );
 
             DataContext = this;
 
-            // tajmer za osvežavanje svakih 5 sekundi
+           
             _refreshTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(5)
@@ -71,7 +77,7 @@ namespace BookingApp.View.Tourist
 
         private void RefreshKeyPoints(object? sender, EventArgs e)
         {
-            var updatedPoints = _tourService.LoadKeypoints(_tour);
+            var updatedPoints = _keyPointService.LoadKeypoints(_tour);
 
             foreach (var point in KeyPoints)
             {
@@ -82,7 +88,7 @@ namespace BookingApp.View.Tourist
                 }
             }
 
-            // Osveži turiste
+          
             PresentTourists.Clear();
             foreach (var tourist in _tourService.LoadTourists(_tour, _tourStartTime)
                                                .Where(t => t.HasArrived)

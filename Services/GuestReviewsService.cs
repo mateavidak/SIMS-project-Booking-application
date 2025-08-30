@@ -27,22 +27,41 @@ namespace BookingApp.Services
 
         public List<GuestReviewsDTO> GetGuestReviews(User currentUser)
         {
-            var guestRatingsGiven = _accRatingsRepo.GetAll()
-                .Where(r => r.Guest.Id == currentUser.Id)
+            var guestRatingsGiven = GetGuestRatingsGiven(currentUser.Id);
+            var ownerRatings = GetOwnerRatings(currentUser.Id);
+
+            var visibleOwnerRatings = FilterVisibleOwnerRatings(ownerRatings, guestRatingsGiven);
+
+            return MapToDtoList(visibleOwnerRatings);
+        }
+
+        private List<int> GetGuestRatingsGiven(int guestId)
+        {
+            return _accRatingsRepo.GetAll()
+                .Where(r => r.Guest.Id == guestId)
                 .Select(r => r.Accommodation.Id)
                 .ToList();
+        }
 
-            var ownerRatings = _guestRatingsRepo.GetAll()
-                .Where(r => r.GuestId == currentUser.Id)
+        private List<GuestRating> GetOwnerRatings(int guestId)
+        {
+            return _guestRatingsRepo.GetAll()
+                .Where(r => r.GuestId == guestId)
                 .ToList();
+        }
 
-            var visibleOwnerRatings = ownerRatings
+        private List<GuestRating> FilterVisibleOwnerRatings(List<GuestRating> ownerRatings, List<int> guestRatingsGiven)
+        {
+            return ownerRatings
                 .Where(orating => guestRatingsGiven.Contains(orating.AccommodationId))
                 .ToList();
+        }
 
+        private List<GuestReviewsDTO> MapToDtoList(List<GuestRating> ratings)
+        {
             var displayList = new List<GuestReviewsDTO>();
 
-            foreach (var rating in visibleOwnerRatings)
+            foreach (var rating in ratings)
             {
                 var owner = _userRepo.GetById(rating.OwnerId);
                 var accommodation = _accRepo.GetById(rating.AccommodationId);
@@ -59,5 +78,6 @@ namespace BookingApp.Services
 
             return displayList;
         }
+
     }
 }

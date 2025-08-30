@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Repositories;
 using BookingApp.Serializer;
@@ -14,7 +15,7 @@ namespace BookingApp.Domain.Models
         public string Description { get; set; }
         public string Language { get; set; }
         public int MaxTourists { get; set; }
-        public List<KeyPoint> Keypoints { get; set; }
+        public List<KeyPoint> KeyPoints { get; set; }
         public List<TourStartTime> TourStartTimes { get; set; }
         public double DurationHours { get; set; }
         public List<Image> Images { get; set; }
@@ -28,7 +29,7 @@ namespace BookingApp.Domain.Models
             Name = string.Empty;
             Description = string.Empty;
             Language = string.Empty;
-            Keypoints = new List<KeyPoint>();
+            KeyPoints = new List<KeyPoint>();
             Images = new List<Image>();
         }
 
@@ -40,7 +41,7 @@ namespace BookingApp.Domain.Models
             Description = description;
             Language = language;
             MaxTourists = maxTourists;
-            Keypoints = keypoints;
+            KeyPoints = keypoints;
             DurationHours = durationHours;
             GuideId = guideId;
             TourStartTimes = tourStartTimes;
@@ -50,7 +51,7 @@ namespace BookingApp.Domain.Models
         public string[] ToCSV()
         {
             string tourStartTimeIds = string.Join(",", TourStartTimes.Select(t => t.Id.ToString()));
-            string keyPointsIds = string.Join(",", Keypoints.Select(k => k.Id.ToString()));
+            string keyPointsIds = string.Join(",", KeyPoints.Select(k => k.Id.ToString()));
             string imagesIds = string.Join(",", Images.Select(k => k.Id.ToString()));
 
 
@@ -60,33 +61,38 @@ namespace BookingApp.Domain.Models
 
         public void FromCSV(string[] values)
         {
-            Id = int.Parse(values[0]);
+            if (values == null || values.Length < 8)
+                throw new ArgumentException("Invalid CSV for Tour");
+
+            Id = ParseInt(values[0]);
             Name = values[1];
-            int locationId = int.Parse(values[2]);
-            LocationRepository locationRepo = new LocationRepository();
-            Location = locationRepo.GetById(locationId);
             Description = values[3];
             Language = values[4];
-            MaxTourists = int.Parse(values[5]);
-            DurationHours = double.Parse(values[6]);
-            GuideId = int.Parse(values[7]);
+            MaxTourists = ParseInt(values[5]);
+            DurationHours = ParseDouble(values[6]);
+            GuideId = ParseInt(values[7]);
 
+            var locRepo = new LocationRepository();
+            Location = locRepo.GetById(ParseInt(values[2]));
 
+            var stRepo = new TourStartTimeRepository();
+            var kpRepo = new KeyPointRepository();
+            var imgRepo = new ImageRepository();
 
-            var tourRepo = new TourStartTimeRepository();
-            TourStartTimes = values.Length > 8 && values[8].Length > 0
-                     ? tourRepo.GetByIds(values[8].Split(',').Select(int.Parse))
-                     : new List<TourStartTime>();
-
-            var keypointRepo = new KeyPointRepository();
-            Keypoints = values.Length > 9 && values[9].Length > 0
-                     ? keypointRepo.GetByIds(values[9].Split(',').Select(int.Parse))
-                     : new List<KeyPoint>();
-            var imagesRepo = new ImageRepository();
-            Images = values.Length > 10 && values[10].Length > 0
-                     ? imagesRepo.GetByIds(values[10].Split(',').Select(int.Parse))
-                     : new List<Image>();
-
+            TourStartTimes = GetIds(values, 8).Select(stRepo.GetById).ToList();
+            KeyPoints = GetIds(values, 9).Select(kpRepo.GetById).ToList();
+            Images = GetIds(values, 10).Select(imgRepo.GetById).ToList();
         }
+
+        private static IEnumerable<int> GetIds(string[] v, int idx)
+        {
+            if (v.Length <= idx || string.IsNullOrWhiteSpace(v[idx]))
+                return Enumerable.Empty<int>();
+            return v[idx].Split(',').Select(ParseInt);
+        }
+
+        private static int ParseInt(string s) => int.Parse(s);
+        private static double ParseDouble(string s) => double.Parse(s);
+
     }
 }
