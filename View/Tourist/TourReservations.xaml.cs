@@ -15,7 +15,7 @@ namespace BookingApp.View.Tourist
         private readonly TourReservationViewService _service;
         private readonly List<Tour> sveTure;
 
-        // Konstruktor za početni prikaz ture
+
         public TourReservations(Tour tura, TourReservationViewService service)
         {
             InitializeComponent();
@@ -25,7 +25,7 @@ namespace BookingApp.View.Tourist
             InitUI();
         }
 
-        // Konstruktor koji prima i listu svih tura (za AlternativeTours)
+
         public TourReservations(Tour tura, TourReservationViewService service, List<Tour> sveTure)
         {
             InitializeComponent();
@@ -98,6 +98,7 @@ namespace BookingApp.View.Tourist
         private void ConfirmReservation_Click(object sender, RoutedEventArgs e)
         {
             if (!ValidacijaBrojaOsoba()) return;
+
             if (uneseniTuristi.Count != brojOsoba)
             {
                 Show($"You have entered {uneseniTuristi.Count} out of {brojOsoba} people.");
@@ -105,16 +106,30 @@ namespace BookingApp.View.Tourist
             }
 
             var termin = DateComboBox.SelectedItem as TourStartTime;
-            if (termin == null) { Show("Please select a tour time."); return; }
+            if (termin == null)
+            {
+                Show("Please select a tour time.");
+                return;
+            }
 
-            // Provera da li je tura popunjena
             if (termin.EmptySpots == 0)
             {
-                MessageBox.Show(
-                    "Tour is fully booked. Showing alternative tours for this destination.",
-                    "Fully booked", MessageBoxButton.OK, MessageBoxImage.Information
-                );
+                // Dohvati alternativne ture
+                var alternativeTours = _service.GetAlternativeTours(selektovanaTura.Location, selektovanaTura, brojOsoba);
 
+                if (!alternativeTours.Any())
+                {
+                    // Nema alternativa → samo obavesti korisnika
+                    MessageBox.Show(
+                        "Tour is fully booked. No available alternatives for this destination.",
+                        "Fully booked",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information
+                    );
+                    return; // ostani u trenutnom prozoru
+                }
+
+                // Ima alternative → otvori AlternativeTours prozor
                 var altWindow = new AlternativeTours(_service, selektovanaTura.Location, selektovanaTura, brojOsoba)
                 {
                     Owner = this,
@@ -125,12 +140,15 @@ namespace BookingApp.View.Tourist
 
                 if (result == true && altWindow.SelectedAlternativeTour != null)
                 {
-                    // otvori novi prozor sa alternativnom turu
-                    var nova = new TourReservations(altWindow.SelectedAlternativeTour, _service);
+                    var nova = new TourReservations(altWindow.SelectedAlternativeTour, _service)
+                    {
+                        Owner = this.Owner,
+                        WindowStartupLocation = WindowStartupLocation.CenterOwner
+                    };
+                    this.Close();
                     nova.Show();
                 }
 
-                this.Close();
                 return;
             }
 
@@ -152,6 +170,7 @@ namespace BookingApp.View.Tourist
                 }
             }
 
+            // Potvrdi rezervaciju
             var (success, message) = _service.ConfirmReservation(selektovanaTura, uneseniTuristi, brojOsoba, termin);
             Show(message, success ? "Confirmation" : "Error", success ? MessageBoxImage.Information : MessageBoxImage.Warning);
 

@@ -19,7 +19,8 @@ namespace BookingApp.View.Tourist
             if (lokacija == null || originalTour == null || service == null)
             {
                 MessageBox.Show("Invalid data for alternative tours.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                Close();
+                SelectedAlternativeTour = null;
+                DialogResult = false; 
                 return;
             }
 
@@ -29,21 +30,27 @@ namespace BookingApp.View.Tourist
             {
                 MessageBox.Show(
                     "Tour is fully booked. No available alternatives for this destination.",
-                    "Notice", MessageBoxButton.OK, MessageBoxImage.Information
+                    "Notice",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information
                 );
-                Close();
+
+                AlternativeTourList.ItemsSource = new List<TourDTO>();
+                ChooseButton.IsEnabled = false;
                 return;
             }
 
+           
             AlternativeTourList.ItemsSource = alternativeTours.Select(t => new TourDTO(t)).ToList();
         }
 
+  
         private void Choose_Click(object sender, RoutedEventArgs e)
         {
             if (AlternativeTourList.SelectedItem is TourDTO selectedDTO)
             {
                 SelectedAlternativeTour = selectedDTO.ToTour();
-                DialogResult = true;
+                DialogResult = true; 
                 Close();
             }
             else
@@ -52,6 +59,11 @@ namespace BookingApp.View.Tourist
             }
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            SelectedAlternativeTour = null;
+            DialogResult = false; 
+            Close();
+        }
     }
 }
