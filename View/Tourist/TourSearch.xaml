@@ -73,7 +73,7 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <Image Source="../../Resources/Images/Owner/Icons/info.png" Width="18" Height="18" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding InfoSlobodnaMesta}"
+                                        <TextBlock Text="{Binding InfoEmptySpots}"
                                                    FontWeight="SemiBold"
                                                    Foreground="DarkGreen"
                                                    ToolTip="Broj mesta koji je trenutno slobodan na turi."/>

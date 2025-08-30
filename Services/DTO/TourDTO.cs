@@ -117,7 +117,7 @@ namespace BookingApp.Services.DTO
 
         public string LocationText => $"{City}, {Country}";
 
-        public string InfoSlobodnaMesta
+        public string InfoEmptySpots
         {
             get
             {
