@@ -38,7 +38,7 @@ namespace BookingApp.Services
             return new ObservableCollection<Tourists>(
                 _tourReservationService.GetAll()
                     .Where(r => r.TourId == tour.Id)
-                    .SelectMany(r => r.Turisti ?? Enumerable.Empty<Tourists>())
+                    .SelectMany(r => r.Tourists ?? Enumerable.Empty<Tourists>())
                     .Where(t => t.TourStartTimeId == ts.Id)
                     .Select(t => { t.JoinedKeyPointName = kp.TryGetValue(t.JoinedKeyPoint, out var n) ? n : "Unknown"; return t; })
             );

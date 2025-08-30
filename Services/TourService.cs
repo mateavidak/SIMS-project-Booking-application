@@ -36,62 +36,86 @@ namespace BookingApp.Services
 
         public ObservableCollection<Tour> GetTodayTours(User guide)
         {
-            var todayTours = new ObservableCollection<Tour>();
+            var result = new ObservableCollection<Tour>();
+            if (guide == null) return result;
 
-            foreach (var tour in _tourRepository.GetByUser(guide))
+            var tours = _tourRepository.GetByUser(guide) ?? Enumerable.Empty<Tour>();
+            var today = DateTime.Today;
+
+            foreach (var tour in tours.Where(t => t is not null))
             {
-                var todayStartTime = tour.TourStartTimes
-                    .FirstOrDefault(d => d.DateStart.Date == DateTime.Today);
 
-                if (todayStartTime == null)
-                    continue;
+                var src = tour.TourStartTimes ?? Enumerable.Empty<TourStartTime>();
+
+
+                var todayStartTime = src
+                    .Where(d => d != null && d.DateStart.Date == today)
+                    .OrderBy(d => d.DateStart)
+                    .FirstOrDefault();
+
+                if (todayStartTime == null) continue;
+
 
                 tour.TourStartTimes = new List<TourStartTime> { todayStartTime };
-                todayTours.Add(tour);
+                result.Add(tour);
+
             }
 
-            return todayTours;
+            return result;
         }
+
 
         public ObservableCollection<Tour> GetFinishedTours(User guide)
         {
-            var finishedTours = new ObservableCollection<Tour>();
+            var result = new ObservableCollection<Tour>();
+            if (guide == null) return result;
 
-            foreach (var tour in _tourRepository.GetByUser(guide))
+            var tours = _tourRepository.GetByUser(guide) ?? Enumerable.Empty<Tour>();
+
+            foreach (var tour in tours.Where(t => t != null))
             {
-                var finishedStartTimes = tour.TourStartTimes
-                    .Where(st => st.Finished)
+                var src = tour.TourStartTimes ?? Enumerable.Empty<TourStartTime>();
+
+                var finishedStartTimes = src
+                    .Where(st => st != null && st.Finished)
+                    .OrderBy(st => st.DateStart)
                     .ToList();
 
-                if (finishedStartTimes.Count == 0)
-                    continue;
+                if (finishedStartTimes.Count == 0) continue;
 
                 tour.TourStartTimes = finishedStartTimes;
-                finishedTours.Add(tour);
+                result.Add(tour);
             }
 
-            return finishedTours;
+            return result;
         }
         public ObservableCollection<Tour> GetUpcomingTours(User guide)
         {
-            var upcomingTours = new ObservableCollection<Tour>();
+            var result = new ObservableCollection<Tour>();
             var today = DateTime.Today;
 
-            foreach (var tour in _tourRepository.GetByUser(guide))
+            var tours = _tourRepository.GetByUser(guide) ?? Enumerable.Empty<Tour>();
+
+            foreach (var tour in tours)
             {
-                var upcomingStartTimes = tour.TourStartTimes?
-                    .Where(st => st.DateStart.Date > today && !st.Started && !st.Finished)
+                var src = tour?.TourStartTimes ?? Enumerable.Empty<TourStartTime>();
+
+                var upcoming = src
+                    .Where(st => st != null
+                                 && st.DateStart.Date > today)
+                    .OrderBy(st => st.DateStart)
                     .ToList();
 
-                if (upcomingStartTimes == null || upcomingStartTimes.Count == 0)
-                    continue;
+                if (upcoming.Count == 0) continue;
 
-                tour.TourStartTimes = upcomingStartTimes;
-                upcomingTours.Add(tour);
+                tour.TourStartTimes = upcoming;
+
+                result.Add(tour);
             }
 
-            return upcomingTours;
+            return result;
         }
+
         public bool CanStartTour(User guide, Tour selectedTour, out string message)
             => _tourLifecycleService.CanStartTour(guide, selectedTour, out message);
 

@@ -1,31 +1,37 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
-using BookingApp.Repositories;
 
 namespace BookingApp.Services
 {
     public class TourReservationService
     {
-        private readonly ITourReservationRepository _tourReservationRepository;
+        private readonly ITourReservationRepository _repo;
 
-
-        public TourReservationService(ITourReservationRepository tourReservationRepository)
+        public TourReservationService(ITourReservationRepository repo)
         {
-            _tourReservationRepository = tourReservationRepository;
+            _repo = repo;
         }
 
-        public List<TourReservation> GetByTourId(int tourId)
-        {
-            return _tourReservationRepository.GetByTourId(tourId);
-        }
-        public List<TourReservation> GetAll()
-        {
-            return _tourReservationRepository.GetAll();
-        }
+
+        public List<TourReservation> GetAll() => _repo.GetAll();
+
+
+        public List<TourReservation> GetByTourId(int tourId) =>
+            _repo.GetAll().Where(r => r.TourId == tourId).ToList();
+
+        public List<TourReservation> GetReservationsByTouristId(int touristId) =>
+            _repo.GetAll().Where(r => r.Tourists.Any(t => t.TouristId == touristId)).ToList();
+
+        public int GetUkupanBrojTuristaZaTuru(int tourId) =>
+            _repo.GetAll().Where(r => r.TourId == tourId).Sum(r => r.Tourists.Count);
+
+
+        public Dictionary<int, int> GetZauzetaMestaPoTuri() =>
+            _repo.GetAll()
+                 .GroupBy(r => r.TourId)
+                 .ToDictionary(g => g.Key, g => g.Sum(r => r.Tourists.Count));
     }
 }
+

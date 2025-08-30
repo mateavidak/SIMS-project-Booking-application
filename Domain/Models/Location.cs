@@ -21,6 +21,10 @@ namespace BookingApp.Domain.Models
             Country = country;
         }
 
+        public override string ToString()
+        {
+            return $"{City}, {Country}";
+        }
         public string[] ToCSV()
         {
             string[] csvValues = { Id.ToString(), City, Country };

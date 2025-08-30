@@ -240,5 +240,6 @@ namespace BookingApp.Services.DTO
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propName));
         }
+
     }
 }

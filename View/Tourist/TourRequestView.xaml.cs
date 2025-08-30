@@ -24,7 +24,6 @@ namespace BookingApp.View.Tourist
             CreateTourRequestView createPage = new CreateTourRequestView();
             createPage.ShowDialog();
 
-            // osveži listu nakon dodavanja novog zahteva
             RequestsDataGrid.ItemsSource = null;
             RequestsDataGrid.ItemsSource = TourRequestRepository.GetRequestsForCurrentUser();
         }

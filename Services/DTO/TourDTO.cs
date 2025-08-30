@@ -127,10 +127,10 @@ namespace BookingApp.Services.DTO
                 {
                     string datum = ts.DateStart.ToString("dd.MM.yyyy. HH:mm");
                     string info = ts.EmptySpots == 0
-                        ? $"{datum} - Nema slobodnih mesta 😞"
+                        ? $"{datum} - No available spots 😞"
                         : ts.EmptySpots <= 2
-                            ? $"{datum} - Slobodnih mesta : {ts.EmptySpots}⚠️"
-                            : $"{datum} - Slobodnih mesta : {ts.EmptySpots}";
+                            ? $"{datum} - Number of empty spots : {ts.EmptySpots}⚠️"
+                            : $"{datum} - Number of empty spots : {ts.EmptySpots}";
                     sb.AppendLine(info);
                 }
                 return sb.ToString().TrimEnd();
