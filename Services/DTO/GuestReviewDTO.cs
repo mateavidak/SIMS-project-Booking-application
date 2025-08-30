@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Services.DTO
 {
-    public class GuestReviewDTO
+    public class GuestReviewDTO: INotifyPropertyChanged
     {
         public string GuestUsername { get; set; }
         public string AccommodationName { get; set; }
@@ -15,7 +15,7 @@ namespace BookingApp.Services.DTO
         public string CleanlinessStars { get; set; }
         public string CorrectnessStars { get; set; }
         public string Comment { get; set; }
-        public List<string> Images { get; set; }
+        public List<string> Images { get; set; } = new List<string>();
 
         private int _currentImageIndex = 0;
         public int CurrentImageIndex

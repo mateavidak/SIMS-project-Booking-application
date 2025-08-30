@@ -53,7 +53,7 @@
 
                             <Grid Grid.Column="2">
                                 <StackPanel HorizontalAlignment="Center">
-                                    <TextBlock Text="Images:" Margin="0,0,0,5" />
+                                    <TextBlock Text="Image:" Margin="0,0,0,5" />
                                     <Grid Width="220" Height="100">
                                         <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="30"/>
@@ -61,20 +61,20 @@
                                     <ColumnDefinition Width="30"/>
                                 </Grid.ColumnDefinitions>
 
-                                <Button Content="◀" FontSize="16" Width="30" Height="100" 
+                                        <!-- <Button Content="◀" FontSize="16" Width="30" Height="100" 
                                         Click="LeftArrow_Click"
                                         Tag="{Binding}" 
-                                        Grid.Column="0"/>
+                                        Grid.Column="0"/>  -->
 
                                 <Image x:Name="PreviewImage"
                                        Source="{Binding CurrentImage}"
                                        Width="160" Height="100" Stretch="UniformToFill"
                                        Grid.Column="1"/>
 
-                                <Button Content="▶" FontSize="16" Width="30" Height="100"
+                                        <!-- <Button Content="▶" FontSize="16" Width="30" Height="100"
                                         Click="RightArrow_Click"
                                         Tag="{Binding}"
-                                        Grid.Column="2"/>
+                                        Grid.Column="2"/> -->
                                     </Grid>
                                 </StackPanel>
                             </Grid>
