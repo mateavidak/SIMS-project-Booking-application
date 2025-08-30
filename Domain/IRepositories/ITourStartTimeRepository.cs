@@ -23,6 +23,8 @@ namespace BookingApp.Domain.IRepositories
 
         public List<TourStartTime> GetByIds(IEnumerable<int> ids);
 
+        List<TourStartTime> GetByTourId(int tourId);
+
 
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+﻿/*using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -28,4 +28,45 @@ namespace BookingApp.Services
             return _tourReservationRepository.GetAll();
         }
     }
+}*/
+
+
+using System.Collections.Generic;
+using System.Linq;
+using BookingApp.Domain.IRepositories;
+using BookingApp.Domain.Models;
+
+namespace BookingApp.Services
+{
+    public class TourReservationService
+    {
+        private readonly ITourReservationRepository _repo;
+
+        public TourReservationService(ITourReservationRepository repo)
+        {
+            _repo = repo;
+        }
+
+        // Vraća sve rezervacije
+        public List<TourReservation> GetAll() => _repo.GetAll();
+
+        // Vraća rezervacije za određenu turu
+        public List<TourReservation> GetByTourId(int tourId) =>
+            _repo.GetAll().Where(r => r.TourId == tourId).ToList();
+
+        // Vraća rezervacije za određenog turistu
+        public List<TourReservation> GetReservationsByTouristId(int touristId) =>
+            _repo.GetAll().Where(r => r.Turisti.Any(t => t.TouristId == touristId)).ToList();
+
+        // Vraća ukupan broj turista za određenu turu
+        public int GetUkupanBrojTuristaZaTuru(int tourId) =>
+            _repo.GetAll().Where(r => r.TourId == tourId).Sum(r => r.Turisti.Count);
+
+        // Vraća broj zauzetih mesta po tura ID
+        public Dictionary<int, int> GetZauzetaMestaPoTuri() =>
+            _repo.GetAll()
+                 .GroupBy(r => r.TourId)
+                 .ToDictionary(g => g.Key, g => g.Sum(r => r.Turisti.Count));
+    }
 }
+

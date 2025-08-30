@@ -1,15 +1,12 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services;
 using BookingApp.Services.DTO;
 using BookingApp.View.Tourist;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.IO;
 using System.Linq;
 using System.Windows;
-using System.Windows.Navigation;
-
 
 namespace BookingApp.View
 {
@@ -17,24 +14,12 @@ namespace BookingApp.View
     {
         private List<Tour> allTours;
         private TourRepository tourRepository;
-        private TourReservationRepository reservationRepository;
-
-        private int maxReservationId = 0;
-        private int maxTouristId = 0;
 
         public TourSearchView(User user)
         {
             InitializeComponent();
 
             tourRepository = new TourRepository();
-            reservationRepository = new TourReservationRepository();
-
-            var sveRezervacije = reservationRepository.GetAll();
-            maxReservationId = reservationRepository.NextId();
-            maxTouristId = sveRezervacije.SelectMany(r => r.Turisti).Any()
-                                    ? sveRezervacije.SelectMany(r => r.Turisti).Max(t => t.TouristId) + 1
-                                    : 1;
-
             allTours = tourRepository.GetAll();
 
             var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
@@ -60,8 +45,7 @@ namespace BookingApp.View
                     (int.TryParse(PeopleTextBox.Text, out people) && people <= t.MaxTourists))
             ).ToList();
 
-            var dtoList = filtered.Select(t => new TourDTO(t)).ToList();
-            TourList.ItemsSource = dtoList;
+            TourList.ItemsSource = filtered.Select(t => new TourDTO(t)).ToList();
         }
 
         private void Booking_Click(object sender, RoutedEventArgs e)
@@ -70,28 +54,30 @@ namespace BookingApp.View
 
             if (selectedTourDTO == null)
             {
-                MessageBox.Show("Molimo vas da selektujete turu pre rezervacije.", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Please select a tour before booking.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            var sveTure = tourRepository.GetAll(); // osveži sve ture
-            var selectedTour = sveTure.FirstOrDefault(t => t.Id == selectedTourDTO.Id); // koristi svežu instancu
+            var sveTure = tourRepository.GetAll();
+            var selectedTour = sveTure.FirstOrDefault(t => t.Id == selectedTourDTO.Id);
 
             if (selectedTour == null)
             {
-                MessageBox.Show("Greška: Tura nije pronađena.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Error: Tour not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            var rezervacijaProzor = new TourReservations(selectedTour, maxReservationId, maxTouristId, sveTure);
+            var service = new TourReservationViewService(
+                new TourReservationRepository(),
+                new TourStartTimeRepository(),
+                tourRepository
+            );
+
+            var rezervacijaProzor = new TourReservations(selectedTour, service);
             rezervacijaProzor.ShowDialog();
 
-            maxReservationId = rezervacijaProzor.MaxReservationId;
-            maxTouristId = rezervacijaProzor.MaxTouristId;
-
-            allTours = tourRepository.GetAll(); // osveži listu nakon rezervacije
-            var dtoList = allTours.Select(t => new TourDTO(t)).ToList();
-            TourList.ItemsSource = dtoList;
+            allTours = tourRepository.GetAll();
+            TourList.ItemsSource = allTours.Select(t => new TourDTO(t)).ToList();
         }
 
         private void MyTours_Click(object sender, RoutedEventArgs e)
@@ -104,17 +90,28 @@ namespace BookingApp.View
 
         private void RequestButton_Click(object sender, RoutedEventArgs e)
         {
-            var requestsWindow = new TourRequestView();
-            requestsWindow.Show();
-            this.Close();
+            var requestsWindow = new TourRequestView
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            requestsWindow.ShowDialog(); 
         }
-
-
-
-
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void Logout_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                App.CurrentUser = null;
+                var signIn = new SignInForm();
+                signIn.Show();
+                Close();
+            }
         }
     }
 }

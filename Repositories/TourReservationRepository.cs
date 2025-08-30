@@ -1,6 +1,5 @@
 ﻿using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
-using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,104 +7,113 @@ using System.Linq;
 
 namespace BookingApp.Repositories
 {
-    public class TourReservationRepository :ITourReservationRepository
+    public class TourReservationRepository : ITourReservationRepository
     {
         private const string ReservationPath = "../../../Resources/Data/tour_reservations.csv";
         private const string TouristsPath = "../../../Resources/Data/tourists.csv";
 
         private List<TourReservation> _reservations;
+        private List<Tourists> _tourists;
 
         public TourReservationRepository()
         {
-            TourReservation.LoadFromTwoFiles(ReservationPath, TouristsPath);
-            _reservations = TourReservation.GetAll();
+            LoadData();
         }
 
-        public List<TourReservation> GetAll()
+        private void LoadData()
         {
-            TourReservation.LoadFromTwoFiles(ReservationPath, TouristsPath);
-            return TourReservation.GetAll();
+            _tourists = LoadCsv(TouristsPath, parts => new Tourists
+            {
+                TouristId = int.Parse(parts[0]),
+                FirstName = parts[1],
+                LastName = parts[2],
+                Age = int.Parse(parts[3]),
+                ReservationId = int.Parse(parts[4]),
+                JoinedKeyPoint = int.Parse(parts[5]),
+                TourStartTimeId = int.Parse(parts[6]),
+                HasArrived = bool.Parse(parts[7])
+            });
+
+            var allTours = new TourRepository().GetAll();
+
+            _reservations = LoadCsv(ReservationPath, parts =>
+            {
+                var res = new TourReservation
+                {
+                    TourReservationId = int.Parse(parts[0]),
+                    TourId = int.Parse(parts[1]),
+                    Turisti = parts[3].Split(',', StringSplitOptions.RemoveEmptyEntries)
+                                      .Select(id => _tourists.FirstOrDefault(t => t.TouristId == int.Parse(id)))
+                                      .Where(t => t != null)
+                                      .Select(t => { t.ReservationId = int.Parse(parts[0]); return t; })
+                                      .ToList()
+                };
+                var tour = allTours.FirstOrDefault(t => t.Id == res.TourId);
+                res.Tour = tour;
+                res.TourName = tour?.Name;
+                res.DatumRezervacije = tour?.TourStartTimes.FirstOrDefault()?.DateStart ?? DateTime.Today;
+                return res;
+            });
+        }
+
+        private List<T> LoadCsv<T>(string path, Func<string[], T> parser)
+        {
+            if (!File.Exists(path)) return new List<T>();
+            return File.ReadAllLines(path)
+                       .Select(line => parser(line.Split('|')))
+                       .ToList();
+        }
+
+        private void SaveData()
+        {
+            File.WriteAllLines(TouristsPath, _tourists.Select(t =>
+                $"{t.TouristId}|{t.FirstName}|{t.LastName}|{t.Age}|{t.ReservationId}|{t.JoinedKeyPoint}|{t.TourStartTimeId}|{t.HasArrived}"
+            ));
+
+            File.WriteAllLines(ReservationPath, _reservations.Select(r =>
+                $"{r.TourReservationId}|{r.TourId}|{r.BrojTurista}|{string.Join(",", r.Turisti.Select(t => t.TouristId))}"
+            ));
+        }
+
+        private void CommitChanges(Action<List<TourReservation>> action)
+        {
+            action(_reservations);
+            _tourists = _reservations.SelectMany(r => r.Turisti).ToList();
+            SaveData();
         }
 
         public TourReservation Save(TourReservation reservation)
         {
             reservation.TourReservationId = NextId();
-            TourReservation.DodajRezervaciju(reservation);
-            TourReservation.SaveToTwoFiles(ReservationPath, TouristsPath);
+            CommitChanges(res => res.Add(reservation));
             return reservation;
-        }
-
-        public int NextId()
-        {
-            _reservations = TourReservation.GetAll();
-            if (_reservations.Count < 1)
-            {
-                return 1;
-            }
-            return _reservations.Max(r => r.TourReservationId) + 1;
-        }
-
-        public void Delete(TourReservation reservation)
-        {
-            _reservations = TourReservation.GetAll();
-            TourReservation updated = _reservations.Find(r => r.TourReservationId == reservation.TourReservationId);
-            if (updated != null)
-            {
-                _reservations.Remove(updated);
-                TourReservation.Clear();
-                foreach (var rez in _reservations)
-                {
-                    TourReservation.DodajRezervaciju(rez);
-                }
-                TourReservation.SaveToTwoFiles(ReservationPath, TouristsPath);
-            }
         }
 
         public TourReservation Update(TourReservation reservation)
         {
-            _reservations = TourReservation.GetAll();
-            TourReservation current = _reservations.Find(r => r.TourReservationId == reservation.TourReservationId);
-            int index = _reservations.IndexOf(current);
-            _reservations.Remove(current);
-            _reservations.Insert(index, reservation);
-            TourReservation.Clear();
-            foreach (var rez in _reservations)
+            CommitChanges(res =>
             {
-                TourReservation.DodajRezervaciju(rez);
-            }
-            TourReservation.SaveToTwoFiles(ReservationPath, TouristsPath);
+                int index = res.FindIndex(r => r.TourReservationId == reservation.TourReservationId);
+                if (index >= 0) res[index] = reservation;
+            });
             return reservation;
         }
 
-        public List<TourReservation> GetByTourId(int tourId)
+        public void Delete(TourReservation reservation)
         {
-            return TourReservation.GetAll().FindAll(r => r.TourId == tourId);
+            CommitChanges(res => res.RemoveAll(r => r.TourReservationId == reservation.TourReservationId));
         }
-
-        public List<TourReservation> GetReservationsByTouristId(int touristId)
-        {
-            TourReservation.LoadFromTwoFiles(ReservationPath, TouristsPath);
-            return TourReservation.GetAll()
-                .Where(r => r.Turisti.Any(t => t.TouristId == touristId))
-                .ToList();
-        }
-
 
         public void SaveAll(List<TourReservation> reservations)
         {
-            TourReservation.Clear();
-            foreach (var rez in reservations)
-            {
-                TourReservation.DodajRezervaciju(rez);
-            }
-            TourReservation.SaveToTwoFiles(ReservationPath, TouristsPath);
+            CommitChanges(_ => _reservations = reservations);
         }
 
-        public int GetUkupanBrojTuristaZaTuru(int tourId)
-        {
-            return TourReservation.GetAll()
-                .Where(r => r.TourId == tourId)
-                .Sum(r => r.Turisti.Count);
-        }
+        public List<TourReservation> GetAll() => _reservations;
+
+        public TourReservation GetById(int id) =>
+            _reservations.FirstOrDefault(r => r.TourReservationId == id);
+
+        public int NextId() => _reservations.Count > 0 ? _reservations.Max(r => r.TourReservationId) + 1 : 1;
     }
 }

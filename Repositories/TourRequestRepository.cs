@@ -11,7 +11,7 @@ namespace BookingApp.Repositories
 
         public static List<TourRequest> GetRequestsForCurrentUser()
         {
-            // Za sada vraća sve zahteve
+            
             return _requests;
         }
 

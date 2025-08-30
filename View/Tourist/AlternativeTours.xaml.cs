@@ -3,33 +3,35 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using BookingApp.Domain.Models;
+using BookingApp.Services;
 using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Tourist
 {
     public partial class AlternativeTours : Window
     {
-        private List<Tour> alternativeTours;
         public Tour SelectedAlternativeTour { get; private set; }
 
-        public AlternativeTours(Location lokacija, List<Tour> sveTure, Tour originalTour, int brojOsoba)
+        public AlternativeTours(TourReservationViewService service, Location lokacija, Tour originalTour, int brojOsoba)
         {
             InitializeComponent();
-            alternativeTours = sveTure
-                .Where(t =>
-                    t.Id != originalTour.Id &&
-                    t.Location.City.Trim().ToLower() == lokacija.City.Trim().ToLower() &&
-                    t.Location.Country.Trim().ToLower() == lokacija.Country.Trim().ToLower() &&
-                    t.TourStartTimes.Any(st => st.EmptySpots >= brojOsoba)
-                )
-                .ToList();
 
-
-            if (alternativeTours.Count == 0)
+            if (lokacija == null || originalTour == null || service == null)
             {
-                MessageBox.Show("Nažalost, nema dostupnih alternativa za ovu destinaciju.",
-                                "Obaveštenje", MessageBoxButton.OK, MessageBoxImage.Information);
-                this.Close();
+                MessageBox.Show("Invalid data for alternative tours.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                Close();
+                return;
+            }
+
+            var alternativeTours = service.GetAlternativeTours(lokacija, originalTour, brojOsoba);
+
+            if (!alternativeTours.Any())
+            {
+                MessageBox.Show(
+                    "Tour is fully booked. No available alternatives for this destination.",
+                    "Notice", MessageBoxButton.OK, MessageBoxImage.Information
+                );
+                Close();
                 return;
             }
 
@@ -38,18 +40,18 @@ namespace BookingApp.View.Tourist
 
         private void Choose_Click(object sender, RoutedEventArgs e)
         {
-            if (AlternativeTourList.SelectedItem is TourDTO izabranaDTO)
+            if (AlternativeTourList.SelectedItem is TourDTO selectedDTO)
             {
-                SelectedAlternativeTour = izabranaDTO.ToTour();
+                SelectedAlternativeTour = selectedDTO.ToTour();
                 DialogResult = true;
                 Close();
             }
             else
             {
-                MessageBox.Show("Molimo selektujte alternativnu turu.", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Please select an alternative tour.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => this.Close();
+        private void Cancel_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

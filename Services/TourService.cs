@@ -44,7 +44,9 @@ namespace BookingApp.Services
 
             foreach (var tour in tours.Where(t => t is not null))
             {
+
                 var src = tour.TourStartTimes ?? Enumerable.Empty<TourStartTime>();
+
 
                 var todayStartTime = src
                     .Where(d => d != null && d.DateStart.Date == today)
@@ -53,8 +55,10 @@ namespace BookingApp.Services
 
                 if (todayStartTime == null) continue;
 
+
                 tour.TourStartTimes = new List<TourStartTime> { todayStartTime };
                 result.Add(tour);
+
             }
 
             return result;
