@@ -90,11 +90,13 @@ namespace BookingApp.View
 
         private void RequestButton_Click(object sender, RoutedEventArgs e)
         {
-            var requestsWindow = new TourRequestView();
-            requestsWindow.Show();
-            this.Close();
+            var requestsWindow = new TourRequestView
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            requestsWindow.ShowDialog(); 
         }
-
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
