@@ -26,6 +26,8 @@ namespace BookingApp.View.Tourist
 
         private readonly TourStartTime _tourStartTime;
 
+        private readonly TouristService _touristService;
+        private readonly KeyPointService _keyPointService;
 
         public TourTrackingView(Tour tour)
         {
@@ -54,11 +56,11 @@ namespace BookingApp.View.Tourist
             Description = tour.Description;
 
 
-            KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
+            KeyPoints = new ObservableCollection<KeyPoint>(_keyPointService.LoadKeypoints(tour));
 
             PresentTourists = new ObservableCollection<string>(
 
-                _tourService.LoadTourists(tour, _tourStartTime)
+                _touristService.LoadTourists(tour, _tourStartTime)
 
                             .Where(t => t.HasArrived)
                             .Select(t => $"{t.FirstName} {t.LastName}")
@@ -90,7 +92,7 @@ namespace BookingApp.View.Tourist
 
           
             PresentTourists.Clear();
-            foreach (var tourist in _tourService.LoadTourists(_tour, _tourStartTime)
+            foreach (var tourist in _touristService.LoadTourists(_tour, _tourStartTime)
                                                .Where(t => t.HasArrived)
                                                .Select(t => $"{t.FirstName} {t.LastName}"))
             {

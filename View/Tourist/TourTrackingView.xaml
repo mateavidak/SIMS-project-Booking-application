@@ -5,24 +5,24 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.Tourist"
         mc:Ignorable="d"
-        Title="Praćenje Ture" Height="500" Width="800">
+        Title="Track Tour" Height="500" Width="800">
     <Grid Margin="20">
         <StackPanel>
             <TextBlock Text="{Binding TourName}" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Lokacija:" FontWeight="Bold"/>
+            <TextBlock Text="Location:" FontWeight="Bold"/>
             <TextBlock Text="{Binding Location}" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Trajanje:" FontWeight="Bold"/>
+            <TextBlock Text="Duration:" FontWeight="Bold"/>
             <TextBlock Text="{Binding Duration}" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Max osoba:" FontWeight="Bold"/>
+            <TextBlock Text="Max people:" FontWeight="Bold"/>
             <TextBlock Text="{Binding MaxPeople}" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Opis ture:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <TextBlock Text="Tour Description:" FontWeight="Bold" Margin="0,10,0,5"/>
             <TextBox Text="{Binding Description}" IsReadOnly="True" TextWrapping="Wrap" Height="80"/>
 
-            <TextBlock Text="Ključne tačke:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <TextBlock Text="Key Points:" FontWeight="Bold" Margin="0,10,0,5"/>
             <ItemsControl ItemsSource="{Binding KeyPoints}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -34,7 +34,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <TextBlock Text="Prisutni turisti:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <TextBlock Text="Present tourists:" FontWeight="Bold" Margin="0,10,0,5"/>
             <ItemsControl ItemsSource="{Binding PresentTourists}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -43,7 +43,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <Button Content="Zatvori" Click="Close_Click" Margin="0,20,0,0" HorizontalAlignment="Center" Width="120"/>
+            <Button Content="Close" Click="Close_Click" Margin="0,20,0,0" HorizontalAlignment="Center" Width="120"/>
         </StackPanel>
     </Grid>
 </Window>

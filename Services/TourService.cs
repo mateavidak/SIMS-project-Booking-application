@@ -67,22 +67,27 @@ namespace BookingApp.Services
 
         public ObservableCollection<Tour> GetFinishedTours(User guide)
         {
-            var finishedTours = new ObservableCollection<Tour>();
+            var result = new ObservableCollection<Tour>();
+            if (guide == null) return result;
 
-            foreach (var tour in _tourRepository.GetByUser(guide))
+            var tours = _tourRepository.GetByUser(guide) ?? Enumerable.Empty<Tour>();
+
+            foreach (var tour in tours.Where(t => t != null))
             {
-                var finishedStartTimes = tour.TourStartTimes
-                    .Where(st => st.Finished)
+                var src = tour.TourStartTimes ?? Enumerable.Empty<TourStartTime>();
+
+                var finishedStartTimes = src
+                    .Where(st => st != null && st.Finished)
+                    .OrderBy(st => st.DateStart)
                     .ToList();
 
-                if (finishedStartTimes.Count == 0)
-                    continue;
+                if (finishedStartTimes.Count == 0) continue;
 
                 tour.TourStartTimes = finishedStartTimes;
-                finishedTours.Add(tour);
+                result.Add(tour);
             }
 
-            return finishedTours;
+            return result;
         }
         public ObservableCollection<Tour> GetUpcomingTours(User guide)
         {
