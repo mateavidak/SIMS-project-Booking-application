@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using BookingApp.Domain.Models;
 
@@ -13,7 +12,8 @@ namespace BookingApp.Services.DTO
 {
     public class TourDTO : INotifyPropertyChanged, IDataErrorInfo
     {
-        private Tour originalTour;
+
+
         private int id;
         public int Id
         {
@@ -22,7 +22,7 @@ namespace BookingApp.Services.DTO
         }
 
         private string name;
-        public string Name1
+        public string TourName
         {
             get => name;
             set { if (name != value) { name = value; OnPropertyChanged(); } }
@@ -76,170 +76,63 @@ namespace BookingApp.Services.DTO
         public ObservableCollection<KeyPoint> KeyPoints { get; set; } = new();
         public ObservableCollection<Image> Images { get; set; } = new();
 
-        public Location Location => new Location
-        {
-            City = City,
-            Country = Country
-        };
+        public Location Location => new Location { City = City, Country = Country };
 
-
-   
-
-        private readonly Regex _nameRegex = new(@"^[A-ZČĆŽŠĐ][a-zA-ZčćžšđČĆŽŠĐ\s]{2,49}$");     
-        private readonly Regex _descRegex = new(@".{10,}");                                    
-        private readonly Regex _languageRegex = new(@"^[A-Za-z]{2,20}$");                        
-        private readonly Regex _cityRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{1,30}$");         
-        private readonly Regex _countryRegex = new(@"^[A-ZČĆŽŠĐ][a-zčćžšđA-ZČĆŽŠĐ\s-]{2,30}$");    
+        private static readonly TourDTOValidator _validator = new();
         public string Error => null;
 
-        public string this[string columnName]
-        {
-            get
-            {
-                switch (columnName)
-                {
-                    case nameof(Name1):
-                        if (string.IsNullOrWhiteSpace(Name1))
-                            return "Name is required.";
-                        if (!_nameRegex.IsMatch(Name1))
-                            return "Name must start with a capital letter and be 3-50 characters.";
-                        break;
-
-                    case nameof(Description):
-                        if (string.IsNullOrWhiteSpace(Description))
-                            return "Description is required.";
-                        if (!_descRegex.IsMatch(Description))
-                            return "Description must be at least 10 characters.";
-                        break;
-
-                    case nameof(Language):
-                        if (string.IsNullOrWhiteSpace(Language))
-                            return "Language is required.";
-                        if (!_languageRegex.IsMatch(Language))
-                            return "Language must contain only letters.";
-                        break;
-
-                    case nameof(City):
-                        if (string.IsNullOrWhiteSpace(City))
-                            return "City is required.";
-                        if (!_cityRegex.IsMatch(City))
-                            return "City must start with a capital letter.";
-                        break;
-
-                    case nameof(Country):
-                        if (string.IsNullOrWhiteSpace(Country))
-                            return "Country is required.";
-                        if (!_countryRegex.IsMatch(Country))
-                            return "Country must start with a capital letter.";
-                        break;
-
-                    case nameof(MaxTourists):
-                        if (MaxTourists <= 0)
-                            return "MaxTourists must be greater than 0.";
-                        break;
-
-                    case nameof(DurationHours):
-                        if (DurationHours <= 0)
-                            return "Duration must be greater than 0.";
-                        break;
-                }
-
-                return null;
-            }
-        }
-    
+        public string this[string columnName] => _validator.Validate(this, columnName);
 
         public bool IsValid
         {
             get
             {
-                bool osnovnaValidacija =
-                    this[nameof(Name1)] == null &&
-                    this[nameof(Description)] == null &&
-                    this[nameof(Language)] == null &&
-                    this[nameof(City)] == null &&
-                    this[nameof(Country)] == null &&
-                    this[nameof(MaxTourists)] == null &&
-                    this[nameof(DurationHours)] == null;
+                if (!_validator.ValidateAll(this)) return false;
 
-                bool dodatnaValidacija =
+                bool collectionsOk =
                     TourStartTimes != null && TourStartTimes.Count > 0 &&
                     KeyPoints != null && KeyPoints.Count > 0 &&
                     Images != null && Images.Count > 0;
 
-                return osnovnaValidacija && dodatnaValidacija;
+                return collectionsOk;
             }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string prop = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
-        }
-
-
-
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
 
         public TourDTO() { }
 
         public TourDTO(Tour tour)
         {
-            originalTour = tour;
-            Id = tour.Id;
-            Name1 = tour.Name;
-            Description = tour.Description;
-            Language = tour.Language;
-            MaxTourists = tour.MaxTourists;
-            DurationHours = tour.DurationHours;
-            City = tour.Location?.City;
-            Country = tour.Location?.Country;
-            GuideId = tour.GuideId;
-            TourStartTimes = new ObservableCollection<TourStartTime>(tour.TourStartTimes);
-            KeyPoints = new ObservableCollection<KeyPoint>(tour.Keypoints);
-            Images = new ObservableCollection<Image>(tour.Images);
+            TourMapper.PopulateDto(this, tour);
         }
 
         public Tour ToTour()
         {
-            return new Tour
-            {
-                Id = Id,
-                Name = Name1,
-                Description = Description,
-                Language = Language,
-                MaxTourists = MaxTourists,
-                DurationHours = DurationHours,
-                GuideId = GuideId,
-                Location = new Location
-                {
-                    City = City,
-                    Country = Country
-                },
-                TourStartTimes = new List<TourStartTime>(TourStartTimes),
-                Keypoints = new List<KeyPoint>(KeyPoints),
-                Images = new List<Image>(Images)
-            };
+            return TourMapper.ToEntity(this);
         }
+
 
         public string LocationText => $"{City}, {Country}";
 
-        public string InfoSlobodnaMesta
+        public string InfoEmptySpots
         {
             get
             {
-                StringBuilder sb = new StringBuilder();
-                foreach (var ts in originalTour.TourStartTimes.OrderBy(t => t.DateStart))
+                var src = TourStartTimes?.OrderBy(t => t.DateStart) ?? Enumerable.Empty<TourStartTime>();
+                var sb = new StringBuilder();
+                foreach (var ts in src)
                 {
                     string datum = ts.DateStart.ToString("dd.MM.yyyy. HH:mm");
                     string info = ts.EmptySpots == 0
-                        ? $"{datum} - Nema slobodnih mesta 😞"
+                        ? $"{datum} - No available spots 😞"
                         : ts.EmptySpots <= 2
-                            ? $"{datum} - Slobodnih mesta : {ts.EmptySpots}⚠️"
-                            : $"{datum} - Slobodnih mesta : {ts.EmptySpots}";
-
+                            ? $"{datum} - Number of empty spots : {ts.EmptySpots}⚠️"
+                            : $"{datum} - Number of empty spots : {ts.EmptySpots}";
                     sb.AppendLine(info);
                 }
-
                 return sb.ToString().TrimEnd();
             }
         }
@@ -248,6 +141,5 @@ namespace BookingApp.Services.DTO
         public string ImagePath => Images != null && Images.Count > 0
             ? Images[0].Path
             : "../../Resources/Images/Owner/Icons/tour_default.png";
-
     }
 }

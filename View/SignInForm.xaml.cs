@@ -5,104 +5,121 @@ using BookingApp.Services;
 using BookingApp.View.Guest;
 using BookingApp.View.Guide;
 using BookingApp.View.Owner;
+using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for SignInForm.xaml
-    /// </summary>
-    public partial class SignInForm : Window
+    public partial class SignInForm : Window, INotifyPropertyChanged
     {
-
-        private readonly UserRepository _repository;
+        private readonly UserService _userService;
 
         private string _username;
         public string Username
         {
             get => _username;
-            set
-            {
-                if (value != _username)
-                {
-                    _username = value;
-                    OnPropertyChanged();
-                }
-            }
+            set { if (value != _username) { _username = value; OnPropertyChanged(); } }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
 
         public SignInForm()
+            : this(BuildUserService())
+        { }
+
+        public SignInForm(UserService userService)
         {
             InitializeComponent();
             DataContext = this;
-            _repository = new UserRepository();
+            _userService = userService ?? throw new ArgumentNullException(nameof(userService));
+        }
+
+        private static UserService BuildUserService()
+        {
+            IUserRepository userRepo = new UserRepository();
+            return new UserService(userRepo);
         }
 
         private void SignIn(object sender, RoutedEventArgs e)
         {
-            User user = _repository.GetByUsername(Username);
-            if (user != null)
+            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(txtPassword.Password))
             {
-                if (user.Password == txtPassword.Password)
-                {
-                    if (user.Type == UserType.Owner)
-                    {
-                        App.CurrentUser = user;
-                        MainWindow ownerMainWindow = new MainWindow(user);
-                        ownerMainWindow.Show();
-                        Close();
-                    }
-                    else if (user.Type == UserType.Guest)
-                    {
-                        App.CurrentUser = user;
-                        IAccommodationRepository repo = new AccommodationRepository();
-                        var service = new AccommodationService(repo);
-                        AccommodationOverview accommodationOverview = new AccommodationOverview(user, service);
-                        accommodationOverview.Show();
-                    }
-                    else if (user.Type == UserType.Guide)
-                    {
-                        App.CurrentUser = user;
-                        //GuideMainWindow guideMain = new GuideMainWindow(user);
-                        MainWindowGuide guideMain=new MainWindowGuide(user);
-                        guideMain.Show();
-                        Close();
-                    }
-                    else if (user.Type == UserType.Tourist)
-                    {
-                        App.CurrentUser = user;
-                        TourSearchView tourSearch = new TourSearchView(user);
-                        tourSearch.Show();
-                        Close();
-                    }
-                    else
-                    {
-                        App.CurrentUser = user;
-                        CommentsOverview commentsOverview = new CommentsOverview(user);
-                        commentsOverview.Show();
-                        Close();
-                    }
-                }  
+                MessageBox.Show("Please enter username and password.");
+                return;
             }
-            else
+
+            var user = _userService.GetByUsername(Username);
+            if (user is null)
             {
                 MessageBox.Show("Wrong username!");
+                return;
             }
-            
+
+            if (!string.Equals(user.Password, txtPassword.Password))
+            {
+                MessageBox.Show("Wrong password!");
+                return;
+            }
+            App.CurrentUser = user;
+            NavigateTo(user);
+        }
+
+        private void NavigateTo(User user)
+        {
+            Window w = user.Type switch
+            {
+                UserType.Owner => BuildOwnerWindow(user),
+                UserType.Guest => BuildGuestWindow(user),
+                UserType.Guide => new MainWindowGuide(user),
+                UserType.Tourist => new TourSearchView(user),
+                _ => new CommentsOverview(user)
+            };
+
+            w.Show();
+
+            if (user.Type is not UserType.Guest)
+                Close();
+        }
+
+        private static OwnerMainService BuildOwnerService()
+        {
+            var accommodationService = new AccommodationService(new AccommodationRepository());
+            var locationService = new LocationService(new LocationRepository());
+            var guestRatingService = new GuestRatingService(new GuestRatingRepository(), new AccommodationReservationRepository());
+            var guestReviewService = new GuestReviewService(new AccommodationRatingRepository(), new AccommodationRepository(), new AccommodationReservationRepository());
+            var reservationService = new AccommodationReservationService(new AccommodationReservationRepository());
+            var reschedulingService = new ReservationReschedulingRequestService(new ReservationReschedulingRequestRepository(), new AccommodationReservationRepository());
+
+            return new OwnerMainService(
+                accommodationService,
+                locationService,
+                guestRatingService,
+                guestReviewService,
+                reschedulingService,
+                reservationService
+            );
+        }
+
+        private static Window BuildOwnerWindow(User user)
+        {
+            return new MainWindow(user, BuildOwnerService());
+        }
+
+
+        private static Window BuildGuestWindow(User user)
+        {
+            IAccommodationRepository repo = new AccommodationRepository();
+            var service = new AccommodationService(repo);
+            return new AccommodationOverview(user, service);
         }
 
         private void SignUpView(object sender, RoutedEventArgs e)
         {
-            SignUpForm signUpForm = new SignUpForm();
+            var signUpForm = new SignUpForm();
             signUpForm.Show();
             Close();
         }

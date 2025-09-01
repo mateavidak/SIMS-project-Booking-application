@@ -5,13 +5,13 @@
     <Grid>
         <DataGrid x:Name="RequestsDataGrid" AutoGenerateColumns="False" Margin="10,10,10,50">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Grad" Binding="{Binding City}" Width="*"/>
-                <DataGridTextColumn Header="Država" Binding="{Binding Country}" Width="*"/>
-                <DataGridTextColumn Header="Opis" Binding="{Binding Description}" Width="2*"/>
-                <DataGridTextColumn Header="Jezik" Binding="{Binding Language}" Width="*"/>
+                <DataGridTextColumn Header="City" Binding="{Binding City}" Width="*"/>
+                <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="*"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="2*"/>
+                <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="*"/>
                 <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
-                <DataGridTextColumn Header="Start" Binding="{Binding StartDate}" Width="*"/>
-                <DataGridTextColumn Header="End" Binding="{Binding EndDate}" Width="*"/>
+                <DataGridTextColumn Header="Date range start" Binding="{Binding StartDate}" Width="*"/>
+                <DataGridTextColumn Header="Date range end" Binding="{Binding EndDate}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
 

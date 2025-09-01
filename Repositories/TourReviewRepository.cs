@@ -2,17 +2,13 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Serializer;
-using BookingApp.View;
 
 namespace BookingApp.Repositories
 {
-    public class TourReviewRepository :ITourReviewRepository
+    public class TourReviewRepository : ITourReviewRepository
     {
         private const string Path = "../../../Resources/Data/tour_reviews.csv";
 
@@ -21,20 +17,12 @@ namespace BookingApp.Repositories
 
         public TourReviewRepository()
         {
+            _serializer = new Serializer<TourReview>();
             if (File.Exists(Path))
             {
-                foreach (var line in File.ReadAllLines(Path))
-                {
-                    var r = new TourReview();
-                    r.FromCSV(line.Split('|'));
-                    _reviews.Add(r);
-                }
+                _reviews = _serializer.FromCSV(Path);
             }
-            _serializer = new Serializer<TourReview>();
-            _reviews = _serializer.FromCSV(Path);
         }
-
-
 
         public List<TourReview> GetAll() => _reviews;
 
@@ -43,26 +31,35 @@ namespace BookingApp.Repositories
             return _reviews.Any(r => r.TourReservationId == reservationId);
         }
 
-       /* public bool HasReview(int reservationId, int touristId)
-        {
-            return _reviews.Any(r => r.TourReservationId == reservationId && r.TouristId == touristId);
-        }*/
-
         public void Save(TourReview review)
         {
+           
+            review.Id = GenerateNextId();
+
             _reviews.Add(review);
-            File.AppendAllLines(Path, new[] { string.Join("|", review.ToCSV()) });
+            _serializer.ToCSV(Path, _reviews);
         }
 
         public TourReview Update(TourReview review)
         {
             _reviews = _serializer.FromCSV(Path);
             TourReview current = _reviews.Find(c => c.Id == review.Id);
+
+            if (current == null)
+                throw new Exception($"Review with Id {review.Id} not found.");
+
             int index = _reviews.IndexOf(current);
-            _reviews.Remove(current);
-            _reviews.Insert(index, review);      
+            _reviews[index] = review;
+
             _serializer.ToCSV(Path, _reviews);
             return review;
+        }
+
+        private int GenerateNextId()
+        {
+            if (_reviews.Count == 0)
+                return 1;
+            return _reviews.Max(r => r.Id) + 1;
         }
     }
 }

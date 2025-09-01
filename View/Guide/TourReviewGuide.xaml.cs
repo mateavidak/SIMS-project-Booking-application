@@ -33,35 +33,12 @@ namespace BookingApp.View.Guide
         {
             InitializeComponent();
             _tourReviewService = new TourReviewService(Injector.Injector.CreateInstance<ITourReviewRepository>());
-
-
-            var reservationsForCurrentTour = allReservations
+            var reservationIds = allReservations
                 .Where(r => r.TourId == currentTourId)
                 .Select(r => r.TourReservationId)
-                .ToList();
-
+                .ToHashSet();
             Reviews = new ObservableCollection<TourReviewDTO>(
-                from review in allReviews
-                where reservationsForCurrentTour.Contains(review.TourReservationId)
-                let tourist = allTourists
-                    .Where(t => t.HasArrived && t.ReservationId == review.TourReservationId)
-                    .FirstOrDefault()
-                where tourist != null
-                select new TourReviewDTO
-                {
-                    Id = review.Id,
-                    TouristName = $"{tourist.FirstName} {tourist.LastName}, {tourist.Age}",
-                    TouristAge = tourist.Age,
-                    JoinedKeyPointName = "Joined: " + (keyPoints.FirstOrDefault(kp => kp.Id == tourist.JoinedKeyPoint)?.Name ?? "Unknown"),
-                    GuideKnowledge = review.GuideKnowledge,
-                    GuideLanguage = review.GuideLanguage,
-                    TourInterest = review.TourInterest,
-                    Comment = review.Comment,
-                    IsValid = tourist.HasArrived,
-                    IsReported = review.IsReported,
-                    Images = review.Images?.Select(img => new Domain.Models.Image { Path = img.Path }).ToList()
-                             ?? new List<Domain.Models.Image>()
-                });
+                TourReviewService.MapToDtos( allReviews ,allTourists , keyPoints , reservationIds ));
 
 
             DataContext = this;
@@ -86,8 +63,6 @@ namespace BookingApp.View.Guide
 
             MessageBox.Show("Review is reported");
         }
-
-
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {
