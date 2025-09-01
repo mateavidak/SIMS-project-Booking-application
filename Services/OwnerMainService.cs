@@ -85,5 +85,10 @@ namespace BookingApp.Services
         {
             return _locationService;
         }
+        public List<GuestReservationsDTO> GetPendingRatingsForOwner(int ownerId)
+        {
+            return _guestRatingService.GetPendingRatingsForOwner(ownerId);
+        }
+
     }
 }
