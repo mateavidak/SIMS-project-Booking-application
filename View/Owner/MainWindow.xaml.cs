@@ -14,6 +14,7 @@ namespace BookingApp.View.Owner
         private readonly User _currentUser;
         private readonly OwnerMainService _mainService;
 
+        private List<string> _notifications = new List<string>();
         public MainWindow(User user, OwnerMainService mainService)
         {
             InitializeComponent();
@@ -37,11 +38,31 @@ namespace BookingApp.View.Owner
 
         private void NotifyPendingRatings()
         {
-            if (_mainService.HasPendingRatings(_currentUser.Id))
+            var pendingRatings = _mainService.GetPendingRatingsForOwner(_currentUser.Id);
+            _notifications.Clear();
+
+            foreach (var r in pendingRatings)
             {
-                MessageBox.Show("You have guests to rate! Please rate them before the 5-day deadline.");
+                _notifications.Add($"You have {r.GuestUsername} for {r.AccommodationName} for {r.Period} to rate.");
             }
+
+            btnNotifications.Background = _notifications.Any() ? System.Windows.Media.Brushes.LightCoral : System.Windows.Media.Brushes.LightGray;
         }
+
+        private void Notifications_Click(object sender, RoutedEventArgs e)
+        {
+            if (_notifications.Count == 0)
+            {
+                MessageBox.Show("You don't have notifications at the moment.");
+                return;
+            }
+
+            var window = new Notifications(_notifications);
+            window.ShowDialog();
+
+            btnNotifications.Background = System.Windows.Media.Brushes.LightGray;
+        }
+
 
         private void RegisterAccommodation_Click(object sender, RoutedEventArgs e)
         {
@@ -68,6 +89,7 @@ namespace BookingApp.View.Owner
         private void RateGuests_Click(object sender, RoutedEventArgs e)
         {
             var ratingForm = new GuestRating(_currentUser.Id, _mainService.GetRatingService());
+            ratingForm.RatingSaved += NotifyPendingRatings;
             ratingForm.ShowDialog();
         }
 

@@ -15,6 +15,8 @@ namespace BookingApp.View.Owner
         private readonly GuestRatingService _guestRatingService;
         private List<GuestReservationsDTO> _reservations;
 
+        public event Action RatingSaved;
+
         public GuestRating(int ownerId, GuestRatingService guestRatingService)
         {
             InitializeComponent();
@@ -54,6 +56,7 @@ namespace BookingApp.View.Owner
             _guestRatingService.SaveGuestRating(rating);
 
             MessageBox.Show("Guest successfully rated.");
+            RatingSaved?.Invoke();
             Close();
         }
     }
