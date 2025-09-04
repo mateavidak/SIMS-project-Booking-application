@@ -25,7 +25,7 @@
         </StackPanel>
 
         <ListBox x:Name="AlternativeTourList" Grid.Row="1" Margin="0,0,0,10"
-                 DisplayMemberPath="Name1" />
+                 DisplayMemberPath="TourName" />
 
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
