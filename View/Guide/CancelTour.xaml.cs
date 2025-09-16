@@ -1,51 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using BookingApp.Domain.Models;
+using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.View.Guide
 {
-    /// <summary>
-    /// Interaction logic for CancelTour.xaml
-    /// </summary>
     public partial class CancelTour : Window
     {
-        public TourStartTime SelectedStart { get; private set; }
+        private readonly CancelTourViewModel _vm;
+
+        public TourStartTime SelectedStart => _vm.SelectedStart;
 
         public CancelTour(List<TourStartTime> startTimes)
         {
             InitializeComponent();
-            StartTimesListBox.ItemsSource = startTimes;
-            StartTimesListBox.DisplayMemberPath = "DateStart";
-        }
-        private void Cancel_Click(object sender, RoutedEventArgs e)
-        {
-            if (StartTimesListBox.SelectedItem == null)
+
+            _vm = new CancelTourViewModel(startTimes);
+            _vm.RequestClose += dialogResult =>
             {
-                MessageBox.Show("Please select a start date.");
-                return;
-            }
+                this.DialogResult = dialogResult;
+                this.Close();
+            };
 
-            SelectedStart = (TourStartTime)StartTimesListBox.SelectedItem;
-            this.DialogResult = true;
-            this.Close();
-        }
-
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            this.DialogResult = false;
-            this.Close();
+            DataContext = _vm;
         }
     }
 }

@@ -25,7 +25,7 @@
 25|1|Danube Rivers|3|True
 26|2|Colosseum|1|True
 27|2|Roman Forum|2|True
-28|2|Palatine Hill|3|False
+28|2|Palatine Hill|3|True
 29|3|Parliament Building|1|True
 30|3|Chain Bridge|2|True
 31|3|Buda Castle|3|True
@@ -36,3 +36,5 @@
 36|5|Erechtheion|2|True
 37|6|Colosseum|1|False
 38|6|Trevi Fountain|2|False
+39|7|ew|1|False
+40|7|wew|2|False

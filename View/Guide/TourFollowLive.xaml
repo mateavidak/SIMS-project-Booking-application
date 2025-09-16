@@ -3,51 +3,94 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.View.Guide"
         mc:Ignorable="d"
-        Title="TourFollowLive" Height="450" Width="800"
-                >
+        Title="Tour Follow Live" Height="520" Width="920">
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
 
-        <GroupBox Header="KeyPoints" Grid.Column="0" Grid.Row="0" Margin="5">
-            <ListBox ItemsSource="{Binding Keypoints}" Height="300">
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Padding="12" Margin="0,0,0,8"
+                CornerRadius="10"
+                Background="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Vertical" Grid.Column="0">
+                    <TextBlock FontSize="18" FontWeight="Bold" TextTrimming="CharacterEllipsis">
+                        <Run Text="🏷 "/><Run Text="{Binding Tour.Name}"/>
+                    </TextBlock>
+                    <TextBlock>
+                        <Run FontWeight="Bold" Text="⏱ Start: "/>
+                        <Run Text="{Binding TourStartTime.DateStart, StringFormat={}{0:dd.MM.yyyy HH\\:mm}}"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Grid.Column="1">
+                    <TextBlock>
+    <Run FontWeight="Bold" Text="📍 Location: "/>
+    <Run Text="{Binding Tour.Location, Mode=OneWay,
+                        StringFormat={}{0},
+                        TargetNullValue=— }"/>
+                    </TextBlock>
+
+                    <TextBlock>
+                        <Run FontWeight="Bold" Text="🗣 Language: "/>
+                        <Run Text="{Binding Tour.Language}"/>
+                        <Run Text="   ·   "/>
+                        <Run FontWeight="Bold" Text="⏳ Duration: "/>
+                        <Run Text="{Binding Tour.DurationHours, StringFormat={}{0} h}"/>
+                    </TextBlock>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+        <GroupBox Header="KeyPoints" Grid.Row="1" Grid.Column="0" Margin="5">
+            <ListBox ItemsSource="{Binding Keypoints}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <CheckBox Content="{Binding Name}" 
-                                  IsChecked="{Binding IsVisited, Mode=TwoWay}" 
-                                  Checked="KeypointCheckBox_Checked"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                            <CheckBox IsChecked="{Binding IsVisited, Mode=TwoWay}"
+                                      Command="{Binding DataContext.VisitKeypointCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                      CommandParameter="{Binding}"/>
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
         </GroupBox>
 
-        <GroupBox Header="Tourists" Grid.Column="1" Grid.Row="0" Margin="5">
-            <ListView ItemsSource="{Binding Tourists}" Height="300">
+        <GroupBox Header="Tourists" Grid.Row="1" Grid.Column="1" Margin="5">
+            <ListView ItemsSource="{Binding Tourists}">
                 <ListView.View>
                     <GridView>
-                        <GridViewColumn Header="Attended" Width="70">
+                        <GridViewColumn Header="Attended" Width="80">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay}" Click="TouristCheckBox_Checked" />
+                                    <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay}"
+                                              Command="{Binding DataContext.ToggleTouristArrivedCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                              CommandParameter="{Binding}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-
-                        <GridViewColumn Header="First Name" DisplayMemberBinding="{Binding FirstName}" Width="120" />
-                        <GridViewColumn Header="Last Name" DisplayMemberBinding="{Binding LastName}" Width="120" />
-
-                        <GridViewColumn Header="KeyPoint" Width="120">
+                        <GridViewColumn Header="First Name" DisplayMemberBinding="{Binding FirstName}" Width="140"/>
+                        <GridViewColumn Header="Last Name"  DisplayMemberBinding="{Binding LastName}"  Width="140"/>
+                        <GridViewColumn Header="KeyPoint" Width="160">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding JoinedKeyPointName}" />
+                                    <TextBlock Text="{Binding JoinedKeyPointName}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -56,19 +99,14 @@
             </ListView>
         </GroupBox>
 
-        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" 
-                    HorizontalAlignment="Center" Margin="0,10,0,0" >
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Margin="0,10,0,0">
             <Button Content="End Tour"
-                    Padding="15,5"
-                    Margin="10"
-
-                    Click="EndTourButton_Click"/>
-
+                    Padding="15,5" Margin="10"
+                    Command="{Binding EndTourCommand}"/>
             <Button Content="End Tour In Emergency"
-                    Padding="15,5"
-                    Margin="10"
-
-                    Click="EndTourEarlyButton_Click"/>
+                    Padding="15,5" Margin="10"
+                    Command="{Binding EndTourEmergencyCommand}"/>
         </StackPanel>
     </Grid>
 </Window>

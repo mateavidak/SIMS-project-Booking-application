@@ -37,5 +37,6 @@ namespace BookingApp.Domain.Models
             Country = values[2];
         }
 
+
     }
 }

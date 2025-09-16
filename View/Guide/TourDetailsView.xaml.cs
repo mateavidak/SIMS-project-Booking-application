@@ -1,0 +1,29 @@
+﻿using System.Windows;
+using System.Windows.Controls;
+using BookingApp.Domain.Models;
+using BookingApp.ViewModel.Guide;
+
+namespace BookingApp.View.Guide
+{
+    public partial class TourDetailsView : Window
+    {
+        private readonly TourDetailsViewModel _vm;
+
+        public TourDetailsView(Tour tour)
+        {
+            InitializeComponent();
+            _vm = new TourDetailsViewModel(tour);
+            _vm.RequestClose += Close;
+            DataContext = _vm;
+        }
+
+        private void Thumbnail_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (DataContext is TourDetailsViewModel vm &&
+                sender is ContentPresenter cp && cp.Content != null)
+            {
+                vm.SelectImage(cp.Content);
+            }
+        }
+    }
+}

@@ -1,0 +1,130 @@
+﻿<Window x:Class="BookingApp.View.Guide.TourDetailsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:domain="clr-namespace:BookingApp.Domain.Models"
+        Title="Tour Details" Height="600" Width="900"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="{Binding Tour.Name}" FontSize="22" FontWeight="Bold"/>
+            <WrapPanel Margin="0,6,0,0">
+                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Location: " FontWeight="Bold"/>
+                        <TextBlock>
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0}, {1}">
+                                    <Binding Path="Tour.Location.City" TargetNullValue=""/>
+                                    <Binding Path="Tour.Location.Country" TargetNullValue=""/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Language: " FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Tour.Language}"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Max tourists: " FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Tour.MaxTourists}"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Duration: " FontWeight="Bold"/>
+                        <TextBlock>
+                            <Run Text="{Binding Tour.DurationHours}"/><Run Text=" h"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <Border BorderBrush="#CCC" BorderThickness="1" CornerRadius="8" Padding="8">
+                    <Grid>
+                        <Image Stretch="Uniform" Height="320">
+                            <Image.Source>
+                                <PriorityBinding>
+                                    <Binding Path="SelectedImage.Path"/>
+                                    <Binding Path="SelectedImage.Url"/>
+                                    <Binding Path="SelectedImage.FullPath"/>
+                                </PriorityBinding>
+                            </Image.Source>
+                        </Image>
+
+                        <!-- Prev -->
+                        <Button Content="◀"
+                                Width="32" Height="32"
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0"
+                                Command="{Binding PrevImageCommand}"
+                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}"/>
+
+                        <Button Content="▶"
+                                Width="32" Height="32"
+                                HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
+                                Command="{Binding NextImageCommand}"
+                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}"/>
+                    </Grid>
+                </Border>
+
+                <TextBlock Margin="0,10,0,4" FontSize="16" FontWeight="SemiBold" Text="Description"/>
+                <TextBlock Text="{Binding Tour.Description}" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Key points"/>
+                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,6,0,10">
+                    <ItemsControl ItemsSource="{Binding Tour.KeyPoints}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,4,0,4">
+                                    <TextBlock FontWeight="Bold" Text="{Binding Name}"/>
+                                    <TextBlock Opacity="0.85" Text="{Binding Description}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Upcoming start times"/>
+                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,6,0,10">
+                    <ItemsControl ItemsSource="{Binding StartTimesView}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,3,0,3">
+                                    <TextBlock FontWeight="Bold" Text="{Binding WhenFormatted}"/>
+                                    <TextBlock Margin="6,0,0,0" Text="{Binding Extra}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Close" Width="100" Command="{Binding CloseCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -3,9 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.View.Guide"
         mc:Ignorable="d"
-        x:Name="Root"
         Title="CreateTour" Height="500" Width="1000">
 
     <Window.Resources>
@@ -14,67 +12,80 @@
                 <AdornedElementPlaceholder x:Name="textBox" />
                 <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" />
             </StackPanel>
-
         </ControlTemplate>
     </Window.Resources>
+
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1.2*"/>
             <ColumnDefinition Width="1.8*"/>
         </Grid.ColumnDefinitions>
 
+        <!-- Levo: osnovni podaci -->
         <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Top">
             <TextBlock Text="Tour Name:"/>
-            <TextBox Text="{Binding TourName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <TextBox Text="{Binding Tour.TourName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                     Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
             <TextBlock Text="City:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <TextBox Text="{Binding Tour.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                     Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
             <TextBlock Text="Country:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <TextBox Text="{Binding Tour.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                     Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
             <TextBlock Text="Description:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-         AcceptsReturn="True"
-         TextWrapping="Wrap"
-         VerticalScrollBarVisibility="Auto"
-         Height="90"
-         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <TextBox Text="{Binding Tour.Description, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                     AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     Height="90" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
             <TextBlock Text="Language:" Margin="0,10,0,0"/>
-            <ComboBox ItemsSource="{Binding Languages, ElementName=Root}"
-                      SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                      IsEditable="False"
-                      Height="25"
+            <ComboBox ItemsSource="{Binding Languages}"
+                      SelectedItem="{Binding Tour.Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                      IsEditable="False" Height="25"
                       Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
 
-
             <TextBlock Text="Max Tourists:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding MaxTourists, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <TextBox Text="{Binding Tour.MaxTourists, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                     Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
             <TextBlock Text="Duration (hours):" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding DurationHours, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            <TextBox Text="{Binding Tour.DurationHours, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                     Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
         </StackPanel>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Top">
             <TextBlock Text="Key Points:"/>
             <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
-                <TextBox x:Name="KeyPointInput" Width="200" Height="25"/>
-                <Button Content="Add" Click="AddKeyPoint_Click" Margin="10,0,0,0" Width="60"/>
+                <TextBox Width="200" Height="25"
+                         Text="{Binding NewKeyPointName, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Content="Add" Margin="10,0,0,0" Width="60"
+                        Command="{Binding AddKeyPointCommand}"/>
             </StackPanel>
-            <ListBox ItemsSource="{Binding KeyPoints}" DisplayMemberPath="Name" Height="70"/>
+            <ListBox ItemsSource="{Binding Tour.KeyPoints}" DisplayMemberPath="Name" Height="70"/>
 
             <TextBlock Text="Start Times:" Margin="0,10,0,0"/>
             <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
-                <DatePicker x:Name="DatumPicker" Width="200"/>
-                <TextBox x:Name="HourTextBox" Width="50" Height="25" Margin="5,0,0,0"
-             ToolTip="Enter hour (0-23)"/>
-                <Button Content="Add" Click="AddStartTime_Click" Margin="10,0,0,0" Width="60"/>
+                <DatePicker Width="200" SelectedDate="{Binding SelectedDate, Mode=TwoWay}"/>
+                <TextBox Width="50" Height="25" Margin="5,0,0,0"
+                         ToolTip="Enter hour (0-23)"
+                         Text="{Binding HourText, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Content="Add" Margin="10,0,0,0" Width="60"
+                        Command="{Binding AddStartTimeCommand}"/>
             </StackPanel>
-            <ListBox ItemsSource="{Binding TourStartTimes}" DisplayMemberPath="DateStart" Height="70"/>
+            <ListBox ItemsSource="{Binding Tour.TourStartTimes}" Height="70">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
 
             <TextBlock Text="Images:" Margin="0,10,0,0"/>
-            <Button Content="Add Images" Click="AddImages_Click" Width="100" Margin="0,2,0,5"/>
-            <ListBox ItemsSource="{Binding Images}" Height="80">
+            <Button Content="Add Images" Width="100" Margin="0,2,0,5"
+                    Command="{Binding AddImagesCommand}"/>
+            <ListBox ItemsSource="{Binding Tour.Images}" Height="80">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal">
@@ -86,8 +97,10 @@
             </ListBox>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-                <Button Content="Create Tour" Width="120" Margin="0,0,10,0" Click="Add_Click"/>
-                <Button  Content="Cancel" Width="100" Click="Cancel_Click"/>
+                <Button Content="Create Tour" Width="120" Margin="0,0,10,0"
+                        Command="{Binding CreateCommand}"/>
+                <Button Content="Cancel" Width="100"
+                        Command="{Binding CancelCommand}"/>
             </StackPanel>
         </StackPanel>
     </Grid>

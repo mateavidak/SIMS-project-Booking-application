@@ -1,60 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using BookingApp.Domain.IRepositories;
+﻿using System.Windows;
 using BookingApp.Domain.Models;
-using BookingApp.Repositories;
-using BookingApp.Services;
+using BookingApp.View.Owner;
+using BookingApp.ViewModel.Guide    ;
 
 namespace BookingApp.View.Guide
 {
-    /// <summary>
-    /// Interaction logic for MainWindowGuide.xaml
-    /// </summary>
     public partial class MainWindowGuide : Window
     {
-        private readonly TourService _tourService;
-        public User LoggedInUser { get; set; }
+        private App app;
+        private const string SRB = "sr-Latn-RS";
+        private const string ENG = "en-US";
+        private readonly MainWindowGuideViewModel _viewModel;
 
         public MainWindowGuide(User user)
         {
             InitializeComponent();
-            LoggedInUser = user;
-
-            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
-            MainContent.Content = new TodaysToursWindow(this);
-
-        }
-
-
-        private void SidebarNav_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (SidebarNav.SelectedItem is ListBoxItem item)
-            {
-                switch (item.Content.ToString())
-                {
-                    case "📅  Today's Schedule":
-                        MainContent.Content = new TodaysToursWindow(this);
-                        break;
-                    case "📋  All Tours":
-                        MainContent.Content = new UpcomingToursWindow(this);
-                        break;
-                    case "📈  Statistics":
-                        MainContent.Content = new TourStatistics();
-                        break;
-                }
-            }
+            app = (App)Application.Current;
+            app.ChangeLanguage(ENG);
+            _viewModel = new MainWindowGuideViewModel(user);
+            DataContext = _viewModel;
         }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
@@ -63,6 +27,18 @@ namespace BookingApp.View.Guide
             var signIn = new SignInForm();
             signIn.Show();
             Close();
+        }
+
+        private void Serbian_Click(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(SRB);
+
+
+        }
+
+        private void English_Click(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(ENG);
         }
     }
 }
