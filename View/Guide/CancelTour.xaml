@@ -1,7 +1,11 @@
 ﻿<Window x:Class="BookingApp.View.Guide.CancelTour"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Cancel Tour" Height="300" Width="400">
+        xmlns:ns="clr-namespace:BookingApp.Localization"
+        Title="{ns:Loc CancelTour}"
+        Height="300" Width="400"
+        WindowStartupLocation="CenterOwner">
+
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -15,9 +19,9 @@
                  Grid.Row="0"/>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
-            <Button Content="Cancel Tour" Width="100" Margin="5,0"
+            <Button Content="{ns:Loc CancelTour}" Width="100" Margin="5,0"
                     Command="{Binding CancelCommand}"/>
-            <Button Content="Close" Width="80" Margin="5,0"
+            <Button Content="{ns:Loc Close}" Width="80" Margin="5,0"
                     Command="{Binding CloseCommand}"/>
         </StackPanel>
     </Grid>

@@ -49,10 +49,34 @@ namespace BookingApp.ViewModel.Guide
             get => _minuteNumber;
             set { _minuteNumber = value; OnPropertyChanged(nameof(MinuteNumber)); AddStartTimeCommand?.RaiseCanExecuteChanged(); }
         }
-                
+
+        private KeyPointDTO _selectedKeyPoint;
+        public KeyPointDTO SelectedKeyPoint
+        {
+            get => _selectedKeyPoint;
+            set { _selectedKeyPoint = value; OnPropertyChanged(nameof(SelectedKeyPoint)); RemoveSelectedKeyPointCommand?.RaiseCanExecuteChanged(); }
+        }
+
+        private TourStartTimeDTO _selectedStartTime;
+        public TourStartTimeDTO SelectedStartTime
+        {
+            get => _selectedStartTime;
+            set { _selectedStartTime = value; OnPropertyChanged(nameof(SelectedStartTime)); RemoveSelectedStartTimeCommand?.RaiseCanExecuteChanged(); }
+        }
+
+        private ImageDTO _selectedImage;
+        public ImageDTO SelectedImage
+        {
+            get => _selectedImage;
+            set { _selectedImage = value; OnPropertyChanged(nameof(SelectedImage)); RemoveSelectedImageCommand?.RaiseCanExecuteChanged(); }
+        }
+
         public RelayCommand AddKeyPointCommand { get; }
+        public RelayCommand RemoveSelectedKeyPointCommand { get; }
         public RelayCommand AddStartTimeCommand { get; }
+        public RelayCommand RemoveSelectedStartTimeCommand { get; }
         public RelayCommand AddImagesCommand { get; }
+        public RelayCommand RemoveSelectedImageCommand { get; }
         public RelayCommand CreateCommand { get; }
         public RelayCommand CancelCommand { get; }
 
@@ -80,8 +104,14 @@ namespace BookingApp.ViewModel.Guide
             }
 
             AddKeyPointCommand = new RelayCommand(AddKeyPoint_Execute, () => !string.IsNullOrWhiteSpace(NewKeyPointName));
+            RemoveSelectedKeyPointCommand = new RelayCommand(RemoveSelectedKeyPoint_Execute, () => SelectedKeyPoint != null);
+
             AddStartTimeCommand = new RelayCommand(AddStartTime_Execute, Can_AddStartTime);
+            RemoveSelectedStartTimeCommand = new RelayCommand(RemoveSelectedStartTime_Execute, () => SelectedStartTime != null);
+
             AddImagesCommand = new RelayCommand(AddImages_Execute);
+            RemoveSelectedImageCommand = new RelayCommand(RemoveSelectedImage_Execute, () => SelectedImage != null);
+
             CreateCommand = new RelayCommand(Create_Execute);
             CancelCommand = new RelayCommand(() => RequestClose?.Invoke());
         }
@@ -99,6 +129,13 @@ namespace BookingApp.ViewModel.Guide
             NewKeyPointName = string.Empty;
         }
 
+        private void RemoveSelectedKeyPoint_Execute()
+        {
+            if (SelectedKeyPoint == null) return;
+            Tour.KeyPoints.Remove(SelectedKeyPoint);
+            SelectedKeyPoint = null;
+        }
+
         private void AddStartTime_Execute()
         {
             if (!SelectedDate.HasValue) return;
@@ -109,6 +146,13 @@ namespace BookingApp.ViewModel.Guide
             SelectedDate = null;
             HourNumber = 0;
             MinuteNumber = 0;
+        }
+
+        private void RemoveSelectedStartTime_Execute()
+        {
+            if (SelectedStartTime == null) return;
+            Tour.TourStartTimes.Remove(SelectedStartTime);
+            SelectedStartTime = null;
         }
 
         private void AddImages_Execute()
@@ -122,6 +166,13 @@ namespace BookingApp.ViewModel.Guide
             {
                 _creationService.AddImages(Tour, dialog.FileNames, "../../Resources/Images/Guide");
             }
+        }
+
+        private void RemoveSelectedImage_Execute()
+        {
+            if (SelectedImage == null) return;
+            Tour.Images.Remove(SelectedImage);
+            SelectedImage = null;
         }
 
         private void Create_Execute()

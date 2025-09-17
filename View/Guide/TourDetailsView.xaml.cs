@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Domain.Models;
 using BookingApp.ViewModel.Guide;
@@ -15,6 +16,9 @@ namespace BookingApp.View.Guide
             _vm = new TourDetailsViewModel(tour);
             _vm.RequestClose += Close;
             DataContext = _vm;
+            this.Owner = Application.Current.Windows
+                .OfType<MainWindowGuide>()
+                .FirstOrDefault();
         }
 
         private void Thumbnail_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)

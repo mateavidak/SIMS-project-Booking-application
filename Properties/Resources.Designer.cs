@@ -70,6 +70,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Between 18 and 50.
+        /// </summary>
+        internal static string Age18to50Label {
+            get {
+                return ResourceManager.GetString("Age18to50Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All Time.
         /// </summary>
         internal static string AllTime {
@@ -430,6 +439,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Over 50.
+        /// </summary>
+        internal static string Over50Label {
+            get {
+                return ResourceManager.GetString("Over50Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Report.
         /// </summary>
         internal static string Report {
@@ -561,6 +579,15 @@ namespace BookingApp.Properties {
         internal static string TourStatistics {
             get {
                 return ResourceManager.GetString("TourStatistics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Under 18.
+        /// </summary>
+        internal static string Under18Label {
+            get {
+                return ResourceManager.GetString("Under18Label", resourceCulture);
             }
         }
         

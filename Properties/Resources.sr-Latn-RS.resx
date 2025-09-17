@@ -288,4 +288,13 @@
   <data name="Comment" xml:space="preserve">
     <value>Komentar</value>
   </data>
+  <data name="Under18Label" xml:space="preserve">
+    <value>Ispod 18</value>
+  </data>
+  <data name="Over50Label" xml:space="preserve">
+    <value>Preko 50</value>
+  </data>
+  <data name="Age18to50Label" xml:space="preserve">
+    <value>Između 18 i 50</value>
+  </data>
 </root>

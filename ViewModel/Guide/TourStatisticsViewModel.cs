@@ -16,20 +16,15 @@ namespace BookingApp.ViewModel.Guide
     public class TourStatsCard
     {
         public Tour Tour { get; }
-        public string Under18Text { get; }
-        public string Between18And50Text { get; }
-        public string Over50Text { get; }
-        public string AttendedText { get; }
+        public TourAgeStatsDTO Stats { get; }
 
-        public TourStatsCard(Tour tour, int under18, int between18And50, int over50, int attended)
+        public TourStatsCard(Tour tour, TourAgeStatsDTO stats)
         {
             Tour = tour;
-            Under18Text = $"Under 18: {under18}";
-            Between18And50Text = $"Between 18 and 50: {between18And50}";
-            Over50Text = $"Over 50: {over50}";
-            AttendedText = $"{attended}";
+            Stats = stats;
         }
     }
+
 
     public class TourStatisticsViewModel : INotifyPropertyChanged
     {
@@ -95,7 +90,17 @@ namespace BookingApp.ViewModel.Guide
                 if (st == null) continue;
 
                 var (_date, under18, between18And50, over50, attended) = _statsService.GetTourStatistics(tour, st);
-                FinishedTourCards.Add(new TourStatsCard(tour, under18, between18And50, over50, attended));
+
+                var stats = new TourAgeStatsDTO
+                {
+                    Under18 = under18,
+                    Between18And50 = between18And50,
+                    Over50 = over50,
+                    Attended = attended
+                };
+
+                FinishedTourCards.Add(new TourStatsCard(tour, stats));
+
             }
         }
 

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using BookingApp.Domain.Models;
 using BookingApp.ViewModel.Guide;
@@ -23,6 +24,9 @@ namespace BookingApp.View.Guide
             };
 
             DataContext = _vm;
+            this.Owner = Application.Current.Windows
+                .OfType<MainWindowGuide>()
+                .FirstOrDefault();
         }
     }
 }

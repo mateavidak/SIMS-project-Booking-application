@@ -209,17 +209,34 @@
 
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="👥" Margin="0,0,6,0"/>
-                                                    <TextBlock Text="{Binding AttendedText}"
-                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                    <TextBlock Text="{Binding Stats.Attended, StringFormat='{}{0}'}"
+               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                                 </StackPanel>
                                             </StackPanel>
 
                                             <StackPanel Grid.Column="1" Margin="12,0,0,0">
-                                                <TextBlock Text="{ns:Loc TouristAgeColon}" FontWeight="Bold" Margin="0,0,0,6"
-                                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                                                <TextBlock Text="{Binding Under18Text}" Foreground="{DynamicResource Guide.MutedTextBrush}"/>
-                                                <TextBlock Text="{Binding Between18And50Text}" Foreground="{DynamicResource Guide.MutedTextBrush}"/>
-                                                <TextBlock Text="{Binding Over50Text}" Foreground="{DynamicResource Guide.MutedTextBrush}"/>
+                                                <TextBlock Text="{ns:Loc TouristAgeColon}"
+                                                      FontWeight="Bold"
+                                                       Margin="0,0,0,6"
+                                                     Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <Run Text="{ns:Loc Under18Label}"/>
+                                                <Run Text=": "/>
+                                                <Run Text="{Binding Stats.Under18}"/>
+                                                </TextBlock>
+
+                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <Run Text="{ns:Loc Age18to50Label}"/>
+                                                 <Run Text=": "/>
+                                                <Run Text="{Binding Stats.Between18And50}"/>
+                                                </TextBlock>
+
+                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <Run Text="{ns:Loc Over50Label}"/>
+                                                <Run Text=": "/>
+                                                 <Run Text="{Binding Stats.Over50}"/>
+                                                </TextBlock>
+
                                             </StackPanel>
                                         </Grid>
                                     </Border>

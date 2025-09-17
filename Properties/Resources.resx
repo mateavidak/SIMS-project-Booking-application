@@ -288,4 +288,13 @@
   <data name="Comment" xml:space="preserve">
     <value>Comment</value>
   </data>
+  <data name="Under18Label" xml:space="preserve">
+    <value>Under 18</value>
+  </data>
+  <data name="Over50Label" xml:space="preserve">
+    <value>Over 50</value>
+  </data>
+  <data name="Age18to50Label" xml:space="preserve">
+    <value>Between 18 and 50</value>
+  </data>
 </root>

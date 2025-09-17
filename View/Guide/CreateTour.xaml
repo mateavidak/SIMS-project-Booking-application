@@ -8,7 +8,9 @@
         xmlns:ns="clr-namespace:BookingApp.Localization"
         mc:Ignorable="d"
         Title="{ns:Loc CreateTour}"
-        Height="600" Width="800">
+        Height="600" Width="800"
+        WindowStartupLocation="CenterOwner">
+
 
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
