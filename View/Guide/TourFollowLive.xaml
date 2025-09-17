@@ -3,8 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
         mc:Ignorable="d"
-        Title="Tour Follow Live" Height="520" Width="920">
+        Title="{ns:Loc TourFollowLive}"
+        Height="520" Width="920">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -32,24 +34,22 @@
                         <Run Text="🏷 "/><Run Text="{Binding Tour.Name}"/>
                     </TextBlock>
                     <TextBlock>
-                        <Run FontWeight="Bold" Text="⏱ Start: "/>
+                        <Run FontWeight="Bold" Text="{ns:Loc TourStartTimeColon}"/>
                         <Run Text="{Binding TourStartTime.DateStart, StringFormat={}{0:dd.MM.yyyy HH\\:mm}}"/>
                     </TextBlock>
                 </StackPanel>
 
                 <StackPanel Orientation="Vertical" Grid.Column="1">
                     <TextBlock>
-    <Run FontWeight="Bold" Text="📍 Location: "/>
-    <Run Text="{Binding Tour.Location, Mode=OneWay,
-                        StringFormat={}{0},
-                        TargetNullValue=— }"/>
+                        <Run FontWeight="Bold" Text="{ns:Loc LocationColon}"/>
+                        <Run Text="{Binding Tour.Location, Mode=OneWay, StringFormat={}{0}, TargetNullValue=— }"/>
                     </TextBlock>
 
                     <TextBlock>
-                        <Run FontWeight="Bold" Text="🗣 Language: "/>
+                        <Run FontWeight="Bold" Text="{ns:Loc LanguageColon}"/>
                         <Run Text="{Binding Tour.Language}"/>
                         <Run Text="   ·   "/>
-                        <Run FontWeight="Bold" Text="⏳ Duration: "/>
+                        <Run FontWeight="Bold" Text="{ns:Loc DurationColon}"/>
                         <Run Text="{Binding Tour.DurationHours, StringFormat={}{0} h}"/>
                     </TextBlock>
                 </StackPanel>
@@ -57,7 +57,7 @@
             </Grid>
         </Border>
 
-        <GroupBox Header="KeyPoints" Grid.Row="1" Grid.Column="0" Margin="5">
+        <GroupBox Header="{ns:Loc KeyPoints}" Grid.Row="1" Grid.Column="0" Margin="5">
             <ListBox ItemsSource="{Binding Keypoints}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
@@ -72,11 +72,11 @@
             </ListBox>
         </GroupBox>
 
-        <GroupBox Header="Tourists" Grid.Row="1" Grid.Column="1" Margin="5">
+        <GroupBox Header="{ns:Loc Tourists}" Grid.Row="1" Grid.Column="1" Margin="5">
             <ListView ItemsSource="{Binding Tourists}">
                 <ListView.View>
                     <GridView>
-                        <GridViewColumn Header="Attended" Width="80">
+                        <GridViewColumn Header="{ns:Loc Attended}" Width="80">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay}"
@@ -85,9 +85,9 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="First Name" DisplayMemberBinding="{Binding FirstName}" Width="140"/>
-                        <GridViewColumn Header="Last Name"  DisplayMemberBinding="{Binding LastName}"  Width="140"/>
-                        <GridViewColumn Header="KeyPoint" Width="160">
+                        <GridViewColumn Header="{ns:Loc FirstName}" DisplayMemberBinding="{Binding FirstName}" Width="140"/>
+                        <GridViewColumn Header="{ns:Loc LastName}"  DisplayMemberBinding="{Binding LastName}"  Width="140"/>
+                        <GridViewColumn Header="{ns:Loc KeyPoint}" Width="160">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding JoinedKeyPointName}"/>
@@ -101,10 +101,10 @@
 
         <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal"
                     HorizontalAlignment="Center" Margin="0,10,0,0">
-            <Button Content="End Tour"
+            <Button Content="{ns:Loc EndTour}"
                     Padding="15,5" Margin="10"
                     Command="{Binding EndTourCommand}"/>
-            <Button Content="End Tour In Emergency"
+            <Button Content="{ns:Loc EndTourEmergency}"
                     Padding="15,5" Margin="10"
                     Command="{Binding EndTourEmergencyCommand}"/>
         </StackPanel>

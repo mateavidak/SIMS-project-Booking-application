@@ -118,7 +118,11 @@
                     </Grid.RowDefinitions>
 
                     <Grid.Resources>
-                        <CollectionViewSource x:Key="NavView" Source="{Binding NavItemsFlat}">
+                        <CollectionViewSource x:Key="NavView"
+                          Source="{Binding NavItemsFlat}"
+                          IsLiveGroupingRequested="True">
+                            <CollectionViewSource.LiveGroupingProperties>
+                            </CollectionViewSource.LiveGroupingProperties>
                             <CollectionViewSource.GroupDescriptions>
                                 <PropertyGroupDescription PropertyName="Group"/>
                             </CollectionViewSource.GroupDescriptions>
