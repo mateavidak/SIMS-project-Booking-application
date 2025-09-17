@@ -43,9 +43,9 @@ namespace BookingApp.ViewModel.Guide
             }
         }
 
-        public MyICommand AddTourCommand { get; }
-        public MyICommand CancelTourCommand { get; }
-        public MyICommand ShowInfo { get; }
+        public RelayCommand AddTourCommand { get; }
+        public RelayCommand CancelTourCommand { get; }
+        public RelayCommand ShowInfo { get; }
 
         public UpcomingToursViewModel(User user)
         {
@@ -58,9 +58,9 @@ namespace BookingApp.ViewModel.Guide
 
             UpcomingTours = _tourService.GetUpcomingTours(LoggedInUser);
 
-            AddTourCommand = new MyICommand(AddTour_Execute);
-            CancelTourCommand = new MyICommand(CancelTour_Execute, () => SelectedUpcomingTour != null);
-            ShowInfo = new MyICommand(ShowInfo_Execute, Can_ShowInfo);
+            AddTourCommand = new RelayCommand(AddTour_Execute);
+            CancelTourCommand = new RelayCommand(CancelTour_Execute, () => SelectedUpcomingTour != null);
+            ShowInfo = new RelayCommand(ShowInfo_Execute, Can_ShowInfo);
 
         }
 

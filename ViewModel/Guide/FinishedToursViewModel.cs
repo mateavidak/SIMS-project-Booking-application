@@ -22,7 +22,7 @@ namespace BookingApp.ViewModel.Guide
         private readonly RelayCommand _showReviewsCommand;
 
         public ICommand ShowReviewsCommand => _showReviewsCommand;
-        public MyICommand ShowInfo { get; }
+        public RelayCommand ShowInfo { get; }
 
         public ObservableCollection<Tour> FinishedTours { get; } = new();
 
@@ -62,7 +62,7 @@ namespace BookingApp.ViewModel.Guide
             );
 
 
-            ShowInfo = new MyICommand(ShowInfo_Execute, Can_ShowInfo);
+            ShowInfo = new RelayCommand(ShowInfo_Execute, Can_ShowInfo);
 
             LoadFinishedTours();
         }

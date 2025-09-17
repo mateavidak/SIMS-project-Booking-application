@@ -25,10 +25,10 @@ namespace BookingApp.ViewModel.Guide
         public ObservableCollection<KeyPoint> Keypoints { get; }
         public ObservableCollection<Tourists> Tourists { get; }
 
-        public MyICommand<KeyPoint> VisitKeypointCommand { get; }
-        public MyICommand<Tourists> ToggleTouristArrivedCommand { get; }
-        public MyICommand EndTourCommand { get; }
-        public MyICommand EndTourEmergencyCommand { get; }
+        public RelayCommand<KeyPoint> VisitKeypointCommand { get; }
+        public RelayCommand<Tourists> ToggleTouristArrivedCommand { get; }
+        public RelayCommand EndTourCommand { get; }
+        public RelayCommand EndTourEmergencyCommand { get; }
 
         public TourFollowLiveViewModel(Tour tour, TourStartTime tourStartTime)
         {
@@ -42,10 +42,10 @@ namespace BookingApp.ViewModel.Guide
             Keypoints = _keyPointService.LoadKeypoints(Tour);
             Tourists = _touristService.LoadTourists(Tour, TourStartTime);
 
-            VisitKeypointCommand = new MyICommand<KeyPoint>(OnVisitKeypoint);
-            ToggleTouristArrivedCommand = new MyICommand<Tourists>(OnToggleTourist);
-            EndTourCommand = new MyICommand(EndTour_Execute, Can_EndTour);
-            EndTourEmergencyCommand = new MyICommand(EndTourEmergency_Execute, Can_EndTourEmergency);
+            VisitKeypointCommand = new RelayCommand<KeyPoint>(OnVisitKeypoint);
+            ToggleTouristArrivedCommand = new RelayCommand<Tourists>(OnToggleTourist);
+            EndTourCommand = new RelayCommand(EndTour_Execute, Can_EndTour);
+            EndTourEmergencyCommand = new RelayCommand(EndTourEmergency_Execute, Can_EndTourEmergency);
 
             HookKeypointsChanged();
         }

@@ -49,12 +49,12 @@ namespace BookingApp.ViewModel.Guide
             get => _minuteNumber;
             set { _minuteNumber = value; OnPropertyChanged(nameof(MinuteNumber)); AddStartTimeCommand?.RaiseCanExecuteChanged(); }
         }
-
-        public MyICommand AddKeyPointCommand { get; }
-        public MyICommand AddStartTimeCommand { get; }
-        public MyICommand AddImagesCommand { get; }
-        public MyICommand CreateCommand { get; }
-        public MyICommand CancelCommand { get; }
+                
+        public RelayCommand AddKeyPointCommand { get; }
+        public RelayCommand AddStartTimeCommand { get; }
+        public RelayCommand AddImagesCommand { get; }
+        public RelayCommand CreateCommand { get; }
+        public RelayCommand CancelCommand { get; }
 
         public CreateTourViewModel(User user)
         {
@@ -79,11 +79,11 @@ namespace BookingApp.ViewModel.Guide
                 });
             }
 
-            AddKeyPointCommand = new MyICommand(AddKeyPoint_Execute, () => !string.IsNullOrWhiteSpace(NewKeyPointName));
-            AddStartTimeCommand = new MyICommand(AddStartTime_Execute, Can_AddStartTime);
-            AddImagesCommand = new MyICommand(AddImages_Execute);
-            CreateCommand = new MyICommand(Create_Execute);
-            CancelCommand = new MyICommand(() => RequestClose?.Invoke());
+            AddKeyPointCommand = new RelayCommand(AddKeyPoint_Execute, () => !string.IsNullOrWhiteSpace(NewKeyPointName));
+            AddStartTimeCommand = new RelayCommand(AddStartTime_Execute, Can_AddStartTime);
+            AddImagesCommand = new RelayCommand(AddImages_Execute);
+            CreateCommand = new RelayCommand(Create_Execute);
+            CancelCommand = new RelayCommand(() => RequestClose?.Invoke());
         }
 
         private bool Can_AddStartTime()

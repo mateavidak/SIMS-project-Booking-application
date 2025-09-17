@@ -34,8 +34,8 @@ namespace BookingApp.ViewModel.Guide
             }
         }
 
-        public MyICommand StartTour { get; }
-        public MyICommand ShowInfo { get; }
+        public RelayCommand StartTour { get; }
+        public RelayCommand ShowInfo { get; }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -45,8 +45,8 @@ namespace BookingApp.ViewModel.Guide
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
             TodaysTours = new ObservableCollection<Tour>(_tourService.GetTodayTours(Guide));
 
-            StartTour = new MyICommand(StartTour_Execute, Can_StartTour);
-            ShowInfo = new MyICommand(ShowInfo_Execute, Can_ShowInfo);
+            StartTour = new RelayCommand(StartTour_Execute, Can_StartTour);
+            ShowInfo = new RelayCommand(ShowInfo_Execute, Can_ShowInfo);
         }
 
         private bool Can_StartTour() => SelectedTodayTour != null;

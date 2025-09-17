@@ -58,7 +58,7 @@ namespace BookingApp.ViewModel.Guide
             LoadFinishedTours(year: null);
             FindMostVisitedTour();
 
-            GeneratePdfCommand = new RelayCommand(GeneratePdf_Execute);
+            //GeneratePdfCommand = new RelayCommand(GeneratePdf_Execute);
         }
 
         public void ApplyYearFilter(int? year)

@@ -56,13 +56,13 @@ namespace BookingApp.ViewModel.Guide
             }
         }
 
-        public MyICommand GoToday { get; }
-        public MyICommand GoUpcoming { get; }
-        public MyICommand GoFinished { get; }
-        public MyICommand GoTourStats { get; }
-        public MyICommand GoTourReqStats { get; }
-        public MyICommand GoComplexReq { get; }
-        public MyICommand GoTourReq { get; }
+        public RelayCommand GoToday { get; }
+        public RelayCommand GoUpcoming { get; }
+        public RelayCommand GoFinished { get; }
+        public RelayCommand GoTourStats { get; }
+        public RelayCommand GoTourReqStats { get; }
+        public RelayCommand GoComplexReq { get; }
+        public RelayCommand GoTourReq { get; }
 
         public MainWindowGuideViewModel(User user)
         {
@@ -74,13 +74,13 @@ namespace BookingApp.ViewModel.Guide
             CurrentView = new TodaysToursView(LoggedInUser);
             SelectedNavItem = FindByKey("tours.today");
 
-            GoToday = new MyICommand(() => SelectedNavItem = FindByKey("tours.today"));
-            GoUpcoming = new MyICommand(() => SelectedNavItem = FindByKey("tours.upcoming"));
-            GoFinished = new MyICommand(() => SelectedNavItem = FindByKey("tours.finished"));
-            GoTourStats = new MyICommand(() => SelectedNavItem = FindByKey("stats.tour"));
-            GoTourReqStats = new MyICommand(() => SelectedNavItem = FindByKey("stats.tourRequests"));
-            GoComplexReq = new MyICommand(() => SelectedNavItem = FindByKey("req.complex"));
-            GoTourReq = new MyICommand(() => SelectedNavItem = FindByKey("req.tour"));
+            GoToday = new RelayCommand(() => SelectedNavItem = FindByKey("tours.today"));
+            GoUpcoming = new RelayCommand(() => SelectedNavItem = FindByKey("tours.upcoming"));
+            GoFinished = new RelayCommand(() => SelectedNavItem = FindByKey("tours.finished"));
+            GoTourStats = new RelayCommand(() => SelectedNavItem = FindByKey("stats.tour"));
+            GoTourReqStats = new RelayCommand(() => SelectedNavItem = FindByKey("stats.tourRequests"));
+            GoComplexReq = new RelayCommand(() => SelectedNavItem = FindByKey("req.complex"));
+            GoTourReq = new RelayCommand(() => SelectedNavItem = FindByKey("req.tour"));
         }
 
         private void BuildNavFlat()
