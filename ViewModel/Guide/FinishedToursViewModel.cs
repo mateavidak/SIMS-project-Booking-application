@@ -8,7 +8,8 @@ using System.Windows.Input;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
-using BookingApp.ViewModel; 
+using BookingApp.ViewModel;
+using BookingApp.View.Guide;
 
 namespace BookingApp.ViewModel.Guide
 {
@@ -21,6 +22,7 @@ namespace BookingApp.ViewModel.Guide
         private readonly RelayCommand _showReviewsCommand;
 
         public ICommand ShowReviewsCommand => _showReviewsCommand;
+        public MyICommand ShowInfo { get; }
 
         public ObservableCollection<Tour> FinishedTours { get; } = new();
 
@@ -34,7 +36,8 @@ namespace BookingApp.ViewModel.Guide
                 {
                     _selectedFinishedTour = value;
                     OnPropertyChanged(); 
-                    _showReviewsCommand.RaiseCanExecuteChanged(); 
+                    _showReviewsCommand.RaiseCanExecuteChanged();
+                    ShowInfo?.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -59,6 +62,7 @@ namespace BookingApp.ViewModel.Guide
             );
 
 
+            ShowInfo = new MyICommand(ShowInfo_Execute, Can_ShowInfo);
 
             LoadFinishedTours();
         }
@@ -70,7 +74,10 @@ namespace BookingApp.ViewModel.Guide
                 FinishedTours.Add(t);
         }
 
-        public void Refresh() => LoadFinishedTours();
+        public void Refresh() {
+            LoadFinishedTours();
+                ShowInfo?.RaiseCanExecuteChanged();
+             }
 
         private void ExecuteShowReviews()
         {
@@ -86,9 +93,29 @@ namespace BookingApp.ViewModel.Guide
 
             ShowReviewsRequested?.Invoke((reviews, tourists, keypoints, reservations, SelectedFinishedTour.Id));
         }
+        private bool Can_ShowInfo() => SelectedFinishedTour != null;
 
+        private void ShowInfo_Execute()
+        {
+            if (SelectedFinishedTour == null)
+            {
+                MessageBox.Show("Select a tour first.");
+                return;
+            }
+
+            try
+            {
+                var win = new TourDetailsView(SelectedFinishedTour);
+                win.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString(), "ShowInfo error");
+            }
+        }
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
     }
 }

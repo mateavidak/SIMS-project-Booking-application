@@ -8,11 +8,19 @@
                    HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,10"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
-            <Button Content="▶ Add Tour" Width="120" Margin="10,0"
+            <Button x:Name="BtnAdd" Content="▶ Add Tour" Width="120" Margin="10,0"
                     Command="{Binding AddTourCommand}"/>
 
-            <Button Content="▶ Cancel Tour" Width="120" Margin="10,0"
+            <Button x:Name="BtnCancel" Content="▶ Cancel Tour" Width="120" Margin="10,0"
                     Command="{Binding CancelTourCommand}"/>
+
+            <Button Margin="6,0,0,0"
+                    MinWidth="40"
+                    Height="{Binding ElementName=BtnAdd, Path=ActualHeight}"
+                    Padding="0"
+                    Command="{Binding ShowInfo}">
+                <TextBlock Text="ℹ" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" TextAlignment="Center"/>
+            </Button>
         </StackPanel>
 
         <Border BorderBrush="Gray" BorderThickness="2" CornerRadius="10"
@@ -88,7 +96,6 @@
                                                     <TextBlock Text="{Binding Language}"/>
                                                 </StackPanel>
 
-                                                <!-- Sve buduće start-datume ispisujemo -->
                                                 <ItemsControl ItemsSource="{Binding TourStartTimes}" Margin="0,2,0,0">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
@@ -118,7 +125,5 @@
                 </ListBox>
             </ScrollViewer>
         </Border>
-
-
     </StackPanel>
 </UserControl>

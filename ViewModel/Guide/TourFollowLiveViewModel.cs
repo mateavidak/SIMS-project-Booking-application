@@ -25,7 +25,6 @@ namespace BookingApp.ViewModel.Guide
         public ObservableCollection<KeyPoint> Keypoints { get; }
         public ObservableCollection<Tourists> Tourists { get; }
 
-        // Komande
         public MyICommand<KeyPoint> VisitKeypointCommand { get; }
         public MyICommand<Tourists> ToggleTouristArrivedCommand { get; }
         public MyICommand EndTourCommand { get; }
@@ -43,13 +42,11 @@ namespace BookingApp.ViewModel.Guide
             Keypoints = _keyPointService.LoadKeypoints(Tour);
             Tourists = _touristService.LoadTourists(Tour, TourStartTime);
 
-            // Komande
             VisitKeypointCommand = new MyICommand<KeyPoint>(OnVisitKeypoint);
             ToggleTouristArrivedCommand = new MyICommand<Tourists>(OnToggleTourist);
             EndTourCommand = new MyICommand(EndTour_Execute, Can_EndTour);
             EndTourEmergencyCommand = new MyICommand(EndTourEmergency_Execute, Can_EndTourEmergency);
 
-            // Reaguj na promene da bi se CanExecute osvežavao
             HookKeypointsChanged();
         }
 
@@ -77,7 +74,6 @@ namespace BookingApp.ViewModel.Guide
             EndTourEmergencyCommand.RaiseCanExecuteChanged();
         }
 
-        // --- Handleri komandi ---
 
         private void OnVisitKeypoint(KeyPoint keyPoint)
         {
@@ -90,7 +86,6 @@ namespace BookingApp.ViewModel.Guide
         {
             if (tourist == null) return;
             _touristService.MarkTouristArrived(tourist, Keypoints);
-            // Ako se po dolasku vezuje za KeyPoint, UI će to prikazati kroz binding
         }
 
         private bool Can_EndTour()

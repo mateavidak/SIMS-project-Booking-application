@@ -38,12 +38,14 @@ namespace BookingApp.ViewModel.Guide
                     _selectedUpcomingTour = value;
                     OnPropertyChanged(nameof(SelectedUpcomingTour));
                     CancelTourCommand?.RaiseCanExecuteChanged();
+                    ShowInfo?.RaiseCanExecuteChanged();
                 }
             }
         }
 
         public MyICommand AddTourCommand { get; }
         public MyICommand CancelTourCommand { get; }
+        public MyICommand ShowInfo { get; }
 
         public UpcomingToursViewModel(User user)
         {
@@ -58,6 +60,8 @@ namespace BookingApp.ViewModel.Guide
 
             AddTourCommand = new MyICommand(AddTour_Execute);
             CancelTourCommand = new MyICommand(CancelTour_Execute, () => SelectedUpcomingTour != null);
+            ShowInfo = new MyICommand(ShowInfo_Execute, Can_ShowInfo);
+
         }
 
         private void AddTour_Execute()
@@ -69,8 +73,7 @@ namespace BookingApp.ViewModel.Guide
 
         private void CancelTour_Execute()
         {
-            try
-            {
+           
                 if (SelectedUpcomingTour == null)
                 {
                     MessageBox.Show("Please select a tour first.", "Cancel tour",
@@ -101,20 +104,28 @@ namespace BookingApp.ViewModel.Guide
                     MessageBoxButton.OK,
                     deleted ? MessageBoxImage.Information : MessageBoxImage.Warning
                 );
-            }
-            catch (InvalidOperationException ex)
+            
+        }
+        private bool Can_ShowInfo() => SelectedUpcomingTour != null;
+
+        private void ShowInfo_Execute()
+        {
+            if (SelectedUpcomingTour == null)
             {
-                MessageBox.Show(ex.Message, "Cannot cancel tour",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Select a tour first.");
+                return;
+            }
+
+            try
+            {
+                var win = new TourDetailsView(SelectedUpcomingTour);
+                win.ShowDialog();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred: {ex.Message}", "Error",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.ToString(), "ShowInfo error");
             }
         }
-
- 
 
         public void Refresh()
         {
@@ -123,6 +134,7 @@ namespace BookingApp.ViewModel.Guide
                 UpcomingTours.Add(t);
 
             CancelTourCommand?.RaiseCanExecuteChanged();
+            ShowInfo?.RaiseCanExecuteChanged();
         }
 
         protected void OnPropertyChanged(string name)

@@ -6,14 +6,20 @@
     <StackPanel Margin="10">
         <TextBlock Text="{ns:Loc FinishedTours}" FontSize="24" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,10"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
-            <Button Width="130" Margin="10,0"
-        Command="{Binding ShowReviewsCommand}">
+            <Button x:Name="BtnReviews" Width="130" Margin="10,0"
+                    Command="{Binding ShowReviewsCommand}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="▶"/>
-                    <TextBlock Margin="6,0,0,0"
-                   FontSize="14" FontWeight="Bold"
-                   Text="{ns:Loc ShowReviews}"/>
+                    <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc ShowReviews}"/>
                 </StackPanel>
+            </Button>
+
+            <Button Margin="6,0,0,0"
+                    MinWidth="40"
+                    Height="{Binding ElementName=BtnReviews, Path=ActualHeight}"
+                    Padding="0"
+                    Command="{Binding ShowInfo}">
+                <TextBlock Text="ℹ" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" TextAlignment="Center"/>
             </Button>
         </StackPanel>
 
@@ -55,7 +61,6 @@
                                             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,0,15,0">
                                                 <TextBlock Text="👥" Margin="0,0,4,0"/>
                                                 <TextBlock Text="{Binding MaxTourists}" Margin="0,0,12,0"/>
-
                                                 <TextBlock Text="⏱" Margin="0,0,4,0"/>
                                                 <TextBlock Text="{Binding DurationHours}"/>
                                             </StackPanel>
@@ -104,9 +109,7 @@
                                             <StackPanel Grid.Column="1" Margin="-40,0,0,0">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="✏" Margin="0,0,6,0" VerticalAlignment="Top"/>
-                                                    <TextBlock Text="{Binding Description}"
-                                                               TextWrapping="Wrap"
-                                                               MaxWidth="140"/>
+                                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" MaxWidth="140"/>
                                                 </StackPanel>
                                             </StackPanel>
                                         </Grid>
@@ -118,6 +121,5 @@
                 </ListBox>
             </ScrollViewer>
         </Border>
-
     </StackPanel>
 </UserControl>

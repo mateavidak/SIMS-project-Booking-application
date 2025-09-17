@@ -1,7 +1,9 @@
 ﻿using System.Windows;
 using BookingApp.Domain.Models;
+using BookingApp.Services;
 using BookingApp.View.Owner;
 using BookingApp.ViewModel.Guide    ;
+using static BookingApp.Services.GuideThemeService;
 
 namespace BookingApp.View.Guide
 {
@@ -19,6 +21,8 @@ namespace BookingApp.View.Guide
             app.ChangeLanguage(ENG);
             _viewModel = new MainWindowGuideViewModel(user);
             DataContext = _viewModel;
+            GuideThemeService.ApplyToScope(this, Theme.Light);
+
         }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
@@ -40,5 +44,17 @@ namespace BookingApp.View.Guide
         {
             app.ChangeLanguage(ENG);
         }
+
+        private void ThemeLight_Click(object sender, RoutedEventArgs e)
+        {
+            GuideThemeService.ApplyToScope(this, Theme.Light);
+        }
+
+        private void ThemeDark_Click(object sender, RoutedEventArgs e)
+        {
+            GuideThemeService.ApplyToScope(this, Theme.Dark);
+        }
+
+
     }
 }

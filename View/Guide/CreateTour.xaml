@@ -21,7 +21,6 @@
             <ColumnDefinition Width="1.8*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Levo: osnovni podaci -->
         <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Top">
             <TextBlock Text="Tour Name:"/>
             <TextBox Text="{Binding Tour.TourName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"

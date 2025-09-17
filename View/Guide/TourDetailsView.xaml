@@ -73,7 +73,6 @@
                             </Image.Source>
                         </Image>
 
-                        <!-- Prev -->
                         <Button Content="◀"
                                 Width="32" Height="32"
                                 HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0"
@@ -107,7 +106,7 @@
                     </ItemsControl>
                 </Border>
 
-                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Upcoming start times"/>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Tour Start Times"/>
                 <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,6,0,10">
                     <ItemsControl ItemsSource="{Binding StartTimesView}">
                         <ItemsControl.ItemTemplate>

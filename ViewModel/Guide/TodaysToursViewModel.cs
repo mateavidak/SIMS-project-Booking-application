@@ -79,7 +79,7 @@ namespace BookingApp.ViewModel.Guide
 
             try
             {
-                var win = new BookingApp.View.Guide.TourDetailsView(SelectedTodayTour);
+                var win = new TourDetailsView(SelectedTodayTour);
                 win.ShowDialog();
             }
             catch (Exception ex)
