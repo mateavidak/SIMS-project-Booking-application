@@ -23,6 +23,8 @@
     <None Remove="Resources\Images\Guest\Mara.jpg" />
     <None Remove="Resources\Images\Guest\Maria.jpg" />
     <None Remove="Resources\Images\Guest\Tara.jpg" />
+    <None Remove="Resources\Images\GuideIcons\england.png" />
+    <None Remove="Resources\Images\GuideIcons\serbia1.png" />
     <None Remove="Resources\Images\Guide\athens.jpg" />
     <None Remove="Resources\Images\Guide\belgrade-serbia.jpg" />
     <None Remove="Resources\Images\Guide\BG.jpg" />
@@ -151,6 +153,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Images\GuideIcons\england.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\GuideIcons\serbia1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\Owner\Alisa.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>

@@ -30,8 +30,11 @@ namespace BookingApp.Services
         {
             ValidateDto(tourDto);
 
-            var savedLocation = _locationService.Save(tourDto.Location);
+            // var savedLocation = _locationService.Save(tourDto.Location);
+            //var tour = BuildTour(tourDto, savedLocation);
+            var savedLocation = _locationService.GetById(tourDto.LocationId);
             var tour = BuildTour(tourDto, savedLocation);
+
 
             var savedTour = _tourRepository.Save(tour);
             var tourId = savedTour.Id;
@@ -106,21 +109,32 @@ namespace BookingApp.Services
                 tour.Images.Add(new BookingApp.Domain.Models.Image { Path = relativePath });
             }
         }
-
         public bool IsTourValid(TourDTO tour, out string error)
         {
-            if (tour.KeyPoints.Count < 2)
+            var problems = new List<string>();
+
+            // polja (ako tvoj TourDTOValidator to već radi, možeš i da ga pitaš)
+            if (string.IsNullOrWhiteSpace(tour.TourName)) problems.Add("Name is required.");
+            if (string.IsNullOrWhiteSpace(tour.Description)) problems.Add("Description is required.");
+            if (string.IsNullOrWhiteSpace(tour.Language)) problems.Add("Language is required.");
+            if (tour.LocationId <= 0) problems.Add("Location is required.");
+            if (tour.MaxTourists <= 0) problems.Add("Max tourists must be > 0.");
+            if (tour.DurationHours <= 0) problems.Add("Duration must be > 0.");
+
+            // kolekcije
+            if (tour.KeyPoints == null || tour.KeyPoints.Count < 2) problems.Add("Add at least 2 key points.");
+            if (tour.TourStartTimes == null || tour.TourStartTimes.Count == 0) problems.Add("Add at least 1 start time.");
+            if (tour.Images == null || tour.Images.Count == 0) problems.Add("Add at least 1 image.");
+
+            if (problems.Count > 0)
             {
-                error = "You must add at least two key points.";
+                error = string.Join("\n", problems);
                 return false;
             }
-            if (!tour.IsValid)
-            {
-                error = "Please fill in all required fields correctly.";
-                return false;
-            }
+
             error = string.Empty;
             return true;
         }
+
     }
 }

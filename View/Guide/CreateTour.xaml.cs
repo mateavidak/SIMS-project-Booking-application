@@ -1,5 +1,8 @@
-﻿using System.Windows;
+﻿using System;
+using System.Linq;
+using System.Windows;
 using BookingApp.Domain.Models;
+using BookingApp.Services;
 using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.View.Guide
@@ -14,6 +17,9 @@ namespace BookingApp.View.Guide
             _vm = new CreateTourViewModel(user);
             _vm.RequestClose += () => this.Close();
             DataContext = _vm;
+            this.Owner = Application.Current.Windows
+                .OfType<MainWindowGuide>()
+                .FirstOrDefault();
         }
     }
 }

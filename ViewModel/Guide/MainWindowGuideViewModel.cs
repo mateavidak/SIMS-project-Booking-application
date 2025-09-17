@@ -88,8 +88,8 @@ namespace BookingApp.ViewModel.Guide
             NavItemsFlat.Clear();
 
             NavItemsFlat.Add(new NavItem { Key = "tours.today", Title = "📅 Today's Tours", Group = "Tours" });
-            NavItemsFlat.Add(new NavItem { Key = "tours.upcoming", Title = "🗓️ Upcoming", Group = "Tours" });
-            NavItemsFlat.Add(new NavItem { Key = "tours.finished", Title = "✅ Finished", Group = "Tours" });
+            NavItemsFlat.Add(new NavItem { Key = "tours.upcoming", Title = "🗓️ Upcoming Tours", Group = "Tours" });
+            NavItemsFlat.Add(new NavItem { Key = "tours.finished", Title = "✅ Finished Tours", Group = "Tours" });
 
             NavItemsFlat.Add(new NavItem { Key = "stats.tour", Title = "📈 Tour Statistics", Group = "Statistics" });
             NavItemsFlat.Add(new NavItem { Key = "stats.tourRequests", Title = "📊 Tour Request Statistics", Group = "Statistics" });

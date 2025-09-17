@@ -37,17 +37,9 @@ namespace BookingApp.Services.DTO
                                                   ? "Language must contain only letters."
                                                   : null,
 
-                nameof(TourDTO.City) => string.IsNullOrWhiteSpace(dto.City)
-                                                ? "City is required."
-                                                : !CityRegex.IsMatch(dto.City)
-                                                  ? "City must start with a capital letter."
-                                                  : null,
-
-                nameof(TourDTO.Country) => string.IsNullOrWhiteSpace(dto.Country)
-                                                ? "Country is required."
-                                                : !CountryRegex.IsMatch(dto.Country)
-                                                  ? "Country must start with a capital letter."
-                                                  : null,
+                nameof(TourDTO.LocationId) =>
+                    dto.LocationId <= 0 ? "Location is required."
+                    : null,
 
                 nameof(TourDTO.MaxTourists) => dto.MaxTourists <= 0
                                                 ? "MaxTourists must be greater than 0."
@@ -66,8 +58,7 @@ namespace BookingApp.Services.DTO
             if (Validate(dto, nameof(TourDTO.TourName)) is string) return false;
             if (Validate(dto, nameof(TourDTO.Description)) is string) return false;
             if (Validate(dto, nameof(TourDTO.Language)) is string) return false;
-            if (Validate(dto, nameof(TourDTO.City)) is string) return false;
-            if (Validate(dto, nameof(TourDTO.Country)) is string) return false;
+            if (Validate(dto, nameof(TourDTO.LocationId)) is string) return false;
             if (Validate(dto, nameof(TourDTO.MaxTourists)) is string) return false;
             if (Validate(dto, nameof(TourDTO.DurationHours)) is string) return false;
 

@@ -69,6 +69,12 @@ namespace BookingApp.Services.DTO
             get => country;
             set { if (country != value) { country = value; OnPropertyChanged(); } }
         }
+        private int locationId;
+        public int LocationId
+        {
+            get => locationId;
+            set { if (locationId != value) { locationId = value; OnPropertyChanged(); } }
+        }
 
         public int GuideId { get; set; }
 

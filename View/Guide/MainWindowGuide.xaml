@@ -51,8 +51,17 @@
                             <TextBlock Text="{ns:Loc Language}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
-                    <MenuItem Header="{ns:Loc English}" Click="English_Click"/>
-                    <MenuItem Header="{ns:Loc Serbian}" Click="Serbian_Click"/>
+                    <MenuItem Header="{ns:Loc English}" Click="English_Click">
+                        <MenuItem.Icon>
+                            <Image Source="/Resources/Images/GuideIcons/england.png" Width="20" Height="15"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem Header="{ns:Loc Serbian}" Click="Serbian_Click">
+                        <MenuItem.Icon>
+                            <Image Source="/Resources/Images/GuideIcons/serbia1.png" Width="20" Height="15"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
 
                 <MenuItem>

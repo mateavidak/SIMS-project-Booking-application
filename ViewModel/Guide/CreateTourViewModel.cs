@@ -7,7 +7,7 @@ using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
-using BookingApp.ViewModel.Guide; 
+
 namespace BookingApp.ViewModel.Guide
 {
     public class CreateTourViewModel : INotifyPropertyChanged
@@ -20,6 +20,7 @@ namespace BookingApp.ViewModel.Guide
         public TourDTO Tour { get; } = new TourDTO();
 
         public ObservableCollection<string> Languages { get; } = new();
+        public ObservableCollection<LocationDTO> Locations { get; } = new();
 
         private string _newKeyPointName;
         public string NewKeyPointName
@@ -35,11 +36,18 @@ namespace BookingApp.ViewModel.Guide
             set { _selectedDate = value; OnPropertyChanged(nameof(SelectedDate)); AddStartTimeCommand?.RaiseCanExecuteChanged(); }
         }
 
-        private string _hourText;
-        public string HourText
+        private int _hourNumber;
+        public int HourNumber
         {
-            get => _hourText;
-            set { _hourText = value; OnPropertyChanged(nameof(HourText)); AddStartTimeCommand?.RaiseCanExecuteChanged(); }
+            get => _hourNumber;
+            set { _hourNumber = value; OnPropertyChanged(nameof(HourNumber)); AddStartTimeCommand?.RaiseCanExecuteChanged(); }
+        }
+
+        private int _minuteNumber;
+        public int MinuteNumber
+        {
+            get => _minuteNumber;
+            set { _minuteNumber = value; OnPropertyChanged(nameof(MinuteNumber)); AddStartTimeCommand?.RaiseCanExecuteChanged(); }
         }
 
         public MyICommand AddKeyPointCommand { get; }
@@ -56,9 +64,20 @@ namespace BookingApp.ViewModel.Guide
 
             Tour.GuideId = user.Id;
 
-            var csvPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Data", "languages.csv");
-            foreach (var lang in _creationService.LoadLanguages(csvPath))
+            var langPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Data", "languages.csv");
+            foreach (var lang in _creationService.LoadLanguages(langPath))
                 Languages.Add(lang);
+
+            var locationRepo = Injector.Injector.CreateInstance<ILocationRepository>();
+            foreach (var loc in locationRepo.GetAll())
+            {
+                Locations.Add(new LocationDTO
+                {
+                    Id = loc.Id,
+                    City = loc.City,
+                    Country = loc.Country
+                });
+            }
 
             AddKeyPointCommand = new MyICommand(AddKeyPoint_Execute, () => !string.IsNullOrWhiteSpace(NewKeyPointName));
             AddStartTimeCommand = new MyICommand(AddStartTime_Execute, Can_AddStartTime);
@@ -69,9 +88,9 @@ namespace BookingApp.ViewModel.Guide
 
         private bool Can_AddStartTime()
         {
-            if (!SelectedDate.HasValue) return false;
-            if (!int.TryParse(HourText, out var hour)) return false;
-            return hour >= 0 && hour <= 23;
+            return SelectedDate.HasValue
+                   && HourNumber >= 0 && HourNumber <= 23
+                   && MinuteNumber >= 0 && MinuteNumber <= 59;
         }
 
         private void AddKeyPoint_Execute()
@@ -82,20 +101,14 @@ namespace BookingApp.ViewModel.Guide
 
         private void AddStartTime_Execute()
         {
-            if (!SelectedDate.HasValue)
-            {
-                MessageBox.Show("Please select a date.", "Input Required", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            if (!int.TryParse(HourText, out var hour) || hour < 0 || hour > 23)
-            {
-                MessageBox.Show("Hour must be an integer between 0 and 23.", "Invalid Hour", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
+            if (!SelectedDate.HasValue) return;
 
-            _creationService.AddStartTime(Tour, SelectedDate.Value.AddHours(hour));
+            var dt = SelectedDate.Value.Date.AddHours(HourNumber).AddMinutes(MinuteNumber);
+            _creationService.AddStartTime(Tour, dt);
+
             SelectedDate = null;
-            HourText = string.Empty;
+            HourNumber = 0;
+            MinuteNumber = 0;
         }
 
         private void AddImages_Execute()
