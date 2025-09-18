@@ -10,6 +10,14 @@
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource Guide.BackgroundBrush}"
         Foreground="{DynamicResource Guide.ForegroundBrush}">
+    <Window.InputBindings>
+        <KeyBinding Key="Q" Modifiers="Control" Command="{Binding LogoutCommand}"/>
+        <KeyBinding Key="L" Modifiers="Control+Shift" Command="{Binding ToggleLanguageCommand}"/>
+        <KeyBinding Key="D" Modifiers="Control+Shift" Command="{Binding ToggleThemeCommand}"/>
+        <KeyBinding Key="F" Modifiers="Control" Command="{Binding ShortcutsCommand}"/>
+    </Window.InputBindings>
+
+
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -52,12 +60,12 @@
                             <TextBlock Text="{ns:Loc Language}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
-                    <MenuItem Header="{ns:Loc English}" Click="English_Click">
+                    <MenuItem Header="{ns:Loc English}" Command="{Binding EnglishCommand}" InputGestureText="Ctrl+E">
                         <MenuItem.Icon>
                             <Image Source="/Resources/Images/GuideIcons/england.png" Width="20" Height="15"/>
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="{ns:Loc Serbian}" Click="Serbian_Click">
+                    <MenuItem Header="{ns:Loc Serbian}" Command="{Binding SerbianCommand}" InputGestureText="Ctrl+S">
                         <MenuItem.Icon>
                             <Image Source="/Resources/Images/GuideIcons/serbia1.png" Width="20" Height="15"/>
                         </MenuItem.Icon>
@@ -71,18 +79,21 @@
                             <TextBlock Text="{ns:Loc Theme}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
-                    <MenuItem Header="Light" Click="ThemeLight_Click"/>
-                    <MenuItem Header="Dark" Click="ThemeDark_Click"/>
+                    <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+H"/>
+                    <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+D"/>
                 </MenuItem>
 
-                <MenuItem>
+                <MenuItem Command="{Binding ShortcutsCommand}">
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
-                            <fa:ImageAwesome Icon="KeyboardOutline" Style="{StaticResource Icon.Primary}" Width="14" Height="14"/>
+                            <fa:ImageAwesome Icon="KeyboardOutline"
+                             Style="{StaticResource Icon.Primary}"
+                             Width="14" Height="14"/>
                             <TextBlock Text="{ns:Loc Shortcuts}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
                 </MenuItem>
+
 
                 <MenuItem>
                     <MenuItem.Header>
@@ -119,9 +130,8 @@
 
                     <Grid.Resources>
                         <CollectionViewSource x:Key="NavView"
-                          Source="{Binding NavItemsFlat}"
-                          IsLiveGroupingRequested="True">
-                            <CollectionViewSource.LiveGroupingProperties/>
+                                              Source="{Binding NavItemsFlat}"
+                                              IsLiveGroupingRequested="True">
                             <CollectionViewSource.GroupDescriptions>
                                 <PropertyGroupDescription PropertyName="Group"/>
                             </CollectionViewSource.GroupDescriptions>
@@ -207,7 +217,8 @@
                     <Button Grid.Row="2" Padding="12" BorderThickness="0"
                             Background="{DynamicResource Guide.CardBrush}"
                             Foreground="{DynamicResource Guide.ForegroundBrush}"
-                            HorizontalAlignment="Stretch" Click="Logout_Click">
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding LogoutCommand}">
                         <StackPanel Orientation="Horizontal">
                             <fa:ImageAwesome Icon="SignOut" Style="{StaticResource Icon.Primary}" Width="18" Height="18"/>
                             <TextBlock Margin="6,0,0,0"

@@ -3,33 +3,15 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Controls;
+using System.Windows.Input;
 using BookingApp.Domain.Models;
 using BookingApp.Localization;
 using BookingApp.View.Guide;
 using FontAwesome.WPF;
+using static BookingApp.Services.GuideThemeService;
 
 namespace BookingApp.ViewModel.Guide
 {
-    public class NavItem : INotifyPropertyChanged
-    {
-        public string Key { get; set; }
-        public string TitleKey { get; set; }
-        public string GroupKey { get; set; }
-        public FontAwesomeIcon Icon { get; set; }
-        public string Title => TranslationSource.Instance[TitleKey];
-        public string Group => TranslationSource.Instance[GroupKey];
-        public override string ToString() => Title;
-        public event PropertyChangedEventHandler PropertyChanged;
-        public NavItem()
-        {
-            TranslationSource.Instance.PropertyChanged += (_, __) =>
-            {
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title)));
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Group)));
-            };
-        }
-    }
-
     public class MainWindowGuideViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
@@ -37,10 +19,10 @@ namespace BookingApp.ViewModel.Guide
         public User LoggedInUser { get; }
         public string Username { get; }
 
-        public ObservableCollection<NavItem> NavItemsFlat { get; } = new();
+        public ObservableCollection<NavItemViewModel> NavItemsFlat { get; } = new();
 
-        private NavItem _selectedNavItem;
-        public NavItem SelectedNavItem
+        private NavItemViewModel _selectedNavItem;
+        public NavItemViewModel SelectedNavItem
         {
             get => _selectedNavItem;
             set
@@ -49,8 +31,7 @@ namespace BookingApp.ViewModel.Guide
                 {
                     _selectedNavItem = value;
                     OnPropertyChanged(nameof(SelectedNavItem));
-                    if (_selectedNavItem != null)
-                        SwitchView(_selectedNavItem.Key);
+                    if (_selectedNavItem != null) SwitchView(_selectedNavItem.Key);
                 }
             }
         }
@@ -69,47 +50,96 @@ namespace BookingApp.ViewModel.Guide
             }
         }
 
-        public RelayCommand GoToday { get; }
-        public RelayCommand GoUpcoming { get; }
-        public RelayCommand GoFinished { get; }
-        public RelayCommand GoTourStats { get; }
-        public RelayCommand GoTourReqStats { get; }
-        public RelayCommand GoComplexReq { get; }
-        public RelayCommand GoTourReq { get; }
+        public ICommand LogoutCommand { get; }
+        public ICommand EnglishCommand { get; }
+        public ICommand SerbianCommand { get; }
+        public ICommand ThemeDarkCommand { get; }
+        public ICommand ThemeLightCommand { get; }
 
-        public MainWindowGuideViewModel(User user)
+        public ICommand GoToday { get; }
+        public ICommand GoUpcoming { get; }
+        public ICommand GoFinished { get; }
+        public ICommand GoTourStats { get; }
+        public ICommand GoTourReqStats { get; }
+        public ICommand GoComplexReq { get; }
+        public ICommand GoTourReq { get; }
+        public ICommand ShortcutsCommand { get; }
+
+        public ICommand ToggleLanguageCommand { get; }
+        public ICommand ToggleThemeCommand { get; }
+
+        private bool _isDark;
+
+
+        private readonly Action<string> _changeLanguage;
+        private readonly Action<Theme> _applyTheme;
+        private readonly Action _logout;
+
+        public MainWindowGuideViewModel(User user, Action<string> changeLanguage, Action<Theme> applyTheme, Action logout)
         {
             LoggedInUser = user ?? throw new ArgumentNullException(nameof(user));
+            _changeLanguage = changeLanguage;
+            _applyTheme = applyTheme;
+            _logout = logout;
+
             BuildNavFlat();
-            Username = user?.Username ?? "(user)";
+            Username = user.Username ?? "(user)";
             CurrentView = new TodaysToursView(LoggedInUser);
             SelectedNavItem = FindByKey("tours.today");
-            GoToday = new RelayCommand(() => SelectedNavItem = FindByKey("tours.today"));
-            GoUpcoming = new RelayCommand(() => SelectedNavItem = FindByKey("tours.upcoming"));
-            GoFinished = new RelayCommand(() => SelectedNavItem = FindByKey("tours.finished"));
-            GoTourStats = new RelayCommand(() => SelectedNavItem = FindByKey("stats.tour"));
-            GoTourReqStats = new RelayCommand(() => SelectedNavItem = FindByKey("stats.tourRequests"));
-            GoComplexReq = new RelayCommand(() => SelectedNavItem = FindByKey("req.complex"));
-            GoTourReq = new RelayCommand(() => SelectedNavItem = FindByKey("req.tour"));
+
+            LogoutCommand = new RelayCommand(_ => _logout());
+            EnglishCommand = new RelayCommand(_ => _changeLanguage("en-US"));
+            SerbianCommand = new RelayCommand(_ => _changeLanguage("sr-Latn-RS"));
+            ThemeDarkCommand = new RelayCommand(_ => _applyTheme(Theme.Dark));
+            ThemeLightCommand = new RelayCommand(_ => _applyTheme(Theme.Light));
+
+            GoToday = new RelayCommand(_ => SelectedNavItem = FindByKey("tours.today"));
+            GoUpcoming = new RelayCommand(_ => SelectedNavItem = FindByKey("tours.upcoming"));
+            GoFinished = new RelayCommand(_ => SelectedNavItem = FindByKey("tours.finished"));
+            GoTourStats = new RelayCommand(_ => SelectedNavItem = FindByKey("stats.tour"));
+            GoTourReqStats = new RelayCommand(_ => SelectedNavItem = FindByKey("stats.tourRequests"));
+            GoComplexReq = new RelayCommand(_ => SelectedNavItem = FindByKey("req.complex"));
+            GoTourReq = new RelayCommand(_ => SelectedNavItem = FindByKey("req.tour"));
+            ShortcutsCommand = new RelayCommand(_ =>
+            {
+                var win = new Shortcuts();
+                win.ShowDialog();
+            });
+            ToggleLanguageCommand = new RelayCommand(_ =>
+            {
+                var ts = TranslationSource.Instance;
+                var cur = ts.CurrentCulture?.Name
+                          ?? System.Globalization.CultureInfo.CurrentUICulture.Name;
+
+                var next = cur.StartsWith("sr", StringComparison.OrdinalIgnoreCase)
+                    ? "en-US"
+                    : "sr-Latn-RS";
+
+                _changeLanguage(next);
+            });
+
+
+            ToggleThemeCommand = new RelayCommand(_ =>
+            {
+                _applyTheme(_isDark ? Theme.Light : Theme.Dark);
+                _isDark = !_isDark;
+            });
+
         }
 
         private void BuildNavFlat()
         {
             NavItemsFlat.Clear();
-
-            NavItemsFlat.Add(new NavItem { Key = "tours.today", TitleKey = "Nav.TodaysTours", GroupKey = "Nav.Group.Tours", Icon = FontAwesomeIcon.CalendarOutline });
-            NavItemsFlat.Add(new NavItem { Key = "tours.upcoming", TitleKey = "Nav.UpcomingTours", GroupKey = "Nav.Group.Tours", Icon = FontAwesomeIcon.CalendarPlusOutline });
-            NavItemsFlat.Add(new NavItem { Key = "tours.finished", TitleKey = "Nav.FinishedTours", GroupKey = "Nav.Group.Tours", Icon = FontAwesomeIcon.CheckCircle });
-
-            NavItemsFlat.Add(new NavItem { Key = "stats.tour", TitleKey = "Nav.TourStatistics", GroupKey = "Nav.Group.Statistics", Icon = FontAwesomeIcon.BarChart });
-            NavItemsFlat.Add(new NavItem { Key = "stats.tourRequests", TitleKey = "Nav.TourRequestStatistics", GroupKey = "Nav.Group.Statistics", Icon = FontAwesomeIcon.LineChart });
-
-            NavItemsFlat.Add(new NavItem { Key = "req.tour", TitleKey = "Nav.TourRequests", GroupKey = "Nav.Group.Requests", Icon = FontAwesomeIcon.ListAlt });
-            NavItemsFlat.Add(new NavItem { Key = "req.complex", TitleKey = "Nav.ComplexRequests", GroupKey = "Nav.Group.Requests", Icon = FontAwesomeIcon.Cogs });
+            NavItemsFlat.Add(new NavItemViewModel("tours.today", "Nav.TodaysTours", "Nav.Group.Tours", FontAwesomeIcon.CalendarOutline));
+            NavItemsFlat.Add(new NavItemViewModel("tours.upcoming", "Nav.UpcomingTours", "Nav.Group.Tours", FontAwesomeIcon.CalendarPlusOutline));
+            NavItemsFlat.Add(new NavItemViewModel("tours.finished", "Nav.FinishedTours", "Nav.Group.Tours", FontAwesomeIcon.CheckCircle));
+            NavItemsFlat.Add(new NavItemViewModel("stats.tour", "Nav.TourStatistics", "Nav.Group.Statistics", FontAwesomeIcon.BarChart));
+            NavItemsFlat.Add(new NavItemViewModel("stats.tourRequests", "Nav.TourRequestStatistics", "Nav.Group.Statistics", FontAwesomeIcon.LineChart));
+            NavItemsFlat.Add(new NavItemViewModel("req.tour", "Nav.TourRequests", "Nav.Group.Requests", FontAwesomeIcon.ListAlt));
+            NavItemsFlat.Add(new NavItemViewModel("req.complex", "Nav.ComplexRequests", "Nav.Group.Requests", FontAwesomeIcon.Cogs));
         }
 
-        private NavItem FindByKey(string key)
-            => NavItemsFlat.FirstOrDefault(i => i.Key == key);
+        private NavItemViewModel FindByKey(string key) => NavItemsFlat.FirstOrDefault(i => i.Key == key);
 
         private void SwitchView(string key)
         {
@@ -139,7 +169,6 @@ namespace BookingApp.ViewModel.Guide
             }
         }
 
-        protected void OnPropertyChanged(string name)
-            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }
