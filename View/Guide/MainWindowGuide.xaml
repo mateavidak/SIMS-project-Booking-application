@@ -12,11 +12,13 @@
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Styles/Controls.xaml"/>
+                <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
                 <ResourceDictionary Source="/Styles/Themes/Light.xaml"/>
+                <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
+
 
     <Grid Background="{DynamicResource Guide.BackgroundBrush}">
         <Grid.RowDefinitions>

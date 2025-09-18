@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Domain.Models;
+using BookingApp.Services;
 using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.View.Guide
@@ -19,6 +20,8 @@ namespace BookingApp.View.Guide
             this.Owner = Application.Current.Windows
                 .OfType<MainWindowGuide>()
                 .FirstOrDefault();
+            GuideThemeService.ApplyFromOwner(this);
+
         }
 
         private void Thumbnail_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)

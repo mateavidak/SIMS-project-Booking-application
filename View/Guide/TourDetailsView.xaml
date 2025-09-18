@@ -4,10 +4,18 @@
         xmlns:domain="clr-namespace:BookingApp.Domain.Models"
         xmlns:ns="clr-namespace:BookingApp.Localization"
         Title="{ns:Loc TourDetails}" Height="600" Width="900"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Guide.BackgroundBrush}"
+        Foreground="{DynamicResource Guide.ForegroundBrush}">
 
     <Window.Resources>
-        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
+                <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        </ResourceDictionary>
     </Window.Resources>
 
     <Grid Margin="16">
@@ -19,7 +27,7 @@
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
             <TextBlock Text="{Binding Tour.Name}" FontSize="22" FontWeight="Bold"/>
             <WrapPanel Margin="0,6,0,0">
-                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6" Margin="0,0,8,0">
+                <Border Style="{StaticResource Card}" Padding="6" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{ns:Loc LocationColon}" FontWeight="Bold"/>
                         <TextBlock>
@@ -32,19 +40,22 @@
                         </TextBlock>
                     </StackPanel>
                 </Border>
-                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6" Margin="0,0,8,0">
+
+                <Border Style="{StaticResource Card}" Padding="6" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{ns:Loc LanguageColon}" FontWeight="Bold"/>
                         <TextBlock Text="{Binding Tour.Language}"/>
                     </StackPanel>
                 </Border>
-                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6" Margin="0,0,8,0">
+
+                <Border Style="{StaticResource Card}" Padding="6" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{ns:Loc MaxTouristsColon}" FontWeight="Bold"/>
                         <TextBlock Text="{Binding Tour.MaxTourists}"/>
                     </StackPanel>
                 </Border>
-                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="6">
+
+                <Border Style="{StaticResource Card}" Padding="6">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{ns:Loc DurationColon}" FontWeight="Bold"/>
                         <TextBlock>
@@ -62,7 +73,7 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Grid.Column="0" Margin="0,0,12,0">
-                <Border BorderBrush="#CCC" BorderThickness="1" CornerRadius="8" Padding="8">
+                <Border Style="{StaticResource Card}" Padding="8">
                     <Grid>
                         <Image Stretch="Uniform" Height="320">
                             <Image.Source>
@@ -78,12 +89,14 @@
                                 Width="32" Height="32"
                                 HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0"
                                 Command="{Binding PrevImageCommand}"
+                                Style="{StaticResource Btn.Secondary}"
                                 Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}"/>
 
                         <Button Content="▶"
                                 Width="32" Height="32"
                                 HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
                                 Command="{Binding NextImageCommand}"
+                                Style="{StaticResource Btn.Secondary}"
                                 Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}"/>
                     </Grid>
                 </Border>
@@ -94,7 +107,7 @@
 
             <StackPanel Grid.Column="1">
                 <TextBlock FontSize="16" FontWeight="SemiBold" Text="{ns:Loc KeyPoints}"/>
-                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,6,0,10">
+                <Border Style="{StaticResource Card}" Padding="8" Margin="0,6,0,10">
                     <ItemsControl ItemsSource="{Binding Tour.KeyPoints}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
@@ -108,7 +121,7 @@
                 </Border>
 
                 <TextBlock FontSize="16" FontWeight="SemiBold" Text="{ns:Loc TourStartTimes}"/>
-                <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,6,0,10">
+                <Border Style="{StaticResource Card}" Padding="8" Margin="0,6,0,10">
                     <ItemsControl ItemsSource="{Binding StartTimesView}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
@@ -122,7 +135,7 @@
                 </Border>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="{ns:Loc Close}" Width="100" Command="{Binding CloseCommand}"/>
+                    <Button Content="{ns:Loc Close}" Width="100" Command="{Binding CloseCommand}" Style="{StaticResource Btn.Secondary}"/>
                 </StackPanel>
             </StackPanel>
         </Grid>
