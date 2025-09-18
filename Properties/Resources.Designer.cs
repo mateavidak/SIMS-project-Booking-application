@@ -349,7 +349,7 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 🧩 Complex Requests.
+        ///   Looks up a localized string similar to Complex Requests.
         /// </summary>
         internal static string Nav_ComplexRequests {
             get {
@@ -358,7 +358,7 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ✅ Finished Tours.
+        ///   Looks up a localized string similar to Finished Tours.
         /// </summary>
         internal static string Nav_FinishedTours {
             get {
@@ -394,7 +394,7 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 📅 Today&apos;s Tours.
+        ///   Looks up a localized string similar to Today&apos;s Tours.
         /// </summary>
         internal static string Nav_TodaysTours {
             get {
@@ -403,7 +403,7 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 📝 Tour Requests.
+        ///   Looks up a localized string similar to Tour Requests.
         /// </summary>
         internal static string Nav_TourRequests {
             get {
@@ -412,7 +412,7 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 📊 Tour Request Statistics.
+        ///   Looks up a localized string similar to Tour Request Statistics.
         /// </summary>
         internal static string Nav_TourRequestStatistics {
             get {
@@ -421,7 +421,7 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 📈 Tour Statistics.
+        ///   Looks up a localized string similar to Tour Statistics.
         /// </summary>
         internal static string Nav_TourStatistics {
             get {
@@ -430,7 +430,7 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 🗓️ Upcoming Tours.
+        ///   Looks up a localized string similar to Upcoming Tours.
         /// </summary>
         internal static string Nav_UpcomingTours {
             get {

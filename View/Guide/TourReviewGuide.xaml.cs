@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using BookingApp.Domain.Models;
+using BookingApp.Services;
 using BookingApp.Services.DTO;
 using BookingApp.ViewModel.Guide;
 
@@ -26,6 +27,8 @@ namespace BookingApp.View.Guide
             this.Owner = Application.Current.Windows
                 .OfType<MainWindowGuide>()
                 .FirstOrDefault();
+            GuideThemeService.ApplyFromOwner(this);
+
 
         }
 

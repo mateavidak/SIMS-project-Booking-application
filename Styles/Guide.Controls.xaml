@@ -193,5 +193,26 @@
     <Style x:Key="Text.Muted" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{DynamicResource Guide.MutedTextBrush}"/>
     </Style>
-    
+    <Style x:Key="LabelCell" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="Margin" Value="0,0,12,8"/>
+        <Setter Property="Width" Value="140"/>
+        <Setter Property="Foreground" Value="{DynamicResource Guide.ForegroundBrush}"/>
+    </Style>
+
+    <Style x:Key="EditorCell" TargetType="FrameworkElement">
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+
+    <ControlTemplate x:Key="ValidationTemplate">
+        <StackPanel Orientation="Vertical" Margin="8,0,0,0">
+            <AdornedElementPlaceholder/>
+            <TextBlock Text="{Binding [0].ErrorContent}"
+                   Foreground="{DynamicResource Guide.MutedTextBrush}"
+                   Margin="0,3,0,0"/>
+        </StackPanel>
+    </ControlTemplate>
+
 </ResourceDictionary>

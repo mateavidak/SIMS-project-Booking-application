@@ -20,6 +20,8 @@ namespace BookingApp.View.Guide
             this.Owner = Application.Current.Windows
                 .OfType<MainWindowGuide>()
                 .FirstOrDefault();
+            GuideThemeService.ApplyFromOwner(this);
+
         }
     }
 }

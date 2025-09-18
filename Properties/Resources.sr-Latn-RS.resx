@@ -256,25 +256,25 @@
     <value>Predstojeće ture</value>
   </data>
   <data name="Nav.TodaysTours" xml:space="preserve">
-    <value>📅 Današnje ture</value>
+    <value>Današnje ture</value>
   </data>
   <data name="Nav.UpcomingTours" xml:space="preserve">
-    <value>🗓️ Predstojeće ture</value>
+    <value>Predstojeće ture</value>
   </data>
   <data name="Nav.FinishedTours" xml:space="preserve">
-    <value>✅ Završene ture</value>
+    <value>Završene ture</value>
   </data>
   <data name="Nav.TourStatistics" xml:space="preserve">
-    <value>📈 Statistika tura</value>
+    <value>Statistika tura</value>
   </data>
   <data name="Nav.TourRequestStatistics" xml:space="preserve">
-    <value>📊 Statistika zahtjeva za ture</value>
+    <value>Statistika zahtjeva za ture</value>
   </data>
   <data name="Nav.TourRequests" xml:space="preserve">
-    <value>📝 Zahtjevi za ture</value>
+    <value>Zahtjevi za ture</value>
   </data>
   <data name="Nav.ComplexRequests" xml:space="preserve">
-    <value>🧩 Kompleksni zahtjevi</value>
+    <value>Kompleksni zahtjevi</value>
   </data>
   <data name="Nav.Group.Tours" xml:space="preserve">
     <value>Ture</value>

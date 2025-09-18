@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:domain="clr-namespace:BookingApp.Domain.Models"
         xmlns:ns="clr-namespace:BookingApp.Localization"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
         Title="{ns:Loc TourDetails}" Height="600" Width="900"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource Guide.BackgroundBrush}"
@@ -26,11 +27,15 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
             <TextBlock Text="{Binding Tour.Name}" FontSize="22" FontWeight="Bold"/>
-            <WrapPanel Margin="0,6,0,0">
+
+            <WrapPanel Margin="0,6,0,0" VerticalAlignment="Center">
                 <Border Style="{StaticResource Card}" Padding="6" Margin="0,0,8,0">
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <fa:ImageAwesome Icon="MapMarker" Width="18" Height="18"
+                                         Foreground="{DynamicResource Guide.AccentBrush}" 
+                                         Margin="0,0,6,0"/>
                         <TextBlock Text="{ns:Loc LocationColon}" FontWeight="Bold"/>
-                        <TextBlock>
+                        <TextBlock Margin="4,0,0,0">
                             <TextBlock.Text>
                                 <MultiBinding StringFormat="{}{0}, {1}">
                                     <Binding Path="Tour.Location.City" TargetNullValue=""/>
@@ -42,23 +47,32 @@
                 </Border>
 
                 <Border Style="{StaticResource Card}" Padding="6" Margin="0,0,8,0">
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <fa:ImageAwesome Icon="Language" Width="18" Height="18"
+                                         Foreground="{DynamicResource Guide.AccentBrush}" 
+                                         Margin="0,0,6,0"/>
                         <TextBlock Text="{ns:Loc LanguageColon}" FontWeight="Bold"/>
-                        <TextBlock Text="{Binding Tour.Language}"/>
+                        <TextBlock Text="{Binding Tour.Language}" Margin="4,0,0,0"/>
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource Card}" Padding="6" Margin="0,0,8,0">
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <fa:ImageAwesome Icon="Users" Width="18" Height="18"
+                                         Foreground="{DynamicResource Guide.AccentBrush}" 
+                                         Margin="0,0,6,0"/>
                         <TextBlock Text="{ns:Loc MaxTouristsColon}" FontWeight="Bold"/>
-                        <TextBlock Text="{Binding Tour.MaxTourists}"/>
+                        <TextBlock Text="{Binding Tour.MaxTourists}" Margin="4,0,0,0"/>
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource Card}" Padding="6">
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <fa:ImageAwesome Icon="ClockOutline" Width="18" Height="18"
+                                         Foreground="{DynamicResource Guide.AccentBrush}" 
+                                         Margin="0,0,6,0"/>
                         <TextBlock Text="{ns:Loc DurationColon}" FontWeight="Bold"/>
-                        <TextBlock>
+                        <TextBlock Margin="4,0,0,0">
                             <Run Text="{Binding Tour.DurationHours}"/><Run Text=" h"/>
                         </TextBlock>
                     </StackPanel>
@@ -85,19 +99,21 @@
                             </Image.Source>
                         </Image>
 
-                        <Button Content="◀"
-                                Width="32" Height="32"
+                        <Button Width="36" Height="36"
                                 HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0"
                                 Command="{Binding PrevImageCommand}"
                                 Style="{StaticResource Btn.Secondary}"
-                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}"/>
+                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}">
+                            <fa:ImageAwesome Icon="ChevronLeft" Width="16" Height="16"/>
+                        </Button>
 
-                        <Button Content="▶"
-                                Width="32" Height="32"
+                        <Button Width="36" Height="36"
                                 HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
                                 Command="{Binding NextImageCommand}"
                                 Style="{StaticResource Btn.Secondary}"
-                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}"/>
+                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BoolToVis}}">
+                            <fa:ImageAwesome Icon="ChevronRight" Width="16" Height="16"/>
+                        </Button>
                     </Grid>
                 </Border>
 
@@ -106,7 +122,12 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1">
-                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{ns:Loc KeyPoints}"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <fa:ImageAwesome Icon="MapSigns" Width="18" Height="18"
+                                     Foreground="{DynamicResource Guide.AccentBrush}" 
+                                     Margin="0,0,6,0"/>
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="{ns:Loc KeyPoints}"/>
+                </StackPanel>
                 <Border Style="{StaticResource Card}" Padding="8" Margin="0,6,0,10">
                     <ItemsControl ItemsSource="{Binding Tour.KeyPoints}">
                         <ItemsControl.ItemTemplate>
@@ -120,12 +141,21 @@
                     </ItemsControl>
                 </Border>
 
-                <TextBlock FontSize="16" FontWeight="SemiBold" Text="{ns:Loc TourStartTimes}"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <fa:ImageAwesome Icon="Calendar" Width="18" Height="18"
+                                     Foreground="{DynamicResource Guide.AccentBrush}" 
+                                     Margin="0,0,6,0"/>
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="{ns:Loc TourStartTimes}"/>
+                </StackPanel>
                 <Border Style="{StaticResource Card}" Padding="8" Margin="0,6,0,10">
                     <ItemsControl ItemsSource="{Binding StartTimesView}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" Margin="0,3,0,3">
+                                    <fa:ImageAwesome Icon="ClockOutline" Width="14" Height="14"
+                                                     VerticalAlignment="Center"
+                                                     Foreground="{DynamicResource Guide.MutedTextBrush}" 
+                                                     Margin="0,0,6,0"/>
                                     <TextBlock FontWeight="Bold" Text="{Binding WhenFormatted}"/>
                                     <TextBlock Margin="6,0,0,0" Text="{Binding Extra}"/>
                                 </StackPanel>
@@ -135,7 +165,12 @@
                 </Border>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="{ns:Loc Close}" Width="100" Command="{Binding CloseCommand}" Style="{StaticResource Btn.Secondary}"/>
+                    <Button Width="110" Command="{Binding CloseCommand}" Style="{StaticResource Btn.Secondary}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <fa:ImageAwesome Icon="Times" Width="14" Height="14" Margin="0,0,6,0"/>
+                            <TextBlock Text="{ns:Loc Close}"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </StackPanel>
         </Grid>
