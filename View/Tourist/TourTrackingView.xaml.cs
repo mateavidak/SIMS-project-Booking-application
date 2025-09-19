@@ -6,6 +6,7 @@ namespace BookingApp.View.Tourist
 {
     public partial class TourTrackingView : Window
     {
+
         public TourTrackingView(Tour tour)
         {
             InitializeComponent();
@@ -14,8 +15,8 @@ namespace BookingApp.View.Tourist
             vm.CloseAction = Close;
             DataContext = vm;
 
-            // Zatvori timer kada se prozor zatvori
             this.Closed += (_, _) => vm.StopTimer();
+
         }
     }
 }

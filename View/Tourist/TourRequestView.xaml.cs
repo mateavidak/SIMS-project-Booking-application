@@ -11,6 +11,8 @@ namespace BookingApp.View.Tourist
 
             var vm = new TourRequestViewModel();
             DataContext = vm;
+
         }
+
     }
 }

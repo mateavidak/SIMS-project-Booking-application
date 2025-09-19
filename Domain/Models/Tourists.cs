@@ -9,7 +9,7 @@ using BookingApp.Repositories;
 
 namespace BookingApp.Domain.Models
 {
-    public class Tourists : ISerializable, INotifyPropertyChanged
+    public class Tourists : ISerializable
     {
         public int TouristId { get; set; }
         public string FirstName { get; set; }
@@ -25,47 +25,15 @@ namespace BookingApp.Domain.Models
             return allTourists;
         }
 
-        private int joinedKeyPoint;
-        public int JoinedKeyPoint
-        {
-            get => joinedKeyPoint;
-            set
-            {
-                joinedKeyPoint = value;
-                OnPropertyChanged(nameof(JoinedKeyPoint));
-            }
-        }
+        public int JoinedKeyPoint;
 
-        private string joinedKeyPointName;
-        public string JoinedKeyPointName
-        {
-            get => joinedKeyPointName;
-            set
-            {
-                joinedKeyPointName = value;
-                OnPropertyChanged(nameof(JoinedKeyPointName));
-            }
-        }
+
+        public string JoinedKeyPointName;
 
         private bool hasArrived;
 
 
-        public bool HasArrived
-        {
-            get => hasArrived;
-            set
-            {
-                hasArrived = value;
-                OnPropertyChanged(nameof(HasArrived));
-            }
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(string name)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
+        public bool HasArrived;
 
 
         public string[] ToCSV()

@@ -59,16 +59,15 @@ namespace BookingApp.Repositories
             }
         }
 
+        // TouristRepository.Update — bez FromCSV unutra
         public Tourists Update(Tourists tourist)
         {
-            _tourists = _serializer.FromCSV(FilePath);
-            var current = _tourists.Find(t => t.TouristId == tourist.TouristId);
-            int index = _tourists.IndexOf(current);
-            _tourists.Remove(current);
-            _tourists.Insert(index, tourist);  
+            var idx = _tourists.FindIndex(t => t.TouristId == tourist.TouristId);
+            if (idx >= 0) _tourists[idx] = tourist; else _tourists.Add(tourist);
             _serializer.ToCSV(FilePath, _tourists);
             return tourist;
         }
+
 
         public Tourists? GetById(int id)
         {

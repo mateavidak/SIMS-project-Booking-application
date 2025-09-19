@@ -17,6 +17,5 @@ namespace BookingApp.Domain.IRepositories
         public bool HasReview(int reservationId);
 
 
-
     }
 }

@@ -1,6 +1,12 @@
-﻿using BookingApp.ViewModel.Tourist;
+
+using BookingApp.ViewModel.Tourist;
 using BookingApp.ViewModel;
+using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using System;
+using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.View.Tourist
 {
@@ -14,6 +20,9 @@ namespace BookingApp.View.Tourist
             DataContext = viewModel;
 
             viewModel.CloseAction = Close;
+
         }
+
+
     }
 }

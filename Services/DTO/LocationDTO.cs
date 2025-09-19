@@ -94,6 +94,7 @@ namespace BookingApp.Services.DTO
                 return null;
             }
         }
+        public string DisplayName => $"{City}, {Country}";
 
         public bool IsValid => this["City"] == null && this["Country"] == null;
 
