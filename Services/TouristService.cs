@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.Services
 {
@@ -55,5 +56,52 @@ namespace BookingApp.Services
                 _touristRepository.Update(tourist);
             }
         }
+
+        public ObservableCollection<TouristDTO> LoadTouristsDTO(TourDTO tour, TourStartTimeDTO ts)
+        {
+            if (tour == null || ts == null) return new();
+
+            var reservationIdsForTour = _tourReservationService.GetAll()
+                .Where(r => r.TourId == tour.Id)
+                .Select(r => r.TourReservationId)            
+                .ToHashSet();
+
+            var fresh = _touristRepository.GetAll()
+                .Where(t => t.TourStartTimeId == ts.Id
+                         && reservationIdsForTour.Contains(t.ReservationId)) 
+                .OrderBy(t => t.TouristId)
+                .ToList();
+
+            var kpMap = (tour.KeyPoints ?? new())
+                .ToDictionary(k => k.Id, k => k.Name);
+
+            var dtos = fresh.Select(t =>
+            {
+                var dto = TouristDTO.FromDomain(t);
+                dto.JoinedKeyPointName = kpMap.TryGetValue(dto.JoinedKeyPoint, out var name) ? name : "Unknown";
+                return dto;
+            });
+
+            return new ObservableCollection<TouristDTO>(dtos);
+        }
+
+
+
+        public void MarkTouristArrivedDTO(TouristDTO tourist, ObservableCollection<KeyPointDTO> keypoints)
+        {
+            var lastVisitedKeypoint = keypoints.LastOrDefault(kp => kp.IsVisited);
+            if (lastVisitedKeypoint != null)
+            {
+                tourist.HasArrived = true;
+                tourist.JoinedKeyPoint = lastVisitedKeypoint.Id;
+                tourist.JoinedKeyPointName = lastVisitedKeypoint.Name;
+
+                _touristRepository.Update(tourist.ToDomain());
+            }
+        }
+
+
+
+
     }
 }

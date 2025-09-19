@@ -3,92 +3,241 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.View.Guide"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
         mc:Ignorable="d"
-        x:Name="Root"
-        Title="CreateTour" Height="500" Width="1000">
+        Title="{ns:Loc CreateTour}"
+        Height="680" Width="920"
+        MinHeight="640" MinWidth="900"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Guide.BackgroundBrush}"
+        Foreground="{DynamicResource Guide.ForegroundBrush}"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
 
     <Window.Resources>
-        <ControlTemplate x:Key="ValidationTemplate">
-            <StackPanel>
-                <AdornedElementPlaceholder x:Name="textBox" />
-                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" />
-            </StackPanel>
-
-        </ControlTemplate>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
+                <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
+                <ResourceDictionary Source="/Styles/Themes/Light.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Window.Resources>
+
     <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.2*"/>
-            <ColumnDefinition Width="1.8*"/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Top">
-            <TextBlock Text="Tour Name:"/>
-            <TextBox Text="{Binding TourName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
-
-            <TextBlock Text="City:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
-
-            <TextBlock Text="Country:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
-
-            <TextBlock Text="Description:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-         AcceptsReturn="True"
-         TextWrapping="Wrap"
-         VerticalScrollBarVisibility="Auto"
-         Height="90"
-         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
-            <TextBlock Text="Language:" Margin="0,10,0,0"/>
-            <ComboBox ItemsSource="{Binding Languages, ElementName=Root}"
-                      SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                      IsEditable="False"
-                      Height="25"
-                      Validation.ErrorTemplate="{StaticResource ValidationTemplate}" />
-
-
-            <TextBlock Text="Max Tourists:" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding MaxTourists, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
-
-            <TextBlock Text="Duration (hours):" Margin="0,10,0,0"/>
-            <TextBox Text="{Binding DurationHours, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Height="25" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
-        </StackPanel>
-
-        <StackPanel Grid.Column="1" VerticalAlignment="Top">
-            <TextBlock Text="Key Points:"/>
-            <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
-                <TextBox x:Name="KeyPointInput" Width="200" Height="25"/>
-                <Button Content="Add" Click="AddKeyPoint_Click" Margin="10,0,0,0" Width="60"/>
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="16">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <fa:ImageAwesome Icon="PlusSquare" Width="18" Height="18" Margin="0,0,8,0"
+                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                <TextBlock Text="{ns:Loc CreateTour}" Style="{StaticResource Title.H1}"/>
             </StackPanel>
-            <ListBox ItemsSource="{Binding KeyPoints}" DisplayMemberPath="Name" Height="70"/>
+        </Border>
 
-            <TextBlock Text="Start Times:" Margin="0,10,0,0"/>
-            <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
-                <DatePicker x:Name="DatumPicker" Width="200"/>
-                <TextBox x:Name="HourTextBox" Width="50" Height="25" Margin="5,0,0,0"
-             ToolTip="Enter hour (0-23)"/>
-                <Button Content="Add" Click="AddStartTime_Click" Margin="10,0,0,0" Width="60"/>
-            </StackPanel>
-            <ListBox ItemsSource="{Binding TourStartTimes}" DisplayMemberPath="DateStart" Height="70"/>
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-            <TextBlock Text="Images:" Margin="0,10,0,0"/>
-            <Button Content="Add Images" Click="AddImages_Click" Width="100" Margin="0,2,0,5"/>
-            <ListBox ItemsSource="{Binding Images}" Height="80">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="{Binding Path}" Width="50" Height="40" Margin="0,0,10,0"/>
-                            <TextBlock Text="{Binding Path}" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{ns:Loc NameColon}" Style="{StaticResource LabelCell}" Margin="6,0,12,0"/>
+                <TextBox   Grid.Row="0" Grid.Column="1" Style="{StaticResource EditorCell}"
+                           Background="{DynamicResource Guide.CardBrush}"
+                           BorderBrush="{DynamicResource Guide.BorderBrush}"
+                           Text="{Binding Tour.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-                <Button Content="Create Tour" Width="120" Margin="0,0,10,0" Click="Add_Click"/>
-                <Button  Content="Cancel" Width="100" Click="Cancel_Click"/>
-            </StackPanel>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{ns:Loc LocationColon}" Style="{StaticResource LabelCell}" Margin="6,12,12,8"/>
+                <ComboBox  Grid.Row="1" Grid.Column="1" Height="28" Margin="0,12,0,8"
+                           Background="{DynamicResource Guide.CardBrush}"
+                           BorderBrush="{DynamicResource Guide.BorderBrush}"
+                           ItemsSource="{Binding Locations}"
+                           DisplayMemberPath="DisplayName"
+                           SelectedValuePath="Id"
+                           SelectedValue="{Binding Tour.LocationId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{ns:Loc DescriptionColon}" Style="{StaticResource LabelCell}" VerticalAlignment="Top" Margin="6,12,12,8"/>
+                <TextBox   Grid.Row="2" Grid.Column="1" Height="140" Margin="0,12,0,8" AcceptsReturn="True" TextWrapping="Wrap"
+                           Background="{DynamicResource Guide.CardBrush}"
+                           BorderBrush="{DynamicResource Guide.BorderBrush}"
+                           Text="{Binding Tour.Description, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="{ns:Loc LanguageColon}" Style="{StaticResource LabelCell}" Margin="6,12,12,8"/>
+                <ComboBox  Grid.Row="3" Grid.Column="1" Height="28" Margin="0,12,0,8"
+                           Background="{DynamicResource Guide.CardBrush}"
+                           BorderBrush="{DynamicResource Guide.BorderBrush}"
+                           ItemsSource="{Binding Languages}"
+                           SelectedItem="{Binding Tour.Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="{ns:Loc MaxTouristsColon}" Style="{StaticResource LabelCell}" Margin="6,12,12,8"/>
+                <xctk:IntegerUpDown Grid.Row="4" Grid.Column="1" Height="28" Margin="0,12,0,8"
+                                    Background="{DynamicResource Guide.CardBrush}"
+                                    BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                    Minimum="1" Maximum="1000"
+                                    Value="{Binding Tour.MaxTourists, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="{ns:Loc DurationHoursColon}" Style="{StaticResource LabelCell}" Margin="6,12,12,0"/>
+                <xctk:DecimalUpDown Grid.Row="5" Grid.Column="1" Height="28" Margin="0,12,0,0"
+                                    Background="{DynamicResource Guide.CardBrush}"
+                                    BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                    Minimum="0.1" Maximum="48" Increment="0.1"
+                                    Value="{Binding Tour.DurationHours, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
+            </Grid>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="0" Padding="16">
+            <Grid Margin="12,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="120"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="120"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="160"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{ns:Loc KeyPointColon}" Style="{StaticResource LabelCell}" Margin="0,6,8,0" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Style="{StaticResource EditorCell}"
+                 Margin="120,2,10,10"
+                 Background="{DynamicResource Guide.CardBrush}"
+                 BorderBrush="{DynamicResource Guide.BorderBrush}"
+                 Text="{Binding NewKeyPointName, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="2"/>
+                <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,8">
+                    <Button Width="32" Height="32" Command="{Binding AddKeyPointCommand}" Style="{StaticResource Btn.Secondary}" Padding="0">
+                        <TextBlock Text="+" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Button>
+                    <Button Width="32" Height="32" Command="{Binding RemoveSelectedKeyPointCommand}" Style="{StaticResource Btn.Secondary}" Padding="0" Margin="8,0,0,0">
+                        <TextBlock Text="−" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Button>
+                </StackPanel>
+
+                <ListBox Grid.Row="1" Grid.ColumnSpan="3" Margin="0,3,0,13"
+                 Background="{DynamicResource Guide.CardBrush}"
+                 BorderBrush="{DynamicResource Guide.BorderBrush}"
+                 ItemsSource="{Binding Tour.KeyPoints}"
+                 SelectedItem="{Binding SelectedKeyPoint}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <fa:ImageAwesome Icon="MapMarker" Width="14" Height="14" Margin="0,0,6,0" Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{ns:Loc TourStartTimeColon}" Style="{StaticResource LabelCell}" Margin="0,6,8,0" VerticalAlignment="Center"/>
+                <Grid Grid.Row="2" Margin="120,0,6,0" VerticalAlignment="Center" Grid.ColumnSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="135"/>
+                        <ColumnDefinition Width="58"/>
+                        <ColumnDefinition Width="58"/>
+                    </Grid.ColumnDefinitions>
+                    <DatePicker Grid.Column="0" SelectedDateFormat="Short"
+                        SelectedDate="{Binding SelectedDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,33,0"/>
+                    <xctk:IntegerUpDown Height="28" Margin="107,0,47,0"
+                                Minimum="0" Maximum="23" FormatString="00"
+                                Value="{Binding HourNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="2"/>
+                    <xctk:IntegerUpDown Grid.Column="1" Height="28" Margin="12,0,7,0"
+                                Minimum="0" Maximum="59" FormatString="00" Increment="1"
+                                Value="{Binding MinuteNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                </Grid>
+                <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Button Width="32" Height="32" Command="{Binding AddStartTimeCommand}" Style="{StaticResource Btn.Secondary}" Padding="0">
+                        <TextBlock Text="+" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Button>
+                    <Button Width="32" Height="32" Command="{Binding RemoveSelectedStartTimeCommand}" Style="{StaticResource Btn.Secondary}" Padding="0" Margin="8,0,0,0">
+                        <TextBlock Text="−" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Button>
+                </StackPanel>
+
+                <ListBox Grid.Row="3" Grid.ColumnSpan="3" Margin="0,4,0,0"
+                 Background="{DynamicResource Guide.CardBrush}"
+                 BorderBrush="{DynamicResource Guide.BorderBrush}"
+                 ItemsSource="{Binding Tour.TourStartTimes}"
+                 SelectedItem="{Binding SelectedStartTime}" Height="114" VerticalAlignment="Top">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <fa:ImageAwesome Icon="Calendar" Width="14" Height="14" Margin="0,0,6,0" Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                <TextBlock Text="{Binding DateStart, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="{ns:Loc ImageColon}" Style="{StaticResource LabelCell}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Button Width="32" Height="32" Command="{Binding AddImagesCommand}" Style="{StaticResource Btn.Secondary}" Padding="0">
+                        <TextBlock Text="+" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Button>
+                    <Button Width="32" Height="32" Command="{Binding RemoveSelectedImageCommand}" Style="{StaticResource Btn.Secondary}" Padding="0" Margin="8,0,0,0">
+                        <TextBlock Text="−" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Button>
+                </StackPanel>
+
+                <ListBox Grid.Row="5" Grid.ColumnSpan="3" Margin="0,4,0,0"
+                 Background="{DynamicResource Guide.CardBrush}"
+                 BorderBrush="{DynamicResource Guide.BorderBrush}"
+                 ItemsSource="{Binding Tour.Images}"
+                 SelectedItem="{Binding SelectedImage}" Height="109" VerticalAlignment="Top">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{Binding Path}" Width="54" Height="42" Margin="0,0,12,0"/>
+                                <TextBlock Text="{Binding Path}" VerticalAlignment="Center" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Style="{StaticResource Btn.Primary}" Width="160" Margin="0,0,12,0" Command="{Binding CreateCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="Save" Width="14" Height="14" Margin="0,0,6,0"/>
+                    <TextBlock Text="{ns:Loc AddTour}"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Btn.Secondary}" Width="130" Command="{Binding CancelCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="Times" Width="14" Height="14" Margin="0,0,6,0"/>
+                    <TextBlock Text="{ns:Loc Cancel}"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
     </Grid>
 </Window>

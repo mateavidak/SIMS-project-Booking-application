@@ -1,28 +1,82 @@
-﻿using BookingApp.Domain.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Serializer;
+using BookingApp.Domain.Models;
+using BookingApp.Domain.IRepositories;
 
 namespace BookingApp.Repositories
 {
-    public static class TourRequestRepository
+    public class TourRequestRepository : ITourRequestRepository
     {
-        private static List<TourRequest> _requests = new();
+        private const string FilePath = "../../../Resources/Data/tour_requests.csv";
 
-        public static List<TourRequest> GetRequestsForCurrentUser()
+        private readonly Serializer<TourRequest> _serializer;
+        private List<TourRequest> _requests;
+
+        public TourRequestRepository()
         {
-            
-            return _requests;
+            _serializer = new Serializer<TourRequest>();
+            _requests = _serializer.FromCSV(FilePath);
         }
 
-        public static void AddRequest(TourRequest request)
+        public List<TourRequest> GetAll()
         {
-            request.Id = _requests.Count + 1;
+            return _serializer.FromCSV(FilePath);
+        }
+
+        public TourRequest AddRequest(TourRequest request)
+        {
+            request.Id = NextId();
+            _requests = _serializer.FromCSV(FilePath);
             _requests.Add(request);
+            _serializer.ToCSV(FilePath, _requests);
+            return request;
         }
 
-        public static void UpdateStatuses()
+        public int NextId()
         {
+            _requests = _serializer.FromCSV(FilePath);
+            if (_requests.Count < 1)
+            {
+                return 1;
+            }
+            return _requests.Max(r => r.Id) + 1;
+        }
+
+        public void Delete(TourRequest request)
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            TourRequest founded = _requests.Find(r => r.Id == request.Id);
+            _requests.Remove(founded);
+            _serializer.ToCSV(FilePath, _requests);
+        }
+
+        public TourRequest Update(TourRequest request)
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            TourRequest current = _requests.Find(r => r.Id == request.Id);
+            int index = _requests.IndexOf(current);
+            _requests.Remove(current);
+            _requests.Insert(index, request);
+            _serializer.ToCSV(FilePath, _requests);
+            return request;
+        }
+
+        public TourRequest? GetById(int id)
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.Find(r => r.Id == id);
+        }
+
+        public void SaveAll(List<TourRequest> requests)
+        {
+            _serializer.ToCSV(FilePath, requests);
+        }
+
+        public void UpdateStatuses()
+        {
+            _requests = _serializer.FromCSV(FilePath);
             foreach (var req in _requests)
             {
                 if (req.Status == "pending" && DateTime.Now > req.StartDate.AddDays(-2))
@@ -30,6 +84,7 @@ namespace BookingApp.Repositories
                     req.Status = "invalid";
                 }
             }
+            _serializer.ToCSV(FilePath, _requests);
         }
     }
 }

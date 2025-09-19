@@ -3,51 +3,147 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.View.Guide"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
         mc:Ignorable="d"
-        Title="TourFollowLive" Height="450" Width="800"
-                >
+        Title="{ns:Loc TourFollowLive}"
+        Height="520" Width="920"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Guide.BackgroundBrush}"
+        Foreground="{DynamicResource Guide.ForegroundBrush}"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
+                <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
+                <ResourceDictionary Source="/Styles/Themes/Light.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        </ResourceDictionary>
+    </Window.Resources>
+
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
 
-        <GroupBox Header="KeyPoints" Grid.Column="0" Grid.Row="0" Margin="5">
-            <ListBox ItemsSource="{Binding Keypoints}" Height="300">
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Padding="12" Margin="0,0,0,8"
+                CornerRadius="{DynamicResource R.Card}"
+                Background="{DynamicResource Guide.CardBrush}"
+                BorderBrush="{DynamicResource Guide.BorderBrush}"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Vertical" Grid.Column="0">
+                    <StackPanel Orientation="Horizontal">
+                        <fa:ImageAwesome Icon="Tag" Width="18" Height="18" Margin="0,0,6,0"
+                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
+                        <TextBlock FontSize="18" FontWeight="Bold" TextTrimming="CharacterEllipsis"
+                                   Text="{Binding Tour.Name}"/>
+                    </StackPanel>
+                    <TextBlock>
+                        <Run FontWeight="Bold" Text="{ns:Loc TourStartTimeColon}"/>
+                        <Run Text="{Binding TourStartTime.DateStart, StringFormat={}{0:dd.MM.yyyy HH\\:mm}}"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Grid.Column="1">
+                    <StackPanel Orientation="Horizontal">
+                        <fa:ImageAwesome Icon="MapMarker" Width="16" Height="16" Margin="0,0,6,0"
+                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
+                        <TextBlock>
+                            <Run FontWeight="Bold" Text="{ns:Loc LocationColon}"/>
+                            <Run Text="{Binding Tour.Location, Mode=OneWay, StringFormat={}{0}, TargetNullValue=— }"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <fa:ImageAwesome Icon="Language" Width="16" Height="16" Margin="0,0,6,0"
+                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
+                        <TextBlock>
+                            <Run FontWeight="Bold" Text="{ns:Loc LanguageColon}"/>
+                            <Run Text="{Binding Tour.Language}"/>
+                        </TextBlock>
+                        <TextBlock Text="   ·   " Margin="6,0,6,0"/>
+                        <fa:ImageAwesome Icon="ClockOutline" Width="16" Height="16" Margin="0,0,6,0"
+                                         Foreground="{DynamicResource Guide.MutedTextBrush}"/>
+                        <TextBlock>
+                            <Run FontWeight="Bold" Text="{ns:Loc DurationColon}"/>
+                            <Run Text="{Binding Tour.DurationHours, StringFormat={}{0} h}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+        <GroupBox Grid.Row="1" Grid.Column="0" Margin="5"
+                  Foreground="{DynamicResource Guide.ForegroundBrush}">
+            <GroupBox.Header>
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="MapSigns" Width="16" Height="16" Margin="0,0,6,0"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc KeyPoints}" FontWeight="SemiBold"/>
+                </StackPanel>
+            </GroupBox.Header>
+            <ListBox ItemsSource="{Binding Keypoints}" Background="{DynamicResource Guide.CardBrush}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <CheckBox Content="{Binding Name}" 
-                                  IsChecked="{Binding IsVisited, Mode=TwoWay}" 
-                                  Checked="KeypointCheckBox_Checked"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                            <CheckBox IsChecked="{Binding IsVisited, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      Command="{Binding DataContext.VisitKeypointCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                      CommandParameter="{Binding}"/>
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
         </GroupBox>
 
-        <GroupBox Header="Tourists" Grid.Column="1" Grid.Row="0" Margin="5">
-            <ListView ItemsSource="{Binding Tourists}" Height="300">
+        <GroupBox Grid.Row="1" Grid.Column="1" Margin="5"
+                  Foreground="{DynamicResource Guide.ForegroundBrush}">
+            <GroupBox.Header>
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc Tourists}" FontWeight="SemiBold"/>
+                </StackPanel>
+            </GroupBox.Header>
+            <ListView ItemsSource="{Binding Tourists}" Background="{DynamicResource Guide.CardBrush}">
                 <ListView.View>
                     <GridView>
-                        <GridViewColumn Header="Attended" Width="70">
+                        <GridViewColumn Header="{ns:Loc Attended}" Width="80">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay}" Click="TouristCheckBox_Checked" />
+                                    <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                              Command="{Binding DataContext.ToggleTouristArrivedCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                              CommandParameter="{Binding}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-
-                        <GridViewColumn Header="First Name" DisplayMemberBinding="{Binding FirstName}" Width="120" />
-                        <GridViewColumn Header="Last Name" DisplayMemberBinding="{Binding LastName}" Width="120" />
-
-                        <GridViewColumn Header="KeyPoint" Width="120">
+                        <GridViewColumn Header="{ns:Loc FirstName}" DisplayMemberBinding="{Binding FirstName}" Width="140"/>
+                        <GridViewColumn Header="{ns:Loc LastName}"  DisplayMemberBinding="{Binding LastName}"  Width="140"/>
+                        <GridViewColumn Header="{ns:Loc KeyPoint}" Width="160">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding JoinedKeyPointName}" />
+                                    <TextBlock Text="{Binding JoinedKeyPointName}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -56,19 +152,26 @@
             </ListView>
         </GroupBox>
 
-        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" 
-                    HorizontalAlignment="Center" Margin="0,10,0,0" >
-            <Button Content="End Tour"
-                    Padding="15,5"
-                    Margin="10"
-
-                    Click="EndTourButton_Click"/>
-
-            <Button Content="End Tour In Emergency"
-                    Padding="15,5"
-                    Margin="10"
-
-                    Click="EndTourEarlyButton_Click"/>
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Padding="15,5" Margin="10"
+                    Style="{StaticResource Btn.Primary}"
+                    Command="{Binding EndTourCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="Stop" Width="14" Height="14" Margin="0,0,6,0"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc EndTour}"/>
+                </StackPanel>
+            </Button>
+            <Button Padding="15,5" Margin="10"
+                    Style="{StaticResource Btn.Primary}"
+                    Command="{Binding EndTourEmergencyCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="ExclamationTriangle" Width="14" Height="14" Margin="0,0,6,0"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc EndTourEmergency}"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
     </Grid>
 </Window>

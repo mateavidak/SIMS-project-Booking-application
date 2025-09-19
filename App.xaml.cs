@@ -1,11 +1,12 @@
-﻿using BookingApp.Domain.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using BookingApp.Domain.Models;
+using BookingApp.Localization;
 
 namespace BookingApp
 {
@@ -15,5 +16,9 @@ namespace BookingApp
     public partial class App : Application
     {
         public static User? CurrentUser { get; set; }
+        public void ChangeLanguage(string lang)
+        {
+            TranslationSource.Instance.CurrentCulture = new System.Globalization.CultureInfo(lang);
+        }
     }
 }

@@ -50,14 +50,39 @@ namespace BookingApp.Domain.Models
 
         public string[] ToCSV()
         {
-            string tourStartTimeIds = string.Join(",", TourStartTimes.Select(t => t.Id.ToString()));
-            string keyPointsIds = string.Join(",", KeyPoints.Select(k => k.Id.ToString()));
-            string imagesIds = string.Join(",", Images.Select(k => k.Id.ToString()));
+            string tourStartTimeIds = string.Join(",",
+                (TourStartTimes ?? new List<TourStartTime>())
+                .Where(t => t != null)
+                .Select(t => t.Id.ToString()));
 
+            string keyPointsIds = string.Join(",",
+                (KeyPoints ?? new List<KeyPoint>())
+                .Where(k => k != null)
+                .Select(k => k.Id.ToString()));
 
-            string[] values = { Id.ToString(), Name, Location?.Id.ToString() ?? "", Description, Language, MaxTourists.ToString(), DurationHours.ToString(), GuideId.ToString(), tourStartTimeIds, keyPointsIds, imagesIds };
+            string imagesIds = string.Join(",",
+                (Images ?? new List<Image>())
+                .Where(i => i != null)
+                .Select(i => i.Id.ToString()));
+
+            string[] values = {
+            Id.ToString(),
+            Name ?? string.Empty,
+            Location?.Id.ToString() ?? string.Empty,
+            Description ?? string.Empty,
+            Language ?? string.Empty,
+            MaxTourists.ToString(),
+            DurationHours.ToString(),
+            GuideId.ToString(),
+            tourStartTimeIds,
+            keyPointsIds,
+            imagesIds
+            };
+
             return values;
         }
+
+
 
         public void FromCSV(string[] values)
         {

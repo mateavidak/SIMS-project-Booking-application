@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using BookingApp.ViewModels;
+using BookingApp.ViewModel.Tourist;
 
 namespace BookingApp.View.Tourist
 {
@@ -11,6 +12,8 @@ namespace BookingApp.View.Tourist
 
             var vm = new TourRequestViewModel();
             DataContext = vm;
+
         }
+
     }
 }

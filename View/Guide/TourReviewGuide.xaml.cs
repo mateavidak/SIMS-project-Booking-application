@@ -1,72 +1,65 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
-using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
-using static System.Net.Mime.MediaTypeNames;
+using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.View.Guide
 {
-    /// <summary>
-    /// Interaction logic for TourReview.xaml
-    /// </summary>
     public partial class TourReviewGuide : Window
     {
-        public ObservableCollection<TourReviewDTO> Reviews { get; set; }
-        private readonly TourReviewService _tourReviewService;
+        private readonly TourReviewGuideViewModel _vm;
 
-        public TourReviewGuide(List<TourReview> allReviews, List<Tourists> allTourists,List<KeyPoint> keyPoints, List<TourReservation> allReservations, int currentTourId)
+        public TourReviewGuide(
+            List<TourReviewDTO> allReviews,
+            List<TouristDTO> allTourists,
+            List<KeyPointDTO> keyPoints,
+            List<TourReservationDTO> allReservations,
+            int currentTourId)
         {
             InitializeComponent();
-            _tourReviewService = new TourReviewService(Injector.Injector.CreateInstance<ITourReviewRepository>());
-            var reservationIds = allReservations
-                .Where(r => r.TourId == currentTourId)
-                .Select(r => r.TourReservationId)
-                .ToHashSet();
-            Reviews = new ObservableCollection<TourReviewDTO>(
-                TourReviewService.MapToDtos( allReviews ,allTourists , keyPoints , reservationIds ));
+
+            _vm = new TourReviewGuideViewModel(allReviews, allTourists, keyPoints, allReservations, currentTourId);
+            DataContext = _vm;
+            this.Owner = Application.Current.Windows
+                .OfType<MainWindowGuide>()
+                .FirstOrDefault();
+            GuideThemeService.ApplyFromOwner(this);
 
 
-            DataContext = this;
         }
 
         private void Report_Click(object sender, RoutedEventArgs e)
         {
-            var selectedReviews = ReviewsListBox.SelectedItems.Cast<TourReviewDTO>().ToList();
-
-            if (!selectedReviews.Any())
-            {
-                MessageBox.Show("Choose review to report!");
-                return;
-            }
-
-            _tourReviewService.ReportReviews(selectedReviews.Select(r => r.Id).ToList());
-            
-            foreach (var reviewDTO in selectedReviews)
-            {
-                reviewDTO.IsReported = true;
-            }
-
-            MessageBox.Show("Review is reported");
+            var selected = ReviewsListBox.SelectedItems.Cast<TourReviewDTO>().ToList();
+            _vm.Report(selected); 
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }
+
+        private void PrevImage_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as FrameworkElement)?.DataContext is TourReviewDTO r && r.ImagesCount > 0)
+            {
+                int n = r.ImagesCount;
+                r.ImageIndex = (r.ImageIndex - 2 + n) % n + 1;
+            }
+        }
+
+        private void NextImage_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as FrameworkElement)?.DataContext is TourReviewDTO r && r.ImagesCount > 0)
+            {
+                int n = r.ImagesCount;
+                r.ImageIndex = (r.ImageIndex % n) + 1;
+            }
+        }
     }
 }
+
