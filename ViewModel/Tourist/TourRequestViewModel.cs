@@ -1,43 +1,72 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Repositories;
-using BookingApp.View.Tourist;
-using BookingApp.ViewModel.Tourist;
+using BookingApp.Domain.IRepositories;
 using System;
 using System.Collections.ObjectModel;
-using System.Windows;
+using System.Linq;
 using System.Windows.Input;
 
-namespace BookingApp.ViewModels
+namespace BookingApp.ViewModel.Tourist
 {
     public class TourRequestViewModel : BaseViewModel
     {
-        public ObservableCollection<TourRequest> Requests { get; } = new();
+        private readonly ITourRequestRepository _tourRequestRepository;
+
+        public ObservableCollection<TourRequest> Requests { get; set; } = new();
+
+        private TourRequest? _selectedRequest;
+        public TourRequest? SelectedRequest
+        {
+            get => _selectedRequest;
+            set
+            {
+                _selectedRequest = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         public ICommand CreateNewCommand { get; }
 
-       
-        public Action CloseAction { get; set; }
-
         public TourRequestViewModel()
         {
-            CreateNewCommand = new RelayCommand(_ => CreateNew());
+            _tourRequestRepository = new TourRequestRepository();
+
             LoadRequests();
+
+            CreateNewCommand = new RelayCommand(_ => CreateNew());
         }
 
-        public void LoadRequests()
+        private void LoadRequests()
         {
             Requests.Clear();
-            var requests = TourRequestRepository.GetRequestsForCurrentUser();
-            foreach (var r in requests)
-                Requests.Add(r);
+            var requests = _tourRequestRepository.GetAll();
+            foreach (var req in requests)
+            {
+                Requests.Add(req);
+            }
         }
 
         private void CreateNew()
         {
-            var createWindow = new CreateTourRequestView();
-            createWindow.ShowDialog();
+       
+            var createPage = new BookingApp.View.Tourist.CreateTourRequestView();
+            createPage.ShowDialog();
 
-            
+           
+            LoadRequests();
+        }
+
+      
+        public void DeleteRequest(TourRequest request)
+        {
+            _tourRequestRepository.Delete(request);
+            LoadRequests();
+        }
+
+        public void UpdateRequest(TourRequest request)
+        {
+            _tourRequestRepository.Update(request);
             LoadRequests();
         }
     }

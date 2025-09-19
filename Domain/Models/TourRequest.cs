@@ -18,7 +18,7 @@ namespace BookingApp.Domain.Models
         public List<Tourists> PeopleInfo { get; set; } = new();
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        public string Status { get; set; } = "pending"; 
+        public string Status { get; set; } = "pending";
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
 
@@ -51,7 +51,7 @@ namespace BookingApp.Domain.Models
                 Description,
                 Language,
                 NumberOfPeople.ToString(),
-                StartDate.ToString("o"), // ISO 8601 format
+                StartDate.ToString("o"),
                 EndDate.ToString("o"),
                 Status,
                 CreatedAt.ToString("o"),

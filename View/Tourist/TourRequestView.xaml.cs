@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using BookingApp.ViewModels;
+using BookingApp.ViewModel.Tourist;
 
 namespace BookingApp.View.Tourist
 {

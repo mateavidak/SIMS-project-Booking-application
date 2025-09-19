@@ -6,7 +6,7 @@ namespace BookingApp.Domain.IRepositories
     public interface ITourRequestRepository
     {
         List<TourRequest> GetAll();
-        TourRequest Save(TourRequest request);
+        TourRequest AddRequest(TourRequest request);   
         int NextId();
         void Delete(TourRequest request);
         TourRequest Update(TourRequest request);

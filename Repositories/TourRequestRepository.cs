@@ -25,7 +25,7 @@ namespace BookingApp.Repositories
             return _serializer.FromCSV(FilePath);
         }
 
-        public TourRequest Save(TourRequest request)
+        public TourRequest AddRequest(TourRequest request)
         {
             request.Id = NextId();
             _requests = _serializer.FromCSV(FilePath);
@@ -58,7 +58,7 @@ namespace BookingApp.Repositories
             TourRequest current = _requests.Find(r => r.Id == request.Id);
             int index = _requests.IndexOf(current);
             _requests.Remove(current);
-            _requests.Insert(index, request);  // zadrži redosled
+            _requests.Insert(index, request); 
             _serializer.ToCSV(FilePath, _requests);
             return request;
         }
