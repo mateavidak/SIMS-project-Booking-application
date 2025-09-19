@@ -1,80 +1,4 @@
-﻿/*using BookingApp.Domain.IRepositories;
-using BookingApp.Domain.Models;
-using BookingApp.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-
-namespace BookingApp.View.Tourist
-{
-    public partial class TourTrackingView : Window
-    {
-        public string TourName { get; set; }
-        public string Location { get; set; }
-        public string Duration { get; set; }
-        public string MaxPeople { get; set; }
-        public string Description { get; set; }
-        //public List<string> KeyPoints { get; set; }
-        //public Dictionary<string, bool> VisitedPoints { get; set; }
-
-        public List<KeyPoint> KeyPoints { get; set; }
-        public List<string> PresentTourists { get; set; }
-
-        private readonly TourService _tourService;
-      
-
-        public TourTrackingView(Tour tour)
-        {
-            InitializeComponent();
-            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
-           // _tourService = new TourService();
-
-            TourName = tour.Name;
-            Location = tour.Location.City;
-            Duration = $"{tour.DurationHours}h";
-            MaxPeople = tour.MaxTourists.ToString();
-            Description = tour.Description;
-            var allPoints = _tourService.LoadKeypoints(tour);
-            KeyPoints = _tourService.LoadKeypoints(tour).ToList();
-            //KeyPoints = allPoints.Select(p => p.Name).ToList();
-
-            // var visited = allPoints.Where(p => p.Visited).Select(p => p.Name).ToHashSet();
-            // VisitedPoints = KeyPoints.ToDictionary(kp => kp, kp => visited.Contains(kp));
-
-
-            var visited = _tourService.LoadKeypoints(tour)
-                                      .Where(kp => kp.IsVisited)
-                                      .Select(kp => kp.Name)
-                                      .ToHashSet();
-
-           // VisitedPoints = KeyPoints.ToDictionary(kp => kp, kp => visited.Contains(kp));
-
-            PresentTourists = _tourService.LoadTourists(tour)
-                                          .Where(t => t.HasArrived)
-                                          .Select(t => $"{t.FirstName} {t.LastName}")
-                                          .ToList();
-
-            DataContext = this;
-        }
-
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-    }
-}
-*/
-using BookingApp.Domain.IRepositories;
+﻿using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
 using System;
@@ -99,6 +23,7 @@ namespace BookingApp.View.Tourist
         private readonly TourService _tourService;
         private readonly Tour _tour;
         private readonly DispatcherTimer _refreshTimer;
+        private readonly TourStartTime _tourStartTime;
 
         public TourTrackingView(Tour tour)
         {
@@ -106,30 +31,36 @@ namespace BookingApp.View.Tourist
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
             _tour = tour;
 
+   
+            _tourStartTime = _tour.TourStartTimes
+                                  .FirstOrDefault(ts => !ts.Finished)
+                              ?? _tour.TourStartTimes.LastOrDefault();
+
+            if (_tourStartTime == null)
+            {
+                MessageBox.Show("There is no active time for tour beginning.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                Close();
+                return;
+            }
+
+   
             TourName = tour.Name;
             Location = tour.Location?.City ?? "Nepoznata lokacija";
             Duration = $"{tour.DurationHours}h";
             MaxPeople = tour.MaxTourists.ToString();
             Description = tour.Description;
 
-
-            
             KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
 
-           // foreach (var kp in KeyPoints)
-           // {
-            //    kp.IsVisited = true;
-           // }
-
             PresentTourists = new ObservableCollection<string>(
-                _tourService.LoadTourists(tour)
+                _tourService.LoadTourists(tour, _tourStartTime)
                             .Where(t => t.HasArrived)
                             .Select(t => $"{t.FirstName} {t.LastName}")
             );
 
             DataContext = this;
 
-            // Pokretanje tajmera za osvežavanje ključnih tačaka
+        
             _refreshTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(5)
@@ -149,6 +80,15 @@ namespace BookingApp.View.Tourist
                 {
                     point.IsVisited = match.IsVisited;
                 }
+            }
+
+           
+            PresentTourists.Clear();
+            foreach (var tourist in _tourService.LoadTourists(_tour, _tourStartTime)
+                                               .Where(t => t.HasArrived)
+                                               .Select(t => $"{t.FirstName} {t.LastName}"))
+            {
+                PresentTourists.Add(tourist);
             }
         }
 

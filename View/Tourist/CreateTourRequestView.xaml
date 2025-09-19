@@ -4,19 +4,19 @@
         Title="Create Tour Request" Height="500" Width="400">
     <Grid Margin="10">
         <StackPanel>
-            <TextBlock Text="Grad"/>
+            <TextBlock Text="City"/>
             <TextBox x:Name="CityTextBox"/>
 
-            <TextBlock Text="Država"/>
+            <TextBlock Text="Country"/>
             <TextBox x:Name="CountryTextBox"/>
 
-            <TextBlock Text="Opis"/>
+            <TextBlock Text="Description"/>
             <TextBox x:Name="DescriptionTextBox"/>
 
-            <TextBlock Text="Jezik"/>
+            <TextBlock Text="Language"/>
             <TextBox x:Name="LanguageTextBox"/>
 
-            <TextBlock Text="Broj ljudi"/>
+            <TextBlock Text="Number of People"/>
             <TextBox x:Name="NumberOfPeopleTextBox"/>
 
             <TextBlock Text="Start Date"/>

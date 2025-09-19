@@ -27,10 +27,12 @@ namespace BookingApp.View.Tourist
                     NumberOfPeople = int.Parse(NumberOfPeopleTextBox.Text),
                     StartDate = StartDatePicker.SelectedDate.Value,
                     EndDate = EndDatePicker.SelectedDate.Value,
-                    PeopleInfo = new List<Person>() // za sada prazna lista, može se dodati kasnije
+                    PeopleInfo = new List<Tourists>() // sada koristi Tourists
                 };
 
-                TourRequestRepository.AddRequest(newRequest);
+                var requestRepo = new TourRequestRepository();
+                requestRepo.Save(newRequest);
+
                 MessageBox.Show("Zahtev kreiran!");
                 this.Close();
             }
@@ -39,5 +41,7 @@ namespace BookingApp.View.Tourist
                 MessageBox.Show("Greška: " + ex.Message);
             }
         }
+
+
     }
 }

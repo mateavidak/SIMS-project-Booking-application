@@ -1,21 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using System.Collections.Generic;
 using BookingApp.Domain.Models;
 
 namespace BookingApp.Domain.IRepositories
 {
     public interface ITourRequestRepository
     {
-
         List<TourRequest> GetAll();
-        List<TourRequest> GetRequestsForUser(int touristId);
-        void Add(TourRequest request);
+        TourRequest Save(TourRequest request);
+        int NextId();
         void Delete(TourRequest request);
-        void Save();
-
+        TourRequest Update(TourRequest request);
+        TourRequest? GetById(int id);
+        void SaveAll(List<TourRequest> requests);
+        void UpdateStatuses();
     }
 }
