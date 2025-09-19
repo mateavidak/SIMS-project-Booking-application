@@ -25,19 +25,18 @@
             <TextBox x:Name="NumberOfPeopleTextBox"/>
 
 
-                <TextBlock Text="Date range start" Margin="0,5,0,0"/>
-                <DatePicker x:Name="StartDatePicker"/>
+            <TextBlock Text="Date range start" Margin="0,5,0,0"/>
+            <DatePicker x:Name="StartDatePicker"/>
 
-                <TextBlock Text="Date range end" Margin="0,5,0,0"/>
-                <DatePicker x:Name="EndDatePicker"/>
+            <TextBlock Text="Date range end" Margin="0,5,0,0"/>
+            <DatePicker x:Name="EndDatePicker"/>
 
-                <Button Content="Submit"
+            <Button Content="Submit"
                         Margin="0,20,0,0"
                         Click="SubmitButton_Click"
                         Height="35"
                         Width="100"
                         HorizontalAlignment="Right"/>
-            </StackPanel>
-        </ScrollViewer>
+        </StackPanel>
     </Grid>
 </Window>

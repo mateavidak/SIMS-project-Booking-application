@@ -21,36 +21,24 @@ namespace BookingApp.View.Tourist
         public ObservableCollection<string> PresentTourists { get; set; }
 
         private readonly TourService _tourService;
-        private readonly Tour _tour;
-        private readonly DispatcherTimer _refreshTimer;
-        private readonly TourStartTime _tourStartTime;
-
-        private readonly TourStartTime _tourStartTime;
-
-        private readonly TouristService _touristService;
         private readonly KeyPointService _keyPointService;
+        private readonly TouristService _touristService;
+
+        private readonly Tour _tour;
+        private readonly TourStartTime _tourStartTime;
+        private readonly DispatcherTimer _refreshTimer;
 
         public TourTrackingView(Tour tour)
         {
             InitializeComponent();
+
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
-            _tour = tour;
             _keyPointService = new KeyPointService(Injector.Injector.CreateInstance<IKeyPointRepository>());
             _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
 
-           
-            _tourStartTime = _tour.TourStartTimes
-                                  .FirstOrDefault(ts => !ts.Finished)
-                              ?? _tour.TourStartTimes.LastOrDefault();
+            _tour = tour;
 
-            if (_tourStartTime == null)
-            {
-                MessageBox.Show("There is no active ime for tour begining.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                Close();
-                return;
-            }
-
-   
+            // Inicijalizacija aktivnog TourStartTime
             _tourStartTime = _tour.TourStartTimes
                                   .FirstOrDefault(ts => !ts.Finished)
                               ?? _tour.TourStartTimes.LastOrDefault();
@@ -62,25 +50,25 @@ namespace BookingApp.View.Tourist
                 return;
             }
 
-   
+            // Postavljanje osnovnih podataka
             TourName = tour.Name;
             Location = tour.Location?.City ?? "Nepoznata lokacija";
             Duration = $"{tour.DurationHours}h";
             MaxPeople = tour.MaxTourists.ToString();
             Description = tour.Description;
 
-
-            KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
+            // Učitavanje ključnih tačaka i prisutnih turista
+            KeyPoints = new ObservableCollection<KeyPoint>(_keyPointService.LoadKeypoints(tour));
 
             PresentTourists = new ObservableCollection<string>(
-                _tourService.LoadTourists(tour, _tourStartTime)
-                            .Where(t => t.HasArrived)
-                            .Select(t => $"{t.FirstName} {t.LastName}")
+                _touristService.LoadTourists(tour, _tourStartTime)
+                               .Where(t => t.HasArrived)
+                               .Select(t => $"{t.FirstName} {t.LastName}")
             );
 
             DataContext = this;
 
-
+            // Pokretanje tajmera za osvežavanje
             _refreshTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(5)
@@ -103,9 +91,9 @@ namespace BookingApp.View.Tourist
             }
 
             PresentTourists.Clear();
-            foreach (var tourist in _tourService.LoadTourists(_tour, _tourStartTime)
-                                               .Where(t => t.HasArrived)
-                                               .Select(t => $"{t.FirstName} {t.LastName}"))
+            foreach (var tourist in _touristService.LoadTourists(_tour, _tourStartTime)
+                                                   .Where(t => t.HasArrived)
+                                                   .Select(t => $"{t.FirstName} {t.LastName}"))
             {
                 PresentTourists.Add(tourist);
             }
