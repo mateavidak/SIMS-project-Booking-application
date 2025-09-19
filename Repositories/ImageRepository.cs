@@ -80,12 +80,12 @@ namespace BookingApp.Repositories
             string fileName = Path.GetFileName(sourcePath);
             string relativePath = "../../Resources/Images/Tourist/" + fileName;
             string absoluteFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "Tourist");
-            Directory.CreateDirectory(absoluteFolder); // osiguraj da folder postoji
+            Directory.CreateDirectory(absoluteFolder); 
 
             string absolutePath = Path.Combine(absoluteFolder, fileName);
             if (!File.Exists(absolutePath))
             {
-                File.Copy(sourcePath, absolutePath, true); // fizičko kopiranje
+                File.Copy(sourcePath, absolutePath, true); 
             }
 
             var existing = _images.FirstOrDefault(i => i.Path.Equals(relativePath, StringComparison.OrdinalIgnoreCase));

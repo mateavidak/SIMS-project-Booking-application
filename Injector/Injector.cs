@@ -18,6 +18,10 @@ namespace BookingApp.Injector
     { typeof(ITourReviewRepository), new TourReviewRepository() },
     { typeof(ITourStartTimeRepository), new TourStartTimeRepository() },
     { typeof(ITouristRepository), new TouristRepository() },
+    { typeof(ILocationRepository), new LocationRepository() },
+    { typeof(IImageRepository), new ImageRepository() },
+    { typeof(IKeyPointRepository), new KeyPointRepository() },
+
   };
 
         public static T CreateInstance<T>()

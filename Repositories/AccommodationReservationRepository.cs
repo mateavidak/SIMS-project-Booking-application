@@ -33,9 +33,18 @@ namespace BookingApp.Repositories
                 .ToList();
         }
 
+        private int NextId()
+        {
+            if (_reservations.Count == 0)
+                return 1;
+            return _reservations.Max(r => r.Id) + 1;
+        }
+
         public void Add(AccommodationReservation reservation)
         {
+            reservation.Id = NextId(); 
             _reservations.Add(reservation);
+            Save();
         }
 
         public void Save()
@@ -61,9 +70,11 @@ namespace BookingApp.Repositories
             if (index != -1)
             {
                 _reservations[index] = reservation;
-                Save();
+                Save(); 
             }
         }
+
+
 
     }
 }

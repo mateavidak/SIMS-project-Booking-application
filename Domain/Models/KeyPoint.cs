@@ -49,7 +49,7 @@ namespace BookingApp.Domain.Models
             IsVisited = false;
         }
 
-       
+
 
         public string[] ToCSV()
         {

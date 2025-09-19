@@ -56,71 +56,77 @@ namespace BookingApp.View
 
         private void SignUp(object sender, RoutedEventArgs e)
         {
-            User user = _repository.GetByUsername(Username);
-            if (user != null)
+            if (!ValidateInput())
+                return;
+
+            var userType = GetSelectedUserType();
+            if (userType == null)
+            {
+                MessageBox.Show("You need to check a user type button.");
+                return;
+            }
+
+            if (UserExists(Username))
             {
                 MessageBox.Show("Username already exists!");
-            }
-            else
-            {
-                bool isOwnerChecked = OwnerRadioButton.IsChecked ?? false;
-                bool isGuideChecked = GuideRadioButton.IsChecked ?? false;
-                bool isGuestChecked = GuestRadioButton.IsChecked ?? false;
-                bool isTouristChecked = TouristRadioButton.IsChecked ?? false;
-
-                UserType userType = new UserType();
-
-                if (isOwnerChecked)
-                {
-                    userType = UserType.Owner;
-                }
-                else if (isGuideChecked)
-                {
-                    userType = UserType.Guide;
-                }
-                else if (isGuestChecked)
-                {
-                    userType = UserType.Guest;
-                }
-                else if (isTouristChecked)
-                {
-                    userType = UserType.Tourist;
-                }
-                else
-                {
-                    MessageBox.Show("You need to check a user type button.");
-                    return;
-                }
-
-                if (String.IsNullOrEmpty(Username) || String.IsNullOrEmpty(confirmPassword.Password) || String.IsNullOrEmpty(txtPassword.Password))
-                {
-                    MessageBox.Show("You need to fill in each box");
-                    return;
-                }
-                else
-                {
-                    if (txtPassword.Password == confirmPassword.Password)
-                    {
-
-                        User NewUser = new User();
-                        NewUser.Username = Username;
-                        NewUser.Password = confirmPassword.Password;
-                        NewUser.Type = userType;
-                        _repository.Add(NewUser);
-
-                        SignInForm signInForm = new SignInForm();
-                        signInForm.Show();
-                        Close();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Passwords do not match!");
-                    }
-                }
-
+                return;
             }
 
+            CreateUser(Username, confirmPassword.Password, userType.Value);
+            NavigateToSignIn();
         }
+
+        private bool ValidateInput()
+        {
+            if (string.IsNullOrWhiteSpace(Username) ||
+                string.IsNullOrWhiteSpace(txtPassword.Password) ||
+                string.IsNullOrWhiteSpace(confirmPassword.Password))
+            {
+                MessageBox.Show("You need to fill in each box");
+                return false;
+            }
+
+            if (txtPassword.Password != confirmPassword.Password)
+            {
+                MessageBox.Show("Passwords do not match!");
+                return false;
+            }
+
+            return true;
+        }
+
+        private UserType? GetSelectedUserType()
+        {
+            if (OwnerRadioButton.IsChecked == true) return UserType.Owner;
+            if (GuideRadioButton.IsChecked == true) return UserType.Guide;
+            if (GuestRadioButton.IsChecked == true) return UserType.Guest;
+            if (TouristRadioButton.IsChecked == true) return UserType.Tourist;
+            return null;
+        }
+
+        private bool UserExists(string username)
+        {
+            return _repository.GetByUsername(username) != null;
+        }
+
+        private void CreateUser(string username, string password, UserType userType)
+        {
+            var newUser = new User
+            {
+                Username = username,
+                Password = password,
+                Type = userType
+            };
+            _repository.Add(newUser);
+        }
+
+        private void NavigateToSignIn()
+        {
+            var signInForm = new SignInForm();
+            signInForm.Show();
+            Close();
+        }
+
         public void Cancel(object sender, EventArgs e)
         {
             SignInForm signInForm = new SignInForm();

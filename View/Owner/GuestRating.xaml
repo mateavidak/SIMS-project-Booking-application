@@ -51,7 +51,6 @@
 
         <Button Grid.Row="4" Content="Save" Width="120" Height="35"
                 HorizontalAlignment="Center" Click="SaveRating_Click"/>
-        
+
     </Grid>
 </Window>
-

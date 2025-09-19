@@ -79,9 +79,9 @@ namespace BookingApp.Repositories
             _requests = _serializer.FromCSV(FilePath);
             foreach (var req in _requests)
             {
-                if (req.Status == "na čekanju" && DateTime.Now > req.StartDate.AddDays(-2))
+                if (req.Status == "pending" && DateTime.Now > req.StartDate.AddDays(-2))
                 {
-                    req.Status = "nevažeći";
+                    req.Status = "invalid";
                 }
             }
             _serializer.ToCSV(FilePath, _requests);

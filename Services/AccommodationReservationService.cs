@@ -26,21 +26,31 @@ namespace BookingApp.Services
 
             for (DateTime date = startDate; date <= endDate.AddDays(-requestedDays + 1); date = date.AddDays(1))
             {
-                bool isFree = true;
-                for (int i = 0; i < requestedDays; i++)
+                if (IsRangeFree(date, requestedDays, reservations))
                 {
-                    DateTime checkDate = date.AddDays(i);
-                    if (reservations.Any(r => checkDate >= r.StartDate && checkDate <= r.EndDate))
-                    {
-                        isFree = false;
-                        break;
-                    }
-                }
-                if (isFree)
                     availableDates.Add(date);
+                }
             }
 
             return availableDates;
+        }
+
+        private bool IsRangeFree(DateTime start, int requestedDays, List<AccommodationReservation> reservations)
+        {
+            for (int i = 0; i < requestedDays; i++)
+            {
+                DateTime checkDate = start.AddDays(i);
+                if (reservations.Any(r => IsDateWithinReservation(checkDate, r)))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private bool IsDateWithinReservation(DateTime date, AccommodationReservation reservation)
+        {
+            return date >= reservation.StartDate && date <= reservation.EndDate;
         }
 
         public AccommodationReservation CreateReservation(Accommodation accommodation, User user, DateTime startDate, int days, int guests)
@@ -80,32 +90,5 @@ namespace BookingApp.Services
                 _reservationRepository.Save();
             }
         }
-
-        public bool CheckAvailability(AccommodationReservation reservation, DateTime newStart, DateTime newEnd)
-        {
-            var reservations = _reservationRepository.GetAll()
-                .Where(r => r.Accommodation.Id == reservation.Accommodation.Id && r.Id != reservation.Id)
-                .ToList();
-
-            for (DateTime d = newStart; d <= newEnd; d = d.AddDays(1))
-            {
-                if (reservations.Any(r => d >= r.StartDate && d <= r.EndDate))
-                    return false;
-            }
-            return true;
-        }
-
-        public void UpdateReservationDates(AccommodationReservation reservation, DateTime newStart, DateTime newEnd)
-        {
-            var existing = _reservationRepository.GetById(reservation.Id);
-            if (existing != null)
-            {
-                existing.StartDate = newStart;
-                existing.EndDate = newEnd;
-                _reservationRepository.Update(existing);
-                _reservationRepository.Save();
-            }
-        }
-
     }
 }

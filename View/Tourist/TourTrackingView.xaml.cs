@@ -25,11 +25,30 @@ namespace BookingApp.View.Tourist
         private readonly DispatcherTimer _refreshTimer;
         private readonly TourStartTime _tourStartTime;
 
+        private readonly TourStartTime _tourStartTime;
+
+        private readonly TouristService _touristService;
+        private readonly KeyPointService _keyPointService;
+
         public TourTrackingView(Tour tour)
         {
             InitializeComponent();
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
             _tour = tour;
+            _keyPointService = new KeyPointService(Injector.Injector.CreateInstance<IKeyPointRepository>());
+            _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
+
+           
+            _tourStartTime = _tour.TourStartTimes
+                                  .FirstOrDefault(ts => !ts.Finished)
+                              ?? _tour.TourStartTimes.LastOrDefault();
+
+            if (_tourStartTime == null)
+            {
+                MessageBox.Show("There is no active ime for tour begining.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                Close();
+                return;
+            }
 
    
             _tourStartTime = _tour.TourStartTimes
@@ -50,6 +69,7 @@ namespace BookingApp.View.Tourist
             MaxPeople = tour.MaxTourists.ToString();
             Description = tour.Description;
 
+
             KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
 
             PresentTourists = new ObservableCollection<string>(
@@ -60,7 +80,7 @@ namespace BookingApp.View.Tourist
 
             DataContext = this;
 
-        
+
             _refreshTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(5)
@@ -71,7 +91,7 @@ namespace BookingApp.View.Tourist
 
         private void RefreshKeyPoints(object? sender, EventArgs e)
         {
-            var updatedPoints = _tourService.LoadKeypoints(_tour);
+            var updatedPoints = _keyPointService.LoadKeypoints(_tour);
 
             foreach (var point in KeyPoints)
             {
@@ -82,7 +102,6 @@ namespace BookingApp.View.Tourist
                 }
             }
 
-           
             PresentTourists.Clear();
             foreach (var tourist in _tourService.LoadTourists(_tour, _tourStartTime)
                                                .Where(t => t.HasArrived)

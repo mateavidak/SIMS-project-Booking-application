@@ -28,134 +28,77 @@ namespace BookingApp.View.Guide
     /// </summary>
     public partial class CreateTour : Window
     {
-        public ObservableCollection<TourStartTime> TourStartTimes { get; set; } = new();
-        public ObservableCollection<KeyPoint> KeyPoints { get; set; } = new();
-        public ObservableCollection<Domain.Models.Image> Images { get; set; } = new();
-
-
         public User LoggedInUser { get; set; }
-
-        public Tour SelectedTour { get; set; }
-
-        private readonly TourService _tourService;
-
         public TourDTO Tour { get; set; } = new TourDTO();
-
-
-
+        public ObservableCollection<string> Languages { get; } = new();
+        private readonly TourCreationService _creationService;
         public CreateTour(User user)
         {
             InitializeComponent();
             Tour.GuideId = user.Id;
-
             DataContext = Tour;
             LoggedInUser = user;
-            _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
-
+            _creationService = new TourCreationService(Injector.Injector.CreateInstance<ITourRepository>());
+            var csvPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Resources", "Data", "languages.csv");
+            foreach (var lang in _creationService.LoadLanguages(csvPath))
+                Languages.Add(lang);
         }
-
-
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }
-
         private void AddStartTime_Click(object sender, RoutedEventArgs e)
         {
-            if (DatumPicker.SelectedDate.HasValue && int.TryParse(HourTextBox.Text, out int hour))
+            if (!DatumPicker.SelectedDate.HasValue)
             {
-                if (hour >= 0 && hour <= 23)
-                {
-                    DateTime dateTime = DatumPicker.SelectedDate.Value.AddHours(hour);
-
-                    Tour.TourStartTimes.Add(new TourStartTime(dateTime));
-
-                    DatumPicker.SelectedDate = null;
-                    HourTextBox.Text = string.Empty;
-                }
-                else
-                {
-                    MessageBox.Show("Hour must be between 0 and 23.",
-                                    "Invalid Hour", MessageBoxButton.OK, MessageBoxImage.Warning);
-                }
+                MessageBox.Show("Please select a date.", "Input Required", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
             }
-            else
+            if (!int.TryParse(HourTextBox.Text, out var hour) || hour is < 0 or > 23)
             {
-                MessageBox.Show("Please select a date and enter a valid hour.",
-                                "Input Required", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Hour must be an integer between 0 and 23.", "Invalid Hour", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
             }
+            _creationService.AddStartTime(Tour, DatumPicker.SelectedDate.Value.AddHours(hour));
+            DatumPicker.SelectedDate = null;
+            HourTextBox.Text = string.Empty;
         }
-
-
 
         private void AddKeyPoint_Click(object sender, RoutedEventArgs e)
         {
-            string tekst = KeyPointInput.Text.Trim();
-
-            if (!string.IsNullOrWhiteSpace(tekst))
-            {
-                var noviKeyPoint = new KeyPoint
-                {
-                    Name = tekst,
-                    Order = Tour.KeyPoints.Count + 1
-                };
-
-                Tour.KeyPoints.Add(noviKeyPoint);
-                KeyPointInput.Text = "";
-            }
+            _creationService.AddKeyPoint(Tour, KeyPointInput.Text);
+            KeyPointInput.Text = string.Empty;
         }
-
-
-
 
         private void AddImages_Click(object sender, RoutedEventArgs e)
         {
-            OpenFileDialog dialog = new OpenFileDialog
+            var dialog = new OpenFileDialog
             {
                 Multiselect = true,
                 Filter = "Image Files (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png"
             };
+            if (dialog.ShowDialog() != true) return;
 
-            if (dialog.ShowDialog() == true)
-            {
-                foreach (string fullPath in dialog.FileNames)
-                {
-                    string fileName = System.IO.Path.GetFileName(fullPath);
-                    string relativePath = "../../Resources/Images/Guide/" + fileName;
-                    Tour.Images.Add(new Domain.Models.Image { Path = relativePath });
-                }
-            }
+            _creationService.AddImages(Tour, dialog.FileNames, "../../Resources/Images/Guide");
         }
-
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            if (Tour.KeyPoints.Count < 2)
+            if (!_creationService.IsTourValid(Tour, out var error))
             {
-                MessageBox.Show("You must add at least two key points.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            if (!Tour.IsValid)
-            {
-                MessageBox.Show("Please fill in all required fields correctly.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(error, "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             try
             {
-                var savedTour = _tourService.CreateTour(Tour); 
+                _ = _creationService.CreateTour(Tour);
                 Close();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error creating tour: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-        }
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void NotifyPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

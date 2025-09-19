@@ -18,7 +18,7 @@ namespace BookingApp.Domain.Models
         public List<Tourists> PeopleInfo { get; set; } = new();
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        public string Status { get; set; } = "na čekanju"; // default status
+        public string Status { get; set; } = "pending"; 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
 
