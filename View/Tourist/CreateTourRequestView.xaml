@@ -12,60 +12,53 @@
             <StackPanel>
 
                 <TextBlock Text="City" Margin="0,5,0,0"/>
-                <TextBox x:Name="CityTextBox"/>
+                <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged}"/>
 
                 <TextBlock Text="Country" Margin="0,5,0,0"/>
-                <TextBox x:Name="CountryTextBox"/>
+                <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}"/>
 
                 <TextBlock Text="Description" Margin="0,5,0,0"/>
-                <TextBox x:Name="DescriptionTextBox"/>
+                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"/>
 
                 <TextBlock Text="Language" Margin="0,5,0,0"/>
-                <TextBox x:Name="LanguageTextBox"/>
+                <TextBox Text="{Binding Language, UpdateSourceTrigger=PropertyChanged}"/>
 
                 <TextBlock Text="Number of people" Margin="10,10,0,0"/>
-                <TextBox x:Name="NumberOfPeopleTextBox"/>
+                <TextBox Text="{Binding NumberOfPeople, UpdateSourceTrigger=PropertyChanged}"/>
 
                 <TextBlock Text="Add person" FontWeight="Bold" Margin="10,10,0,5"/>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBox x:Name="FirstNameTextBox"
-                             Width="100"
-                             Margin="0,0,5,0"
-                             ToolTip="Enter first name"/>
-                    <TextBox x:Name="LastNameTextBox"
-                             Width="100"
-                             Margin="0,0,5,0"
-                             ToolTip="Enter last name"/>
-                    <ComboBox x:Name="AgeComboBox"
-                              Width="60"
-                              Margin="0,0,5,0"
-                              ToolTip="Select age"/>
-                    <Button Content="Add"
-                            Click="AddPerson_Click"
-                            Width="60"
-                            Height="25"/>
+                    <TextBox Width="100" Margin="0,0,5,0" Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" ToolTip="Enter first name"/>
+                    <TextBox Width="100" Margin="0,0,5,0" Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" ToolTip="Enter last name"/>
+                    <ComboBox Width="60" Margin="0,0,5,0" ItemsSource="{Binding AgeOptions}" SelectedItem="{Binding Age}" ToolTip="Select age"/>
+                    <Button Content="Add" Command="{Binding AddPersonCommand}" Width="60" Height="25"/>
                 </StackPanel>
 
-                <ListBox x:Name="PersonListBox"
-                         Margin="0,5,0,10"
-                         Height="100"
-                         BorderBrush="LightGray"
-                         BorderThickness="1"/>
+                <ListBox ItemsSource="{Binding EnteredPeople}" Height="100" Margin="0,5,0,10" BorderBrush="LightGray" BorderThickness="1">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding FirstName}"/>
+                                <TextBlock Text=" "/>
+                                <TextBlock Text="{Binding LastName}"/>
+                                <TextBlock Text=", "/>
+                                <TextBlock Text="{Binding Age}"/>
+                                <TextBlock Text=" years"/>
+                                <Button Content="Remove" Margin="10,0,0,0" Command="{Binding DataContext.RemovePersonCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
 
                 <Separator Margin="10"/>
 
                 <TextBlock Text="Date range start" Margin="0,5,0,0"/>
-                <DatePicker x:Name="StartDatePicker"/>
+                <DatePicker SelectedDate="{Binding StartDate}"/>
 
                 <TextBlock Text="Date range end" Margin="0,5,0,0"/>
-                <DatePicker x:Name="EndDatePicker"/>
+                <DatePicker SelectedDate="{Binding EndDate}"/>
 
-                <Button Content="Submit"
-                        Margin="0,20,0,0"
-                        Click="SubmitButton_Click"
-                        Height="35"
-                        Width="100"
-                        HorizontalAlignment="Right"/>
+                <Button Content="Submit" Margin="0,20,0,0" Command="{Binding SubmitCommand}" Height="35" Width="100" HorizontalAlignment="Right"/>
             </StackPanel>
         </ScrollViewer>
     </Grid>

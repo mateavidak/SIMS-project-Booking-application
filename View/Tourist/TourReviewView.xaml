@@ -3,50 +3,45 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Leave a Review" Height="600" Width="500">
     <Grid Margin="20">
-        <StackPanel Orientation="Vertical" VerticalAlignment="Top" >
+        <StackPanel Orientation="Vertical" VerticalAlignment="Top">
 
             <TextBlock Text="LEAVE A REVIEW" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
 
-            
             <StackPanel>
                 <TextBlock Text="Tour Name:" FontWeight="Bold"/>
-                <TextBlock x:Name="TourNameText"/>
+                <TextBlock Text="{Binding TourName}"/>
 
                 <TextBlock Text="Location:" FontWeight="Bold"/>
-                <TextBlock x:Name="LocationText"/>
+                <TextBlock Text="{Binding Location}"/>
 
                 <TextBlock Text="Duration:" FontWeight="Bold"/>
-                <TextBlock x:Name="DurationText"/>
+                <TextBlock Text="{Binding Duration}"/>
 
                 <TextBlock Text="Max people:" FontWeight="Bold"/>
-                <TextBlock x:Name="MaxText"/>
+                <TextBlock Text="{Binding MaxPeople}"/>
             </StackPanel>
 
-            
             <GroupBox Header="Rate" Margin="0,10,0,0">
                 <StackPanel>
                     <TextBlock Text="Guide Knowledge:"/>
-                    <Slider x:Name="KnowledgeSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <Slider Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding GuideKnowledge, Mode=TwoWay}"/>
 
                     <TextBlock Text="Guide Language:"/>
-                    <Slider x:Name="LanguageSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <Slider Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding GuideLanguage, Mode=TwoWay}"/>
 
                     <TextBlock Text="Tour Interest:"/>
-                    <Slider x:Name="InterestSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <Slider Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding TourInterest, Mode=TwoWay}"/>
                 </StackPanel>
             </GroupBox>
 
-            
             <TextBlock Text="Comment:" FontWeight="Bold"/>
-            <TextBox x:Name="CommentBox" Height="60" AcceptsReturn="True" TextWrapping="Wrap"/>
+            <TextBox Height="60" AcceptsReturn="True" TextWrapping="Wrap" Text="{Binding Comment, Mode=TwoWay}"/>
 
-            
             <TextBlock Text="Your Photos:" FontWeight="Bold"/>
-            <ListBox x:Name="ImageList" Height="100"/>
-            <Button Content="Add Photo Path" Click="AddPhoto_Click" Width="120" HorizontalAlignment="Left"/>
+            <ListBox ItemsSource="{Binding ImageIds}" Height="100"/>
+            <Button Content="Add Photo Path" Width="120" HorizontalAlignment="Left" Command="{Binding AddPhotoCommand}"/>
 
-            
-            <Button Content="Finish Review" Click="Finish_Click" HorizontalAlignment="Center" Margin="10"/>
+            <Button Content="Finish Review" HorizontalAlignment="Center" Margin="10" Command="{Binding FinishReviewCommand}"/>
         </StackPanel>
     </Grid>
 </Window>

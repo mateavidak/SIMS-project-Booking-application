@@ -1,6 +1,5 @@
-﻿using BookingApp.Repositories;
-using BookingApp.View.Tourist;
-using System.Windows;
+﻿using System.Windows;
+using BookingApp.ViewModels;
 
 namespace BookingApp.View.Tourist
 {
@@ -9,23 +8,9 @@ namespace BookingApp.View.Tourist
         public TourRequestView()
         {
             InitializeComponent();
-            RequestsDataGrid.ItemsSource = TourRequestRepository.GetRequestsForCurrentUser();
-            LoadRequests();
-        }
 
-        private void LoadRequests()
-        {
-            var requests = TourRequestRepository.GetRequestsForCurrentUser();
-            RequestsDataGrid.ItemsSource = requests;
-        }
-
-        private void CreateNew_Click(object sender, RoutedEventArgs e)
-        {
-            CreateTourRequestView createPage = new CreateTourRequestView();
-            createPage.ShowDialog();
-
-            RequestsDataGrid.ItemsSource = null;
-            RequestsDataGrid.ItemsSource = TourRequestRepository.GetRequestsForCurrentUser();
+            var vm = new TourRequestViewModel();
+            DataContext = vm;
         }
     }
 }

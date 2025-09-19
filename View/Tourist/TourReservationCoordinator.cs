@@ -1,13 +1,13 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.ViewModel.Tourist.Interfaces;
+using BookingApp.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
-namespace BookingApp.View.Tourist
+namespace BookingApp.ViewModel.Tourist
 {
     public class TourReservationCoordinator
     {
@@ -15,8 +15,7 @@ namespace BookingApp.View.Tourist
         private readonly TourReservationViewService _service;
         private readonly TourReservationValidationService _validationService;
         private readonly TouristInputService _touristInputService;
-        private readonly TourReservationUIHandler _ui;
-        private readonly Window _owner;
+        private readonly ITourReservationUIHandler _ui;
 
         public int NumberOfPeople { get; private set; }
         public List<Tourists> EnteredTourists { get; } = new();
@@ -25,15 +24,13 @@ namespace BookingApp.View.Tourist
                                           TourReservationViewService service,
                                           TourReservationValidationService validationService,
                                           TouristInputService touristInputService,
-                                          TourReservationUIHandler ui,
-                                          Window owner)
+                                          ITourReservationUIHandler ui)
         {
-            selectedTour = tour;
-            _service = service;
-            _validationService = validationService;
-            _touristInputService = touristInputService;
-            _ui = ui;
-            _owner = owner;
+            selectedTour = tour ?? throw new ArgumentNullException(nameof(tour));
+            _service = service ?? throw new ArgumentNullException(nameof(service));
+            _validationService = validationService ?? throw new ArgumentNullException(nameof(validationService));
+            _touristInputService = touristInputService ?? throw new ArgumentNullException(nameof(touristInputService));
+            _ui = ui ?? throw new ArgumentNullException(nameof(ui));
         }
 
         public bool TrySetNumberOfPeople(string input)
@@ -56,15 +53,15 @@ namespace BookingApp.View.Tourist
                 return false;
             }
 
-            var (success, turist, msg) = _touristInputService.TryCreateTourist(firstName, lastName, ageText);
+            var (success, tourist, msg) = _touristInputService.TryCreateTourist(firstName, lastName, ageText);
             if (!success)
             {
                 _ui.ShowMessage(msg);
                 return false;
             }
 
-            EnteredTourists.Add(turist);
-            _ui.RefreshPersonList(EnteredTourists);
+            EnteredTourists.Add(tourist);
+            _ui.RefreshTouristList(EnteredTourists);
             _ui.ResetInputFields();
             return true;
         }
@@ -94,8 +91,8 @@ namespace BookingApp.View.Tourist
             if (_validationService.ValidateCapacity(tourStartTime, NumberOfPeople, out string msg, out bool shouldClose))
                 return true;
 
-            var izbor = MessageBox.Show(msg, "Limited capacity", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-            if (izbor == MessageBoxResult.Yes) return false;
+            var choice = MessageBox.Show(msg, "Limited capacity", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (choice == MessageBoxResult.Yes) return false;
 
             if (shouldClose) _ui.CloseWindow();
             return false;
@@ -111,35 +108,30 @@ namespace BookingApp.View.Tourist
                 return false;
             }
 
-            var altWindow = new AlternativeTours(_service, selectedTour.Location, selectedTour, NumberOfPeople)
+            var altVM = new AlternativeToursViewModel(_service, selectedTour.Location, selectedTour, NumberOfPeople);
+            _ui.ShowAlternativeToursWindow(altVM);
+
+            if (altVM.ChosenTour != null)
             {
-                Owner = _owner,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner
-            };
-
-            bool? result = altWindow.ShowDialog();
-
-            if (result == true && altWindow.SelectedAlternativeTour != null)
-            {
-                var newRes = new TourReservations(altWindow.SelectedAlternativeTour, _service, new List<Tour>())
-                {
-                    Owner = _owner,
-                    WindowStartupLocation = WindowStartupLocation.CenterOwner
-                };
-
-                newRes.ShowDialog(); 
-                _ui.CloseWindow();   
-                return false;       
+                var newResVM = new TourReservationsViewModel(altVM.ChosenTour, _service);
+                _ui.ShowTourReservationsWindow(newResVM);
+                _ui.CloseWindow();
+                return false;
             }
 
-            return true; 
+            return true;
         }
+
+
         public void ConfirmReservation(TourStartTime tourStartTime)
         {
             var (success, message) = _service.ConfirmReservation(selectedTour, EnteredTourists, NumberOfPeople, tourStartTime);
-            _ui.ShowMessage(message, success ? "Confirmation" : "Error", success ? MessageBoxImage.Information : MessageBoxImage.Warning);
 
-            if (success) _ui.CloseWindow();
+            _ui.ShowMessage(message, success ? "Confirmation" : "Error",
+                success ? MessageBoxImage.Information : MessageBoxImage.Warning);
+
+            if (success)
+                _ui.CloseWindow();
         }
 
         public void RemoveTouristAt(int index)
@@ -147,7 +139,7 @@ namespace BookingApp.View.Tourist
             if (index >= 0 && index < EnteredTourists.Count)
             {
                 EnteredTourists.RemoveAt(index);
-                _ui.RefreshPersonList(EnteredTourists);
+                _ui.RefreshTouristList(EnteredTourists);
             }
             else
             {
