@@ -6,9 +6,9 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.Domain.IRepositories;
-using BookingApp.Domain.Models;
+using BookingApp.Domain.Models; 
 using BookingApp.Services;
-using BookingApp.ViewModel;
+using BookingApp.Services.DTO;
 using BookingApp.View.Guide;
 
 namespace BookingApp.ViewModel.Guide
@@ -24,10 +24,10 @@ namespace BookingApp.ViewModel.Guide
         public ICommand ShowReviewsCommand => _showReviewsCommand;
         public RelayCommand ShowInfo { get; }
 
-        public ObservableCollection<Tour> FinishedTours { get; } = new();
+        public ObservableCollection<TourDTO> FinishedTours { get; } = new();
 
-        private Tour _selectedFinishedTour;
-        public Tour SelectedFinishedTour
+        private TourDTO _selectedFinishedTour;
+        public TourDTO SelectedFinishedTour
         {
             get => _selectedFinishedTour;
             set
@@ -35,21 +35,20 @@ namespace BookingApp.ViewModel.Guide
                 if (_selectedFinishedTour != value)
                 {
                     _selectedFinishedTour = value;
-                    OnPropertyChanged(); 
+                    OnPropertyChanged();
                     _showReviewsCommand.RaiseCanExecuteChanged();
                     ShowInfo?.RaiseCanExecuteChanged();
                 }
             }
         }
 
-        public event Action<(IEnumerable<TourReview> reviews,
-                             IEnumerable<Tourists> tourists,
-                             IEnumerable<KeyPoint> keypoints,
-                             IEnumerable<TourReservation> reservations,
+        public event Action<(IEnumerable<TourReviewDTO> reviews,
+                             IEnumerable<TouristDTO> tourists,
+                             IEnumerable<KeyPointDTO> keypoints,
+                             IEnumerable<TourReservationDTO> reservations,
                              int tourId)> ShowReviewsRequested;
 
-
-        public FinishedToursViewModel(User guide)
+        public FinishedToursViewModel(User guide) 
         {
             _guide = guide ?? throw new ArgumentNullException(nameof(guide));
 
@@ -61,7 +60,6 @@ namespace BookingApp.ViewModel.Guide
                 _ => SelectedFinishedTour != null
             );
 
-
             ShowInfo = new RelayCommand(ShowInfo_Execute, Can_ShowInfo);
 
             LoadFinishedTours();
@@ -70,14 +68,15 @@ namespace BookingApp.ViewModel.Guide
         private void LoadFinishedTours()
         {
             FinishedTours.Clear();
-            foreach (var t in _tourService.GetFinishedTours(_guide))
+            foreach (var t in _tourService.GetFinishedToursDTO(_guide)) 
                 FinishedTours.Add(t);
         }
 
-        public void Refresh() {
+        public void Refresh()
+        {
             LoadFinishedTours();
-                ShowInfo?.RaiseCanExecuteChanged();
-             }
+            ShowInfo?.RaiseCanExecuteChanged();
+        }
 
         private void ExecuteShowReviews()
         {
@@ -93,6 +92,7 @@ namespace BookingApp.ViewModel.Guide
 
             ShowReviewsRequested?.Invoke((reviews, tourists, keypoints, reservations, SelectedFinishedTour.Id));
         }
+
         private bool Can_ShowInfo() => SelectedFinishedTour != null;
 
         private void ShowInfo_Execute()
@@ -105,17 +105,17 @@ namespace BookingApp.ViewModel.Guide
 
             try
             {
-                var win = new TourDetailsView(SelectedFinishedTour);
-                win.ShowDialog();
+                 var win = new TourDetailsView(SelectedFinishedTour);
+                 win.ShowDialog();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString(), "ShowInfo error");
             }
         }
+
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-
     }
 }

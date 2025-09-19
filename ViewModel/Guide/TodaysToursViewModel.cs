@@ -5,6 +5,7 @@ using System.Windows;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.Services.DTO;
 using BookingApp.View.Guide;
 
 namespace BookingApp.ViewModel.Guide
@@ -14,15 +15,15 @@ namespace BookingApp.ViewModel.Guide
         private readonly TourService _tourService;
         public User Guide { get; private set; }
 
-        private ObservableCollection<Tour> _todaysTours;
-        public ObservableCollection<Tour> TodaysTours
+        private ObservableCollection<TourDTO> _todaysTours;
+        public ObservableCollection<TourDTO> TodaysTours
         {
             get => _todaysTours;
             set { _todaysTours = value; OnPropertyChanged(nameof(TodaysTours)); }
         }
 
-        private Tour _selectedTodayTour;
-        public Tour SelectedTodayTour
+        private TourDTO _selectedTodayTour;
+        public TourDTO SelectedTodayTour
         {
             get => _selectedTodayTour;
             set
@@ -43,7 +44,7 @@ namespace BookingApp.ViewModel.Guide
         {
             Guide = guide ?? throw new ArgumentNullException(nameof(guide));
             _tourService = new TourService(Injector.Injector.CreateInstance<ITourRepository>());
-            TodaysTours = new ObservableCollection<Tour>(_tourService.GetTodayTours(Guide));
+            TodaysTours = new ObservableCollection<TourDTO>(_tourService.GetTodayToursDTO(Guide));
 
             StartTour = new RelayCommand(StartTour_Execute, Can_StartTour);
             ShowInfo = new RelayCommand(ShowInfo_Execute, Can_ShowInfo);
@@ -55,13 +56,13 @@ namespace BookingApp.ViewModel.Guide
         {
             if (SelectedTodayTour == null) return;
 
-            if (!_tourService.CanStartTour(Guide, SelectedTodayTour, out string message))
+            if (!_tourService.CanStartTourDTO(Guide, SelectedTodayTour, out string message))
             {
                 MessageBox.Show(message);
                 return;
             }
 
-            var todayStartTime = _tourService.StartTour(SelectedTodayTour);
+            var todayStartTime = _tourService.StartTourDTO(SelectedTodayTour);
             var follow = new TourFollowLive(SelectedTodayTour, todayStartTime);
             follow.Show();
             Refresh();
@@ -88,10 +89,9 @@ namespace BookingApp.ViewModel.Guide
             }
         }
 
-
         public void Refresh()
         {
-            var fresh = _tourService.GetTodayTours(Guide);
+            var fresh = _tourService.GetTodayToursDTO(Guide);
             TodaysTours.Clear();
             foreach (var t in fresh) TodaysTours.Add(t);
             StartTour?.RaiseCanExecuteChanged();

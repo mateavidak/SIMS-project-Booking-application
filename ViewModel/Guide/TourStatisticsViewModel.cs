@@ -5,50 +5,54 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
-using BookingApp.Domain.IRepositories;
-using BookingApp.Domain.Models;
+using BookingApp.Domain.Models;            
 using BookingApp.Services;
 using BookingApp.Services.DTO;
-using BookingApp.ViewModel; 
+using BookingApp.ViewModel;                
 
 namespace BookingApp.ViewModel.Guide
 {
-    public class TourStatsCard
+    public class TourStatsCardDTO
     {
-        public Tour Tour { get; }
+        public TourDTO Tour { get; }
         public TourAgeStatsDTO Stats { get; }
 
-        public TourStatsCard(Tour tour, TourAgeStatsDTO stats)
+        public TourStatsCardDTO(TourDTO tour, TourAgeStatsDTO stats)
         {
             Tour = tour;
             Stats = stats;
         }
     }
 
+    public record MostVisitedSummaryDTO(
+        TourDTO Tour,
+        int AttendedCount,
+        ObservableCollection<TourStartTimeDTO> StartTimes
+    );
 
     public class TourStatisticsViewModel : INotifyPropertyChanged
     {
         private readonly User _guide;
         private readonly TourStatisticsService _statsService;
 
-        private MostVisitedSummary _mostVisited;
-        public MostVisitedSummary MostVisited
+        private MostVisitedSummaryDTO _mostVisited;
+        public MostVisitedSummaryDTO MostVisited
         {
             get => _mostVisited;
             set { _mostVisited = value; OnPropertyChanged(); }
         }
 
-        public ObservableCollection<Tour> FinishedTours { get; } = new();
-        public ObservableCollection<TourStartTime> FinishedToursStartTimes { get; } = new();
-        public ObservableCollection<TourStatsCard> FinishedTourCards { get; } = new();
+        public ObservableCollection<TourDTO> FinishedTours { get; } = new();
+        public ObservableCollection<TourStartTimeDTO> FinishedToursStartTimes { get; } = new();
+        public ObservableCollection<TourStatsCardDTO> FinishedTourCards { get; } = new();
 
         public ICommand GeneratePdfCommand { get; }
 
-        // ⇩ prima usera
         public TourStatisticsViewModel(User guide)
         {
             _guide = guide ?? throw new ArgumentNullException(nameof(guide));
-            _statsService = new TourStatisticsService(Injector.Injector.CreateInstance<ITourRepository>());
+            _statsService = new TourStatisticsService(
+                Injector.Injector.CreateInstance<BookingApp.Domain.IRepositories.ITourRepository>());
 
             LoadFinishedTours(year: null);
             FindMostVisitedTour();
@@ -68,10 +72,9 @@ namespace BookingApp.ViewModel.Guide
             FinishedToursStartTimes.Clear();
             FinishedTourCards.Clear();
 
-            var (tours, startTimes) = _statsService.GetFinishedTours(year);
+            var (tours, startTimes) = _statsService.GetFinishedToursDto(year);
 
-            bool BelongsToGuide(Tour t) =>
-
+            bool BelongsToGuide(TourDTO t) =>
                 (t?.GuideId != 0 && t.GuideId == _guide.Id);
 
             var filteredTours = tours.Where(BelongsToGuide).ToList();
@@ -89,7 +92,8 @@ namespace BookingApp.ViewModel.Guide
 
                 if (st == null) continue;
 
-                var (_date, under18, between18And50, over50, attended) = _statsService.GetTourStatistics(tour, st);
+                var (_date, under18, between18And50, over50, attended) =
+                    _statsService.GetTourStatisticsDto(tour, st);
 
                 var stats = new TourAgeStatsDTO
                 {
@@ -99,14 +103,13 @@ namespace BookingApp.ViewModel.Guide
                     Attended = attended
                 };
 
-                FinishedTourCards.Add(new TourStatsCard(tour, stats));
-
+                FinishedTourCards.Add(new TourStatsCardDTO(tour, stats));
             }
         }
 
         private void FindMostVisitedTour()
         {
-            var result = _statsService.GetMostVisitedTourWithStats(
+            var result = _statsService.GetMostVisitedTourWithStatsDto(
                 FinishedTours.ToList(),
                 FinishedToursStartTimes.ToList());
 
@@ -118,10 +121,10 @@ namespace BookingApp.ViewModel.Guide
 
             var (tour, startTimes, attendedCount) = result.Value;
 
-            MostVisited = new MostVisitedSummary(
+            MostVisited = new MostVisitedSummaryDTO(
                 Tour: tour,
                 AttendedCount: attendedCount,
-                StartTimes: new ObservableCollection<TourStartTime>(startTimes)
+                StartTimes: new ObservableCollection<TourStartTimeDTO>(startTimes)
             );
         }
 

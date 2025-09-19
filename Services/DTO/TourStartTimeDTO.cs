@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Domain.Models;
 
 namespace BookingApp.Services.DTO
 {
@@ -54,5 +55,31 @@ namespace BookingApp.Services.DTO
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+        public TourStartTimeDTO() { }
+
+        public TourStartTimeDTO(TourStartTime entity)
+        {
+            if (entity == null) return;
+            Id = entity.Id;
+            TourId = entity.TourId;
+            DateStart = entity.DateStart;
+            Started = entity.Started;
+            Finished = entity.Finished;
+            EmptySpots = entity.EmptySpots;
+        }
+
+        public TourStartTime ToEntity()
+        {
+            return new TourStartTime
+            {
+                Id = this.Id,
+                TourId = this.TourId,
+                DateStart = this.DateStart,
+                Started = this.Started,
+                Finished = this.Finished,
+                EmptySpots = this.EmptySpots
+            };
+        }
     }
 }

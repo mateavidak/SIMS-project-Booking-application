@@ -4,16 +4,16 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
-using BookingApp.Domain.Models;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.ViewModel.Guide
 {
     public class CancelTourViewModel : INotifyPropertyChanged
     {
-        public ObservableCollection<TourStartTime> StartTimes { get; }
+        public ObservableCollection<TourStartTimeDTO> StartTimes { get; }
 
-        private TourStartTime _selectedStart;
-        public TourStartTime SelectedStart
+        private TourStartTimeDTO _selectedStart;
+        public TourStartTimeDTO SelectedStart
         {
             get => _selectedStart;
             set
@@ -32,9 +32,9 @@ namespace BookingApp.ViewModel.Guide
 
         public event Action<bool?> RequestClose;
 
-        public CancelTourViewModel(System.Collections.Generic.IEnumerable<TourStartTime> startTimes)
+        public CancelTourViewModel(System.Collections.Generic.IEnumerable<TourStartTimeDTO> startTimes)
         {
-            StartTimes = new ObservableCollection<TourStartTime>(startTimes ?? Array.Empty<TourStartTime>());
+            StartTimes = new ObservableCollection<TourStartTimeDTO>(startTimes ?? Array.Empty<TourStartTimeDTO>());
             CancelCommand = new RelayCommand(_ => ExecuteCancel(), CanCancel);
             CloseCommand = new RelayCommand(_ => RequestClose?.Invoke(false));
         }

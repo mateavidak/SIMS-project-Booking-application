@@ -19,10 +19,10 @@ namespace BookingApp.ViewModel.Guide
         public ObservableCollection<TourReviewDTO> Reviews { get; }
 
         public TourReviewGuideViewModel(
-            List<TourReview> allReviews,
-            List<Tourists> allTourists,
-            List<KeyPoint> keyPoints,
-            List<TourReservation> allReservations,
+            List<TourReviewDTO> allReviews,
+            List<TouristDTO> allTourists,
+            List<KeyPointDTO> keyPoints,
+            List<TourReservationDTO> allReservations,
             int currentTourId)
         {
             _tourReviewService = new TourReviewService(Injector.Injector.CreateInstance<ITourReviewRepository>());

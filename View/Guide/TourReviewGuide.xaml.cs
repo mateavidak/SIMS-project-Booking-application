@@ -14,10 +14,10 @@ namespace BookingApp.View.Guide
         private readonly TourReviewGuideViewModel _vm;
 
         public TourReviewGuide(
-            List<TourReview> allReviews,
-            List<Tourists> allTourists,
-            List<KeyPoint> keyPoints,
-            List<TourReservation> allReservations,
+            List<TourReviewDTO> allReviews,
+            List<TouristDTO> allTourists,
+            List<KeyPointDTO> keyPoints,
+            List<TourReservationDTO> allReservations,
             int currentTourId)
         {
             InitializeComponent();

@@ -11,6 +11,8 @@ namespace BookingApp.Services.DTO
         public int Id { get; set; }
         public string TouristName { get; set; }
         public int TouristAge { get; set; }
+        public int TourReservationId { get; set; }
+
         public string JoinedKeyPointName { get; set; }
         public double Rating { get; set; }
 
@@ -34,13 +36,13 @@ namespace BookingApp.Services.DTO
         public double GuideLanguage { get; set; }
         public double TourInterest { get; set; }
 
-        private List<Image> _images = new();
-        public List<Image> Images
+        private List<ImageDTO> _images = new();
+        public List<ImageDTO> Images
         {
             get => _images;
             set
             {
-                _images = value ?? new List<Image>();
+                _images = value ?? new List<ImageDTO>();
                 if (_images.Count == 0) _imageIndex = 0;
                 else if (_imageIndex < 1) _imageIndex = 1;
                 else if (_imageIndex > _images.Count) _imageIndex = _images.Count;
@@ -101,5 +103,20 @@ namespace BookingApp.Services.DTO
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+        public static TourReviewDTO ReviewToDto(Domain.Models.TourReview r) => new TourReviewDTO
+        {
+            Id = r.Id,
+            TourReservationId = r.TourReservationId,
+            Comment = r.Comment,
+            GuideKnowledge = r.GuideKnowledge,
+            GuideLanguage = r.GuideLanguage,
+            TourInterest = r.TourInterest,
+            IsReported = r.IsReported,
+            Images = r.Images?.Select(ImageToDto).ToList() ?? new List<ImageDTO>()
+
+        };
+        private static ImageDTO ImageToDto(Domain.Models.Image i) => new ImageDTO { Id = i.Id, Path = i.Path };
+
     }
 }

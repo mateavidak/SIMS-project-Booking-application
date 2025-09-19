@@ -107,7 +107,7 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <CheckBox IsChecked="{Binding IsVisited, Mode=TwoWay}"
+                            <CheckBox IsChecked="{Binding IsVisited, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       Command="{Binding DataContext.VisitKeypointCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                       CommandParameter="{Binding}"/>
                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="6,0,0,0"/>
@@ -132,7 +132,7 @@
                         <GridViewColumn Header="{ns:Loc Attended}" Width="80">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay}"
+                                    <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                               Command="{Binding DataContext.ToggleTouristArrivedCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                               CommandParameter="{Binding}"/>
                                 </DataTemplate>

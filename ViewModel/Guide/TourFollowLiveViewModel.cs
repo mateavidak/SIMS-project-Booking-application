@@ -5,9 +5,8 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using BookingApp.Domain.IRepositories;
-using BookingApp.Domain.Models;
 using BookingApp.Services;
-using BookingApp.ViewModel.Guide;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.ViewModel.Guide
 {
@@ -19,18 +18,18 @@ namespace BookingApp.ViewModel.Guide
         private readonly KeyPointService _keyPointService;
         private readonly TouristService _touristService;
 
-        public Tour Tour { get; }
-        public TourStartTime TourStartTime { get; }
+        public TourDTO Tour { get; }
+        public TourStartTimeDTO TourStartTime { get; }
 
-        public ObservableCollection<KeyPoint> Keypoints { get; }
-        public ObservableCollection<Tourists> Tourists { get; }
+        public ObservableCollection<KeyPointDTO> Keypoints { get; }
+        public ObservableCollection<TouristDTO> Tourists { get; }
 
-        public RelayCommand<KeyPoint> VisitKeypointCommand { get; }
-        public RelayCommand<Tourists> ToggleTouristArrivedCommand { get; }
+        public RelayCommand<KeyPointDTO> VisitKeypointCommand { get; }
+        public RelayCommand<TouristDTO> ToggleTouristArrivedCommand { get; }
         public RelayCommand EndTourCommand { get; }
         public RelayCommand EndTourEmergencyCommand { get; }
 
-        public TourFollowLiveViewModel(Tour tour, TourStartTime tourStartTime)
+        public TourFollowLiveViewModel(TourDTO tour, TourStartTimeDTO tourStartTime)
         {
             Tour = tour ?? throw new ArgumentNullException(nameof(tour));
             TourStartTime = tourStartTime ?? throw new ArgumentNullException(nameof(tourStartTime));
@@ -39,34 +38,53 @@ namespace BookingApp.ViewModel.Guide
             _keyPointService = new KeyPointService(Injector.Injector.CreateInstance<IKeyPointRepository>());
             _touristService = new TouristService(Injector.Injector.CreateInstance<ITouristRepository>());
 
-            Keypoints = _keyPointService.LoadKeypoints(Tour);
-            Tourists = _touristService.LoadTourists(Tour, TourStartTime);
+            Keypoints = _keyPointService.LoadKeypointsDTO(Tour);
+            Tourists = _touristService.LoadTouristsDTO(Tour, TourStartTime);
 
-            VisitKeypointCommand = new RelayCommand<KeyPoint>(OnVisitKeypoint);
-            ToggleTouristArrivedCommand = new RelayCommand<Tourists>(OnToggleTourist);
+            VisitKeypointCommand = new RelayCommand<KeyPointDTO>(OnVisitKeypoint);
+            ToggleTouristArrivedCommand = new RelayCommand<TouristDTO>(OnToggleTourist);
             EndTourCommand = new RelayCommand(EndTour_Execute, Can_EndTour);
             EndTourEmergencyCommand = new RelayCommand(EndTourEmergency_Execute, Can_EndTourEmergency);
 
             HookKeypointsChanged();
+            Update();
         }
+        public void Update()
+        {
+            Keypoints.Clear();
+            foreach (var kp in _keyPointService.LoadKeypointsDTO(Tour))
+                Keypoints.Add(kp);
+
+            Tourists.Clear();
+            foreach (var t in _touristService.LoadTouristsDTO(Tour, TourStartTime))
+                Tourists.Add(t);
+
+            RaiseEndTourCanExec();
+        }
+
+
 
         private void HookKeypointsChanged()
         {
-            Keypoints.CollectionChanged += (_, e) =>
-            {
-                if (e.NewItems != null)
-                    foreach (var kp in e.NewItems.OfType<INotifyPropertyChanged>())
-                        kp.PropertyChanged += (_, __) => RaiseEndTourCanExec();
-                if (e.OldItems != null)
-                    foreach (var kp in e.OldItems.OfType<INotifyPropertyChanged>())
-                        kp.PropertyChanged -= (_, __) => RaiseEndTourCanExec();
-
-                RaiseEndTourCanExec();
-            };
-
+            Keypoints.CollectionChanged += Keypoints_CollectionChanged;
             foreach (var kp in Keypoints.OfType<INotifyPropertyChanged>())
-                kp.PropertyChanged += (_, __) => RaiseEndTourCanExec();
+                kp.PropertyChanged += KpChanged;
         }
+
+        private void Keypoints_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (e.OldItems != null)
+                foreach (var kp in e.OldItems.OfType<INotifyPropertyChanged>())
+                    kp.PropertyChanged -= KpChanged;
+
+            if (e.NewItems != null)
+                foreach (var kp in e.NewItems.OfType<INotifyPropertyChanged>())
+                    kp.PropertyChanged += KpChanged;
+
+            RaiseEndTourCanExec();
+        }
+
+        private void KpChanged(object _, PropertyChangedEventArgs __) => RaiseEndTourCanExec();
 
         private void RaiseEndTourCanExec()
         {
@@ -74,22 +92,22 @@ namespace BookingApp.ViewModel.Guide
             EndTourEmergencyCommand.RaiseCanExecuteChanged();
         }
 
-
-        private void OnVisitKeypoint(KeyPoint keyPoint)
+        private void OnVisitKeypoint(KeyPointDTO keyPoint)
         {
             if (keyPoint == null) return;
-            _keyPointService.MarkVisitKeypoint(keyPoint);
+            _keyPointService.MarkVisitKeypointDTO(keyPoint);
             RaiseEndTourCanExec();
         }
 
-        private void OnToggleTourist(Tourists tourist)
+        private void OnToggleTourist(TouristDTO tourist)
         {
             if (tourist == null) return;
-            _touristService.MarkTouristArrived(tourist, Keypoints);
+            _touristService.MarkTouristArrivedDTO(tourist, Keypoints);
+
         }
 
-        private bool Can_EndTour()
-            => _tourService.CanEndTour(Keypoints);
+
+        private bool Can_EndTour() => _tourService.CanEndTourDTO(Keypoints);
 
         private void EndTour_Execute()
         {
@@ -100,15 +118,14 @@ namespace BookingApp.ViewModel.Guide
                 return;
             }
 
-            _tourService.EndTour(TourStartTime);
+            _tourService.EndTourDTO(TourStartTime);
             MessageBox.Show("Tour ended.", "Notification",
                             MessageBoxButton.OK, MessageBoxImage.Information);
 
-            RequestClose?.Invoke(); 
+            RequestClose?.Invoke();
         }
 
-        private bool Can_EndTourEmergency()
-            => !_tourService.CanEndTour(Keypoints); 
+        private bool Can_EndTourEmergency() => !_tourService.CanEndTourDTO(Keypoints);
 
         private void EndTourEmergency_Execute()
         {
@@ -123,7 +140,7 @@ namespace BookingApp.ViewModel.Guide
                                          "Ending tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
             {
-                _tourService.EndTour(TourStartTime);
+                _tourService.EndTourDTO(TourStartTime);
                 MessageBox.Show("Tour ended.", "Notification",
                                 MessageBoxButton.OK, MessageBoxImage.Information);
                 RequestClose?.Invoke();

@@ -3,13 +3,14 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
-using BookingApp.Domain.Models;
+using System.Collections.Generic;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.ViewModel.Guide
 {
     public class TourDetailsViewModel : INotifyPropertyChanged
     {
-        public Tour Tour { get; }
+        public TourDTO Tour { get; }
 
         private object? _selectedImage;
         public object? SelectedImage
@@ -18,7 +19,16 @@ namespace BookingApp.ViewModel.Guide
             set { _selectedImage = value; OnPropertyChanged(); }
         }
 
-        public bool HasMultipleImages => Tour?.Images != null && Tour.Images.Count > 1;
+        public bool HasMultipleImages
+        {
+            get
+            {
+                if (Tour?.Images == null) return false;
+                if (Tour.Images is IList<ImageDTO> dtoList) return dtoList.Count > 1;
+                if (Tour.Images is IList<string> strList) return strList.Count > 1;
+                return false;
+            }
+        }
 
         public ObservableCollection<StartTimeRow> StartTimesView { get; } = new();
 
@@ -28,12 +38,14 @@ namespace BookingApp.ViewModel.Guide
 
         public event Action? RequestClose;
 
-        public TourDetailsViewModel(Tour tour)
+        public TourDetailsViewModel(TourDTO tour)
         {
             Tour = tour ?? throw new ArgumentNullException(nameof(tour));
 
-            if (Tour.Images != null && Tour.Images.Count > 0)
-                SelectedImage = Tour.Images[0];
+            if (Tour.Images is IList<ImageDTO> dtoList && dtoList.Count > 0)
+                SelectedImage = dtoList[0];
+            else if (Tour.Images is IList<string> strList && strList.Count > 0)
+                SelectedImage = strList[0];
 
             if (Tour.TourStartTimes != null)
             {
@@ -55,28 +67,52 @@ namespace BookingApp.ViewModel.Guide
 
         private void NextImage()
         {
-            if (Tour?.Images == null || Tour.Images.Count == 0) return;
-            int count = Tour.Images.Count;
+            int count = ImagesCount();
+            if (count == 0) return;
             int idx = IndexOfSelected();
-            SelectedImage = Tour.Images[(idx + 1 + count) % count];
+            SelectedImage = GetImageByIndex((idx + 1 + count) % count);
         }
 
         private void PrevImage()
         {
-            if (Tour?.Images == null || Tour.Images.Count == 0) return;
-            int count = Tour.Images.Count;
+            int count = ImagesCount();
+            if (count == 0) return;
             int idx = IndexOfSelected();
-            SelectedImage = Tour.Images[(idx - 1 + count) % count];
+            SelectedImage = GetImageByIndex((idx - 1 + count) % count);
+        }
+
+        private int ImagesCount()
+        {
+            if (Tour?.Images == null) return 0;
+            if (Tour.Images is IList<ImageDTO> dtoList) return dtoList.Count;
+            if (Tour.Images is IList<string> strList) return strList.Count;
+            return 0;
+        }
+
+        private object GetImageByIndex(int index)
+        {
+            if (Tour?.Images == null) return new object();
+            if (Tour.Images is IList<ImageDTO> dtoList) return dtoList[index];
+            if (Tour.Images is IList<string> strList) return strList[index];
+            return new object();
         }
 
         private int IndexOfSelected()
         {
-            if (Tour?.Images == null || Tour.Images.Count == 0) return 0;
-            if (SelectedImage is Image img)
+            if (Tour?.Images == null || SelectedImage == null) return 0;
+
+            if (Tour.Images is IList<ImageDTO> dtoList)
             {
-                int i = Tour.Images.IndexOf(img);
-                return i >= 0 ? i : 0;
+                if (SelectedImage is ImageDTO img) { var i = dtoList.IndexOf(img); return i >= 0 ? i : 0; }
+                return 0;
             }
+
+            if (Tour.Images is IList<string> strList)
+            {
+                if (SelectedImage is string s) { var i = strList.IndexOf(s); return i >= 0 ? i : 0; }
+                return 0;
+            }
+
             return 0;
         }
 

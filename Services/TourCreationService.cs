@@ -64,7 +64,7 @@ namespace BookingApp.Services
         private static Tour BuildTour(TourDTO tourDto, Location savedLocation)
         {
             return new Tour(
-                tourDto.TourName,
+                tourDto.Name,
                 savedLocation,
                 tourDto.Description,
                 tourDto.Language,
@@ -117,7 +117,7 @@ namespace BookingApp.Services
         public bool IsTourValid(TourDTO tour, out string error)
         {
             var problems = new List<string>();
-            if (string.IsNullOrWhiteSpace(tour.TourName)) problems.Add("Name is required.");
+            if (string.IsNullOrWhiteSpace(tour.Name)) problems.Add("Name is required.");
             if (string.IsNullOrWhiteSpace(tour.Description)) problems.Add("Description is required.");
             if (string.IsNullOrWhiteSpace(tour.Language)) problems.Add("Language is required.");
             if (tour.LocationId <= 0) problems.Add("Location is required.");

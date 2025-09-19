@@ -3,6 +3,7 @@ using System.Windows;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.ViewModel.Guide;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Guide
 {
@@ -10,7 +11,7 @@ namespace BookingApp.View.Guide
     {
         private readonly TourFollowLiveViewModel _vm;
 
-        public TourFollowLive(Tour tour, TourStartTime tourStartTime)
+        public TourFollowLive(TourDTO tour, TourStartTimeDTO tourStartTime)
         {
             InitializeComponent();
             _vm = new TourFollowLiveViewModel(tour, tourStartTime);

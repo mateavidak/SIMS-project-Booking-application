@@ -22,7 +22,7 @@ namespace BookingApp.Services.DTO
         }
 
         private string name;
-        public string TourName
+        public string Name
         {
             get => name;
             set { if (name != value) { name = value; OnPropertyChanged(); } }

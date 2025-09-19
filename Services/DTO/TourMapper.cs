@@ -10,7 +10,7 @@ namespace BookingApp.Services.DTO
         public static void PopulateDto(TourDTO dto, Tour tour)
         {
             dto.Id = tour.Id;
-            dto.TourName = tour.Name;
+            dto.Name = tour.Name;
             dto.Description = tour.Description;
             dto.Language = tour.Language;
             dto.MaxTourists = tour.MaxTourists;
@@ -34,7 +34,7 @@ namespace BookingApp.Services.DTO
             return new Tour
             {
                 Id = dto.Id,
-                Name = dto.TourName,
+                Name = dto.Name,
                 Description = dto.Description,
                 Language = dto.Language,
                 MaxTourists = dto.MaxTourists,
@@ -47,15 +47,8 @@ namespace BookingApp.Services.DTO
             };
         }
 
-        public static TourStartTimeDTO ToDto(TourStartTime e) => new TourStartTimeDTO
-        {
-            Id = e.Id,
-            TourId = e.TourId,
-            DateStart = e.DateStart,
-            Started = e.Started,
-            Finished = e.Finished,
-            EmptySpots = e.EmptySpots
-        };
+        public static TourStartTimeDTO ToDto(TourStartTime e) => new TourStartTimeDTO(e);
+
 
         public static TourStartTime ToEntity(TourStartTimeDTO d) => new TourStartTime
         {

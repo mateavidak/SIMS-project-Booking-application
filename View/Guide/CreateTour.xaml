@@ -67,7 +67,7 @@
                 <TextBox   Grid.Row="0" Grid.Column="1" Style="{StaticResource EditorCell}"
                            Background="{DynamicResource Guide.CardBrush}"
                            BorderBrush="{DynamicResource Guide.BorderBrush}"
-                           Text="{Binding Tour.TourName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                           Text="{Binding Tour.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                            Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="{ns:Loc LocationColon}" Style="{StaticResource LabelCell}" Margin="6,12,12,8"/>

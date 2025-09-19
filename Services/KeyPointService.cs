@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using BookingApp.Services.DTO;
+
 
 namespace BookingApp.Services
 {
@@ -58,5 +60,35 @@ namespace BookingApp.Services
             item.IsVisited = true;
             _keyPointRepository.Update(item);
         }
+        public ObservableCollection<KeyPointDTO> LoadKeypointsDTO(TourDTO tour)
+        {
+            if (tour == null) return new();
+
+            var fresh = _keyPointRepository.GetAll()
+                .Where(k => k.TourId == tour.Id)
+                .OrderBy(k => k.Order)
+                .ToList();
+
+            if (fresh.Count > 0 && !fresh.Any(k => k.IsVisited))
+            {
+                fresh[0].IsVisited = true;
+                _keyPointRepository.Update(fresh[0]);
+            }
+
+            return new ObservableCollection<KeyPointDTO>(fresh.Select(KeyPointDTO.MapToDto));
+        }
+
+
+
+        public void MarkVisitKeypointDTO(KeyPointDTO item)
+        {
+            if (item == null) return;
+
+            item.IsVisited = true;
+            _keyPointRepository.Update(KeyPointDTO.MapToModel(item));
+        }
+
+
+
     }
 }

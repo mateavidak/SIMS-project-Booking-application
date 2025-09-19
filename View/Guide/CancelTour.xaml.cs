@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows;
 using BookingApp.Domain.Models;
 using BookingApp.ViewModel.Guide;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.View.Guide
 {
@@ -10,9 +11,9 @@ namespace BookingApp.View.Guide
     {
         private readonly CancelTourViewModel _vm;
 
-        public TourStartTime SelectedStart => _vm.SelectedStart;
+        public TourStartTimeDTO SelectedStart => _vm.SelectedStart;
 
-        public CancelTour(List<TourStartTime> startTimes)
+        public CancelTour(List<TourStartTimeDTO> startTimes)
         {
             InitializeComponent();
 

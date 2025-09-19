@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.Services.DTO;
 using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.View.Guide
@@ -11,7 +12,7 @@ namespace BookingApp.View.Guide
     {
         private readonly TourDetailsViewModel _vm;
 
-        public TourDetailsView(Tour tour)
+        public TourDetailsView(TourDTO tour)
         {
             InitializeComponent();
             _vm = new TourDetailsViewModel(tour);

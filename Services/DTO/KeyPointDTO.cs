@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Domain.Models;
 
 namespace BookingApp.Services.DTO
 {
@@ -47,5 +48,29 @@ namespace BookingApp.Services.DTO
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        public static KeyPoint MapToModel(KeyPointDTO dto)
+        {
+            return new KeyPoint
+            {
+                Id = dto.Id,
+                TourId = dto.TourId,
+                Name = dto.Name,
+                Order = dto.Order,
+                IsVisited = dto.IsVisited
+            };
+        }
+
+        public static KeyPointDTO MapToDto(KeyPoint model)
+        {
+            return new KeyPointDTO
+            {
+                Id = model.Id,
+                TourId = model.TourId,
+                Name = model.Name,
+                Order = model.Order ,
+                IsVisited = model.IsVisited
+            };
+        }
+
     }
 }
