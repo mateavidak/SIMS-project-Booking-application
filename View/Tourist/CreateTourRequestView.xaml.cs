@@ -1,4 +1,7 @@
-﻿using BookingApp.Domain.Models;
+
+using BookingApp.ViewModel.Tourist;
+using BookingApp.ViewModel;
+using BookingApp.Domain.Models;
 using BookingApp.Repositories;
 using System;
 using System.Collections.Generic;
@@ -12,34 +15,12 @@ namespace BookingApp.View.Tourist
         public CreateTourRequestView()
         {
             InitializeComponent();
-        }
 
-        private void SubmitButton_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                TourRequest newRequest = new TourRequest
-                {
-                    City = CityTextBox.Text,
-                    Country = CountryTextBox.Text,
-                    Description = DescriptionTextBox.Text,
-                    Language = LanguageTextBox.Text,
-                    NumberOfPeople = int.Parse(NumberOfPeopleTextBox.Text),
-                    StartDate = StartDatePicker.SelectedDate.Value,
-                    EndDate = EndDatePicker.SelectedDate.Value,
-                    PeopleInfo = new List<Tourists>() 
-                };
+            var viewModel = new CreateTourRequestViewModel();
+            DataContext = viewModel;
 
-                var requestRepo = new TourRequestRepository();
-                requestRepo.Save(newRequest);
+            viewModel.CloseAction = Close;
 
-                MessageBox.Show("Zahtev kreiran!");
-                this.Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Greška: " + ex.Message);
-            }
         }
 
 
