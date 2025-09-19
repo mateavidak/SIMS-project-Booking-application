@@ -1,5 +1,5 @@
 1|Marko|Markovic|5|1|23|1|True
-2|Ivana|Jankovic|46|1|24|1|True
+2|Ivana|Jankovic|46|9|24|1|True
 3|Mirko|Jelic|72|1|25|1|True
 4|Ivana|Jelic|8|2|29|5|True
 5|Danka|Milosavljevic|8|2|30|5|True
@@ -19,3 +19,8 @@
 19|Milos|Jovanovic|29|7|0|3|False
 20|cdsc|dcdsc|29|8|0|1|False
 21|scsd|c sdc|29|8|0|1|False
+22|Ivana|Jankovic|46|9|24|1|True
+23|dsds|dsds|3|10|40|13|False
+24|cscs|dsds|5|11|52|21|True
+25|dsdsd|dsdsds|8|11|52|21|True
+26|dsdsds|dsdsds|11|11|52|21|True

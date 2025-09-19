@@ -46,14 +46,7 @@ namespace BookingApp.Services
 
             _tourReviewRepository.Save(review);
         }
-        public bool HasUserAlreadyReviewed(TourReservation reservation)
-        {
-            if (reservation == null)
-                return false;
 
-            return _tourReviewRepository.GetAll()
-                .Any(r => r.TourReservationId == reservation.TourReservationId);
-        }
         public void ReportReviews(List<int> reviewIds)
         {
             var allReviews = _tourReviewRepository.GetAll();
@@ -68,20 +61,11 @@ namespace BookingApp.Services
                 }
             }
         }
-        public (List<TourReview>, List<Tourists>, List<KeyPoint>, List<TourReservation>)
-            GetTourReviewsData(Tour finishedTour)
-        {
-            var allReviews = _tourReviewRepository.GetAll();
-            var allTourists = _touristService.GetAll();
-            var keypoints = finishedTour.KeyPoints.ToList();    
-            var allReservations = _tourReservationService.GetAll();
 
-            return (allReviews, allTourists, keypoints, allReservations);
-        }
         public static IEnumerable<TourReviewDTO> MapToDtos(
-            IEnumerable<TourReview> allReviews,
-            IEnumerable<Tourists> allTourists,
-            IEnumerable<KeyPoint> keyPoints,
+            IEnumerable<TourReviewDTO> allReviews,
+            IEnumerable<TouristDTO> allTourists,
+            IEnumerable<KeyPointDTO> keyPoints,
             ISet<int> reservationIds)
         {
             foreach (var review in allReviews.Where(r => reservationIds.Contains(r.TourReservationId)))
@@ -92,6 +76,7 @@ namespace BookingApp.Services
                 yield return new TourReviewDTO
                 {
                     Id = review.Id,
+                    TourReservationId = review.TourReservationId,
                     TouristName = $"{tourist.FirstName} {tourist.LastName}, {tourist.Age}",
                     TouristAge = tourist.Age,
                     JoinedKeyPointName = "Joined: " + (keyPoints.FirstOrDefault(kp => kp.Id == tourist.JoinedKeyPoint)?.Name ?? "Unknown"),
@@ -101,11 +86,45 @@ namespace BookingApp.Services
                     Comment = review.Comment,
                     IsValid = true,
                     IsReported = review.IsReported,
-                    Images = review.Images ?? new List<Domain.Models.Image>()
+                    Images = review.Images ?? new List<ImageDTO>() 
                 };
             }
         }
 
+
+
+
+        public List<TourReviewDTO> GetAllDto()
+        {
+            return _tourReviewRepository.GetAll()
+                .Select(TourReviewDTO.ReviewToDto)
+                .ToList();
+        }
+
+        public bool HasUserAlreadyReviewed(TourReservationDTO reservation)
+        {
+            if (reservation == null) return false;
+            return _tourReviewRepository.GetAll()
+                .Any(r => r.TourReservationId == reservation.TourReservationId);
+        }
+
+        public (List<TourReviewDTO> reviews,
+                List<TouristDTO> tourists,
+                List<KeyPointDTO> keypoints,
+                List<TourReservationDTO> reservations)
+            GetTourReviewsData(TourDTO finishedTour)
+        {
+            var allReviewsDom = _tourReviewRepository.GetAll();
+            var allTouristsDom = _touristService.GetAll(); 
+            var keypointsDto = finishedTour?.KeyPoints?.ToList() ?? new List<KeyPointDTO>();
+            var allReservationsDom = _tourReservationService.GetAll();
+
+            var reviewsDto = allReviewsDom.Select(TourReviewDTO.ReviewToDto).ToList();
+            var touristsDto = allTouristsDom.Select(TouristDTO.FromDomain).ToList();
+            var reservationsDto = allReservationsDom.Select(TourReservationDTO.FromDomain).ToList();
+
+            return (reviewsDto, touristsDto, keypointsDto, reservationsDto);
+        }
 
 
     }
