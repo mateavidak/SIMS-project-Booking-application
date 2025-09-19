@@ -97,11 +97,14 @@ namespace BookingApp.View.Tourist
                     NumberOfPeople = numberOfPeople,
                     StartDate = StartDatePicker.SelectedDate.Value,
                     EndDate = EndDatePicker.SelectedDate.Value,
-                    PeopleInfo = new List<Person>(enteredPeople)
+                    PeopleInfo = new List<Tourists>() 
                 };
 
-                TourRequestRepository.AddRequest(newRequest);
-                MessageBox.Show("Request created successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                var requestRepo = new TourRequestRepository();
+                requestRepo.Save(newRequest);
+
+                MessageBox.Show("Zahtev kreiran!");
+
                 this.Close();
             }
             catch (Exception ex)
@@ -109,5 +112,7 @@ namespace BookingApp.View.Tourist
                 MessageBox.Show("Error: " + ex.Message, "Exception", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+
     }
 }

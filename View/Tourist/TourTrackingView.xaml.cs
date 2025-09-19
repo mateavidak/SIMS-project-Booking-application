@@ -23,6 +23,7 @@ namespace BookingApp.View.Tourist
         private readonly TourService _tourService;
         private readonly Tour _tour;
         private readonly DispatcherTimer _refreshTimer;
+        private readonly TourStartTime _tourStartTime;
 
         private readonly TourStartTime _tourStartTime;
 
@@ -49,6 +50,19 @@ namespace BookingApp.View.Tourist
                 return;
             }
 
+   
+            _tourStartTime = _tour.TourStartTimes
+                                  .FirstOrDefault(ts => !ts.Finished)
+                              ?? _tour.TourStartTimes.LastOrDefault();
+
+            if (_tourStartTime == null)
+            {
+                MessageBox.Show("There is no active time for tour beginning.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                Close();
+                return;
+            }
+
+   
             TourName = tour.Name;
             Location = tour.Location?.City ?? "Nepoznata lokacija";
             Duration = $"{tour.DurationHours}h";
@@ -56,19 +70,17 @@ namespace BookingApp.View.Tourist
             Description = tour.Description;
 
 
-            KeyPoints = new ObservableCollection<KeyPoint>(_keyPointService.LoadKeypoints(tour));
+            KeyPoints = new ObservableCollection<KeyPoint>(_tourService.LoadKeypoints(tour));
 
             PresentTourists = new ObservableCollection<string>(
-
-                _touristService.LoadTourists(tour, _tourStartTime)
-
+                _tourService.LoadTourists(tour, _tourStartTime)
                             .Where(t => t.HasArrived)
                             .Select(t => $"{t.FirstName} {t.LastName}")
             );
 
             DataContext = this;
 
-           
+
             _refreshTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(5)
@@ -90,9 +102,8 @@ namespace BookingApp.View.Tourist
                 }
             }
 
-          
             PresentTourists.Clear();
-            foreach (var tourist in _touristService.LoadTourists(_tour, _tourStartTime)
+            foreach (var tourist in _tourService.LoadTourists(_tour, _tourStartTime)
                                                .Where(t => t.HasArrived)
                                                .Select(t => $"{t.FirstName} {t.LastName}"))
             {

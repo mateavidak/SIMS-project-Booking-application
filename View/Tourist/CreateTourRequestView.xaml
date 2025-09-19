@@ -1,4 +1,4 @@
-﻿<Window x:Class="BookingApp.View.Tourist.CreateTourRequestView"
+<Window x:Class="BookingApp.View.Tourist.CreateTourRequestView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Create Tour Request"
@@ -8,51 +8,22 @@
         Background="White">
 
     <Grid Margin="10">
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel>
+        <StackPanel>
+            <TextBlock Text="City"/>
+            <TextBox x:Name="CityTextBox"/>
 
-                <TextBlock Text="City" Margin="0,5,0,0"/>
-                <TextBox x:Name="CityTextBox"/>
+            <TextBlock Text="Country"/>
+            <TextBox x:Name="CountryTextBox"/>
 
-                <TextBlock Text="Country" Margin="0,5,0,0"/>
-                <TextBox x:Name="CountryTextBox"/>
+            <TextBlock Text="Description"/>
+            <TextBox x:Name="DescriptionTextBox"/>
 
-                <TextBlock Text="Description" Margin="0,5,0,0"/>
-                <TextBox x:Name="DescriptionTextBox"/>
+            <TextBlock Text="Language"/>
+            <TextBox x:Name="LanguageTextBox"/>
 
-                <TextBlock Text="Language" Margin="0,5,0,0"/>
-                <TextBox x:Name="LanguageTextBox"/>
+            <TextBlock Text="Number of People"/>
+            <TextBox x:Name="NumberOfPeopleTextBox"/>
 
-                <TextBlock Text="Number of people" Margin="10,10,0,0"/>
-                <TextBox x:Name="NumberOfPeopleTextBox"/>
-
-                <TextBlock Text="Add person" FontWeight="Bold" Margin="10,10,0,5"/>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBox x:Name="FirstNameTextBox"
-                             Width="100"
-                             Margin="0,0,5,0"
-                             ToolTip="Enter first name"/>
-                    <TextBox x:Name="LastNameTextBox"
-                             Width="100"
-                             Margin="0,0,5,0"
-                             ToolTip="Enter last name"/>
-                    <ComboBox x:Name="AgeComboBox"
-                              Width="60"
-                              Margin="0,0,5,0"
-                              ToolTip="Select age"/>
-                    <Button Content="Add"
-                            Click="AddPerson_Click"
-                            Width="60"
-                            Height="25"/>
-                </StackPanel>
-
-                <ListBox x:Name="PersonListBox"
-                         Margin="0,5,0,10"
-                         Height="100"
-                         BorderBrush="LightGray"
-                         BorderThickness="1"/>
-
-                <Separator Margin="10"/>
 
                 <TextBlock Text="Date range start" Margin="0,5,0,0"/>
                 <DatePicker x:Name="StartDatePicker"/>
