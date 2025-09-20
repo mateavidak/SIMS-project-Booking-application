@@ -1,25 +1,22 @@
 ﻿<Window x:Class="BookingApp.View.Guest.GuestReviews"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.View.Guest"
-        mc:Ignorable="d" 
         WindowStartupLocation="CenterScreen"
         Title="Guest reviews" Height="450" Width="900">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="10" Orientation="Vertical">
-            
-            <TextBlock x:Name="InfoText"
-                       FontSize="16"
+
+            <TextBlock FontSize="16"
                        FontWeight="Bold"
                        Foreground="Gray"
                        Margin="0,0,0,10"
-                       Visibility="Collapsed"
+                       Visibility="{Binding InfoVisibility}"
                        Text="You cannot see the owner ratings yet. Please rate them first to view."/>
 
-            <ListView x:Name="ReviewsList" BorderThickness="0" Background="Transparent">
+            <ListView ItemsSource="{Binding Reviews}"
+                      BorderThickness="0"
+                      Background="Transparent">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,0,0,0">

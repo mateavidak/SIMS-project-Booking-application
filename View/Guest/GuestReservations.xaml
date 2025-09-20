@@ -6,7 +6,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="10">
             <TextBlock Text="Active reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
-            <ListBox x:Name="ActiveReservationsList" Height="200" Margin="0,0,0,20">
+            <ListBox ItemsSource="{Binding ActiveReservations}" Height="200" Margin="0,0,0,20">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="White">
@@ -23,16 +23,19 @@
                                     <TextBlock Text="{Binding Accommodation.Type}"/>
                                     <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
                                     <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
-                                    <Button Content="Change" Margin="0,5,0,0" Click="ChangeButton_Click"/>
+                                    <Button Content="Change" Margin="0,5,0,0"
+                                            Command="{Binding DataContext.ChangeReservationCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+
             <TextBlock Text="Requested reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
             <GroupBox Header="Requests In Progress" Margin="0,0,0,10">
-                <ListBox x:Name="RequestedInProgressList" Height="150">
+                <ListBox ItemsSource="{Binding RequestsInProgress}" Height="150">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="LightYellow">
@@ -56,8 +59,9 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
+
             <GroupBox Header="Processed Requests" Margin="0,0,0,20">
-                <ListBox x:Name="RequestedProcessedList" Height="150">
+                <ListBox ItemsSource="{Binding RequestsProcessed}" Height="150">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="LightCyan">
@@ -83,8 +87,9 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
+
             <TextBlock Text="Past reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
-            <ListBox x:Name="PastReservationsList" Height="200">
+            <ListBox ItemsSource="{Binding PastReservations}" Height="200">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="5" Padding="10" Background="WhiteSmoke">
@@ -101,7 +106,9 @@
                                     <TextBlock Text="{Binding Accommodation.Type}"/>
                                     <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
                                     <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
-                                    <Button Content="Rate this stay" Margin="0,5,0,0" Click="RateButton_Click"/>
+                                    <Button Content="Rate this stay" Margin="0,5,0,0"
+                                            Command="{Binding DataContext.RateReservationCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>

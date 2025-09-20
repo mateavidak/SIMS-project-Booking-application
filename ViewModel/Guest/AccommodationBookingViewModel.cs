@@ -1,0 +1,198 @@
+﻿using BookingApp.Domain.Models;
+using BookingApp.Services;
+using BookingApp.ViewModel.Guide;
+using BookingApp.ViewModel.Tourist;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+
+namespace BookingApp.View.Guest
+{
+    public class AccommodationBookingViewModel : BaseViewModel
+    {
+        private readonly Accommodation _accommodation;
+        private readonly User _currentUser;
+        private readonly AccommodationReservationService _reservationService;
+        private readonly Window _window;
+
+        private DateTime? _startDate;
+        public DateTime? StartDate
+        {
+            get => _startDate;
+            set
+            {
+                if (_startDate != value)
+                {
+                    _startDate = value;
+                    OnPropertyChanged();
+
+                    if (_startDate.HasValue && EndDate.HasValue && EndDate <= _startDate.Value)
+                        EndDate = _startDate.Value.AddDays(1);
+
+                    OnPropertyChanged(nameof(MinEndDate));
+                }
+            }
+        }
+
+        private DateTime? _endDate;
+        public DateTime? EndDate
+        {
+            get => _endDate;
+            set
+            {
+                if (_endDate != value)
+                {
+                    _endDate = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public DateTime MinEndDate => StartDate?.AddDays(1) ?? DateTime.Today;
+
+        public string DaysText { get; set; }
+        public string GuestsNumberText { get; set; }
+
+        public ObservableCollection<string> AvailableDates { get; set; } = new();
+        public string SelectedDateRange { get; set; }
+
+        public ICommand SearchAvailableDatesCommand { get; }
+        public ICommand ConfirmReservationCommand { get; }
+
+        public AccommodationBookingViewModel(Accommodation accommodation, User user,
+            AccommodationReservationService service, Window window)
+        {
+            _accommodation = accommodation ?? throw new ArgumentNullException(nameof(accommodation));
+            _currentUser = user ?? throw new ArgumentNullException(nameof(user));
+            _reservationService = service ?? throw new ArgumentNullException(nameof(service));
+            _window = window;
+
+            SearchAvailableDatesCommand = new RelayCommand<object?>(_ => SearchAvailableDates());
+            ConfirmReservationCommand = new RelayCommand<object?>(_ => ConfirmReservation());
+
+        }
+
+        private void SearchAvailableDates()
+        {
+            if (!ValidateInputs(out int requestedDays, out DateTime startDate, out DateTime endDate))
+                return;
+
+            List<DateTime> availableDates = _reservationService.GetAvailableStartDates(
+                _accommodation, startDate, endDate, requestedDays);
+
+            AvailableDates.Clear();
+
+            if (availableDates.Any())
+            {
+                foreach (var d in availableDates)
+                    AvailableDates.Add($"{d:MM/dd/yyyy} - {d.AddDays(requestedDays - 1):MM/dd/yyyy}");
+            }
+            else
+            {
+                SearchAndShowAlternativeDates(startDate, endDate, requestedDays);
+            }
+        }
+
+        private bool ValidateInputs(out int requestedDays, out DateTime startDate, out DateTime endDate)
+        {
+            requestedDays = 0;
+            startDate = DateTime.MinValue;
+            endDate = DateTime.MinValue;
+
+            if (StartDate == null || EndDate == null)
+            {
+                MessageBox.Show("Please select both start and end dates.");
+                return false;
+            }
+
+            if (!int.TryParse(DaysText, out requestedDays) || requestedDays <= 0)
+            {
+                MessageBox.Show("Please enter a valid number of reservation days.");
+                return false;
+            }
+
+            startDate = StartDate.Value;
+            endDate = EndDate.Value;
+
+            if (startDate > endDate)
+            {
+                MessageBox.Show("Start date must be before end date.");
+                return false;
+            }
+
+            if (requestedDays < _accommodation.MinReservationDays)
+            {
+                MessageBox.Show($"Minimum reservation days for this accommodation is {_accommodation.MinReservationDays}.");
+                return false;
+            }
+
+            int totalRangeDays = (endDate - startDate).Days + 1;
+            if (requestedDays > totalRangeDays)
+            {
+                MessageBox.Show("Requested days exceed the selected date range.");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void SearchAndShowAlternativeDates(DateTime startDate, DateTime endDate, int requestedDays)
+        {
+            MessageBox.Show("No available dates found in selected range. Searching alternatives...");
+
+            DateTime minStart = startDate.AddDays(-30);
+            if (minStart < DateTime.Today)
+                minStart = DateTime.Today;
+
+            List<DateTime> alternativeDates = _reservationService.GetAvailableStartDates(
+                _accommodation, minStart, endDate.AddDays(30), requestedDays);
+
+            AvailableDates.Clear();
+
+            if (alternativeDates.Any())
+            {
+                foreach (var d in alternativeDates)
+                    AvailableDates.Add($"{d:MM/dd/yyyy} - {d.AddDays(requestedDays - 1):MM/dd/yyyy}");
+                MessageBox.Show("Alternative dates found. Please select one.");
+            }
+            else
+            {
+                MessageBox.Show("No dates available within the alternative search range.");
+            }
+        }
+
+        private void ConfirmReservation()
+        {
+            if (string.IsNullOrEmpty(SelectedDateRange))
+            {
+                MessageBox.Show("Please select a date range from the list.");
+                return;
+            }
+
+            if (!int.TryParse(GuestsNumberText, out int guestsNumber) || guestsNumber <= 0)
+            {
+                MessageBox.Show("Please enter a valid number of guests.");
+                return;
+            }
+
+            if (guestsNumber > _accommodation.MaxGuests)
+            {
+                MessageBox.Show($"Maximum number of guests for this accommodation is {_accommodation.MaxGuests}.");
+                return;
+            }
+
+            string startDateString = SelectedDateRange.Split('-')[0].Trim();
+            DateTime selectedStartDate = DateTime.Parse(startDateString);
+
+            int requestedDays = int.Parse(DaysText);
+
+            _reservationService.CreateReservation(_accommodation, _currentUser, selectedStartDate, requestedDays, guestsNumber);
+
+            MessageBox.Show("Reservation confirmed.");
+            _window.Close();
+        }
+    }
+}
