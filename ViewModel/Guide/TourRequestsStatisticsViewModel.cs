@@ -3,7 +3,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Input;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
@@ -14,6 +13,7 @@ namespace BookingApp.ViewModel.Guide
     public class TourRequestsStatisticsViewModel : INotifyPropertyChanged
     {
         private readonly TourRequestsStatisticsService _service;
+        private readonly User _guide;
 
         public ObservableCollection<LocationDTO> Locations { get; } = new();
         public ObservableCollection<string> Languages { get; } = new();
@@ -70,6 +70,7 @@ namespace BookingApp.ViewModel.Guide
 
         public TourRequestsStatisticsViewModel(User guide)
         {
+            _guide = guide;
             _service = new TourRequestsStatisticsService(
                 Injector.Injector.CreateInstance<BookingApp.Domain.IRepositories.ITourRequestRepository>());
 
@@ -93,8 +94,8 @@ namespace BookingApp.ViewModel.Guide
                 SelectedYear = null;
                 Recalculate();
             });
-            CreateTourByLocationCommand = new RelayCommand<object>(_ => MessageBox.Show("Create Tour by Location"));
-            CreateTourByLanguageCommand = new RelayCommand<object>(_ => MessageBox.Show("Create Tour by Language"));
+            CreateTourByLocationCommand = new RelayCommand<object>(_ => CreateTourByLocation());
+            CreateTourByLanguageCommand = new RelayCommand<object>(_ => CreateTourByLanguage());
         }
 
         private void RefreshTopPicks()
@@ -126,6 +127,51 @@ namespace BookingApp.ViewModel.Guide
                     YearlyCounts.Add(new YearCountDTO(t.year, t.count));
             }
         }
+
+        private void CreateTourByLocation()
+        {
+            var top = _service.GetMostDemandedLocationLastYear();
+            if (top == null || top?.location == null) return;
+            OpenCreateTourWithPreset(top.Value.location, null);
+        }
+
+        private void CreateTourByLanguage()
+        {
+            var top = _service.GetMostDemandedLanguageLastYear();
+            if (string.IsNullOrWhiteSpace(top?.language)) return;
+            OpenCreateTourWithPreset(null, top!.Value.language);
+        }
+
+        private void OpenCreateTourWithPreset(LocationDTO location, string language)
+        {
+            var win = new BookingApp.View.Guide.CreateTour(_guide);
+            var dc = win.DataContext;
+            var vmType = dc?.GetType();
+            if (vmType == null) { win.ShowDialog(); return; }
+
+            var tourProp = vmType.GetProperty("Tour") ?? vmType.GetProperty("Model");
+            var tour = tourProp?.GetValue(dc);
+            if (tour == null) { win.ShowDialog(); return; }
+
+            var tType = tour.GetType();
+
+            if (location != null)
+            {
+                var locIdPi = tType.GetProperty("LocationId");
+                if (locIdPi?.CanWrite == true) locIdPi.SetValue(tour, location.Id);
+
+            }
+
+            if (!string.IsNullOrWhiteSpace(language))
+            {
+                var langPi = tType.GetProperty("Language");
+                if (langPi?.CanWrite == true) langPi.SetValue(tour, language);
+            }
+
+            win.ShowDialog();
+        }
+
+
 
         public void ApplyYearFilter(int? year)
         {
