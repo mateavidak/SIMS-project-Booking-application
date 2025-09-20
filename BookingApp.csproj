@@ -38,11 +38,19 @@
     <None Remove="Resources\Images\hotelBB.jpg" />
     <None Remove="Resources\Images\Owner\Alisa.jpg" />
     <None Remove="Resources\Images\Owner\CottageMilan.jpeg" />
+    <None Remove="Resources\Images\Owner\Icons\accommodations.png" />
     <None Remove="Resources\Images\Owner\Icons\accommodationType.png" />
     <None Remove="Resources\Images\Owner\Icons\accType.png" />
-    <None Remove="Resources\Images\Owner\Icons\calendar.png" />
+    <None Remove="Resources\Images\Owner\Icons\app_logo.png" />
     <None Remove="Resources\Images\Owner\Icons\capacity.png" />
+    <None Remove="Resources\Images\Owner\Icons\forums.png" />
+    <None Remove="Resources\Images\Owner\Icons\house.png" />
     <None Remove="Resources\Images\Owner\Icons\location.png" />
+    <None Remove="Resources\Images\Owner\Icons\notifications.png" />
+    <None Remove="Resources\Images\Owner\Icons\rating.png" />
+    <None Remove="Resources\Images\Owner\Icons\registration.png" />
+    <None Remove="Resources\Images\Owner\Icons\rescheduling.png" />
+    <None Remove="Resources\Images\Owner\Icons\statistics.png" />
     <None Remove="Resources\Images\Owner\Icons\user.png" />
     <None Remove="Resources\Images\Owner\Lisa.jpg" />
     <None Remove="Resources\Images\Owner\Mara.jpg" />
@@ -170,7 +178,13 @@
     <Resource Include="Resources\Images\Owner\Alisa.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\accommodations.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\Owner\Icons\accommodationType.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\app_logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\calendar.png">
@@ -179,7 +193,34 @@
     <Resource Include="Resources\Images\Owner\Icons\capacity.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\help.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\forums.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\house.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\Owner\Icons\location.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\notifications.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\rating.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\registration.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\rescheduling.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\reviews.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\statistics.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\user.png">
