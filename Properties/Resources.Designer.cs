@@ -232,6 +232,24 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Info.
+        /// </summary>
+        internal static string Info {
+            get {
+                return ResourceManager.GetString("Info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View detailed tour information.
+        /// </summary>
+        internal static string InfoTooltip {
+            get {
+                return ResourceManager.GetString("InfoTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Interesting:.
         /// </summary>
         internal static string InterestingColon {
