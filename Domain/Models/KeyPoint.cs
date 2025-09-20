@@ -31,6 +31,7 @@ namespace BookingApp.Domain.Models
         }
 
 
+
         public string[] ToCSV()
         {
             string[] values = { Id.ToString(), TourId.ToString(), Name, Order.ToString(), IsVisited.ToString() };

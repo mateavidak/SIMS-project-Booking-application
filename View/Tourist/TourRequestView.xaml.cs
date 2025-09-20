@@ -9,23 +9,29 @@ namespace BookingApp.View.Tourist
         public TourRequestView()
         {
             InitializeComponent();
-            RequestsDataGrid.ItemsSource = TourRequestRepository.GetRequestsForCurrentUser();
+
+            var requestRepo = new TourRequestRepository(); 
+            RequestsDataGrid.ItemsSource = requestRepo.GetAll(); 
             LoadRequests();
         }
 
+
+        private readonly TourRequestRepository _requestRepo = new TourRequestRepository();
+
         private void LoadRequests()
         {
-            var requests = TourRequestRepository.GetRequestsForCurrentUser();
+            var requests = _requestRepo.GetAll(); 
             RequestsDataGrid.ItemsSource = requests;
         }
 
         private void CreateNew_Click(object sender, RoutedEventArgs e)
         {
-            CreateTourRequestView createPage = new CreateTourRequestView();
+            var createPage = new CreateTourRequestView();
             createPage.ShowDialog();
 
             RequestsDataGrid.ItemsSource = null;
-            RequestsDataGrid.ItemsSource = TourRequestRepository.GetRequestsForCurrentUser();
+            RequestsDataGrid.ItemsSource = _requestRepo.GetAll(); 
         }
+
     }
 }
