@@ -297,4 +297,10 @@
   <data name="Age18to50Label" xml:space="preserve">
     <value>Between 18 and 50</value>
   </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="InfoTooltip" xml:space="preserve">
+    <value>View detailed tour information</value>
+  </data>
 </root>

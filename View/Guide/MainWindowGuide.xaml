@@ -60,12 +60,12 @@
                             <TextBlock Text="{ns:Loc Language}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
-                    <MenuItem Header="{ns:Loc English}" Command="{Binding EnglishCommand}" InputGestureText="Ctrl+E">
+                    <MenuItem Header="{ns:Loc English}" Command="{Binding EnglishCommand}" InputGestureText="Ctrl+Shift+L">
                         <MenuItem.Icon>
                             <Image Source="/Resources/Images/GuideIcons/england.png" Width="20" Height="15"/>
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="{ns:Loc Serbian}" Command="{Binding SerbianCommand}" InputGestureText="Ctrl+S">
+                    <MenuItem Header="{ns:Loc Serbian}" Command="{Binding SerbianCommand}" InputGestureText="Ctrl+Shift+L">
                         <MenuItem.Icon>
                             <Image Source="/Resources/Images/GuideIcons/serbia1.png" Width="20" Height="15"/>
                         </MenuItem.Icon>
@@ -79,8 +79,8 @@
                             <TextBlock Text="{ns:Loc Theme}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
-                    <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+H"/>
-                    <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+D"/>
+                    <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+Shift+D"/>
+                    <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+Shift+D"/>
                 </MenuItem>
 
                 <MenuItem Command="{Binding ShortcutsCommand}">
