@@ -8,33 +8,14 @@ using BookingApp.Serializer;
 
 namespace BookingApp.Domain.Models
 {
-    public class KeyPoint : ISerializable, INotifyPropertyChanged
+    public class KeyPoint : ISerializable
     {
         public int Id { get; set; }
         public int TourId { get; set; }
         public string Name { get; set; }
         public int Order { get; set; }
 
-        private bool _isVisited;
-        public bool IsVisited
-        {
-            get => _isVisited;
-            set
-            {
-                if (_isVisited != value)
-                {
-                    _isVisited = value;
-                    OnPropertyChanged(nameof(IsVisited));
-                }
-            }
-        }
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-
+        public bool IsVisited;
 
         public KeyPoint()
         {
@@ -48,6 +29,7 @@ namespace BookingApp.Domain.Models
             Order = order;
             IsVisited = false;
         }
+
 
 
         public string[] ToCSV()

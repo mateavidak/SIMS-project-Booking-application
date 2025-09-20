@@ -19,10 +19,10 @@ namespace BookingApp.Services.DTO
         {
             return columnName switch
             {
-                nameof(TourDTO.TourName) => string.IsNullOrWhiteSpace(dto.TourName)
+                nameof(TourDTO.Name) => string.IsNullOrWhiteSpace(dto.Name)
                                                 ? "Name is required."
-                                                : !NameRegex.IsMatch(dto.TourName)
-                                                  ? "Name must start with a capital letter and be 3-50 characters."
+                                                : !NameRegex.IsMatch(dto.Name)
+                                                  ? "Name must start with a capital letter "
                                                   : null,
 
                 nameof(TourDTO.Description) => string.IsNullOrWhiteSpace(dto.Description)
@@ -37,17 +37,9 @@ namespace BookingApp.Services.DTO
                                                   ? "Language must contain only letters."
                                                   : null,
 
-                nameof(TourDTO.City) => string.IsNullOrWhiteSpace(dto.City)
-                                                ? "City is required."
-                                                : !CityRegex.IsMatch(dto.City)
-                                                  ? "City must start with a capital letter."
-                                                  : null,
-
-                nameof(TourDTO.Country) => string.IsNullOrWhiteSpace(dto.Country)
-                                                ? "Country is required."
-                                                : !CountryRegex.IsMatch(dto.Country)
-                                                  ? "Country must start with a capital letter."
-                                                  : null,
+                nameof(TourDTO.LocationId) =>
+                    dto.LocationId <= 0 ? "Location is required."
+                    : null,
 
                 nameof(TourDTO.MaxTourists) => dto.MaxTourists <= 0
                                                 ? "MaxTourists must be greater than 0."
@@ -63,11 +55,10 @@ namespace BookingApp.Services.DTO
 
         public bool ValidateAll(TourDTO dto)
         {
-            if (Validate(dto, nameof(TourDTO.TourName)) is string) return false;
+            if (Validate(dto, nameof(TourDTO.Name)) is string) return false;
             if (Validate(dto, nameof(TourDTO.Description)) is string) return false;
             if (Validate(dto, nameof(TourDTO.Language)) is string) return false;
-            if (Validate(dto, nameof(TourDTO.City)) is string) return false;
-            if (Validate(dto, nameof(TourDTO.Country)) is string) return false;
+            if (Validate(dto, nameof(TourDTO.LocationId)) is string) return false;
             if (Validate(dto, nameof(TourDTO.MaxTourists)) is string) return false;
             if (Validate(dto, nameof(TourDTO.DurationHours)) is string) return false;
 

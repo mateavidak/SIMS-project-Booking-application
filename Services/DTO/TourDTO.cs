@@ -22,7 +22,7 @@ namespace BookingApp.Services.DTO
         }
 
         private string name;
-        public string TourName
+        public string Name
         {
             get => name;
             set { if (name != value) { name = value; OnPropertyChanged(); } }
@@ -69,12 +69,19 @@ namespace BookingApp.Services.DTO
             get => country;
             set { if (country != value) { country = value; OnPropertyChanged(); } }
         }
+        private int locationId;
+        public int LocationId
+        {
+            get => locationId;
+            set { if (locationId != value) { locationId = value; OnPropertyChanged(); } }
+        }
 
         public int GuideId { get; set; }
 
-        public ObservableCollection<TourStartTime> TourStartTimes { get; set; } = new();
-        public ObservableCollection<KeyPoint> KeyPoints { get; set; } = new();
-        public ObservableCollection<Image> Images { get; set; } = new();
+        public ObservableCollection<TourStartTimeDTO> TourStartTimes { get; set; } = new();
+        public ObservableCollection<KeyPointDTO> KeyPoints { get; set; } = new();
+        public ObservableCollection<ImageDTO> Images { get; set; } = new();
+
 
         public Location Location => new Location { City = City, Country = Country };
 
@@ -116,7 +123,7 @@ namespace BookingApp.Services.DTO
 
 
         public string LocationText => $"{City}, {Country}";
-
+        /*
         public string InfoEmptySpots
         {
             get
@@ -135,7 +142,7 @@ namespace BookingApp.Services.DTO
                 }
                 return sb.ToString().TrimEnd();
             }
-        }
+        }*/
 
 
         public string ImagePath => Images != null && Images.Count > 0

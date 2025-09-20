@@ -5,6 +5,7 @@ using BookingApp.Services;
 using BookingApp.View.Guest;
 using BookingApp.View.Guide;
 using BookingApp.View.Owner;
+using BookingApp.View.Tourist;
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;

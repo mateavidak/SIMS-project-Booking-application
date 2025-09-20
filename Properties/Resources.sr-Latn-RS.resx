@@ -1,0 +1,306 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddTour" xml:space="preserve">
+    <value>Dodaj turu</value>
+  </data>
+  <data name="AllTime" xml:space="preserve">
+    <value>Sve vrijeme</value>
+  </data>
+  <data name="Attended" xml:space="preserve">
+    <value>Prisustovao</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="CancelTour" xml:space="preserve">
+    <value>Otkazivanje ture</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="CreateTour" xml:space="preserve">
+    <value>Kreiranje ture</value>
+  </data>
+  <data name="DescriptionColon" xml:space="preserve">
+    <value>Opis:</value>
+  </data>
+  <data name="DurationColon" xml:space="preserve">
+    <value>Trajanje:</value>
+  </data>
+  <data name="DurationHoursColon" xml:space="preserve">
+    <value>Trajanje (u satima):</value>
+  </data>
+  <data name="EndTour" xml:space="preserve">
+    <value>Završi turu</value>
+  </data>
+  <data name="EndTourEmergency" xml:space="preserve">
+    <value>Završi turu vanredno</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>Engleski</value>
+  </data>
+  <data name="FinishedTours" xml:space="preserve">
+    <value>Završene ture</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+  <data name="GeneratePDF" xml:space="preserve">
+    <value>Generiši PDF</value>
+  </data>
+  <data name="ImageColon" xml:space="preserve">
+    <value>Slika:</value>
+  </data>
+  <data name="InterestingColon" xml:space="preserve">
+    <value>Zanimljivo:</value>
+  </data>
+  <data name="KeyPoint" xml:space="preserve">
+    <value>Ključna tačka</value>
+  </data>
+  <data name="KeyPointColon" xml:space="preserve">
+    <value>Ključne tačke:</value>
+  </data>
+  <data name="KeyPoints" xml:space="preserve">
+    <value>Ključne tačke</value>
+  </data>
+  <data name="KnowledgeColon" xml:space="preserve">
+    <value>Znanje:</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="LanguageColon" xml:space="preserve">
+    <value>Jezik:</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Prezime</value>
+  </data>
+  <data name="LocationColon" xml:space="preserve">
+    <value>Lokacija:</value>
+  </data>
+  <data name="LogOut" xml:space="preserve">
+    <value>Odjava</value>
+  </data>
+  <data name="MaxTouristsColon" xml:space="preserve">
+    <value>Maksimalni broj turista:</value>
+  </data>
+  <data name="MostVisitedTour" xml:space="preserve">
+    <value>Najposjećenija tura:</value>
+  </data>
+  <data name="NameColon" xml:space="preserve">
+    <value>Naziv:</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Prijavi:</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Recenzije</value>
+  </data>
+  <data name="Serbian" xml:space="preserve">
+    <value>Srpski</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>Prečice</value>
+  </data>
+  <data name="ShowReviews" xml:space="preserve">
+    <value>Prikaži recenzije</value>
+  </data>
+  <data name="StartTour" xml:space="preserve">
+    <value>Započni turu</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="TodaysTours" xml:space="preserve">
+    <value>Današnje ture</value>
+  </data>
+  <data name="TouristAgeColon" xml:space="preserve">
+    <value>Godine turista:</value>
+  </data>
+  <data name="Tourists" xml:space="preserve">
+    <value>Turisti</value>
+  </data>
+  <data name="TourReviews" xml:space="preserve">
+    <value>Recenzije tura</value>
+  </data>
+  <data name="TourStartTimeColon" xml:space="preserve">
+    <value>Početak ture:</value>
+  </data>
+  <data name="TourStartTimes" xml:space="preserve">
+    <value>Početak ture</value>
+  </data>
+  <data name="TourStatistics" xml:space="preserve">
+    <value>Statistika tura</value>
+  </data>
+  <data name="UpcomingTours" xml:space="preserve">
+    <value>Predstojeće ture</value>
+  </data>
+  <data name="Nav.TodaysTours" xml:space="preserve">
+    <value>Današnje ture</value>
+  </data>
+  <data name="Nav.UpcomingTours" xml:space="preserve">
+    <value>Predstojeće ture</value>
+  </data>
+  <data name="Nav.FinishedTours" xml:space="preserve">
+    <value>Završene ture</value>
+  </data>
+  <data name="Nav.TourStatistics" xml:space="preserve">
+    <value>Statistika tura</value>
+  </data>
+  <data name="Nav.TourRequestStatistics" xml:space="preserve">
+    <value>Statistika zahtjeva za ture</value>
+  </data>
+  <data name="Nav.TourRequests" xml:space="preserve">
+    <value>Zahtjevi za ture</value>
+  </data>
+  <data name="Nav.ComplexRequests" xml:space="preserve">
+    <value>Kompleksni zahtjevi</value>
+  </data>
+  <data name="Nav.Group.Tours" xml:space="preserve">
+    <value>Ture</value>
+  </data>
+  <data name="Nav.Group.Statistics" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Nav.Group.Requests" xml:space="preserve">
+    <value>Zahtjevi</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Komentar</value>
+  </data>
+  <data name="Under18Label" xml:space="preserve">
+    <value>Ispod 18</value>
+  </data>
+  <data name="Over50Label" xml:space="preserve">
+    <value>Preko 50</value>
+  </data>
+  <data name="Age18to50Label" xml:space="preserve">
+    <value>Između 18 i 50</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="InfoTooltip" xml:space="preserve">
+    <value>Prikaži detalje o turi</value>
+  </data>
+</root>

@@ -1,117 +1,164 @@
 ﻿<Window x:Class="BookingApp.View.Guide.TourReviewGuide"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="TourReviewGuide" Height="450" Width="800">
+        xmlns:ns="clr-namespace:BookingApp.Localization"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        Title="{ns:Loc TourReviews}"
+        Height="600" Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Guide.BackgroundBrush}"
+        Foreground="{DynamicResource Guide.ForegroundBrush}"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
+                <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
+                <ResourceDictionary Source="/Styles/Themes/Light.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        </ResourceDictionary>
+    </Window.Resources>
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Naslov -->
             <RowDefinition Height="*"/>
-            <!-- Lista sa skrolom -->
             <RowDefinition Height="Auto"/>
-            <!-- Dugmad dole -->
         </Grid.RowDefinitions>
 
-        <!-- NASLOV -->
-        <TextBlock Text="Reviews"
-                   FontSize="28"
-                   FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   Margin="0,0,0,10"/>
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <fa:ImageAwesome Icon="Star" Width="18" Height="18" Margin="0,0,8,0"
+                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                <TextBlock Text="{ns:Loc Reviews}" Style="{StaticResource Title.H1}"/>
+            </StackPanel>
+        </Border>
 
-        <!-- LISTA -->
-        <!-- LISTA -->
-        <ListBox x:Name="ReviewsListBox"
-         Grid.Row="1"
-         ItemsSource="{Binding Reviews}"
-         SelectionMode="Extended"
-         ScrollViewer.VerticalScrollBarVisibility="Auto"
-         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0" Margin="0,0,0,12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ListBox x:Name="ReviewsListBox"
+                         ItemsSource="{Binding Reviews}"
+                         SelectionMode="Extended"
+                         BorderThickness="0"
+                         HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,0,12"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
 
-            <!-- Nateraj svaku stavku da popuni širinu -->
-            <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem">
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                    <Setter Property="Padding" Value="0"/>
-                    <Setter Property="Margin" Value="0,0,0,10"/>
-                </Style>
-            </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="12" Padding="16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="380"/>
+                                        <ColumnDefinition Width="56"/>
+                                    </Grid.ColumnDefinitions>
 
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <!-- Kartica recenzije -->
-                    <Border BorderBrush="#808080"
-                    BorderThickness="1.5"
-                    CornerRadius="8"
-                    Background="White"
-                    Padding="20"
-                    Margin="5,0"
-                    MinHeight="160"
-                    HorizontalAlignment="Stretch">
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,0,16,0">
+                                        <TextBlock FontWeight="Bold" FontSize="{StaticResource Fs.H2}" Text="{Binding TouristName}"/>
+                                        <TextBlock Text="{Binding JoinedKeyPointName}" Style="{StaticResource Text.Muted}" FontStyle="Italic" Margin="0,2,0,6"/>
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <TextBlock Text="{ns:Loc KnowledgeColon}" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding GuideKnowledge}" Margin="4,0,12,0"/>
+                                            <TextBlock Text="{ns:Loc LanguageColon}" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding GuideLanguage}" Margin="4,0,12,0"/>
+                                            <TextBlock Text="{ns:Loc InterestingColon}" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding TourInterest}" Margin="4,0,0,0"/>
+                                        </WrapPanel>
+                                        <Border Style="{StaticResource Card}">
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="120"
+                                                          Background="{DynamicResource Guide.CardBrush}">
+                                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="6,4"/>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </StackPanel>
 
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
+                                    <Grid Grid.Column="1" Height="240" VerticalAlignment="Top">
+                                        <Border CornerRadius="{StaticResource R.Card}"
+                                                Background="{DynamicResource Guide.PanelBrush}"
+                                                BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                                BorderThickness="1"
+                                                ClipToBounds="True">
+                                            <Grid>
+                                                <Image Source="{Binding CurrentImagePath}"
+                                                       Width="360" Height="240"
+                                                       Stretch="UniformToFill"/>
+                                                <Button Style="{StaticResource Btn.Secondary}" Width="36" Height="36" Padding="0"
+                                                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0"
+                                                        Click="PrevImage_Click">
+                                                    <fa:ImageAwesome Icon="AngleLeft" Width="16" Height="16"/>
+                                                </Button>
+                                                <Button Style="{StaticResource Btn.Secondary}" Width="36" Height="36" Padding="0"
+                                                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0"
+                                                        Click="NextImage_Click">
+                                                    <fa:ImageAwesome Icon="AngleRight" Width="16" Height="16"/>
+                                                </Button>
+                                                <Border Background="#99000000" CornerRadius="{StaticResource R.Card}" Padding="6,2"
+                                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8">
+                                                    <TextBlock Foreground="White" FontWeight="SemiBold">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding StringFormat="{}{0}/{1}">
+                                                                <Binding Path="ImageIndex"/>
+                                                                <Binding Path="Images.Count"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <TextBlock Text="{ns:Loc NoPhotos}"
+                                                   FontStyle="Italic"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Muted}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Images.Count}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
 
-                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                <TextBlock FontWeight="Bold" FontSize="16" Text="{Binding TouristName}"/>
-                                <TextBlock Text="{Binding JoinedKeyPointName}" FontStyle="Italic" Foreground="Gray"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                    <TextBlock Text="Knowledge: " FontWeight="Bold"/>
-                                    <TextBlock Text="{Binding GuideKnowledge}" Margin="0,0,12,0"/>
-                                    <TextBlock Text="Language: " FontWeight="Bold"/>
-                                    <TextBlock Text="{Binding GuideLanguage}" Margin="0,0,12,0"/>
-                                    <TextBlock Text="Interesting: " FontWeight="Bold"/>
-                                    <TextBlock Text="{Binding TourInterest}"/>
-                                </StackPanel>
-                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                            </StackPanel>
+                                    <Grid Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <fa:ImageAwesome Icon="TimesCircle" Width="44" Height="44" Foreground="Red"
+                                                         Visibility="{Binding IsReported, Converter={StaticResource BoolToVis}}"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+        </Border>
 
-                            <ItemsControl Grid.Column="1" ItemsSource="{Binding Images}" Margin="10,0,20,0" VerticalAlignment="Center">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal"/>
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Image Source="{Binding Path}" Width="120" Height="90" Margin="4,0"/>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-
-                            <!-- X skroz desno, veći -->
-                            <TextBlock Grid.Column="2" Text="X" FontSize="48" FontWeight="Bold"
-           Foreground="Red" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsReported}" Value="True">
-                                                <Setter Property="Visibility" Value="Visible"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-
-        <StackPanel Grid.Row="2"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    Margin="0,10,0,0">
-            <Button Content="Report" Width="100" Margin="0,0,10,0" Click="Report_Click"/>
-            <Button Content="Close" Width="100" Click="Close_Click"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Style="{StaticResource Btn.Secondary}" Width="140" Margin="0,0,12,0" Click="Report_Click">
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="Flag" Width="16" Height="16" Margin="0,0,6,0"/>
+                    <TextBlock Text="{ns:Loc Report}"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Btn.Primary}" Width="140" Click="Close_Click">
+                <StackPanel Orientation="Horizontal">
+                    <fa:ImageAwesome Icon="Times" Width="16" Height="16" Margin="0,0,6,0"/>
+                    <TextBlock Text="{ns:Loc Close}"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
     </Grid>
 </Window>

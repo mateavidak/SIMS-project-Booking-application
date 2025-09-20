@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Tour Requests" Height="400" Width="600">
     <Grid>
-        <DataGrid x:Name="RequestsDataGrid" AutoGenerateColumns="False" Margin="10,10,10,50">
+        <DataGrid ItemsSource="{Binding Requests}" AutoGenerateColumns="False" Margin="10,10,10,50">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="City" Binding="{Binding City}" Width="*"/>
                 <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="*"/>
@@ -15,6 +15,11 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button Content="Create New" Width="120" Height="30" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" Click="CreateNew_Click"/>
+        <Button Content="Create New"
+                Width="120" Height="30"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="10"
+                Command="{Binding CreateNewCommand}"/>
     </Grid>
 </Window>
