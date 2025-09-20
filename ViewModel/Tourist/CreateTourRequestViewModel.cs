@@ -50,7 +50,7 @@ namespace BookingApp.ViewModel.Tourist
         }
 
         private void Submit()
-        {
+        {/*
             var newRequest = new TourRequest
             {
                 City = "Belgrade",
@@ -65,7 +65,7 @@ namespace BookingApp.ViewModel.Tourist
                 CreatedAt = DateTime.Now
             };
 
-            _tourRequestRepository.AddRequest(newRequest);
+            _tourRequestRepository.AddRequest(newRequest);*/
         }
 
     }
