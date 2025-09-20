@@ -37,7 +37,19 @@ namespace BookingApp.Services
 
 
 
-        public void Accept(int requestId) => _repo.MarkAccepted(requestId);
+        public void Accept(int requestId, DateTime chosenDateTime)
+        {
+            var all = _repo.GetAll() ?? new List<TourRequest>();
+            var req = all.FirstOrDefault(r => r.Id == requestId);
+            if (req == null) throw new InvalidOperationException("Tour request not found.");
+
+            req.Status = "accepted";
+            req.StartDate = chosenDateTime;
+            req.EndDate = chosenDateTime;
+
+            _repo.Update(req);
+        }
+
         public void Decline(int requestId) => _repo.MarkDeclined(requestId);
     }
 }

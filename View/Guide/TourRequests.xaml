@@ -257,7 +257,7 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <Button Width="100" Margin="0,0,6,0"
                                                         Style="{DynamicResource Btn.Primary}"
-                                                        Command="{Binding DataContext.AcceptItemCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                        Command="{Binding DataContext.AcceptCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                         CommandParameter="{Binding}">
                                                         <StackPanel Orientation="Horizontal">
                                                             <fa:ImageAwesome Icon="CheckCircle" Width="14" Height="14" VerticalAlignment="Center"
@@ -267,7 +267,7 @@
                                                     </Button>
                                                     <Button Width="100"
                                                         Style="{DynamicResource Btn.Secondary}"
-                                                        Command="{Binding DataContext.DeclineItemCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                        Command="{Binding DataContext.DeclineCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                         CommandParameter="{Binding}">
                                                         <StackPanel Orientation="Horizontal">
                                                             <fa:ImageAwesome Icon="TimesCircle" Width="14" Height="14" VerticalAlignment="Center"

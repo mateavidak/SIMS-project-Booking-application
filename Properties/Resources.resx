@@ -303,4 +303,7 @@
   <data name="InfoTooltip" xml:space="preserve">
     <value>View detailed tour information</value>
   </data>
+  <data name="SelectDate" xml:space="preserve">
+    <value>Select Date:</value>
+  </data>
 </root>

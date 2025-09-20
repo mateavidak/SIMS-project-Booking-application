@@ -4,12 +4,14 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Windows;
 using System.Windows.Input;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
+using BookingApp.View.Guide;
 
 namespace BookingApp.ViewModel.Guide
 {
@@ -62,16 +64,7 @@ namespace BookingApp.ViewModel.Guide
         public TourRequestDTO Selected
         {
             get => _selected;
-            set
-            {
-                if (!ReferenceEquals(_selected, value))
-                {
-                    _selected = value;
-                    OnPropertyChanged();
-                    (AcceptCommand as RelayCommand)?.RaiseCanExecuteChanged();
-                    (DeclineCommand as RelayCommand)?.RaiseCanExecuteChanged();
-                }
-            }
+            set { _selected = value; OnPropertyChanged(); }
         }
 
         public ICommand SearchCommand { get; }
@@ -86,8 +79,8 @@ namespace BookingApp.ViewModel.Guide
 
             SearchCommand = new RelayCommand(Search);
             ClearCommand = new RelayCommand(Clear);
-            AcceptCommand = new RelayCommand(Accept, () => Selected != null);
-            DeclineCommand = new RelayCommand(Decline, () => Selected != null);
+            AcceptCommand = new RelayCommand<TourRequestDTO>(Accept, r => r != null);
+            DeclineCommand = new RelayCommand<TourRequestDTO>(Decline, r => r != null);
 
             LoadSources();
             LoadAll();
@@ -139,17 +132,23 @@ namespace BookingApp.ViewModel.Guide
             LoadAll();
         }
 
-        private void Accept()
+        private void Accept(TourRequestDTO item)
         {
-            if (Selected == null) return;
-            _service.Accept(Selected.Id);
-            Search();
+            if (item == null) return;
+
+            var win = new AcceptRequest(item, chosenDateTime =>
+            {
+                _service.Accept(item.Id, chosenDateTime);
+                Search();
+            });
+
+            win.ShowDialog();
         }
 
-        private void Decline()
+        private void Decline(TourRequestDTO item)
         {
-            if (Selected == null) return;
-            _service.Decline(Selected.Id);
+            if (item == null) return;
+            _service.Decline(item.Id);
             Search();
         }
 
