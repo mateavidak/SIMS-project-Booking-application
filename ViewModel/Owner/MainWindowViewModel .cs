@@ -46,10 +46,14 @@ namespace BookingApp.ViewModel.Owner
 
             CurrentUserText = $"{_currentUser.Username}(Owner)";
 
-            CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService);
+            CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm);
 
-            ShowAccommodationsCommand = new RelayCommand(_ => CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService));
-            AccommodationRegistrationCommand = new RelayCommand(_ => CurrentView = new AccommodationRegistrationViewModel());
+            ShowAccommodationsCommand = new RelayCommand(_ => CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm));
+            AccommodationRegistrationCommand = new RelayCommand(_ => CurrentView = new AccommodationRegistrationViewModel(_currentUser.Id,
+                _mainService.GetAccommodationService(),
+                _mainService.GetLocationService(),
+                _mainService.GetImageService()
+            ));
             RateGuestsCommand = new RelayCommand(_ => CurrentView = new GuestRatingViewModel());
             GuestReviewsCommand = new RelayCommand(_ => CurrentView = new GuestReviewsViewModel());
             ReservationReschedulingCommand = new RelayCommand(_ => CurrentView = new ReservationReschedulingViewModel());

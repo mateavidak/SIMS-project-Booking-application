@@ -20,25 +20,25 @@
                 CornerRadius="6" BorderBrush="#ddd"
                 BorderThickness="1" Margin="0,0,0,20">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="Country:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBlock Text="Country:" VerticalAlignment="Center" Margin="0,0,5,0" FontSize="14"/>
                 <ComboBox Width="120"
                           ItemsSource="{Binding Countries}"
                           SelectedItem="{Binding SelectedCountry}"
                           Margin="0,0,15,0"/>
 
-                <TextBlock Text="City:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBlock Text="City:" VerticalAlignment="Center" Margin="0,0,5,0" FontSize="14"/>
                 <ComboBox Width="120"
                           ItemsSource="{Binding Cities}"
                           SelectedItem="{Binding SelectedCity}"
                           Margin="0,0,15,0"/>
 
-                <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,5,0" FontSize="14"/>
                 <TextBox Width="150"
                          Text="{Binding SearchName, UpdateSourceTrigger=PropertyChanged}"
                          Margin="0,0,15,0"/>
 
                 <Button Content="Search"
-                        Width="90" Height="28"
+                        Width="90" Height="28" FontSize="14"
                         Background="#2196F3" Foreground="White"
                         BorderThickness="0"
                         Command="{Binding SearchCommand}"/>
@@ -47,12 +47,12 @@
 
         <Button Grid.Row="2"
                 Content="Register accommodation"
-                Width="200" Height="35"
+                Width="200" Height="35" FontSize="14"
                 HorizontalAlignment="Left"
                 Background="#2196F3" Foreground="White"
                 BorderThickness="0"
                 Margin="0,0,0,20"
-                Command="{Binding RegisterAccommodationCommand}"/>
+                Command="{Binding AccommodationRegistrationCommand}"/>
 
         <ScrollViewer Grid.Row="3"
                       VerticalScrollBarVisibility="Auto">
@@ -68,7 +68,7 @@
                         <Border BorderBrush="#ddd" BorderThickness="1"
                                 CornerRadius="8" Margin="12"
                                 Background="#f5f5f5"
-                                Width="380" Height="165">
+                                Width="385" Height="165">
                             <Border.Effect>
                                 <DropShadowEffect Color="Gray" BlurRadius="6" ShadowDepth="2"/>
                             </Border.Effect>

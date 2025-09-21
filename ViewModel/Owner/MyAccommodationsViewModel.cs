@@ -1,13 +1,14 @@
-﻿using BookingApp.Services.DTO;
-using BookingApp.Services;
+﻿using BookingApp.Services;
+using BookingApp.Services.DTO;
+using BookingApp.ViewModel.Guide;
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using BookingApp.ViewModel.Guide;
-using System.Windows.Input;
 using System.Linq;
-using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Owner
 {
@@ -15,6 +16,7 @@ namespace BookingApp.ViewModel.Owner
     {
         private readonly int _ownerId;
         private readonly OwnerMainService _mainService;
+        private readonly Action<object> _navigate;
 
         private List<AccommodationDTO> _allAccommodations;
 
@@ -47,10 +49,11 @@ namespace BookingApp.ViewModel.Owner
         public ICommand SearchCommand { get; }
         public ICommand AccommodationRegistrationCommand { get; }
 
-        public MyAccommodationsViewModel(int ownerId, OwnerMainService mainService)
+        public MyAccommodationsViewModel(int ownerId, OwnerMainService mainService, Action<object> navigate)
         {
             _ownerId = ownerId;
             _mainService = mainService;
+            _navigate = navigate;
 
             _allAccommodations = _mainService.GetAccommodationsForOwner(_ownerId).ToList();
 
@@ -62,13 +65,12 @@ namespace BookingApp.ViewModel.Owner
             SearchCommand = new RelayCommand(_ => ApplyFilter());
 
             AccommodationRegistrationCommand = new RelayCommand(_ =>
-            {
-                Application.Current.Dispatcher.Invoke(() =>
-                {
-                    ((MainWindowViewModel)Application.Current.MainWindow.DataContext).CurrentView =
-                        new AccommodationRegistrationViewModel();
-                });
-            });
+            _navigate(new AccommodationRegistrationViewModel(
+                _ownerId,
+                _mainService.GetAccommodationService(),
+                _mainService.GetLocationService(),
+                _mainService.GetImageService()
+            )));
         }
 
         private void ApplyFilter()
@@ -94,4 +96,3 @@ namespace BookingApp.ViewModel.Owner
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
-
