@@ -1,4 +1,5 @@
 ﻿using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.View.Guest;
 using BookingApp.ViewModel.Guide;
@@ -25,6 +26,7 @@ namespace BookingApp.ViewModel.Guest
         public string ReservationDays { get; }
 
         public ICommand GoBackCommand { get; }
+        public ICommand AccommodationSelectedCommand { get; }
 
         public AccommodationSearchViewModel(User user,
                                             AccommodationService accommodationService,
@@ -48,26 +50,49 @@ namespace BookingApp.ViewModel.Guest
             var filtered = _accommodationService.SearchAccommodations(name, city, country, type, guests, days);
 
             Accommodations = new ObservableCollection<AccommodationCard>(
-                filtered.Select(a => new AccommodationCard
-                {
-                    Name = a.Name,
-                    Location = a.Location.City + ", " + a.Location.Country,
-                    Type = a.Type.ToString(),
-                    MaxGuests = a.MaxGuests,
-                    MinDays = a.MinReservationDays,
-                    ImagePath = a.Images != null && a.Images.Any()
-                        ? "../../" + a.Images.First().Path
-                        : "../../placeholder.png"
-                })
+                filtered.Select(MapToCard)
             );
 
             GoBackCommand = new RelayCommand<object>(_ => GoBack());
+            AccommodationSelectedCommand = new RelayCommand<AccommodationCard>(OpenAccommodation);
         }
 
         private void GoBack()
         {
-            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(new AccommodationOverviewPage(_currentUser, _accommodationService));
+        }
+
+        private void OpenAccommodation(AccommodationCard card)
+        {
+            if (card == null) return;
+
+            var accommodation = _accommodationService.GetAllAccommodations()
+                .FirstOrDefault(a => a.Name == card.Name);
+
+            if (accommodation == null) return;
+
+            var repo = new AccommodationReservationRepository();
+            var service = new AccommodationReservationService(repo);
+
+            var bookingPage = new AccommodationBookingPage(accommodation, _currentUser, service);
+            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(bookingPage);
+        }
+
+        private AccommodationCard MapToCard(Accommodation a)
+        {
+            return new AccommodationCard
+            {
+                Name = a.Name,
+                Location = a.Location.City + ", " + a.Location.Country,
+                Type = a.Type.ToString(),
+                MaxGuests = a.MaxGuests,
+                MinDays = a.MinReservationDays,
+                ImagePath = a.Images != null && a.Images.Any()
+                    ? "../../" + a.Images.First().Path
+                    : "../../placeholder.png"
+            };
         }
     }
 }

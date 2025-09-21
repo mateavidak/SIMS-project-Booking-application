@@ -104,28 +104,33 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Margin="5" Padding="10">
+                                <Border.InputBindings>
+                                    <MouseBinding Gesture="LeftClick"
+                                  Command="{Binding DataContext.AccommodationSelectedCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                  CommandParameter="{Binding}"/>
+                                </Border.InputBindings>
                                 <DockPanel>
                                     <Image Source="{Binding ImagePath}" Width="120" Height="100" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
                                     <StackPanel>
                                         <TextBlock Margin="0,2,0,2">
-                                            <Run Text="🏠 Name: " FontWeight="Bold"/>
-                                            <Run Text="{Binding Name}"/>
+                            <Run Text="🏠 Name: " FontWeight="Bold"/>
+                            <Run Text="{Binding Name}"/>
                                         </TextBlock>
                                         <TextBlock Margin="0,2,0,2">
-                                            <Run Text="📍 Location: " FontWeight="Bold"/>
-                                            <Run Text="{Binding Location}"/>
+                            <Run Text="📍 Location: " FontWeight="Bold"/>
+                            <Run Text="{Binding Location}"/>
                                         </TextBlock>
                                         <TextBlock Margin="0,2,0,2">
-                                            <Run Text="🏘 Type: " FontWeight="Bold"/>
-                                            <Run Text="{Binding Type}"/>
+                            <Run Text="🏘 Type: " FontWeight="Bold"/>
+                            <Run Text="{Binding Type}"/>
                                         </TextBlock>
                                         <TextBlock Margin="0,2,0,2">
-                                            <Run Text="👥 Max guests: " FontWeight="Bold"/>
-                                            <Run Text="{Binding MaxGuests}"/>
+                            <Run Text="👥 Max guests: " FontWeight="Bold"/>
+                            <Run Text="{Binding MaxGuests}"/>
                                         </TextBlock>
                                         <TextBlock Margin="0,2,0,2">
-                                            <Run Text="📅 Min days: " FontWeight="Bold"/>
-                                            <Run Text="{Binding MinDays}"/>
+                            <Run Text="📅 Min days: " FontWeight="Bold"/>
+                            <Run Text="{Binding MinDays}"/>
                                         </TextBlock>
                                     </StackPanel>
                                 </DockPanel>
@@ -133,6 +138,7 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+
 
                 <Button Content="Log out"
                         Width="100" Height="30"

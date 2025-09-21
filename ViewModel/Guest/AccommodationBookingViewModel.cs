@@ -19,6 +19,15 @@ namespace BookingApp.View.Guest
         private readonly AccommodationReservationService _reservationService;
         private readonly Page _page;
 
+        public string Name => _accommodation.Name;
+        public string Location => $"{_accommodation.Location.City}, {_accommodation.Location.Country}";
+        public string Type => _accommodation.Type.ToString();
+        public int MaxGuests => _accommodation.MaxGuests;
+        public int MinDays => _accommodation.MinReservationDays;
+        public string ImagePath => _accommodation.Images != null && _accommodation.Images.Any()
+            ? "../../" + _accommodation.Images.First().Path
+            : "../../placeholder.png";
+
         private DateTime? _startDate;
         public DateTime? StartDate
         {
@@ -62,6 +71,7 @@ namespace BookingApp.View.Guest
 
         public ICommand SearchAvailableDatesCommand { get; }
         public ICommand ConfirmReservationCommand { get; }
+        public ICommand GoBackCommand { get; }
 
         public AccommodationBookingViewModel(Accommodation accommodation, User user,
             AccommodationReservationService service, Page page)
@@ -73,6 +83,13 @@ namespace BookingApp.View.Guest
 
             SearchAvailableDatesCommand = new RelayCommand<object?>(_ => SearchAvailableDates());
             ConfirmReservationCommand = new RelayCommand<object?>(_ => ConfirmReservation());
+            GoBackCommand = new RelayCommand<object?>(_ => GoBack());
+        }
+
+        private void GoBack()
+        {
+            if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
+                _page.NavigationService.GoBack();
         }
 
         private void SearchAvailableDates()
