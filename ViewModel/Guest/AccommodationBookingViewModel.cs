@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace BookingApp.View.Guest
@@ -16,7 +17,7 @@ namespace BookingApp.View.Guest
         private readonly Accommodation _accommodation;
         private readonly User _currentUser;
         private readonly AccommodationReservationService _reservationService;
-        private readonly Window _window;
+        private readonly Page _page;
 
         private DateTime? _startDate;
         public DateTime? StartDate
@@ -63,16 +64,15 @@ namespace BookingApp.View.Guest
         public ICommand ConfirmReservationCommand { get; }
 
         public AccommodationBookingViewModel(Accommodation accommodation, User user,
-            AccommodationReservationService service, Window window)
+            AccommodationReservationService service, Page page)
         {
             _accommodation = accommodation ?? throw new ArgumentNullException(nameof(accommodation));
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
             _reservationService = service ?? throw new ArgumentNullException(nameof(service));
-            _window = window;
+            _page = page ?? throw new ArgumentNullException(nameof(page));
 
             SearchAvailableDatesCommand = new RelayCommand<object?>(_ => SearchAvailableDates());
             ConfirmReservationCommand = new RelayCommand<object?>(_ => ConfirmReservation());
-
         }
 
         private void SearchAvailableDates()
@@ -192,7 +192,9 @@ namespace BookingApp.View.Guest
             _reservationService.CreateReservation(_accommodation, _currentUser, selectedStartDate, requestedDays, guestsNumber);
 
             MessageBox.Show("Reservation confirmed.");
-            _window.Close();
+
+            if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
+                _page.NavigationService.GoBack();
         }
     }
 }

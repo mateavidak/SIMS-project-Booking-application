@@ -80,10 +80,10 @@ namespace BookingApp.View
                 _ => new CommentsOverview(user)
             };
 
+            Application.Current.MainWindow = w;
             w.Show();
 
-            if (user.Type is not UserType.Guest)
-                Close();
+            Close();
         }
 
         private static OwnerMainService BuildOwnerService()
@@ -110,12 +110,11 @@ namespace BookingApp.View
             return new MainWindow(user, BuildOwnerService());
         }
 
-
         private static Window BuildGuestWindow(User user)
         {
             IAccommodationRepository repo = new AccommodationRepository();
             var service = new AccommodationService(repo);
-            return new AccommodationOverview(user, service);
+            return new MobileAppWindow(user, service);
         }
 
         private void SignUpView(object sender, RoutedEventArgs e)

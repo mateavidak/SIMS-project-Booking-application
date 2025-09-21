@@ -1,8 +1,8 @@
-﻿<Window x:Class="BookingApp.View.Guest.GuestReservations"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Guest reservations" Width="800" Height="700"
-        WindowStartupLocation="CenterScreen">
+﻿<Page x:Class="BookingApp.View.Guest.GuestReservationsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Guest reservations">
+
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="10">
             <TextBlock Text="Active reservations" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
@@ -24,7 +24,7 @@
                                     <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
                                     <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
                                     <Button Content="Change" Margin="0,5,0,0"
-                                            Command="{Binding DataContext.ChangeReservationCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            Command="{Binding DataContext.ChangeReservationCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding}"/>
                                 </StackPanel>
                             </DockPanel>
@@ -107,7 +107,7 @@
                                     <TextBlock Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}"/>
                                     <TextBlock Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}"/>
                                     <Button Content="Rate this stay" Margin="0,5,0,0"
-                                            Command="{Binding DataContext.RateReservationCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            Command="{Binding DataContext.RateReservationCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding}"/>
                                 </StackPanel>
                             </DockPanel>
@@ -117,4 +117,4 @@
             </ListBox>
         </StackPanel>
     </ScrollViewer>
-</Window>
+</Page>

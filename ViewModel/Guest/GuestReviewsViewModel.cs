@@ -4,6 +4,7 @@ using BookingApp.ViewModel.Tourist;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.View.Guest
 {
@@ -11,7 +12,7 @@ namespace BookingApp.View.Guest
     {
         private readonly User _currentUser;
         private readonly GuestReviewsService _guestReviewService;
-        private readonly Window _window;
+        private readonly Page _page;
 
         public ObservableCollection<object> Reviews { get; set; } = new();
 
@@ -22,11 +23,11 @@ namespace BookingApp.View.Guest
             set { _infoVisibility = value; OnPropertyChanged(); }
         }
 
-        public GuestReviewsViewModel(User user, GuestReviewsService service, Window window)
+        public GuestReviewsViewModel(User user, GuestReviewsService service, Page page)
         {
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
             _guestReviewService = service ?? throw new ArgumentNullException(nameof(service));
-            _window = window;
+            _page = page ?? throw new ArgumentNullException(nameof(page));
 
             LoadGuestReviews();
         }

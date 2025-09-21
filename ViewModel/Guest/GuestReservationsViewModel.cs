@@ -6,6 +6,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 using DomainReschedulingRequest = BookingApp.Domain.Models.ReservationReschedulingRequest;
@@ -18,7 +19,7 @@ namespace BookingApp.View.Guest
         private readonly AccommodationReservationService _reservationService;
         private readonly AccommodationRatingService _ratingService;
         private readonly ReservationReschedulingRequestService _reschedulingService;
-        private readonly Window _window;
+        private readonly Page _page;
 
         public ObservableCollection<AccommodationReservation> ActiveReservations { get; set; } = new();
         public ObservableCollection<AccommodationReservation> PastReservations { get; set; } = new();
@@ -33,13 +34,13 @@ namespace BookingApp.View.Guest
             AccommodationReservationService reservationService,
             AccommodationRatingService ratingService,
             ReservationReschedulingRequestService reschedulingService,
-            Window window)
+            Page page)
         {
             _currentUser = user;
             _reservationService = reservationService;
             _ratingService = ratingService;
             _reschedulingService = reschedulingService;
-            _window = window;
+            _page = page;
 
             RateReservationCommand = new RelayCommand<object?>(r => RateReservation(r as AccommodationReservation));
             ChangeReservationCommand = new RelayCommand<object?>(r => ChangeReservation(r as AccommodationReservation));
@@ -83,8 +84,10 @@ namespace BookingApp.View.Guest
                 return;
             }
 
-            var rateWindow = new AccommodationRating(reservation, _ratingService);
-            rateWindow.ShowDialog();
+            var ratePage = new AccommodationRatingPage(reservation, _ratingService);
+            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(ratePage);
+
             RefreshData();
         }
 
@@ -92,8 +95,10 @@ namespace BookingApp.View.Guest
         {
             if (reservation == null) return;
 
-            var rescheduleWindow = new ReservationReschedulingRequest(reservation, _reschedulingService, _reservationService);
-            rescheduleWindow.ShowDialog();
+            var reschedulePage = new ReservationReschedulingRequestPage(reservation, _reschedulingService, _reservationService);
+            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(reschedulePage);
+
             RefreshData();
         }
     }

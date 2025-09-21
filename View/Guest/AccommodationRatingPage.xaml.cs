@@ -1,13 +1,12 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
-using System;
-using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.View.Guest
 {
-    public partial class AccommodationRating : Window
+    public partial class AccommodationRatingPage : Page
     {
-        public AccommodationRating(AccommodationReservation reservation, AccommodationRatingService ratingService)
+        public AccommodationRatingPage(AccommodationReservation reservation, AccommodationRatingService ratingService)
         {
             InitializeComponent();
             DataContext = new AccommodationRatingViewModel(reservation, ratingService, this);

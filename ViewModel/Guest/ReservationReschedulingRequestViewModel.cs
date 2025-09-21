@@ -4,6 +4,7 @@ using BookingApp.ViewModel.Guide;
 using BookingApp.ViewModel.Tourist;
 using System;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace BookingApp.View.Guest
@@ -13,7 +14,7 @@ namespace BookingApp.View.Guest
         private readonly AccommodationReservation _reservation;
         private readonly ReservationReschedulingRequestService _service;
         private readonly AccommodationReservationService _reservationService;
-        private readonly Window _window;
+        private readonly Page _page;
 
         private DateTime? _newStartDate;
         public DateTime? NewStartDate
@@ -59,12 +60,12 @@ namespace BookingApp.View.Guest
         public ReservationReschedulingRequestViewModel(AccommodationReservation reservation,
                                                        ReservationReschedulingRequestService service,
                                                        AccommodationReservationService reservationService,
-                                                       Window window)
+                                                       Page page)
         {
             _reservation = reservation ?? throw new ArgumentNullException(nameof(reservation));
             _service = service ?? throw new ArgumentNullException(nameof(service));
             _reservationService = reservationService ?? throw new ArgumentNullException(nameof(reservationService));
-            _window = window;
+            _page = page ?? throw new ArgumentNullException(nameof(page));
 
             SendRequestCommand = new RelayCommand<object?>(_ => SendRequest());
             CancelCommand = new RelayCommand<object?>(_ => Cancel());
@@ -126,7 +127,9 @@ namespace BookingApp.View.Guest
                 _service.CreateRequest(_reservation.Id, newStart, newEnd);
 
                 MessageBox.Show("Your request has been sent to the owner.");
-                _window.DialogResult = true;
+
+                if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
+                    _page.NavigationService.GoBack();
             }
             catch (Exception ex)
             {
@@ -136,7 +139,8 @@ namespace BookingApp.View.Guest
 
         private void Cancel()
         {
-            _window.DialogResult = false;
+            if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
+                _page.NavigationService.GoBack();
         }
     }
 }

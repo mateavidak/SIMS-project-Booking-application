@@ -3,13 +3,15 @@ using BookingApp.Domain.Models;
 using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.ViewModel.Guest;
-using System.Windows;
+using System.Text.RegularExpressions;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace BookingApp.View.Guest
 {
-    public partial class AccommodationOverview : Window
+    public partial class AccommodationOverviewPage : Page
     {
-        public AccommodationOverview(User user, AccommodationService accommodationService)
+        public AccommodationOverviewPage(User user, AccommodationService accommodationService)
         {
             InitializeComponent();
 
@@ -19,5 +21,6 @@ namespace BookingApp.View.Guest
 
             DataContext = new AccommodationOverviewViewModel(user, accommodationService, reschedulingService);
         }
+        
     }
 }

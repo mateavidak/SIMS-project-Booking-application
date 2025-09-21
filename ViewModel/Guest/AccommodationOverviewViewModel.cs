@@ -77,11 +77,11 @@ namespace BookingApp.ViewModel.Guest
                 _accommodationService.GetAllAccommodations().Select(MapToCard)
             );
 
-            SearchCommand = new BookingApp.ViewModel.Guide.RelayCommand(Search);
-            ReservationsCommand = new BookingApp.ViewModel.Guide.RelayCommand(OpenReservations);
-            ReviewsCommand = new BookingApp.ViewModel.Guide.RelayCommand(OpenReviews);
-            LogoutCommand = new BookingApp.ViewModel.Guide.RelayCommand<object>(Logout);
-            AccommodationSelectedCommand = new BookingApp.ViewModel.Guide.RelayCommand<AccommodationCard>(OpenAccommodation);
+            SearchCommand = new Guide.RelayCommand(Search);
+            ReservationsCommand = new Guide.RelayCommand(OpenReservations);
+            ReviewsCommand = new Guide.RelayCommand(OpenReviews);
+            LogoutCommand = new Guide.RelayCommand<object>(Logout);
+            AccommodationSelectedCommand = new Guide.RelayCommand<AccommodationCard>(OpenAccommodation);
 
             CheckNotifications();
         }
@@ -112,12 +112,13 @@ namespace BookingApp.ViewModel.Guest
             int? days = int.TryParse(ReservationDays, out var d) ? d : null;
             string type = SelectedType == "Any" ? null : SelectedType;
 
-            var filtered = _accommodationService.SearchAccommodations(Name, City, Country, type, guests, days);
+            var searchPage = new BookingApp.View.Guest.AccommodationSearchPage(
+                _currentUser, _accommodationService, Name, City, Country, type, guests, days);
 
-            Accommodations.Clear();
-            foreach (var a in filtered)
-                Accommodations.Add(MapToCard(a));
+            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(searchPage);
         }
+
 
         private void OpenReservations()
         {
@@ -127,8 +128,10 @@ namespace BookingApp.ViewModel.Guest
             var rateService = new AccommodationRatingService(rateRepo);
             IReservationReschedulingRequestRepository resRepo = new ReservationReschedulingRequestRepository();
             var resService = new ReservationReschedulingRequestService(resRepo, repo);
-            var reservationsWindow = new BookingApp.View.Guest.GuestReservations(_currentUser, service, rateService, resService);
-            reservationsWindow.ShowDialog();
+
+            var reservationsPage = new BookingApp.View.Guest.GuestReservationsPage(_currentUser, service, rateService, resService);
+            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(reservationsPage);
         }
 
         private void OpenReviews()
@@ -139,20 +142,17 @@ namespace BookingApp.ViewModel.Guest
             IAccommodationRepository accommodationRepository = new AccommodationRepository();
 
             var service = new GuestReviewsService(accommodationRatingRepository, guestRatingRepository, userRepository, accommodationRepository);
-            var reviewsWindow = new BookingApp.View.Guest.GuestReviews(_currentUser, service);
-            reviewsWindow.ShowDialog();
+            var reviewsPage = new BookingApp.View.Guest.GuestReviewsPage(_currentUser, service);
+            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(reviewsPage);
         }
 
-        private void Logout(object windowObj)
+        private void Logout(object _)
         {
             App.CurrentUser = null;
             var signIn = new BookingApp.View.SignInForm();
             signIn.Show();
-
-            if (windowObj is Window w)
-            {
-                w.Close();
-            }
+            Application.Current.MainWindow.Close();
         }
 
         private void OpenAccommodation(AccommodationCard card)
@@ -167,8 +167,9 @@ namespace BookingApp.ViewModel.Guest
             IAccommodationReservationRepository repo = new AccommodationReservationRepository();
             var service = new AccommodationReservationService(repo);
 
-            var bookWindow = new BookingApp.View.Guest.AccommodationBooking(accommodation, _currentUser, service);
-            bookWindow.ShowDialog();
+            var bookingPage = new BookingApp.View.Guest.AccommodationBookingPage(accommodation, _currentUser, service);
+            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(bookingPage);
         }
 
         private AccommodationCard MapToCard(Accommodation a)
@@ -179,6 +180,7 @@ namespace BookingApp.ViewModel.Guest
                 Location = a.Location.City + ", " + a.Location.Country,
                 Type = a.Type.ToString(),
                 MaxGuests = a.MaxGuests,
+                MinDays = a.MinReservationDays,
                 ImagePath = a.Images != null && a.Images.Any()
                     ? "../../" + a.Images.First().Path
                     : "../../placeholder.png"
@@ -192,6 +194,7 @@ namespace BookingApp.ViewModel.Guest
         public string Location { get; set; }
         public string Type { get; set; }
         public int MaxGuests { get; set; }
+        public int MinDays { get; set; }
         public string ImagePath { get; set; }
     }
 }

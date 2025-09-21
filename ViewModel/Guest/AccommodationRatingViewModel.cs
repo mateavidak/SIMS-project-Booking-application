@@ -7,6 +7,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace BookingApp.View.Guest
@@ -15,7 +16,7 @@ namespace BookingApp.View.Guest
     {
         private readonly AccommodationReservation _reservation;
         private readonly AccommodationRatingService _ratingService;
-        private readonly Window _window;
+        private readonly Page _page;
 
         private int _cleanliness;
         public int Cleanliness
@@ -43,11 +44,11 @@ namespace BookingApp.View.Guest
         public ICommand AddImageCommand { get; }
         public ICommand SubmitRatingCommand { get; }
 
-        public AccommodationRatingViewModel(AccommodationReservation reservation, AccommodationRatingService ratingService, Window window)
+        public AccommodationRatingViewModel(AccommodationReservation reservation, AccommodationRatingService ratingService, Page page)
         {
             _reservation = reservation ?? throw new ArgumentNullException(nameof(reservation));
             _ratingService = ratingService ?? throw new ArgumentNullException(nameof(ratingService));
-            _window = window;
+            _page = page ?? throw new ArgumentNullException(nameof(page));
 
             AddImageCommand = new RelayCommand<object?>(_ => AddImage());
             SubmitRatingCommand = new RelayCommand<object?>(_ => SubmitRating());
@@ -86,7 +87,9 @@ namespace BookingApp.View.Guest
             _ratingService.AddRating(_reservation, Cleanliness, OwnerCorrectness, Comment, new System.Collections.Generic.List<string>(ImagePaths));
 
             MessageBox.Show("Rating submitted successfully!");
-            _window.Close();
+
+            if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
+                _page.NavigationService.GoBack();
         }
     }
 }

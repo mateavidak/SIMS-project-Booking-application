@@ -1,13 +1,12 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
-using System;
-using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.View.Guest
 {
-    public partial class GuestReservations : Window
+    public partial class GuestReservationsPage : Page
     {
-        public GuestReservations(
+        public GuestReservationsPage(
             User user,
             AccommodationReservationService reservationService,
             AccommodationRatingService ratingService,

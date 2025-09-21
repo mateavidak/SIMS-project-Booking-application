@@ -1,13 +1,12 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
-using System;
-using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.View.Guest
 {
-    public partial class GuestReviews : Window
+    public partial class GuestReviewsPage : Page
     {
-        public GuestReviews(User user, GuestReviewsService service)
+        public GuestReviewsPage(User user, GuestReviewsService service)
         {
             InitializeComponent();
             DataContext = new GuestReviewsViewModel(user, service, this);

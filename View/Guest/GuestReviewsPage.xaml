@@ -1,8 +1,7 @@
-﻿<Window x:Class="BookingApp.View.Guest.GuestReviews"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        WindowStartupLocation="CenterScreen"
-        Title="Guest reviews" Height="450" Width="900">
+﻿<Page x:Class="BookingApp.View.Guest.GuestReviewsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Guest reviews">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="10" Orientation="Vertical">
@@ -61,4 +60,4 @@
             </ListView>
         </StackPanel>
     </ScrollViewer>
-</Window>
+</Page>
