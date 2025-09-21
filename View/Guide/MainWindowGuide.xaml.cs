@@ -1,5 +1,8 @@
-﻿using System.Windows;
+﻿using System.Globalization;
+using System.Threading;
+using System.Windows;
 using BookingApp.Domain.Models;
+using BookingApp.Localization;
 using BookingApp.Services;
 using BookingApp.View.Owner;
 using BookingApp.ViewModel.Guide;
@@ -15,21 +18,28 @@ namespace BookingApp.View.Guide
         {
             InitializeComponent();
 
-            var app = (App)Application.Current;
-            GuideThemeService.ApplyToScope(this, Theme.Light);
-            app.ChangeLanguage(ENG);
-
-            DataContext = new MainWindowGuideViewModel(
+            var vm = new BookingApp.ViewModel.Guide.MainWindowGuideViewModel(
                 user,
-                app.ChangeLanguage,
-                theme => GuideThemeService.ApplyToScope(this, theme),
-                () =>
-                {
-                    App.CurrentUser = null;
-                    var signIn = new SignInForm();
-                    signIn.Show();
-                    Close();
-                });
+                changeLanguage: ApplyLanguage,
+                applyTheme: ApplyTheme,
+                logout: () => Close()
+            );
+
+            DataContext = vm;
+            ApplyTheme(Theme.Light);
+        }
+
+        private void ApplyLanguage(string cultureName)
+        {
+            var culture = new CultureInfo(cultureName);
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+            TranslationSource.Instance.CurrentCulture = culture;
+        }
+
+        private void ApplyTheme(Theme theme)
+        {
+            GuideThemeService.ApplyToScope(this, theme);
         }
     }
 }

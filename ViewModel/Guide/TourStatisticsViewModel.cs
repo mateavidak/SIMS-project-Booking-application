@@ -1,14 +1,17 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
-using BookingApp.Domain.Models;            
+using System.Windows.Media;
+using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
-using BookingApp.ViewModel;                
+using BookingApp.Services.Reports;
+using BookingApp.View.Guide;
 
 namespace BookingApp.ViewModel.Guide
 {
@@ -24,16 +27,13 @@ namespace BookingApp.ViewModel.Guide
         }
     }
 
-    public record MostVisitedSummaryDTO(
-        TourDTO Tour,
-        int AttendedCount,
-        ObservableCollection<TourStartTimeDTO> StartTimes
-    );
+    public record MostVisitedSummaryDTO(TourDTO Tour, int AttendedCount, ObservableCollection<TourStartTimeDTO> StartTimes);
 
     public class TourStatisticsViewModel : INotifyPropertyChanged
     {
         private readonly User _guide;
         private readonly TourStatisticsService _statsService;
+        private readonly IPdfExporter _pdfExporter = new PdfExporter();
 
         private MostVisitedSummaryDTO _mostVisited;
         public MostVisitedSummaryDTO MostVisited
@@ -46,6 +46,20 @@ namespace BookingApp.ViewModel.Guide
         public ObservableCollection<TourStartTimeDTO> FinishedToursStartTimes { get; } = new();
         public ObservableCollection<TourStatsCardDTO> FinishedTourCards { get; } = new();
 
+        private TourDTO _selectedTour;
+        public TourDTO SelectedTour
+        {
+            get => _selectedTour;
+            set { _selectedTour = value; OnPropertyChanged(); }
+        }
+
+        private int? _selectedYear;
+        public int? SelectedYear
+        {
+            get => _selectedYear;
+            set { _selectedYear = value; OnPropertyChanged(); }
+        }
+
         public ICommand GeneratePdfCommand { get; }
 
         public TourStatisticsViewModel(User guide)
@@ -53,15 +67,14 @@ namespace BookingApp.ViewModel.Guide
             _guide = guide ?? throw new ArgumentNullException(nameof(guide));
             _statsService = new TourStatisticsService(
                 Injector.Injector.CreateInstance<BookingApp.Domain.IRepositories.ITourRepository>());
-
-            LoadFinishedTours(year: null);
+            LoadFinishedTours(null);
             FindMostVisitedTour();
-
-            //GeneratePdfCommand = new RelayCommand(GeneratePdf_Execute);
+            GeneratePdfCommand = new RelayCommand<object>(_ => GeneratePdf());
         }
 
         public void ApplyYearFilter(int? year)
         {
+            SelectedYear = year;
             LoadFinishedTours(year);
             FindMostVisitedTour();
         }
@@ -73,13 +86,10 @@ namespace BookingApp.ViewModel.Guide
             FinishedTourCards.Clear();
 
             var (tours, startTimes) = _statsService.GetFinishedToursDto(year);
-
-            bool BelongsToGuide(TourDTO t) =>
-                (t?.GuideId != 0 && t.GuideId == _guide.Id);
+            bool BelongsToGuide(TourDTO t) => t != null && t.GuideId == _guide.Id;
 
             var filteredTours = tours.Where(BelongsToGuide).ToList();
             var tourIds = filteredTours.Select(t => t.Id).ToHashSet();
-
             var filteredStartTimes = startTimes.Where(st => tourIds.Contains(st.TourId)).ToList();
 
             foreach (var t in filteredTours) FinishedTours.Add(t);
@@ -89,52 +99,111 @@ namespace BookingApp.ViewModel.Guide
             {
                 var st = tour.TourStartTimes?.FirstOrDefault(s => s.Finished)
                          ?? FinishedToursStartTimes.FirstOrDefault(s => s.Finished && s.TourId == tour.Id);
-
                 if (st == null) continue;
 
-                var (_date, under18, between18And50, over50, attended) =
-                    _statsService.GetTourStatisticsDto(tour, st);
-
-                var stats = new TourAgeStatsDTO
-                {
-                    Under18 = under18,
-                    Between18And50 = between18And50,
-                    Over50 = over50,
-                    Attended = attended
-                };
-
+                var (_date, under18, between18And50, over50, attended) = _statsService.GetTourStatisticsDto(tour, st);
+                var stats = new TourAgeStatsDTO { Under18 = under18, Between18And50 = between18And50, Over50 = over50, Attended = attended };
                 FinishedTourCards.Add(new TourStatsCardDTO(tour, stats));
             }
         }
 
         private void FindMostVisitedTour()
         {
-            var result = _statsService.GetMostVisitedTourWithStatsDto(
-                FinishedTours.ToList(),
-                FinishedToursStartTimes.ToList());
+            var result = _statsService.GetMostVisitedTourWithStatsDto(FinishedTours.ToList(), FinishedToursStartTimes.ToList());
+            if (result == null) { MostVisited = null; return; }
+            var (tour, startTimes, attendedCount) = result.Value;
+            MostVisited = new MostVisitedSummaryDTO(tour, attendedCount, new ObservableCollection<TourStartTimeDTO>(startTimes));
+        }
 
-            if (result == null)
+        private ReportStyle BuildStyle()
+        {
+            var owner = Application.Current.Windows.OfType<MainWindowGuide>().FirstOrDefault();
+            var res = owner?.Resources ?? Application.Current.Resources;
+            return ReportStyle.FromResources(res, CultureInfo.CurrentUICulture);
+        }
+
+        private void GeneratePdf()
+        {
+            var style = BuildStyle();
+
+            string BuildTourDetails(TourDTO t)
             {
-                MostVisited = null;
+                var city = t.City;
+                var country = t.Country;
+                var loc = (!string.IsNullOrWhiteSpace(city) || !string.IsNullOrWhiteSpace(country))
+                    ? $"{city}, {country}".Trim().Trim(',', ' ')
+                    : null;
+                var lang = string.IsNullOrWhiteSpace(t.Language) ? null : t.Language;
+                var dur = t.DurationHours > 0 ? $"{t.DurationHours:0.#} h" : null;
+                var cap = t.MaxTourists > 0 ? $"{t.MaxTourists} people max" : null;
+                return string.Join(" • ", new[] { loc, lang, dur, cap }.Where(s => !string.IsNullOrWhiteSpace(s)));
+            }
+
+            string ResolveImagePath(string raw)
+            {
+                if (string.IsNullOrWhiteSpace(raw)) return null;
+
+                try
+                {
+                    if (System.IO.Path.IsPathRooted(raw) && System.IO.File.Exists(raw))
+                        return raw;
+
+                    var baseDir = AppDomain.CurrentDomain.BaseDirectory;
+
+                    var candidates = new[]
+                    {
+                raw,
+                System.IO.Path.GetFullPath(System.IO.Path.Combine(baseDir, raw)),
+                System.IO.Path.Combine(baseDir, "Resources", "Images", raw),
+                System.IO.Path.Combine(baseDir, "Resources", raw),
+                System.IO.Path.Combine(baseDir, "..", "..", "..", raw),
+                System.IO.Path.Combine(baseDir, "..", "..", "..", "Resources", "Images", System.IO.Path.GetFileName(raw)),
+            };
+
+                    foreach (var c in candidates)
+                        if (!string.IsNullOrWhiteSpace(c) && System.IO.File.Exists(c))
+                            return System.IO.Path.GetFullPath(c);
+                }
+                catch { }
+
+                return null;
+            }
+
+            if (SelectedTour != null)
+            {
+                var st = SelectedTour.TourStartTimes?.FirstOrDefault(s => s.Finished)
+                         ?? FinishedToursStartTimes.FirstOrDefault(s => s.Finished && s.TourId == SelectedTour.Id);
+                if (st == null) return;
+
+                var (_date, under18, between18And50, over50, _attended) = _statsService.GetTourStatisticsDto(SelectedTour, st);
+                var firstImagePath = ResolveImagePath(SelectedTour.Images?.FirstOrDefault()?.Path);
+                var details = BuildTourDetails(SelectedTour);
+                var dataAge = new AgeBreakdownData(_guide.Username, SelectedTour.Name ?? "—", under18, between18And50, over50, firstImagePath, details);
+                var docAge = new GuideReportAgeBreakdown(dataAge, style);
+                var pathAge = _pdfExporter.Export(docAge, $"AgeBreakdown_{SelectedTour.Id}");
+                ShowPdf(pathAge);
                 return;
             }
 
-            var (tour, startTimes, attendedCount) = result.Value;
+            if (MostVisited == null || MostVisited.Tour == null) return;
 
-            MostVisited = new MostVisitedSummaryDTO(
-                Tour: tour,
-                AttendedCount: attendedCount,
-                StartTimes: new ObservableCollection<TourStartTimeDTO>(startTimes)
-            );
+            var mvTour = MostVisited.Tour;
+            var mvImage = ResolveImagePath(mvTour.Images?.FirstOrDefault()?.Path);
+            var mvDetails = BuildTourDetails(mvTour);
+            var dataTop = new TopVisitedData(_guide.Username, SelectedYear, mvTour.Name ?? "—", MostVisited.AttendedCount, mvImage, mvDetails);
+            var docTop = new GuideReportTopVisited(dataTop, style);
+            var pathTop = _pdfExporter.Export(docTop, $"TopVisited_{(SelectedYear?.ToString() ?? "AllTime")}");
+            ShowPdf(pathTop);
         }
 
-        private void GeneratePdf_Execute()
+
+        private void ShowPdf(string path)
         {
-            MessageBox.Show("PDF generation not implemented yet.");
+            var win = new PdfPreviewWindow(path);
+            win.ShowDialog();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged([CallerMemberName] string name = null)
-            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        private void OnPropertyChanged([CallerMemberName] string name = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }
