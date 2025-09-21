@@ -1,5 +1,6 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace BookingApp.View.Guest
@@ -9,7 +10,15 @@ namespace BookingApp.View.Guest
         public AccommodationBookingPage(Accommodation accommodation, User currentUser, AccommodationReservationService service)
         {
             InitializeComponent();
-            DataContext = new AccommodationBookingViewModel(accommodation, currentUser, service, this);
+            var vm = new AccommodationBookingViewModel(accommodation, currentUser, service, this);
+            DataContext = vm;
+
+            vm.DrawerRequested += () =>
+            {
+                var mainWindow = Window.GetWindow(this) as MobileAppWindow;
+                mainWindow?.OpenDrawer();
+            };
         }
+
     }
 }

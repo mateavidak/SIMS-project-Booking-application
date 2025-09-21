@@ -112,10 +112,36 @@ namespace BookingApp.View
 
         private static Window BuildGuestWindow(User user)
         {
-            IAccommodationRepository repo = new AccommodationRepository();
-            var service = new AccommodationService(repo);
-            return new MobileAppWindow(user, service);
+            var accommodationRepo = new AccommodationRepository();
+            var reservationRepo = new AccommodationReservationRepository();
+            var ratingRepo = new AccommodationRatingRepository();
+            var reschedulingRepo = new ReservationReschedulingRequestRepository();
+            var guestRatingRepo = new GuestRatingRepository();    
+            var userRepo = new UserRepository();                  
+
+            var accommodationService = new AccommodationService(accommodationRepo);
+            var reservationService = new AccommodationReservationService(reservationRepo);
+            var ratingService = new AccommodationRatingService(ratingRepo);
+            var reschedulingService = new ReservationReschedulingRequestService(reschedulingRepo, reservationRepo);
+
+            var reviewsService = new GuestReviewsService(
+                ratingRepo,        
+                guestRatingRepo,  
+                userRepo,         
+                accommodationRepo  
+            );
+
+            return new MobileAppWindow(
+                user,
+                accommodationService,
+                reservationService,
+                ratingService,
+                reschedulingService,
+                reviewsService
+            );
         }
+
+
 
         private void SignUpView(object sender, RoutedEventArgs e)
         {

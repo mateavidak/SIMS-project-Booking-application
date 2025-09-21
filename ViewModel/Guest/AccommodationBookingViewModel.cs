@@ -73,6 +73,9 @@ namespace BookingApp.View.Guest
         public ICommand ConfirmReservationCommand { get; }
         public ICommand GoBackCommand { get; }
 
+        public ICommand OpenDrawerCommand { get; }
+        public event Action DrawerRequested;
+
         public AccommodationBookingViewModel(Accommodation accommodation, User user,
             AccommodationReservationService service, Page page)
         {
@@ -84,6 +87,9 @@ namespace BookingApp.View.Guest
             SearchAvailableDatesCommand = new RelayCommand<object?>(_ => SearchAvailableDates());
             ConfirmReservationCommand = new RelayCommand<object?>(_ => ConfirmReservation());
             GoBackCommand = new RelayCommand<object?>(_ => GoBack());
+
+            // 🔹 Novo
+            OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
         }
 
         private void GoBack()

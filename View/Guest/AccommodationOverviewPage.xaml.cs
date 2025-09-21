@@ -6,6 +6,8 @@ using BookingApp.ViewModel.Guest;
 using System.Text.RegularExpressions;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows;
+
 
 namespace BookingApp.View.Guest
 {
@@ -19,8 +21,15 @@ namespace BookingApp.View.Guest
             IReservationReschedulingRequestRepository resRepo = new ReservationReschedulingRequestRepository();
             var reschedulingService = new ReservationReschedulingRequestService(resRepo, reservationRepo);
 
-            DataContext = new AccommodationOverviewViewModel(user, accommodationService, reschedulingService);
+            var vm = new AccommodationOverviewViewModel(user, accommodationService, reschedulingService);
+            DataContext = vm;
+
+            vm.DrawerRequested += () =>
+            {
+                var mainWindow = Window.GetWindow(this) as MobileAppWindow;
+                mainWindow?.OpenDrawer();
+            };
         }
-        
+
     }
 }

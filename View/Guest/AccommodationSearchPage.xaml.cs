@@ -1,6 +1,7 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.ViewModel.Guest;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace BookingApp.View.Guest
@@ -17,8 +18,15 @@ namespace BookingApp.View.Guest
                                        int? days)
         {
             InitializeComponent();
-            DataContext = new AccommodationSearchViewModel(user, accommodationService,
-                                                           name, city, country, type, guests, days);
+            var vm = new AccommodationSearchViewModel(user, accommodationService,
+                                               name, city, country, type, guests, days);
+            DataContext = vm;
+
+            vm.DrawerRequested += () =>
+            {
+                var mainWindow = Window.GetWindow(this) as MobileAppWindow;
+                mainWindow?.OpenDrawer();
+            };
         }
     }
 }

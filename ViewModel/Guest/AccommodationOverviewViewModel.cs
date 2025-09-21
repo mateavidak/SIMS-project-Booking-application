@@ -3,6 +3,7 @@ using BookingApp.Domain.Models;
 using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.ViewModel.Tourist;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -63,8 +64,9 @@ namespace BookingApp.ViewModel.Guest
         public ICommand SearchCommand { get; }
         public ICommand ReservationsCommand { get; }
         public ICommand ReviewsCommand { get; }
-        public ICommand LogoutCommand { get; }
         public ICommand AccommodationSelectedCommand { get; }
+        public ICommand OpenDrawerCommand { get; }
+        public event Action DrawerRequested;
 
         public AccommodationOverviewViewModel(User user, AccommodationService accommodationService,
             ReservationReschedulingRequestService reschedulingService)
@@ -80,8 +82,8 @@ namespace BookingApp.ViewModel.Guest
             SearchCommand = new Guide.RelayCommand(Search);
             ReservationsCommand = new Guide.RelayCommand(OpenReservations);
             ReviewsCommand = new Guide.RelayCommand(OpenReviews);
-            LogoutCommand = new Guide.RelayCommand<object>(Logout);
             AccommodationSelectedCommand = new Guide.RelayCommand<AccommodationCard>(OpenAccommodation);
+            OpenDrawerCommand = new Guide.RelayCommand<object?>(_ => DrawerRequested?.Invoke());
 
             CheckNotifications();
         }
@@ -145,14 +147,6 @@ namespace BookingApp.ViewModel.Guest
             var reviewsPage = new BookingApp.View.Guest.GuestReviewsPage(_currentUser, service);
             var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(reviewsPage);
-        }
-
-        private void Logout(object _)
-        {
-            App.CurrentUser = null;
-            var signIn = new BookingApp.View.SignInForm();
-            signIn.Show();
-            Application.Current.MainWindow.Close();
         }
 
         private void OpenAccommodation(AccommodationCard card)

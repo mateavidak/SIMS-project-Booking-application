@@ -8,14 +8,93 @@ namespace BookingApp.View.Guest
     {
         private readonly User _currentUser;
         private readonly AccommodationService _accommodationService;
+        private readonly AccommodationReservationService _reservationService;
+        private readonly AccommodationRatingService _ratingService;
+        private readonly ReservationReschedulingRequestService _reschedulingService;
+        private readonly GuestReviewsService _reviewsService;
 
-        public MobileAppWindow(User user, AccommodationService accommodationService)
+        public MobileAppWindow(
+            User user,
+            AccommodationService accommodationService,
+            AccommodationReservationService reservationService,
+            AccommodationRatingService ratingService,
+            ReservationReschedulingRequestService reschedulingService, GuestReviewsService reviewsService)
         {
             InitializeComponent();
+
             _currentUser = user;
             _accommodationService = accommodationService;
+            _reservationService = reservationService;
+            _ratingService = ratingService;
+            _reschedulingService = reschedulingService;
+            _reviewsService = reviewsService;
+
+            DrawerMenu.CurrentUser = _currentUser;
 
             MainFrame.Navigate(new AccommodationOverviewPage(_currentUser, _accommodationService));
+
+            DrawerMenu.HomeClicked += () =>
+            {
+                MainFrame.Navigate(new AccommodationOverviewPage(_currentUser, _accommodationService));
+                CloseDrawer();
+            };
+
+            DrawerMenu.ReservationsClicked += () =>
+            {
+                MainFrame.Navigate(new GuestReservationsPage(
+                    _currentUser,
+                    _reservationService,
+                    _ratingService,
+                    _reschedulingService));
+                CloseDrawer();
+            };
+
+            DrawerMenu.FlexibleClicked += () =>
+            {
+                MessageBox.Show("Otvoriti Flexible dates/locations stranicu");
+                CloseDrawer();
+            };
+
+            DrawerMenu.ReviewsClicked += () =>
+            {
+                MainFrame.Navigate(new GuestReviewsPage(
+                    _currentUser,
+                    _reviewsService));   
+                CloseDrawer();
+            };
+
+
+            DrawerMenu.ForumsClicked += () =>
+            {
+                MessageBox.Show("Otvoriti Forums stranicu");
+                CloseDrawer();
+            };
+
+            DrawerMenu.LogoutClicked += () =>
+            {
+                App.CurrentUser = null;
+                var signIn = new BookingApp.View.SignInForm();
+                signIn.Show();
+                this.Close();
+            };
+
+        }
+
+        public void OpenDrawer()
+        {
+            DrawerMenu.Visibility = Visibility.Visible;
+            DrawerOverlay.Visibility = Visibility.Visible;
+        }
+
+        public void CloseDrawer()
+        {
+            DrawerMenu.Visibility = Visibility.Collapsed;
+            DrawerOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        private void CloseDrawer_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            CloseDrawer();
         }
     }
 }

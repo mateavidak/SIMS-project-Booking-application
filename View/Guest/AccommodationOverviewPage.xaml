@@ -9,24 +9,33 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Background="#2196F3" Height="50">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
 
-        <DockPanel Grid.Row="0" Background="#2196F3" Height="50" VerticalAlignment="Center">
             <TextBlock Text="Booking App" 
                        FontSize="20" 
                        FontWeight="Bold" 
                        Foreground="White" 
                        VerticalAlignment="Center"
                        HorizontalAlignment="Center"
-                       DockPanel.Dock="Left"
-                       Margin="145,0"/>
-            <TextBlock Text="≡"
-                       FontSize="40"
-                       Foreground="White"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Right"
-                       DockPanel.Dock="Right"
-                       Margin="-130,0,12,4"/>
-        </DockPanel>
+                       Grid.Column="1"/>
+
+            <Button Content="≡"
+                    FontSize="40"
+                    Foreground="White"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Margin="0,-8,0,0"
+                    Command="{Binding OpenDrawerCommand}"
+                    Grid.Column="2"/>
+        </Grid>
+
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="20">
@@ -138,14 +147,6 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-
-
-                <Button Content="Log out"
-                        Width="100" Height="30"
-                        HorizontalAlignment="Right"
-                        Margin="0,15,0,10"
-                        Command="{Binding LogoutCommand}"
-                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Page}}"/>
             </StackPanel>
         </ScrollViewer>
     </Grid>

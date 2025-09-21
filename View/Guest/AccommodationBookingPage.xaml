@@ -37,13 +37,17 @@
                        HorizontalAlignment="Center"
                        Grid.Column="1"/>
 
-            <TextBlock Text="≡"
-                       FontSize="40"
-                       Foreground="White"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Center"
-                       Margin="0,3,0,8"
-                       Grid.Column="2"/>
+            <Button Content="≡"
+                    FontSize="40"
+                    Foreground="White"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Margin="0,-8,0,0"
+                    Command="{Binding OpenDrawerCommand}"
+                    Grid.Column="2"/>
+
         </Grid>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">

@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="BookingApp.View.Guest.NavigationDrawer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto" Width="250">
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="20" VerticalAlignment="Center">
+            <Border Width="60" Height="60"
+                    Background="LightGray"
+                    CornerRadius="30"
+                    VerticalAlignment="Center"
+                    Margin="0,0,0,0"
+                    HorizontalAlignment="Center">
+                <TextBlock Text="👤"
+                           FontSize="30"
+                           Margin="3,0,0,0"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"/>
+            </Border>
+
+            <TextBlock Text="{Binding Username}" 
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Margin="12,0,0,0"
+                       VerticalAlignment="Center"/>
+
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="20,30,0,0" VerticalAlignment="Top" >
+            <Button Content="🏠 Home"
+                    Click="HomeBtn_Click"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Left"
+                    FontSize="17"/>
+
+            <Button Content="📅 Reservations"
+                    Click="ReservationsBtn_Click"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Left"
+                    FontSize="17"/>
+
+            <Button Content="🌐 Flexible dates/locations"
+                    Click="FlexibleBtn_Click"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Left"
+                    FontSize="17"/>
+
+            <Button Content="✨ Reviews"
+                    Click="ReviewsBtn_Click"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                    Margin="2,10,0,0"
+                    HorizontalAlignment="Left"
+                    FontSize="17"/>
+
+            <Button Content="💬 Forums"
+                    Click="ForumsBtn_Click"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                    Margin="2,10,0,0"
+                    HorizontalAlignment="Left"
+                    FontSize="17"/>
+        </StackPanel>
+
+        <Button Content="⏻ Log out"
+                Click="LogoutBtn_Click"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                Margin="20,20"
+                FontSize="17"
+                Grid.Row="2"
+                HorizontalAlignment="Left"/>
+    </Grid>
+</UserControl>

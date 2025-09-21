@@ -4,6 +4,7 @@ using BookingApp.Services;
 using BookingApp.View.Guest;
 using BookingApp.ViewModel.Guide;
 using BookingApp.ViewModel.Tourist;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -27,6 +28,10 @@ namespace BookingApp.ViewModel.Guest
 
         public ICommand GoBackCommand { get; }
         public ICommand AccommodationSelectedCommand { get; }
+        public ICommand OpenDrawerCommand { get; }
+
+        public event Action DrawerRequested;
+
 
         public AccommodationSearchViewModel(User user,
                                             AccommodationService accommodationService,
@@ -55,6 +60,8 @@ namespace BookingApp.ViewModel.Guest
 
             GoBackCommand = new RelayCommand<object>(_ => GoBack());
             AccommodationSelectedCommand = new RelayCommand<AccommodationCard>(OpenAccommodation);
+            OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
+
         }
 
         private void GoBack()
