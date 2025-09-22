@@ -57,7 +57,6 @@ namespace BookingApp.ViewModel.Owner
             Notifications = new ObservableCollection<Notification>();
 
             CurrentUserText = $"{_currentUser.Username}(Owner)";
-            _mainService.GetNotificationService().GenerateDailyNotifications(_currentUser.Id);
             RefreshNotifications();
 
             CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm);
@@ -68,7 +67,12 @@ namespace BookingApp.ViewModel.Owner
                 _mainService.GetLocationService(),
                 _mainService.GetImageService()
             ));
-            RateGuestsCommand = new RelayCommand(_ => CurrentView = new GuestRatingViewModel(_currentUser.Id, _mainService.GetRatingService()));
+            RateGuestsCommand = new RelayCommand(_ => CurrentView = new GuestRatingViewModel(_currentUser.Id,
+        _mainService.GetRatingService(),
+        onSaved: () =>
+        {
+            RefreshNotifications();
+        }));
             GuestReviewsCommand = new RelayCommand(_ => CurrentView = new GuestReviewsViewModel(_currentUser.Id,
         _mainService.GetReviewService()
     ));
@@ -80,9 +84,9 @@ namespace BookingApp.ViewModel.Owner
             ShowCommentsCommand = new RelayCommand(_ => CurrentView = new CommentsViewModel());
             ShowNotificationsCommand = new RelayCommand(_ =>
             {
-                _mainService.GetNotificationService().GenerateDailyNotifications(_currentUser.Id);
                 RefreshNotifications();
                 IsNotificationsVisible = true;
+                HasNewNotifications = false;
             });
 
             CloseNotificationsCommand = new RelayCommand(_ => IsNotificationsVisible = false);
@@ -108,6 +112,13 @@ namespace BookingApp.ViewModel.Owner
                 }
             });
         }
+        private bool _hasNewNotifications;
+        public bool HasNewNotifications
+        {
+            get => _hasNewNotifications;
+            set { _hasNewNotifications = value; OnPropertyChanged(); }
+        }
+
         private void RefreshNotifications()
         {
             var notifications = _mainService.GetNotificationService().GetNotificationsForOwner(_currentUser.Id);
@@ -116,6 +127,9 @@ namespace BookingApp.ViewModel.Owner
 
             foreach (var n in notifications)
                 Notifications.Add(n);
+
+            if (!IsNotificationsVisible)
+                HasNewNotifications = Notifications.Count > 0;
         }
 
 

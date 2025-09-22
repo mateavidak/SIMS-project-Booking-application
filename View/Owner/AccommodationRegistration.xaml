@@ -26,7 +26,7 @@
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Accommodation name:" Width="180" VerticalAlignment="Center" FontSize="15"/>
                 <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                         Text="{Binding AccommodationDto.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="BlockNumbers" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">

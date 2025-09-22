@@ -2,6 +2,7 @@
 using BookingApp.Services;
 using BookingApp.Services.DTO;
 using BookingApp.ViewModel.Guide;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -54,9 +55,10 @@ namespace BookingApp.ViewModel.Owner
             get => _comment;
             set { _comment = value; OnPropertyChanged(); }
         }
-
-        public GuestRatingViewModel(int ownerId, GuestRatingService guestRatingService)
+        private readonly Action _onSaved;
+        public GuestRatingViewModel(int ownerId, GuestRatingService guestRatingService, Action onSaved = null)
         {
+            _onSaved = onSaved;
             _ownerId = ownerId;
             _guestRatingService = guestRatingService;
 
@@ -119,6 +121,7 @@ namespace BookingApp.ViewModel.Owner
 
             Reservations.Remove(SelectedReservation);
             ResetForm();
+            _onSaved?.Invoke();
         }
 
         private void CancelRating(object obj)
