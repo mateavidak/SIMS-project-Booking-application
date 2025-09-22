@@ -3,61 +3,128 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Guest reviews">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="10" Orientation="Vertical">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-            <TextBlock FontSize="16"
-                       FontWeight="Bold"
-                       Foreground="Gray"
-                       Margin="0,0,0,10"
-                       Visibility="{Binding InfoVisibility}"
-                       Text="You cannot see the owner ratings yet. Please rate them first to view."/>
+        <Grid Grid.Row="0" Background="#2196F3" Height="50">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
 
-            <ListView ItemsSource="{Binding Reviews}"
-                      BorderThickness="0"
-                      Background="Transparent">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,0,0,0">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="250"/>
-                                    <ColumnDefinition Width="320"/>
-                                    <ColumnDefinition Width="250"/>
-                                </Grid.ColumnDefinitions>
+            <TextBlock Text="Booking App" 
+                       FontSize="20" 
+                       FontWeight="Bold" 
+                       Foreground="White" 
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Grid.Column="1"/>
 
-                                <StackPanel Grid.Column="0" Orientation="Vertical" Margin="0,0,20,0">
+            <Button Content="≡"
+                    FontSize="40"
+                    Foreground="White"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Margin="0,-8,0,0"
+                    Command="{Binding OpenDrawerCommand}"
+                    Grid.Column="2"/>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="15" Orientation="Vertical">
+
+                <Button Width="160" Height="35"
+                        Background="#2196F3"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Margin="220,10,6,0"
+                        Command="{Binding GenerateReportCommand}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="📄" FontSize="16" Margin="0,0,6,0"/>
+                        <TextBlock Text="Generate a report" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,10" VerticalAlignment="Center">
+                    <Border Width="80" Height="80" 
+                            CornerRadius="40" 
+                            Background="#EEE" 
+                            BorderBrush="Gray" 
+                            BorderThickness="1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center">
+                                            <TextBlock Text="👤" 
+                                   FontSize="40" 
+                                   Margin="4,0,0,0" 
+                                   VerticalAlignment="Center" 
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Orientation="Vertical" Margin="15,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentUser.Username}"
+                                   FontSize="25" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding AverageRating, StringFormat={}{0:F1}/5.0}"
+                                   FontSize="16" Foreground="Gray"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Text="{Binding TotalReviews, StringFormat=Reviews ({0})}"
+                           FontSize="20" FontWeight="Bold" Margin="10,10,0,10"/>
+
+                <ListView ItemsSource="{Binding Reviews}"
+                          BorderThickness="0"
+                          Background="Transparent">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightGray" Background="#F8FBFF"
+                                    BorderThickness="1" CornerRadius="10"
+                                    Padding="15" Margin="0,0,0,10" Width="373">
+                                <StackPanel Orientation="Vertical">
+
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <Image Source="../../Resources/Images/Owner/Icons/user.png" Width="20" Height="15" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding OwnerUsername}" FontWeight="Bold" FontSize="14"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Image Source="../../Resources/Images/Owner/Icons/accommodationType.png" Width="20" Height="20" Margin="0,-2,5,0"/>
-                                        <TextBlock Text="{Binding AccommodationName}" FontSize="13"/>
-                                    </StackPanel>
-                                </StackPanel>
+                                        <TextBlock Text="👤" FontSize="17" Margin="0,-3,5,0" VerticalAlignment="Center"/>
 
-                                <StackPanel Grid.Column="1" Orientation="Vertical" Margin="0,0,20,0">
+                                        <TextBlock Text="{Binding OwnerUsername}" 
+                                               FontWeight="Bold" 
+                                               FontSize="17" 
+                                               Margin="0,0,5,0"/>
+
+                                        <TextBlock Text="(" FontSize="14" Margin="0,2,2,0" />
+
+                                        <TextBlock Text="Accommodation: " FontSize="14" Margin="0,2,2,0"  />
+                                        <TextBlock Text="{Binding AccommodationName}" FontSize="14" Margin="0,2,2,0"/>
+
+                                        <TextBlock Text=")" FontSize="14" Margin="0,2,2,0"/>
+                                    </StackPanel>
+
+
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <TextBlock Text="Cleanliness:" FontWeight="Bold" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding CleanlinessStars}" Foreground="Goldenrod"/>
+                                        <TextBlock Text="Cleanliness:" FontWeight="Bold" FontSize="14" Margin="0,7,5,0"/>
+                                        <TextBlock Text="{Binding CleanlinessStars}" FontSize="20" Margin="4,2,5,0" Foreground="Goldenrod"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Rules compliance:" FontWeight="Bold" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding RuleComplianceStars}" Foreground="Goldenrod"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="Rules compliance:" FontWeight="Bold" FontSize="14" Margin="0,0,5,0"/>
+                                        <TextBlock Text="{Binding RuleComplianceStars}" Foreground="Goldenrod" Margin="4,-4,5,0" FontSize="20"/>
                                     </StackPanel>
-                                </StackPanel>
 
-                                <StackPanel Grid.Column="2" Orientation="Vertical">
-                                    <TextBlock Text="Comment:" FontWeight="Bold" Margin="0,0,30,5"/>
-                                    <TextBlock Text="{Binding Comment}" FontStyle="Italic" TextWrapping="Wrap"/>
-                                </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="Comment:" FontWeight="Bold" Margin="0,0,5,0" FontSize="14"/>
+                                        <TextBlock Text="{Binding Comment}" FontStyle="Italic" TextWrapping="Wrap" FontSize="13" Margin="0,1,5,0"/>
+                                    </StackPanel>
 
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </StackPanel>
-    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </Page>

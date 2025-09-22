@@ -25,7 +25,7 @@ namespace BookingApp.Services
             int newId = _repo.GetAll().Any() ? _repo.GetAll().Max(r => r.Id) + 1 : 1;
 
             var cleanImages = images
-                .Select(p => p.Replace("pack://siteoforigin:,,,/", "")) // ukloni prefiks
+                .Select(p => p.Replace("pack://siteoforigin:,,,/", "")) 
                 .ToList();
 
             var rating = new AccommodationRating(

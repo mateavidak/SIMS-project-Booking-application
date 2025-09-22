@@ -10,7 +10,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Gornji meni -->
         <Grid Grid.Row="0" Background="#2196F3" Height="50">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="50"/>
@@ -52,29 +51,24 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20">
 
-            <!-- Naziv apartmana -->
             <TextBlock Text="{Binding ApartmentName}" 
            FontSize="22" 
            FontWeight="Bold" 
            HorizontalAlignment="Center"
            Margin="0,0,0,5"/>
 
-            <!-- Lokacija (grad, država) -->
             <TextBlock Text="{Binding LocationInfo}" 
            FontSize="15" 
            Foreground="Gray"    
            HorizontalAlignment="Center"
            Margin="0,-2,0,2"/>
 
-            <!-- Datumi boravka -->
             <TextBlock Text="{Binding DatesInfo}" 
            FontSize="15" 
            Foreground="Gray"   
            HorizontalAlignment="Center"
            Margin="0,0,0,15"/>
 
-
-            <!-- Rate accommodation naslov -->
             <TextBlock Text="Rate accommodation" 
            FontSize="19" 
            TextDecorations="Underline"            
@@ -83,18 +77,13 @@
 
             <Grid Margin="0,5,0,0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <!-- Ikonica -->
-                    <ColumnDefinition Width="120"/>
-                    <!-- Labela -->
-                    <ColumnDefinition Width="*"/>
-                    <!-- Zvezdice -->
-                </Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <!-- Ikonica -->
                 <TextBlock Text="🧹" FontSize="16" VerticalAlignment="Center" Margin="0,0,5,0"/>
 
-                <!-- Labela -->
                 <TextBlock Text="Cleanliness:" 
                FontSize="16"            
                Grid.Column="1"
@@ -102,7 +91,6 @@
                VerticalAlignment="Center"
                Margin="0,0,10,0"/>
 
-                <!-- Zvezdice -->
                 <ItemsControl Grid.Column="2"
                   ItemsSource="{Binding CleanlinessStars}" 
                   AlternationCount="5">
@@ -129,18 +117,14 @@
 
             <Grid Margin="0,15,0,0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <!-- Ikonica -->
-                    <ColumnDefinition Width="120"/>
-                    <!-- Labela -->
-                    <ColumnDefinition Width="*"/>
-                    <!-- Zvezdice -->
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    
                 </Grid.ColumnDefinitions>
 
-                <!-- Ikonica -->
                 <TextBlock Text="👤" FontSize="16" VerticalAlignment="Center" Margin="0,0,5,0"/>
 
-                <!-- Labela -->
                 <TextBlock Text="Owner:" 
                Grid.Column="1"
                FontSize="16"            
@@ -148,7 +132,6 @@
                VerticalAlignment="Center"
                Margin="0,0,10,0"/>
 
-                <!-- Zvezdice -->
                 <ItemsControl Grid.Column="2"
                   ItemsSource="{Binding OwnerStars}" 
                   AlternationCount="5">
@@ -172,7 +155,6 @@
                 </ItemsControl>
             </Grid>
 
-            <!-- Comment -->
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0" VerticalAlignment="Center">
                 <TextBlock Text="💬" FontSize="16" Margin="0,0,5,0"/>
                 <TextBlock Text="Comment:" FontWeight="Bold" VerticalAlignment="Center" FontSize="16"  Margin="0,0,10,0"/>
@@ -183,12 +165,9 @@
          AcceptsReturn="True"/>
 
             <StackPanel Margin="0,15,0,0">
-                <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
-                    <!-- Ikonica -->
-                    <TextBlock Text="📷" FontSize="16" Margin="3,0,5,0"/>
-
-                    <!-- Tekst -->
-                    <TextBlock Text="Add photos:" Margin="0,2,5,0"
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
+                        <TextBlock Text="📷" FontSize="16" Margin="3,0,5,0"/>
+                        <TextBlock Text="Add photos:" Margin="0,2,5,0"
                FontSize="16" 
                FontWeight="Bold"
                VerticalAlignment="Center"/>
@@ -219,9 +198,6 @@
                 </ScrollViewer>
             </StackPanel>
 
-
-
-            <!-- Submit -->
             <Button Content="SUBMIT RATING" 
                     Margin="0,20,0,0" 
                     Height="40" 

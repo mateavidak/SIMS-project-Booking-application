@@ -21,7 +21,6 @@ namespace BookingApp.View.Guest
 
         public ImageGalleryViewModel GalleryVM { get; }
 
-        // 🔹 Osnovne informacije
         public string ApartmentName => _reservation.Accommodation.Name;
         public string LocationInfo => $"{_reservation.Accommodation.Location.City}, {_reservation.Accommodation.Location.Country}";
         public string DatesInfo => $"{_reservation.StartDate:dd.MM.yyyy} - {_reservation.EndDate:dd.MM.yyyy}";
@@ -47,15 +46,12 @@ namespace BookingApp.View.Guest
             set { _comment = value; OnPropertyChanged(); }
         }
 
-        // 📸 Slike
-        public ObservableCollection<string> ImagePaths { get; set; } = new();      // izabrane slike
-        public ObservableCollection<string> AvailableImages { get; set; } = new(); // sve iz foldera
+        public ObservableCollection<string> ImagePaths { get; set; } = new();     
+        public ObservableCollection<string> AvailableImages { get; set; } = new(); 
 
-        // Kolekcije za zvezdice
         public ObservableCollection<string> CleanlinessStars { get; } = new ObservableCollection<string>(Enumerable.Repeat("☆", 5));
         public ObservableCollection<string> OwnerStars { get; } = new ObservableCollection<string>(Enumerable.Repeat("☆", 5));
 
-        // Komande
         public ICommand SetCleanlinessCommand { get; }
         public ICommand SetOwnerCommand { get; }
         public ICommand AddImageCommand { get; }
@@ -71,7 +67,6 @@ namespace BookingApp.View.Guest
             _ratingService = ratingService ?? throw new ArgumentNullException(nameof(ratingService));
             _page = page ?? throw new ArgumentNullException(nameof(page));
 
-            // Komande
             AddImageCommand = new RelayCommand<object?>(_ => AddImage());
             AddFromGalleryCommand = new RelayCommand<string>(AddFromGallery);
             RemoveImageCommand = new RelayCommand<string>(RemoveImage);
@@ -80,7 +75,7 @@ namespace BookingApp.View.Guest
             SetCleanlinessCommand = new RelayCommand<object?>(starIndex =>
             {
                 if (starIndex is int index)
-                    SetCleanliness(index + 1); // +1 jer AlternationIndex ide 0-4
+                    SetCleanliness(index + 1); 
             });
 
             SetOwnerCommand = new RelayCommand<object?>(starIndex =>
@@ -97,14 +92,12 @@ namespace BookingApp.View.Guest
 
             OpenDrawerCommand = new RelayCommand<object?>(_ =>
             {
-                // pošto si već ranije pravila drawer u MobileAppWindow
                 var window = Application.Current.MainWindow as MobileAppWindow;
                 if (window != null)
-                    window.OpenDrawer(); ; // napravi metodu u MobileAppWindow ako već nemaš
+                    window.OpenDrawer(); ; 
             });
             GalleryVM = new ImageGalleryViewModel(AddFromGallery);
 
-            // 🔹 Učitaj sve slike iz Guest foldera
             string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "Guest");
             if (Directory.Exists(imagesFolder))
             {
@@ -116,7 +109,6 @@ namespace BookingApp.View.Guest
             }
         }
 
-        // 📌 Dodavanje slike iz FileDialog-a (upload nove)
         private void AddImage()
         {
             var openFileDialog = new Microsoft.Win32.OpenFileDialog
@@ -148,21 +140,18 @@ namespace BookingApp.View.Guest
             }
         }
 
-        // 📌 Dodavanje slike iz postojeće galerije
         private void AddFromGallery(string imagePath)
         {
             if (!ImagePaths.Contains(imagePath))
                 ImagePaths.Add(imagePath);
         }
 
-        // 📌 Uklanjanje slike
         private void RemoveImage(string imagePath)
         {
             if (ImagePaths.Contains(imagePath))
                 ImagePaths.Remove(imagePath);
         }
 
-        // 📌 Submit ocene
         private void SubmitRating()
         {
             if (Cleanliness == 0 || OwnerCorrectness == 0)
