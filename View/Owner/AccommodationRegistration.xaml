@@ -50,19 +50,19 @@
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Max guests:" Width="180" VerticalAlignment="Center" FontSize="15"/>
                 <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.MaxGuests, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                         Text="{Binding AccommodationDto.MaxGuests, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Min reservation days:" Width="180" VerticalAlignment="Center" FontSize="15"/>
                 <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.MinReservationDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                         Text="{Binding AccommodationDto.MinReservationDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Cancellation deadline:" Width="180" VerticalAlignment="Center" FontSize="15"/>
                 <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.CancellationDeadlineDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                         Text="{Binding AccommodationDto.CancellationDeadlineDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
             </StackPanel>
         </StackPanel>
 

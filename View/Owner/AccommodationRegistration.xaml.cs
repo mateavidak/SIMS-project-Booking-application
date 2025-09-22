@@ -1,6 +1,8 @@
-﻿using System.Windows.Controls;
-using BookingApp.Services;
+﻿using BookingApp.Services;
 using BookingApp.ViewModel.Owner;
+using System.Text.RegularExpressions;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace BookingApp.View.Owner
 {
@@ -18,6 +20,11 @@ namespace BookingApp.View.Owner
         {
             InitializeComponent();
             DataContext = new AccommodationRegistrationViewModel(ownerId, accommodationService, locationService, imageService);
+        }
+        private void NumberOnly(object sender, TextCompositionEventArgs e)
+        {
+            Regex regex = new Regex("[^0-9]+");
+            e.Handled = regex.IsMatch(e.Text);
         }
     }
 }

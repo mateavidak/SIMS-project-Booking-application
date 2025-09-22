@@ -1,10 +1,11 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.ViewModel.Guide;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
-using BookingApp.ViewModel.Guide;
 using System.Windows;
+using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Owner
 {
@@ -12,6 +13,7 @@ namespace BookingApp.ViewModel.Owner
     {
         private readonly OwnerMainService _mainService;
         private readonly User _currentUser;
+        public ObservableCollection<Notification> Notifications { get; set; }
 
         private object _currentView;
         public object CurrentView
@@ -26,6 +28,12 @@ namespace BookingApp.ViewModel.Owner
             get => _currentUserText;
             set { _currentUserText = value; OnPropertyChanged(); }
         }
+        private bool _isNotificationsVisible;
+        public bool IsNotificationsVisible
+        {
+            get => _isNotificationsVisible;
+            set { _isNotificationsVisible = value; OnPropertyChanged(); }
+        }
 
         public ICommand ShowAccommodationsCommand { get; }
         public ICommand AccommodationRegistrationCommand { get; }
@@ -38,13 +46,19 @@ namespace BookingApp.ViewModel.Owner
         public ICommand ShowCommentsCommand { get; }
         public ICommand NotificationsCommand { get; }
         public ICommand LogoutCommand { get; }
+        public ICommand ShowNotificationsCommand { get; }
+        public ICommand CloseNotificationsCommand { get; }
 
         public MainWindowViewModel(User currentUser, OwnerMainService mainService)
         {
             _currentUser = currentUser;
             _mainService = mainService;
 
+            Notifications = new ObservableCollection<Notification>();
+
             CurrentUserText = $"{_currentUser.Username}(Owner)";
+            _mainService.GetNotificationService().GenerateDailyNotifications(_currentUser.Id);
+            RefreshNotifications();
 
             CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm);
 
@@ -54,15 +68,21 @@ namespace BookingApp.ViewModel.Owner
                 _mainService.GetLocationService(),
                 _mainService.GetImageService()
             ));
-            RateGuestsCommand = new RelayCommand(_ => CurrentView = new GuestRatingViewModel());
+            RateGuestsCommand = new RelayCommand(_ => CurrentView = new GuestRatingViewModel(_currentUser.Id, _mainService.GetRatingService()));
             GuestReviewsCommand = new RelayCommand(_ => CurrentView = new GuestReviewsViewModel());
             ReservationReschedulingCommand = new RelayCommand(_ => CurrentView = new ReservationReschedulingViewModel());
             ShowStatisticsCommand = new RelayCommand(_ => CurrentView = new AccommodationStatisticsViewModel());
             ShowSuggestionsCommand = new RelayCommand(_ => CurrentView = new SuggestionsViewModel());
             ShowForumsCommand = new RelayCommand(_ => CurrentView = new ForumsViewModel());
             ShowCommentsCommand = new RelayCommand(_ => CurrentView = new CommentsViewModel());
-            NotificationsCommand = new RelayCommand(_ => CurrentView = new NotificationsViewModel());
+            ShowNotificationsCommand = new RelayCommand(_ =>
+            {
+                _mainService.GetNotificationService().GenerateDailyNotifications(_currentUser.Id);
+                RefreshNotifications();
+                IsNotificationsVisible = true;
+            });
 
+            CloseNotificationsCommand = new RelayCommand(_ => IsNotificationsVisible = false);
             LogoutCommand = new RelayCommand(_ => Logout());
         }
 
@@ -85,6 +105,16 @@ namespace BookingApp.ViewModel.Owner
                 }
             });
         }
+        private void RefreshNotifications()
+        {
+            var notifications = _mainService.GetNotificationService().GetNotificationsForOwner(_currentUser.Id);
+
+            Notifications.Clear();
+
+            foreach (var n in notifications)
+                Notifications.Add(n);
+        }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)

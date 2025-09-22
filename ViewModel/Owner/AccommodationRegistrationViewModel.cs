@@ -66,7 +66,6 @@ namespace BookingApp.ViewModel.Owner
                 AccommodationDto.Images.Remove(img);
             }
         }
-        private bool CanRegister(object obj) => AccommodationDto.IsValid;
 
         private void Register(object obj)
         {
