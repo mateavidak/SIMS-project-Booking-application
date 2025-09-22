@@ -1,48 +1,235 @@
 ﻿<Page x:Class="BookingApp.View.Guest.AccommodationRatingPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:guest="clr-namespace:BookingApp.View.Guest"
       Title="Rate accommodation">
 
     <Grid>
-        <StackPanel>
-            <TextBlock Text="Cleanliness (1-5):"/>
-            <ComboBox SelectedValue="{Binding Cleanliness, Mode=TwoWay}"
-                      SelectedValuePath="Content">
-                <ComboBoxItem Content="1"/>
-                <ComboBoxItem Content="2"/>
-                <ComboBoxItem Content="3"/>
-                <ComboBoxItem Content="4"/>
-                <ComboBoxItem Content="5"/>
-            </ComboBox>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-            <TextBlock Text="Owner (1-5):" Margin="0,10,0,0"/>
-            <ComboBox SelectedValue="{Binding OwnerCorrectness, Mode=TwoWay}"
-                      SelectedValuePath="Content">
-                <ComboBoxItem Content="1"/>
-                <ComboBoxItem Content="2"/>
-                <ComboBoxItem Content="3"/>
-                <ComboBoxItem Content="4"/>
-                <ComboBoxItem Content="5"/>
-            </ComboBox>
+        <!-- Gornji meni -->
+        <Grid Grid.Row="0" Background="#2196F3" Height="50">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
 
-            <TextBlock Text="Comment:" Margin="0,10,0,0"/>
-            <TextBox Height="60"
-                     Text="{Binding Comment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                     TextWrapping="Wrap"
-                     AcceptsReturn="True"/>
+            <Button Content="←"
+                Command="{Binding GoBackCommand}"
+                Width="40" Height="40"
+                Background="Transparent"
+                Foreground="White"
+                BorderThickness="0"
+                FontSize="20"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Grid.Column="0"/>
 
-            <TextBlock Text="Images:" Margin="0,10,0,0"/>
-            <StackPanel Orientation="Horizontal">
-                <Button Content="Add Image"
-                        Command="{Binding AddImageCommand}"
-                        Width="100"/>
+            <TextBlock Text="Booking App" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Foreground="White" 
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
+                   Grid.Column="1"/>
+
+            <Button Content="≡"
+                FontSize="40"
+                Foreground="White"
+                Background="Transparent"
+                BorderThickness="0"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Margin="0,-8,0,0"
+                Command="{Binding OpenDrawerCommand}"
+                Grid.Column="2"/>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+
+            <!-- Naziv apartmana -->
+            <TextBlock Text="{Binding ApartmentName}" 
+           FontSize="22" 
+           FontWeight="Bold" 
+           HorizontalAlignment="Center"
+           Margin="0,0,0,5"/>
+
+            <!-- Lokacija (grad, država) -->
+            <TextBlock Text="{Binding LocationInfo}" 
+           FontSize="15" 
+           Foreground="Gray"    
+           HorizontalAlignment="Center"
+           Margin="0,-2,0,2"/>
+
+            <!-- Datumi boravka -->
+            <TextBlock Text="{Binding DatesInfo}" 
+           FontSize="15" 
+           Foreground="Gray"   
+           HorizontalAlignment="Center"
+           Margin="0,0,0,15"/>
+
+
+            <!-- Rate accommodation naslov -->
+            <TextBlock Text="Rate accommodation" 
+           FontSize="19" 
+           TextDecorations="Underline"            
+           FontWeight="Bold" 
+           Margin="0,17,0,15"/>
+
+            <Grid Margin="0,5,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <!-- Ikonica -->
+                    <ColumnDefinition Width="120"/>
+                    <!-- Labela -->
+                    <ColumnDefinition Width="*"/>
+                    <!-- Zvezdice -->
+                </Grid.ColumnDefinitions>
+
+                <!-- Ikonica -->
+                <TextBlock Text="🧹" FontSize="16" VerticalAlignment="Center" Margin="0,0,5,0"/>
+
+                <!-- Labela -->
+                <TextBlock Text="Cleanliness:" 
+               FontSize="16"            
+               Grid.Column="1"
+               FontWeight="Bold"
+               VerticalAlignment="Center"
+               Margin="0,0,10,0"/>
+
+                <!-- Zvezdice -->
+                <ItemsControl Grid.Column="2"
+                  ItemsSource="{Binding CleanlinessStars}" 
+                  AlternationCount="5">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}" 
+                        Command="{Binding DataContext.SetCleanlinessCommand, RelativeSource={RelativeSource AncestorType=Page}}" 
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ContentPresenter}, Path=(ItemsControl.AlternationIndex)}"
+                        FontSize="30"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="0"
+                        Margin="7,0"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+
+
+            <Grid Margin="0,15,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <!-- Ikonica -->
+                    <ColumnDefinition Width="120"/>
+                    <!-- Labela -->
+                    <ColumnDefinition Width="*"/>
+                    <!-- Zvezdice -->
+                </Grid.ColumnDefinitions>
+
+                <!-- Ikonica -->
+                <TextBlock Text="👤" FontSize="16" VerticalAlignment="Center" Margin="0,0,5,0"/>
+
+                <!-- Labela -->
+                <TextBlock Text="Owner:" 
+               Grid.Column="1"
+               FontSize="16"            
+               FontWeight="Bold"
+               VerticalAlignment="Center"
+               Margin="0,0,10,0"/>
+
+                <!-- Zvezdice -->
+                <ItemsControl Grid.Column="2"
+                  ItemsSource="{Binding OwnerStars}" 
+                  AlternationCount="5">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}" 
+                        Command="{Binding DataContext.SetOwnerCommand, RelativeSource={RelativeSource AncestorType=Page}}" 
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ContentPresenter}, Path=(ItemsControl.AlternationIndex)}"
+                        FontSize="30"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="0"
+                        Margin="7,0"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+
+            <!-- Comment -->
+            <StackPanel Orientation="Horizontal" Margin="0,15,0,0" VerticalAlignment="Center">
+                <TextBlock Text="💬" FontSize="16" Margin="0,0,5,0"/>
+                <TextBlock Text="Comment:" FontWeight="Bold" VerticalAlignment="Center" FontSize="16"  Margin="0,0,10,0"/>
+            </StackPanel>
+            <TextBox Height="80" Margin="0,10,10,0"
+         Text="{Binding Comment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+         TextWrapping="Wrap" 
+         AcceptsReturn="True"/>
+
+            <StackPanel Margin="0,15,0,0">
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
+                    <!-- Ikonica -->
+                    <TextBlock Text="📷" FontSize="16" Margin="3,0,5,0"/>
+
+                    <!-- Tekst -->
+                    <TextBlock Text="Add photos:" Margin="0,2,5,0"
+               FontSize="16" 
+               FontWeight="Bold"
+               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <guest:ImageGallery DataContext="{Binding GalleryVM}" />
+
+
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,10,0,0" Height="120">
+                    <ItemsControl ItemsSource="{Binding ImagePaths}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="5" Width="100">
+                                    <Image Source="{Binding}" Width="100" Height="70" Stretch="UniformToFill"/>
+                                    <Button Content="Remove"
+                                Command="{Binding DataContext.RemoveImageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}" 
+                                FontSize="10" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
             </StackPanel>
 
-            <ListBox ItemsSource="{Binding ImagePaths}" Height="100" Margin="0,5,0,0"/>
 
-            <Button Content="Submit rating"
-                    Margin="0,10,0,0"
+
+            <!-- Submit -->
+            <Button Content="SUBMIT RATING" 
+                    Margin="0,20,0,0" 
+                    Height="40" 
+                    FontWeight="Bold" 
+                    Background="#2196F3" 
+                    Foreground="White" 
                     Command="{Binding SubmitRatingCommand}"/>
         </StackPanel>
+    </ScrollViewer>
     </Grid>
 </Page>

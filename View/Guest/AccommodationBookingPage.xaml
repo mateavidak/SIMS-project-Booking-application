@@ -156,8 +156,6 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
 
-
-                <!-- Number of guests -->
                 <StackPanel Orientation="Horizontal" Margin="60,15,0,5" VerticalAlignment="Center">
                     <TextBlock Text="Number of guests:" 
                FontWeight="Bold" 

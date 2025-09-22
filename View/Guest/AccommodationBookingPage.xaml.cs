@@ -21,11 +21,6 @@ namespace BookingApp.View.Guest
             };
         }
 
-        private void IntegerUpDown_PreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            e.Handled = !int.TryParse(e.Text, out _);
-        }
-
     }
 
 }

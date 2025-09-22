@@ -21,7 +21,6 @@ namespace BookingApp.View.Guest
         private readonly ReservationReschedulingRequestService _reschedulingService;
         private readonly Page _page;
 
-        // --- Properties za tabove ---
         private string _currentTab;
         public string CurrentTab
         {
@@ -48,13 +47,11 @@ namespace BookingApp.View.Guest
             }
         }
 
-        // --- Data ---
         public ObservableCollection<ReservationCard> ActiveReservations { get; set; } = new();
         public ObservableCollection<ReservationCard> PastReservations { get; set; } = new();
         public ObservableCollection<DomainReschedulingRequest> RequestsInProgress { get; set; } = new();
         public ObservableCollection<DomainReschedulingRequest> RequestsProcessed { get; set; } = new();
 
-        // --- Commands ---
         public ICommand RateReservationCommand { get; }
         public ICommand ChangeReservationCommand { get; }
         public ICommand ShowActiveCommand { get; }
@@ -88,7 +85,6 @@ namespace BookingApp.View.Guest
 
             RefreshData();
 
-            // default tab
             CurrentTab = "Active";
         }
 

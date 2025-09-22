@@ -63,7 +63,6 @@ namespace BookingApp.View.Guest
 
         public DateTime MinEndDate => StartDate?.AddDays(1) ?? DateTime.Today;
 
-        // ✅ Int property za broj dana
         private int _days;
         public int Days
         {
@@ -78,7 +77,6 @@ namespace BookingApp.View.Guest
             }
         }
 
-        // ✅ Int property za broj gostiju
         private int _guestsNumber;
         public int GuestsNumber
         {
