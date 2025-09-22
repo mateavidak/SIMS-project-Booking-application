@@ -21,13 +21,47 @@ namespace BookingApp.View.Guest
         private readonly ReservationReschedulingRequestService _reschedulingService;
         private readonly Page _page;
 
-        public ObservableCollection<AccommodationReservation> ActiveReservations { get; set; } = new();
-        public ObservableCollection<AccommodationReservation> PastReservations { get; set; } = new();
+        // --- Properties za tabove ---
+        private string _currentTab;
+        public string CurrentTab
+        {
+            get => _currentTab;
+            set
+            {
+                if (_currentTab != value)
+                {
+                    _currentTab = value;
+                    OnPropertyChanged(nameof(CurrentTab));
+                    UpdateTabContent();
+                }
+            }
+        }
+
+        private object _currentTabContent;
+        public object CurrentTabContent
+        {
+            get => _currentTabContent;
+            set
+            {
+                _currentTabContent = value;
+                OnPropertyChanged(nameof(CurrentTabContent));
+            }
+        }
+
+        // --- Data ---
+        public ObservableCollection<ReservationCard> ActiveReservations { get; set; } = new();
+        public ObservableCollection<ReservationCard> PastReservations { get; set; } = new();
         public ObservableCollection<DomainReschedulingRequest> RequestsInProgress { get; set; } = new();
         public ObservableCollection<DomainReschedulingRequest> RequestsProcessed { get; set; } = new();
 
+        // --- Commands ---
         public ICommand RateReservationCommand { get; }
         public ICommand ChangeReservationCommand { get; }
+        public ICommand ShowActiveCommand { get; }
+        public ICommand ShowPastCommand { get; }
+        public ICommand ShowRequestedCommand { get; }
+        public ICommand OpenDrawerCommand { get; }
+        public ICommand CancelReservationCommand { get; }
 
         public GuestReservationsViewModel(
             User user,
@@ -42,10 +76,20 @@ namespace BookingApp.View.Guest
             _reschedulingService = reschedulingService;
             _page = page;
 
-            RateReservationCommand = new RelayCommand<object?>(r => RateReservation(r as AccommodationReservation));
-            ChangeReservationCommand = new RelayCommand<object?>(r => ChangeReservation(r as AccommodationReservation));
+            RateReservationCommand = new RelayCommand<object?>(r => RateReservation((r as ReservationCard)?.Reservation));
+            ChangeReservationCommand = new RelayCommand<object?>(r => ChangeReservation((r as ReservationCard)?.Reservation));
+            CancelReservationCommand = new RelayCommand<object?>(r => CancelReservation((r as ReservationCard)?.Reservation));
+
+            ShowActiveCommand = new BookingApp.ViewModel.Guide.RelayCommand(() => CurrentTab = "Active");
+            ShowPastCommand = new BookingApp.ViewModel.Guide.RelayCommand(() => CurrentTab = "Past");
+            ShowRequestedCommand = new BookingApp.ViewModel.Guide.RelayCommand(() => CurrentTab = "Requested");
+
+            OpenDrawerCommand = new BookingApp.ViewModel.Guide.RelayCommand(OpenDrawer);
 
             RefreshData();
+
+            // default tab
+            CurrentTab = "Active";
         }
 
         private void RefreshData()
@@ -56,10 +100,10 @@ namespace BookingApp.View.Guest
             RequestsProcessed.Clear();
 
             foreach (var r in _reservationService.GetReservationsByGuest(_currentUser).Where(r => r.Status == ReservationStatus.Active))
-                ActiveReservations.Add(r);
+                ActiveReservations.Add(MapToCard(r));
 
             foreach (var r in _reservationService.GetReservationsByGuest(_currentUser).Where(r => r.Status == ReservationStatus.Past))
-                PastReservations.Add(r);
+                PastReservations.Add(MapToCard(r));
 
             foreach (var req in _reschedulingService.GetRequestsForGuest(_currentUser.Id).Where(r => r.Status == "Pending"))
                 RequestsInProgress.Add(req);
@@ -68,6 +112,51 @@ namespace BookingApp.View.Guest
                 RequestsProcessed.Add(req);
         }
 
+        private ReservationCard MapToCard(AccommodationReservation r)
+        {
+            return new ReservationCard
+            {
+                Reservation = r,
+                Name = r.Accommodation?.Name,
+                StartDate = r.StartDate,
+                EndDate = r.EndDate,
+                ImagePath = r.Accommodation?.Images != null && r.Accommodation.Images.Any()
+                    ? "../../" + r.Accommodation.Images.First().Path
+                    : "../../placeholder.png"
+            };
+        }
+
+        private void OpenDrawer()
+        {
+            var mainWindow = (MobileAppWindow)Application.Current.MainWindow;
+            mainWindow.OpenDrawer();
+        }
+
+        private void UpdateTabContent()
+        {
+            switch (CurrentTab)
+            {
+                case "Active":
+                    CurrentTabContent = ActiveReservations;
+                    break;
+                case "Past":
+                    CurrentTabContent = PastReservations;
+                    break;
+                case "Requested":
+                    CurrentTabContent = new { RequestsInProgress, RequestsProcessed };
+                    break;
+            }
+        }
+
+        private void CancelReservation(AccommodationReservation? reservation)
+        {
+            if (reservation == null) return;
+
+            MessageBox.Show($"Cancel clicked for: {reservation.Accommodation?.Name}",
+                "Cancel Reservation", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            // TODO: implementiraj pravu logiku kada budeš pravio otkazivanje
+        }
         private void RateReservation(AccommodationReservation? reservation)
         {
             if (reservation == null) return;
@@ -101,5 +190,14 @@ namespace BookingApp.View.Guest
 
             RefreshData();
         }
+    }
+
+    public class ReservationCard
+    {
+        public AccommodationReservation Reservation { get; set; }
+        public string Name { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public string ImagePath { get; set; }
     }
 }

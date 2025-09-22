@@ -29,7 +29,14 @@ namespace BookingApp.View.Guest
                 var mainWindow = Window.GetWindow(this) as MobileAppWindow;
                 mainWindow?.OpenDrawer();
             };
+
         }
+
+        private void IntegerUpDown_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !int.TryParse(e.Text, out _);
+        }
+
 
     }
 }

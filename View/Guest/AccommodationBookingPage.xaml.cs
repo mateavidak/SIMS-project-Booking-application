@@ -2,6 +2,7 @@
 using BookingApp.Services;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace BookingApp.View.Guest
 {
@@ -20,5 +21,11 @@ namespace BookingApp.View.Guest
             };
         }
 
+        private void IntegerUpDown_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !int.TryParse(e.Text, out _);
+        }
+
     }
+
 }

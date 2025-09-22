@@ -46,16 +46,15 @@ namespace BookingApp.ViewModel.Guest
             get => _selectedType;
             set { _selectedType = value; OnPropertyChanged(); }
         }
-
-        private string _guestsNumber;
-        public string GuestsNumber
+        private int? _guestsNumber;
+        public int? GuestsNumber
         {
             get => _guestsNumber;
             set { _guestsNumber = value; OnPropertyChanged(); }
         }
 
-        private string _reservationDays;
-        public string ReservationDays
+        private int? _reservationDays;
+        public int? ReservationDays
         {
             get => _reservationDays;
             set { _reservationDays = value; OnPropertyChanged(); }
@@ -110,8 +109,8 @@ namespace BookingApp.ViewModel.Guest
 
         private void Search()
         {
-            int? guests = int.TryParse(GuestsNumber, out var g) ? g : null;
-            int? days = int.TryParse(ReservationDays, out var d) ? d : null;
+            int? guests = GuestsNumber;
+            int? days = ReservationDays;
             string type = SelectedType == "Any" ? null : SelectedType;
 
             var searchPage = new BookingApp.View.Guest.AccommodationSearchPage(

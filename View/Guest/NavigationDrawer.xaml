@@ -43,28 +43,28 @@
             <Button Content="📅 Reservations"
                     Click="ReservationsBtn_Click"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                    Margin="0,10,0,0"
+                    Margin="0,13,0,0"
                     HorizontalAlignment="Left"
                     FontSize="17"/>
 
-            <Button Content="🌐 Flexible dates/locations"
+            <Button Content="🌍 Flexible dates/locations"
                     Click="FlexibleBtn_Click"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                    Margin="0,10,0,0"
+                    Margin="0,13,0,0"
                     HorizontalAlignment="Left"
                     FontSize="17"/>
 
             <Button Content="✨ Reviews"
                     Click="ReviewsBtn_Click"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                    Margin="2,10,0,0"
+                    Margin="2,13,0,0"
                     HorizontalAlignment="Left"
                     FontSize="17"/>
 
             <Button Content="💬 Forums"
                     Click="ForumsBtn_Click"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                    Margin="2,10,0,0"
+                    Margin="2,13,0,0"
                     HorizontalAlignment="Left"
                     FontSize="17"/>
         </StackPanel>

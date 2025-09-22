@@ -63,8 +63,35 @@ namespace BookingApp.View.Guest
 
         public DateTime MinEndDate => StartDate?.AddDays(1) ?? DateTime.Today;
 
-        public string DaysText { get; set; }
-        public string GuestsNumberText { get; set; }
+        // ✅ Int property za broj dana
+        private int _days;
+        public int Days
+        {
+            get => _days;
+            set
+            {
+                if (_days != value)
+                {
+                    _days = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        // ✅ Int property za broj gostiju
+        private int _guestsNumber;
+        public int GuestsNumber
+        {
+            get => _guestsNumber;
+            set
+            {
+                if (_guestsNumber != value)
+                {
+                    _guestsNumber = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public ObservableCollection<string> AvailableDates { get; set; } = new();
         public string SelectedDateRange { get; set; }
@@ -88,8 +115,9 @@ namespace BookingApp.View.Guest
             ConfirmReservationCommand = new RelayCommand<object?>(_ => ConfirmReservation());
             GoBackCommand = new RelayCommand<object?>(_ => GoBack());
 
-            // 🔹 Novo
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
+            Days = _accommodation.MinReservationDays;
+            GuestsNumber = 1;
         }
 
         private void GoBack()
@@ -121,7 +149,7 @@ namespace BookingApp.View.Guest
 
         private bool ValidateInputs(out int requestedDays, out DateTime startDate, out DateTime endDate)
         {
-            requestedDays = 0;
+            requestedDays = Days;
             startDate = DateTime.MinValue;
             endDate = DateTime.MinValue;
 
@@ -131,7 +159,7 @@ namespace BookingApp.View.Guest
                 return false;
             }
 
-            if (!int.TryParse(DaysText, out requestedDays) || requestedDays <= 0)
+            if (requestedDays <= 0)
             {
                 MessageBox.Show("Please enter a valid number of reservation days.");
                 return false;
@@ -195,7 +223,8 @@ namespace BookingApp.View.Guest
                 return;
             }
 
-            if (!int.TryParse(GuestsNumberText, out int guestsNumber) || guestsNumber <= 0)
+            int guestsNumber = GuestsNumber;
+            if (guestsNumber <= 0)
             {
                 MessageBox.Show("Please enter a valid number of guests.");
                 return;
@@ -210,7 +239,7 @@ namespace BookingApp.View.Guest
             string startDateString = SelectedDateRange.Split('-')[0].Trim();
             DateTime selectedStartDate = DateTime.Parse(startDateString);
 
-            int requestedDays = int.Parse(DaysText);
+            int requestedDays = Days;
 
             _reservationService.CreateReservation(_accommodation, _currentUser, selectedStartDate, requestedDays, guestsNumber);
 
