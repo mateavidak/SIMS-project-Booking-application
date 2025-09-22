@@ -17,6 +17,20 @@
                 <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
                 <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="ThemedComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Guide.Control.BorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -41,12 +55,10 @@
                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <ComboBox Width="240" Height="28"
                           Padding="8,0,20,0"
+                          Style="{StaticResource ThemedComboBox}"
                           ItemsSource="{Binding Locations}"
                           SelectedValue="{Binding LocationId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                           SelectedValuePath="Id"
-                          Background="{DynamicResource Guide.CardBrush}"
-                          BorderBrush="{DynamicResource Guide.BorderBrush}"
-                          Foreground="{DynamicResource Guide.ForegroundBrush}"
                           HorizontalContentAlignment="Stretch"
                           ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ComboBox.ItemTemplate>
@@ -72,11 +84,9 @@
                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <ComboBox Width="240" Height="28"
                           Padding="8,0,20,0"
+                          Style="{StaticResource ThemedComboBox}"
                           ItemsSource="{Binding Languages}"
                           SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          Background="{DynamicResource Guide.CardBrush}"
-                          BorderBrush="{DynamicResource Guide.BorderBrush}"
-                          Foreground="{DynamicResource Guide.ForegroundBrush}"
                           HorizontalContentAlignment="Stretch"
                           ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
                 </StackPanel>
@@ -94,8 +104,6 @@
                     AllowTextInput="True"
                     ShowButtonSpinner="True"
                     Style="{x:Null}"/>
-
-
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Margin="6,4" Width="340">

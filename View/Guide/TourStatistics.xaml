@@ -17,31 +17,48 @@
                 <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            <Style x:Key="ThemedComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Guide.Control.BorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
+
     <Grid Margin="10,20,30,20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+
         <StackPanel Grid.Row="0" HorizontalAlignment="Center">
             <TextBlock Text="{ns:Loc TourStatistics}"
                        FontSize="24" FontWeight="Bold"
                        HorizontalAlignment="Center" Margin="0,0,0,10"
                        Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
                 <TextBlock Text="{ns:Loc MostVisitedTour}" VerticalAlignment="Center" Margin="0,0,10,0"
                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
                 <ComboBox Width="120" Height="22" Margin="0,0,10,0"
-                          SelectionChanged="YearFilter_SelectionChanged"
-                          Background="{DynamicResource Guide.CardBrush}"
-                          BorderBrush="{DynamicResource Guide.BorderBrush}"
-                          Foreground="{DynamicResource Guide.ForegroundBrush}">
+                          Style="{StaticResource ThemedComboBox}"
+                          SelectionChanged="YearFilter_SelectionChanged">
                     <ComboBoxItem Content="{ns:Loc AllTime}" IsSelected="True"/>
                     <ComboBoxItem Content="2025"/>
                     <ComboBoxItem Content="2024"/>
                 </ComboBox>
+
                 <Button Width="160"
                         Style="{DynamicResource Btn.Primary}"
                         Command="{Binding GeneratePdfCommand}">
@@ -52,6 +69,7 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
+
             <Border MaxWidth="750"
                     CornerRadius="{DynamicResource R.Card}"
                     Background="{DynamicResource Guide.CardBrush}"
@@ -68,19 +86,23 @@
                         <ColumnDefinition Width="220"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
+
                     <Image Grid.Column="0"
                            Source="{Binding MostVisited.Tour.Images[0].Path}"
                            Width="210" Height="150"
                            Stretch="UniformToFill"/>
+
                     <Grid Grid.Column="1" Margin="15,0,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
+
                         <TextBlock Grid.Row="0" Text="{Binding MostVisited.Tour.Name}"
                                    FontSize="18" FontWeight="Bold"
                                    HorizontalAlignment="Left" Margin="0,0,0,8"
                                    Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
                         <StackPanel Grid.Row="1">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                 <fa:ImageAwesome Icon="MapMarker" Width="16" Height="16" Margin="0,0,6,0"
@@ -94,12 +116,14 @@
                                     </TextBlock.Text>
                                 </TextBlock>
                             </StackPanel>
+
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                 <fa:ImageAwesome Icon="Language" Width="16" Height="16" Margin="0,0,6,0"
                                                  Foreground="{DynamicResource Guide.AccentBrush}"/>
                                 <TextBlock Text="{Binding MostVisited.Tour.Language}"
                                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                             </StackPanel>
+
                             <ItemsControl ItemsSource="{Binding MostVisited.StartTimes}" Margin="0,0,0,6">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -112,6 +136,7 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+
                             <StackPanel Orientation="Horizontal">
                                 <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
                                                  Foreground="{DynamicResource Guide.AccentBrush}"/>
@@ -123,6 +148,7 @@
                 </Grid>
             </Border>
         </StackPanel>
+
         <Grid Grid.Row="1" HorizontalAlignment="Center" MaxWidth="750" Width="636" Margin="0,0,0,10">
             <Border CornerRadius="{DynamicResource R.Card}"
                     Background="{DynamicResource Guide.CardBrush}"
@@ -132,6 +158,7 @@
                     <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.12" Color="#000000"/>
                 </Border.Effect>
             </Border>
+
             <Border Background="{DynamicResource Guide.CardBrush}"
                     BorderBrush="{DynamicResource Guide.BorderBrush}"
                     BorderThickness="1"
@@ -141,7 +168,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                               Background="{DynamicResource Guide.CardBrush}">
                     <ListBox ItemsSource="{Binding FinishedTourCards}"
-         SelectedValue="{Binding SelectedTour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             SelectedValue="{Binding SelectedTour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              SelectedValuePath="Tour"
                              BorderThickness="0"
                              Background="{DynamicResource Guide.CardBrush}"
@@ -159,6 +186,7 @@
                                             <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.16" Color="#000000"/>
                                         </Border.Effect>
                                     </Border>
+
                                     <Border Background="{DynamicResource Guide.CardBrush}"
                                             BorderBrush="{DynamicResource Guide.BorderBrush}"
                                             BorderThickness="1"
@@ -170,6 +198,7 @@
                                                 <ColumnDefinition Width="3*"/>
                                                 <ColumnDefinition Width="2*"/>
                                             </Grid.ColumnDefinitions>
+
                                             <StackPanel Grid.Column="0">
                                                 <TextBlock Text="{Binding Tour.Name}"
                                                            FontWeight="Bold"
@@ -177,6 +206,7 @@
                                                            TextWrapping="Wrap"
                                                            Margin="0,0,0,6"
                                                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                     <fa:ImageAwesome Icon="MapMarker" Width="16" Height="16" Margin="0,0,6,0"
                                                                      Foreground="{DynamicResource Guide.AccentBrush}"/>
@@ -189,6 +219,7 @@
                                                         </TextBlock.Text>
                                                     </TextBlock>
                                                 </StackPanel>
+
                                                 <ItemsControl ItemsSource="{Binding Tour.TourStartTimes}" Margin="0,0,0,6">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
@@ -203,6 +234,7 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
+
                                                 <StackPanel Orientation="Horizontal">
                                                     <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
                                                                      Foreground="{DynamicResource Guide.AccentBrush}"/>
@@ -210,6 +242,7 @@
                                                                Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                                 </StackPanel>
                                             </StackPanel>
+
                                             <StackPanel Grid.Column="1" Margin="12,0,0,0">
                                                 <TextBlock Text="{ns:Loc TouristAgeColon}"
                                                            FontWeight="Bold"
@@ -240,17 +273,14 @@
                 </ScrollViewer>
             </Border>
         </Grid>
+
         <Button Grid.Row="2"
                 HorizontalAlignment="Right"
                 Width="220"
                 Margin="0,10,0,0"
                 Style="{DynamicResource Btn.Secondary}"
                 Command="{Binding GeneratePdfCommand}">
-            <StackPanel Orientation="Horizontal">
-                <fa:ImageAwesome Icon="FilePdfOutline" Width="14" Height="14" VerticalAlignment="Center"
-                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
-                <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc GenerateAgeBreakdown}"/>
-            </StackPanel>
+
         </Button>
     </Grid>
 </UserControl>

@@ -15,6 +15,20 @@
                 <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
                 <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="ThemedComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Guide.Control.BorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -39,13 +53,10 @@
                 <TextBlock Text="Year" VerticalAlignment="Center" Margin="0,0,10,0"
                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                 <ComboBox Width="180" Height="32"
+                          Style="{StaticResource ThemedComboBox}"
                           ItemsSource="{Binding Years}"
                           SelectedValuePath="Year"
-                          SelectedValue="{Binding SelectedYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          Background="{DynamicResource Guide.CardBrush}"
-                          BorderBrush="{DynamicResource Guide.BorderBrush}"
-                          Foreground="{DynamicResource Guide.ForegroundBrush}"
-                          VerticalContentAlignment="Center">
+                          SelectedValue="{Binding SelectedYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Label}"/>
@@ -122,13 +133,10 @@
                     <TextBlock Text="Location" Margin="0,0,0,6"
                                Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <ComboBox MinWidth="220" Height="32"
+                              Style="{StaticResource ThemedComboBox}"
                               ItemsSource="{Binding Locations}"
                               SelectedValuePath="Id"
-                              SelectedValue="{Binding LocationId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                              Background="{DynamicResource Guide.CardBrush}"
-                              BorderBrush="{DynamicResource Guide.BorderBrush}"
-                              Foreground="{DynamicResource Guide.ForegroundBrush}"
-                              VerticalContentAlignment="Center">
+                              SelectedValue="{Binding LocationId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock>
@@ -143,12 +151,9 @@
                     <TextBlock Text="Language" Margin="0,0,0,6"
                                Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <ComboBox MinWidth="210" Height="32"
+                              Style="{StaticResource ThemedComboBox}"
                               ItemsSource="{Binding Languages}"
-                              SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                              Background="{DynamicResource Guide.CardBrush}"
-                              BorderBrush="{DynamicResource Guide.BorderBrush}"
-                              Foreground="{DynamicResource Guide.ForegroundBrush}"
-                              VerticalContentAlignment="Center"/>
+                              SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
 
                 <Button Grid.Column="2" Width="120" Height="36" Margin="12,18,8,0"
