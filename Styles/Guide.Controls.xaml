@@ -214,5 +214,22 @@
                    Margin="0,3,0,0"/>
         </StackPanel>
     </ControlTemplate>
+    
+    <Style x:Key="Guide.SubmenuItem" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource Guide.ForegroundBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource Guide.CardBrush}"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FontSize" Value="{DynamicResource Guide.Font.Size.M}"/>
+        <Style.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Guide.AccentSoftBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Guide.AccentForegroundBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 
 </ResourceDictionary>

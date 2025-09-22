@@ -11,9 +11,12 @@ namespace BookingApp.ViewModel.Guide
 
         public ShortcutsViewModel()
         {
-            Reload(TranslationSource.Instance.CurrentCulture.Name);
+            Reload(TranslationSource.Instance.CurrentCulture?.Name
+                   ?? System.Globalization.CultureInfo.CurrentUICulture.Name);
+
             TranslationSource.Instance.PropertyChanged += (_, __) =>
-                Reload(TranslationSource.Instance.CurrentCulture.Name);
+                Reload(TranslationSource.Instance.CurrentCulture?.Name
+                       ?? System.Globalization.CultureInfo.CurrentUICulture.Name);
         }
 
         void Reload(string cultureName)
