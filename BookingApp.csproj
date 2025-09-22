@@ -41,9 +41,11 @@
     <None Remove="Resources\Images\Owner\Icons\accommodations.png" />
     <None Remove="Resources\Images\Owner\Icons\accommodationType.png" />
     <None Remove="Resources\Images\Owner\Icons\accType.png" />
+    <None Remove="Resources\Images\Owner\Icons\apartment.png" />
     <None Remove="Resources\Images\Owner\Icons\app_logo.png" />
     <None Remove="Resources\Images\Owner\Icons\capacity.png" />
     <None Remove="Resources\Images\Owner\Icons\forums.png" />
+    <None Remove="Resources\Images\Owner\Icons\guest.png" />
     <None Remove="Resources\Images\Owner\Icons\house.png" />
     <None Remove="Resources\Images\Owner\Icons\location.png" />
     <None Remove="Resources\Images\Owner\Icons\logout.png" />
@@ -185,6 +187,9 @@
     <Resource Include="Resources\Images\Owner\Icons\accommodationType.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\apartment.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\Owner\Icons\app_logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -192,6 +197,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\capacity.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\guest.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\help.png">

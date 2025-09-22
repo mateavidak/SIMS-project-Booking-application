@@ -184,6 +184,9 @@
                     <view:GuestRating/>
                 </DataTemplate>
 
+                <DataTemplate DataType="{x:Type vm:GuestReviewsViewModel}">
+                    <view:GuestReviews />
+                </DataTemplate>
             </ContentControl.Resources>
         </ContentControl>
         <Grid Grid.ColumnSpan="2" Grid.RowSpan="2"

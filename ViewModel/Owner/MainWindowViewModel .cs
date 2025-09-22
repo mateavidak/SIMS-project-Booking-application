@@ -69,7 +69,9 @@ namespace BookingApp.ViewModel.Owner
                 _mainService.GetImageService()
             ));
             RateGuestsCommand = new RelayCommand(_ => CurrentView = new GuestRatingViewModel(_currentUser.Id, _mainService.GetRatingService()));
-            GuestReviewsCommand = new RelayCommand(_ => CurrentView = new GuestReviewsViewModel());
+            GuestReviewsCommand = new RelayCommand(_ => CurrentView = new GuestReviewsViewModel(_currentUser.Id,
+        _mainService.GetReviewService()
+    ));
             ReservationReschedulingCommand = new RelayCommand(_ => CurrentView = new ReservationReschedulingViewModel());
             ShowStatisticsCommand = new RelayCommand(_ => CurrentView = new AccommodationStatisticsViewModel());
             ShowSuggestionsCommand = new RelayCommand(_ => CurrentView = new SuggestionsViewModel());

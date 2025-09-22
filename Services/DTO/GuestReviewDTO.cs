@@ -12,8 +12,8 @@ namespace BookingApp.Services.DTO
         public string GuestUsername { get; set; }
         public string AccommodationName { get; set; }
         public string Period { get; set; }
-        public string CleanlinessStars { get; set; }
-        public string CorrectnessStars { get; set; }
+        public int Cleanliness { get; set; }
+        public int Correctness { get; set; }
         public string Comment { get; set; }
         public List<string> Images { get; set; } = new List<string>();
 
@@ -47,6 +47,7 @@ namespace BookingApp.Services.DTO
             }
         }
 
+        public bool HasImages => Images != null && Images.Count > 0;
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string name) =>
