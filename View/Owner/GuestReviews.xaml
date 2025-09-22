@@ -85,6 +85,8 @@
                                 <TextBox Text="{Binding Comment}" 
                                          IsReadOnly="True"
                                          TextWrapping="Wrap"
+                                         Focusable="False"
+                                         IsHitTestVisible="False"
                                          BorderBrush="LightGray"
                                          BorderThickness="1"
                                          Background="WhiteSmoke"
