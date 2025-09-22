@@ -106,6 +106,7 @@ namespace BookingApp.ViewModel.Owner
             try
             {
                 _reschedulingService.ApproveRequest(req);
+                MessageBox.Show("Request successfully accepted.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 Load();
             }
             catch (Exception ex)
@@ -134,6 +135,7 @@ namespace BookingApp.ViewModel.Owner
                 try
                 {
                     _reschedulingService.RejectRequest(req, win.Comment);
+                    MessageBox.Show("Request successfully declined.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                     Load();
                 }
                 catch (Exception ex)

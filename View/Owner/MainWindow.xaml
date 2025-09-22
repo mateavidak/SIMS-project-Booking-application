@@ -14,7 +14,7 @@
         <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
     </Window.Resources>
 
-    <Grid x:Name="Root">
+    <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="260"/>
             <ColumnDefinition Width="*"/>
@@ -55,7 +55,11 @@
                                  Converter={StaticResource BoolToVisibilityConverter}}"/>
                     </Grid>
                 </Button>
-                <Button Width="30" Height="30" Background="Transparent" BorderThickness="0" Margin="0,0,20,0">
+                <Button Width="30" Height="30" 
+                        Background="Transparent" 
+                        BorderThickness="0" 
+                        Margin="0,0,20,0"
+                        Command="{Binding ShowHelpCommand}">
                     <Image Source="/Resources/Images/Owner/Icons/help.png" Width="20" Height="20"/>
                 </Button>
 
@@ -207,78 +211,16 @@
                 <DataTemplate DataType="{x:Type vm:ReservationReschedulingViewModel}">
                     <view:ReservationReschedulingManagement/>
                 </DataTemplate>
+
+                <DataTemplate DataType="{x:Type vm:NotificationsViewModel}">
+                    <view:Notifications/>
+                </DataTemplate>
+
+                <DataTemplate DataType="{x:Type vm:HelpViewModel}">
+                    <view:Help/>
+                </DataTemplate>
+
             </ContentControl.Resources>
         </ContentControl>
-        
-        <Rectangle Grid.ColumnSpan="2" Grid.RowSpan="2"
-               Fill="#80000000"
-               Visibility="{Binding IsNotificationsVisible, Converter={StaticResource BoolToVisibilityConverter}}"
-               Panel.ZIndex="998"
-               IsHitTestVisible="{Binding IsNotificationsVisible}"/>
-
-        <Popup PlacementTarget="{Binding ElementName=Root}"
-           Placement="Center"
-           IsOpen="{Binding IsNotificationsVisible}"
-           AllowsTransparency="True"
-           StaysOpen="False"
-           PopupAnimation="Fade"
-           Panel.ZIndex="999">
-            <Border Width="460" Height="435"
-                    Background="White"
-                    CornerRadius="10"
-                    Padding="20"
-                    BorderBrush="#0078D7"
-                    BorderThickness="2">
-                <Border.Effect>
-                    <DropShadowEffect Color="Black" Direction="320" ShadowDepth="8" Opacity="0.4" BlurRadius="15"/>
-                </Border.Effect>
-
-                <StackPanel>
-                    <TextBlock Text="Notifications"
-                           FontSize="20" FontWeight="Bold" Foreground="#333" Margin="0,0,0,15"/>
-
-                    <Grid Height="300">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <ItemsControl x:Name="NotifList" ItemsSource="{Binding Notifications}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Margin="0,0,0,10" Padding="8"
-                                                Background="#f9f9f9" BorderBrush="#ddd" BorderThickness="1" CornerRadius="5">
-                                            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#444"/>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-
-                        <TextBlock Text="No notifications"
-                                   Foreground="#777"
-                                   FontStyle="Italic"
-                                   FontSize="14"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding ElementName=NotifList, Path=HasItems}" Value="False">
-                                            <Setter Property="Visibility" Value="Visible"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </Grid>
-
-                    <Button Content="Close"
-                            Command="{Binding CloseNotificationsCommand}"
-                            HorizontalAlignment="Right"
-                            Width="100" Height="32" FontSize="14"
-                            Margin="0,15,0,0"
-                            Background="#0078D7" Foreground="White"
-                            FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
-                </StackPanel>
-            </Border>
-        </Popup>
     </Grid>
 </Window>

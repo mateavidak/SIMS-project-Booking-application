@@ -34,7 +34,7 @@ namespace BookingApp.ViewModel.Owner
             get => _isNotificationsVisible;
             set { _isNotificationsVisible = value; OnPropertyChanged(); }
         }
-
+        
         public ICommand ShowAccommodationsCommand { get; }
         public ICommand AccommodationRegistrationCommand { get; }
         public ICommand RateGuestsCommand { get; }
@@ -48,6 +48,7 @@ namespace BookingApp.ViewModel.Owner
         public ICommand LogoutCommand { get; }
         public ICommand ShowNotificationsCommand { get; }
         public ICommand CloseNotificationsCommand { get; }
+        public ICommand ShowHelpCommand { get; }
 
         public MainWindowViewModel(User currentUser, OwnerMainService mainService)
         {
@@ -85,11 +86,25 @@ namespace BookingApp.ViewModel.Owner
             ShowNotificationsCommand = new RelayCommand(_ =>
             {
                 RefreshNotifications();
-                IsNotificationsVisible = true;
+                CurrentView = new NotificationsViewModel(Notifications, new RelayCommand(__ =>
+                {
+                    CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm);
+                }));
                 HasNewNotifications = false;
             });
 
             CloseNotificationsCommand = new RelayCommand(_ => IsNotificationsVisible = false);
+
+            ShowHelpCommand = new RelayCommand(_ =>
+            {
+                CurrentView = new HelpViewModel(() =>
+                {
+                    IsNotificationsVisible = false;
+                    CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm);
+                });
+            });
+
+
             LogoutCommand = new RelayCommand(_ => Logout());
         }
 
