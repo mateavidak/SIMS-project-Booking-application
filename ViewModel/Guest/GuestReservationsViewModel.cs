@@ -21,6 +21,7 @@ namespace BookingApp.View.Guest
         private readonly ReservationReschedulingRequestService _reschedulingService;
         private readonly Page _page;
 
+
         private string _currentTab;
         public string CurrentTab
         {
@@ -46,6 +47,8 @@ namespace BookingApp.View.Guest
                 OnPropertyChanged(nameof(CurrentTabContent));
             }
         }
+        public int CurrentUserId => _currentUser.Id;
+
 
         public ObservableCollection<ReservationCard> ActiveReservations { get; set; } = new();
         public ObservableCollection<ReservationCard> PastReservations { get; set; } = new();
@@ -88,25 +91,32 @@ namespace BookingApp.View.Guest
             CurrentTab = "Active";
         }
 
-        private void RefreshData()
+        public void RefreshData()
         {
             ActiveReservations.Clear();
             PastReservations.Clear();
             RequestsInProgress.Clear();
             RequestsProcessed.Clear();
 
-            foreach (var r in _reservationService.GetReservationsByGuest(_currentUser).Where(r => r.Status == ReservationStatus.Active))
+            foreach (var r in _reservationService.GetReservationsByGuest(_currentUser)
+                                                 .Where(r => r.Status == ReservationStatus.Active))
                 ActiveReservations.Add(MapToCard(r));
 
-            foreach (var r in _reservationService.GetReservationsByGuest(_currentUser).Where(r => r.Status == ReservationStatus.Past))
+            foreach (var r in _reservationService.GetReservationsByGuest(_currentUser)
+                                                 .Where(r => r.Status == ReservationStatus.Past))
                 PastReservations.Add(MapToCard(r));
 
-            foreach (var req in _reschedulingService.GetRequestsForGuest(_currentUser.Id).Where(r => r.Status == "Pending"))
-                RequestsInProgress.Add(req);
+            foreach (var req in _reschedulingService.GetRequestsForGuest(_currentUser.Id)
+                                                    .Where(r => r.Status == "Pending"))
+                RequestsInProgress.Add(MapToRequest(req));
 
-            foreach (var req in _reschedulingService.GetRequestsForGuest(_currentUser.Id).Where(r => r.Status == "Approved" || r.Status == "Declined"))
-                RequestsProcessed.Add(req);
+            foreach (var req in _reschedulingService.GetRequestsForGuest(_currentUser.Id)
+                                                    .Where(r => r.Status == "Approved" || r.Status == "Declined"))
+                RequestsProcessed.Add(MapToRequest(req));
+
+            UpdateTabContent();
         }
+
 
         private ReservationCard MapToCard(AccommodationReservation r)
         {
@@ -121,6 +131,25 @@ namespace BookingApp.View.Guest
                     : "../../placeholder.png"
             };
         }
+
+        public DomainReschedulingRequest MapToRequest(DomainReschedulingRequest req)
+        {
+            if (req.Reservation?.Accommodation?.Images == null || !req.Reservation.Accommodation.Images.Any())
+            {
+                req.Reservation.Accommodation.Images = new System.Collections.Generic.List<BookingApp.Domain.Models.Image>
+        {
+            new BookingApp.Domain.Models.Image { Path = "Resources/Images/placeholder.png" }
+        };
+            }
+            else
+            {
+                req.Reservation.Accommodation.Images[0].Path =
+                    "../../" + req.Reservation.Accommodation.Images[0].Path;
+            }
+
+            return req;
+        }
+
 
         private void OpenDrawer()
         {
@@ -151,7 +180,6 @@ namespace BookingApp.View.Guest
             MessageBox.Show($"Cancel clicked for: {reservation.Accommodation?.Name}",
                 "Cancel Reservation", MessageBoxButton.OK, MessageBoxImage.Information);
 
-            // TODO: implementiraj pravu logiku kada budeš pravio otkazivanje
         }
         private void RateReservation(AccommodationReservation? reservation)
         {
@@ -180,12 +208,26 @@ namespace BookingApp.View.Guest
         {
             if (reservation == null) return;
 
-            var reschedulePage = new ReservationReschedulingRequestPage(reservation, _reschedulingService, _reservationService);
+            var freshReservation = _reservationService.GetById(reservation.Id);
+
+            if (freshReservation == null)
+            {
+                MessageBox.Show("Reservation not found in repository.");
+                return;
+            }
+
+            var reschedulePage = new ReservationReschedulingRequestPage(
+                freshReservation,
+                _reschedulingService,
+                _reservationService
+            );
+
             var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(reschedulePage);
 
             RefreshData();
         }
+
     }
 
     public class ReservationCard

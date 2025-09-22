@@ -3,6 +3,7 @@ using BookingApp.Services;
 using BookingApp.ViewModel.Guide;
 using BookingApp.ViewModel.Tourist;
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -131,6 +132,11 @@ namespace BookingApp.View.Guest
 
                 MessageBox.Show("Your request has been sent to the owner.");
 
+                if (_page.DataContext is GuestReservationsViewModel guestVm)
+                {
+                    guestVm.RefreshData();
+                }
+
                 if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
                     _page.NavigationService.GoBack();
             }
@@ -139,6 +145,8 @@ namespace BookingApp.View.Guest
                 MessageBox.Show($"Error sending request: {ex.Message}");
             }
         }
+
+
 
         private void Cancel()
         {

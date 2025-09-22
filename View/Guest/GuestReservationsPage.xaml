@@ -100,46 +100,100 @@
         <DataTemplate x:Key="RequestedTemplate">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <TextBlock Text="Pending requests" FontSize="16" FontWeight="Bold" Margin="8,4,0,4"/>
+                    <TextBlock Text="Requests in progress" 
+                       FontSize="17" FontWeight="Bold" 
+                       HorizontalAlignment="Center"
+                       Margin="8,18,0,3"/>
+
                     <ItemsControl ItemsSource="{Binding RequestsInProgress}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type domain:ReservationReschedulingRequest}">
                                 <Border BorderThickness="1" BorderBrush="LightGray" CornerRadius="12" Padding="12" Margin="8" Background="White">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Border Width="100" Height="75" CornerRadius="8" Background="#EEE" Margin="0,0,12,0" ClipToBounds="True">
-                                            <Image Source="{Binding Reservation.Accommodation.Images[0].Path}" Stretch="UniformToFill"/>
-                                        </Border>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Reservation.Accommodation.Name}" FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
-                                            <TextBlock Text="{Binding Status}" FontSize="14" Foreground="OrangeRed"/>
+                                    <DockPanel>
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                            <Border Width="100" Height="75" CornerRadius="8" Background="#EEE" Margin="0,0,12,0" ClipToBounds="True">
+                                                <Image Source="{Binding Reservation.Accommodation.Images[0].Path}" Stretch="UniformToFill"/>
+                                            </Border>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Reservation.Accommodation.Name}" 
+                                                   FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                <TextBlock Text="{Binding NewStartDate, StringFormat='New start: {0:dd.MM.yyyy}'}" FontSize="13"/>
+                                                <TextBlock Text="{Binding NewEndDate, StringFormat='New end: {0:dd.MM.yyyy}'}" FontSize="13"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,5,0">
+                                            <TextBlock Text="⏳ Pending" FontSize="14" Foreground="Goldenrod"  Margin="40,0,5,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
                                 </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <TextBlock Text="Processed requests" FontSize="16" FontWeight="Bold" Margin="8,12,0,4"/>
+                    <TextBlock Text="Processed requests" 
+                       FontSize="17" FontWeight="Bold" 
+                       HorizontalAlignment="Center"
+                       Margin="8,16,0,3"/>
+
                     <ItemsControl ItemsSource="{Binding RequestsProcessed}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type domain:ReservationReschedulingRequest}">
                                 <Border BorderThickness="1" BorderBrush="LightGray" CornerRadius="12" Padding="12" Margin="8" Background="White">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Border Width="100" Height="75" CornerRadius="8" Background="#EEE" Margin="0,0,12,0" ClipToBounds="True">
-                                            <Image Source="{Binding Reservation.Accommodation.Images[0].Path}" Stretch="UniformToFill"/>
-                                        </Border>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Reservation.Accommodation.Name}" FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
-                                            <TextBlock Text="{Binding Status}" FontSize="14" Foreground="Green"/>
+                                    <DockPanel>
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                            <Border Width="100" Height="75" CornerRadius="8" Background="#EEE" Margin="0,0,12,0" ClipToBounds="True">
+                                                <Image Source="{Binding Reservation.Accommodation.Images[0].Path}" Stretch="UniformToFill"/>
+                                            </Border>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Reservation.Accommodation.Name}" 
+                               FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                <TextBlock Text="{Binding NewStartDate, StringFormat='New start: {0:dd.MM.yyyy}'}" FontSize="13"/>
+                                                <TextBlock Text="{Binding NewEndDate, StringFormat='New end: {0:dd.MM.yyyy}'}" FontSize="13"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
+
+                                        <StackPanel Orientation="Vertical" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="25,0,5,0">
+                                            <TextBlock FontSize="14" HorizontalAlignment="Right">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text" Value="✔ Approved"/>
+                                                        <Setter Property="Foreground" Value="Green"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                                                <Setter Property="Text" Value="✖ Declined"/>
+                                                                <Setter Property="Foreground" Value="Red"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+
+                                            <TextBlock Text="{Binding OwnerComment}" 
+                                   FontSize="13" FontStyle="Italic" Foreground="Gray" 
+                                   Margin="0,5,0,0" HorizontalAlignment="Right">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DockPanel>
                                 </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+
                 </StackPanel>
             </ScrollViewer>
         </DataTemplate>
+
     </Page.Resources>
 
     <Grid Background="White">

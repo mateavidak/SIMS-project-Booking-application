@@ -55,7 +55,10 @@ namespace BookingApp.Services
 
         public AccommodationReservation CreateReservation(Accommodation accommodation, User user, DateTime startDate, int days, int guests)
         {
-            int newId = _reservationRepository.GetAll().Count + 1;
+            int newId = _reservationRepository.GetAll().Any()
+                ? _reservationRepository.GetAll().Max(r => r.Id) + 1
+                : 1;
+
 
             var reservation = new AccommodationReservation(
                 newId,
@@ -71,6 +74,11 @@ namespace BookingApp.Services
             _reservationRepository.Save();
 
             return reservation;
+        }
+
+        public AccommodationReservation? GetById(int id)
+        {
+            return _reservationRepository.GetById(id);
         }
 
         public List<AccommodationReservation> GetReservationsByGuest(User guest)

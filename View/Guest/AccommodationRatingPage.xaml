@@ -186,12 +186,17 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Margin="5" Width="100">
-                                    <Image Source="{Binding}" Width="100" Height="70" Stretch="UniformToFill"/>
-                                    <Button Content="Remove"
-                                Command="{Binding DataContext.RemoveImageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                CommandParameter="{Binding}" 
-                                FontSize="10" Margin="0,5,0,0"/>
-                                </StackPanel>
+                                    <Image Source="{Binding}" Width="100" Height="75" Stretch="UniformToFill"/>
+                                        <Button Command="{Binding DataContext.RemoveImageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                CommandParameter="{Binding}" 
+                                                Margin="0,5,0,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"  Width="50" Height="18">
+                                                <TextBlock Text="✖" FontSize="8" VerticalAlignment="Center" Margin="-4,0,3,0"/>
+                                                <TextBlock Text="Remove" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                    </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
