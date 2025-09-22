@@ -46,6 +46,9 @@ namespace BookingApp.View.Guest
         }
 
         public DateTime MinEndDate => NewStartDate?.AddDays(1) ?? DateTime.Today;
+        public string AccommodationName => _reservation.Accommodation.Name;
+        public string OldStartDate => _reservation.StartDate.ToString("dd.MM.yyyy");
+        public string OldEndDate => _reservation.EndDate.ToString("dd.MM.yyyy");
 
         private string _errorMessage;
         public string ErrorMessage
