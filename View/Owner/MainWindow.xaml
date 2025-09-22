@@ -187,6 +187,10 @@
                 <DataTemplate DataType="{x:Type vm:GuestReviewsViewModel}">
                     <view:GuestReviews />
                 </DataTemplate>
+
+                <DataTemplate DataType="{x:Type vm:ReservationReschedulingViewModel}">
+                    <view:ReservationReschedulingManagement/>
+                </DataTemplate>
             </ContentControl.Resources>
         </ContentControl>
         <Grid Grid.ColumnSpan="2" Grid.RowSpan="2"

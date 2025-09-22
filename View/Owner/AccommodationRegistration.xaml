@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
              mc:Ignorable="d"
              d:DesignHeight="650" d:DesignWidth="850">
 
@@ -25,7 +26,7 @@
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Accommodation name:" Width="180" VerticalAlignment="Center" FontSize="15"/>
                 <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                         Text="{Binding AccommodationDto.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="BlockNumbers"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
@@ -38,32 +39,36 @@
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Country:" Width="180" VerticalAlignment="Center" FontSize="15"/>
                 <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.Location.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                         Text="{Binding AccommodationDto.Location.Country, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="BlockNumbers"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="City:" Width="180" VerticalAlignment="Center" FontSize="15"/>
                 <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.Location.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                         Text="{Binding AccommodationDto.Location.City, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="BlockNumbers"/>
             </StackPanel>
-
+            
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Max guests:" Width="180" VerticalAlignment="Center" FontSize="15"/>
-                <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.MaxGuests, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
+                <xctk:IntegerUpDown Width="320" Height="32" FontSize="14"
+                        Minimum="1" Maximum="20"
+                        Value="{Binding AccommodationDto.MaxGuests, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Min reservation days:" Width="180" VerticalAlignment="Center" FontSize="15"/>
-                <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.MinReservationDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
+                <xctk:IntegerUpDown Width="320" Height="32" FontSize="14"
+                        Minimum="1" Maximum="100"
+                        Value="{Binding AccommodationDto.MinReservationDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Cancellation deadline:" Width="180" VerticalAlignment="Center" FontSize="15"/>
-                <TextBox Width="320" Height="32" FontSize="14"
-                         Text="{Binding AccommodationDto.CancellationDeadlineDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
+                <xctk:IntegerUpDown Width="320" Height="32" FontSize="14"
+                        Minimum="1" Maximum="100"
+                        Value="{Binding AccommodationDto.CancellationDeadlineDays, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" PreviewTextInput="NumberOnly" />
             </StackPanel>
+
         </StackPanel>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,53,0,0">
