@@ -81,7 +81,12 @@ namespace BookingApp.ViewModel.Owner
             ReservationReschedulingCommand = new RelayCommand(_ => CurrentView = new ReservationReschedulingViewModel(_currentUser.Id,
         _mainService.GetReschedulingService(),
         this));
-            ShowStatisticsCommand = new RelayCommand(_ => CurrentView = new AccommodationStatisticsViewModel());
+            ShowStatisticsCommand = new RelayCommand(_ => CurrentView = new AccommodationStatisticsViewModel(_currentUser.Id,
+        new StatisticsService(
+            _mainService.GetReservationService(),
+            _mainService.GetAccommodationService(),
+            _mainService.GetReschedulingService()
+        )));
             ShowSuggestionsCommand = new RelayCommand(_ => CurrentView = new SuggestionsViewModel());
             ShowForumsCommand = new RelayCommand(_ => CurrentView = new ForumsViewModel());
             ShowCommentsCommand = new RelayCommand(_ => CurrentView = new CommentsViewModel());

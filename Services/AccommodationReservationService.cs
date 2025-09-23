@@ -90,5 +90,10 @@ namespace BookingApp.Services
                 _reservationRepository.Save();
             }
         }
+        public List<AccommodationReservation> GetAllReservations()
+        {
+            return _reservationRepository.GetAll();
+        }
+
     }
 }
