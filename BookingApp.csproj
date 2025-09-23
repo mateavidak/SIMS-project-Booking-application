@@ -54,6 +54,7 @@
     <None Remove="Resources\Images\Owner\Icons\registration.png" />
     <None Remove="Resources\Images\Owner\Icons\rescheduling.png" />
     <None Remove="Resources\Images\Owner\Icons\statistics.png" />
+    <None Remove="Resources\Images\Owner\Icons\suggestions.png" />
     <None Remove="Resources\Images\Owner\Icons\user.png" />
     <None Remove="Resources\Images\Owner\Lisa.jpg" />
     <None Remove="Resources\Images\Owner\Mara.jpg" />
@@ -235,6 +236,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\statistics.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\suggestions.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\user.png">

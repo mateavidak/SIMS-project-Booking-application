@@ -116,16 +116,24 @@
                     <TextBlock Text="Accommodation statistics" VerticalAlignment="Center" FontSize="16"/>
                 </StackPanel>
             </Button>
-
+            
+            <Button Height="50" Margin="0,0,0,8" Command="{Binding ShowSuggestionsCommand}" HorizontalContentAlignment="Left">
+                    <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
+                        <Image Source="/Resources/Images/Owner/Icons/suggestions.png" Width="22" Height="22" Margin="0,0,10,0"/>
+                        <TextBlock Text="Suggestions" VerticalAlignment="Center" FontSize="16"/>
+                    </StackPanel>
+            </Button>
+                
             <Button Height="50" Margin="0,0,0,8" Command="{Binding ShowForumsCommand}" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
                     <Image Source="/Resources/Images/Owner/Icons/forums.png" Width="22" Height="22" Margin="0,0,10,0"/>
                     <TextBlock Text="Forums" VerticalAlignment="Center" FontSize="16"/>
                 </StackPanel>
             </Button>
-        </StackPanel>
+
+            </StackPanel>
         
-            <Button Height="50" DockPanel.Dock="Bottom" Margin="0,0,0,-105" Command="{Binding LogoutCommand}" HorizontalContentAlignment="Left">
+            <Button Height="50" DockPanel.Dock="Bottom" Margin="0,0,0,-55" Command="{Binding LogoutCommand}" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
                     <Image Source="/Resources/Images/Owner/Icons/logout.png" Width="22" Height="22" Margin="0,0,10,0"/>
                     <TextBlock Text="Log out" VerticalAlignment="Center" FontSize="16"/>
@@ -228,7 +236,9 @@
                 <DataTemplate DataType="{x:Type vm:AccommodationStatisticsViewModel}">
                     <view:AccommodationStatistics/>
                 </DataTemplate>
-
+                <DataTemplate DataType="{x:Type vm:SuggestionsViewModel}">
+                    <view:Suggestions/>
+                </DataTemplate>
 
             </ContentControl.Resources>
         </ContentControl>

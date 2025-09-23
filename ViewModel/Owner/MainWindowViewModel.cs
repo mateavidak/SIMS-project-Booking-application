@@ -63,31 +63,50 @@ namespace BookingApp.ViewModel.Owner
             CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm);
 
             ShowAccommodationsCommand = new RelayCommand(_ => CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm));
-            AccommodationRegistrationCommand = new RelayCommand(_ => CurrentView = new AccommodationRegistrationViewModel(_currentUser.Id,
-                _mainService.GetAccommodationService(),
-                _mainService.GetLocationService(),
-                _mainService.GetImageService()
-            ));
+                AccommodationRegistrationCommand = new RelayCommand(_ => CurrentView = new AccommodationRegistrationViewModel(_currentUser.Id,
+                    _mainService.GetAccommodationService(),
+                    _mainService.GetLocationService(),
+                    _mainService.GetImageService()
+                ));
+
             RateGuestsCommand = new RelayCommand(_ => CurrentView = new GuestRatingViewModel(_currentUser.Id,
-        _mainService.GetRatingService(),
-        onSaved: () =>
-        {
-            RefreshNotifications();
-        }));
+                _mainService.GetRatingService(),
+                onSaved: () =>
+                {
+                    RefreshNotifications();
+                }));
+
             GuestReviewsCommand = new RelayCommand(_ => CurrentView = new GuestReviewsViewModel(_currentUser.Id,
-        _mainService.GetReviewService(),
-        () => ShowGuestReviewsCharts()
-    ));
+                _mainService.GetReviewService(),
+                () => ShowGuestReviewsCharts()
+            ));
+
             ReservationReschedulingCommand = new RelayCommand(_ => CurrentView = new ReservationReschedulingViewModel(_currentUser.Id,
-        _mainService.GetReschedulingService(),
-        this));
+                _mainService.GetReschedulingService(),
+                this));
+
             ShowStatisticsCommand = new RelayCommand(_ => CurrentView = new AccommodationStatisticsViewModel(_currentUser.Id,
-        new StatisticsService(
-            _mainService.GetReservationService(),
-            _mainService.GetAccommodationService(),
-            _mainService.GetReschedulingService()
-        )));
-            ShowSuggestionsCommand = new RelayCommand(_ => CurrentView = new SuggestionsViewModel());
+                new StatisticsService(
+                    _mainService.GetReservationService(),
+                    _mainService.GetAccommodationService(),
+                    _mainService.GetReschedulingService()
+                ),
+             vm => CurrentView = vm
+        ));
+
+            ShowSuggestionsCommand = new RelayCommand(_ =>
+                CurrentView = new SuggestionsViewModel(
+                    _currentUser.Id,
+                    new SuggestionsService(
+                        _mainService.GetReservationService(),
+                        _mainService.GetAccommodationService()
+                    ),
+                    _mainService.GetAccommodationService(),
+                    vm => CurrentView = vm // <— NAVIGACIJA na bilo koji VM (registration, novi suggestions, ...)
+                )
+            );
+
+
             ShowForumsCommand = new RelayCommand(_ => CurrentView = new ForumsViewModel());
             ShowCommentsCommand = new RelayCommand(_ => CurrentView = new CommentsViewModel());
             ShowNotificationsCommand = new RelayCommand(_ =>

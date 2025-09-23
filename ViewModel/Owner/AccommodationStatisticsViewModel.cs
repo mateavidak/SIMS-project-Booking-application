@@ -18,6 +18,7 @@ namespace BookingApp.ViewModel.Owner
     {
         private readonly StatisticsService _statisticsService;
         private readonly int _ownerId;
+        private readonly Action<object> _navigate;
 
         public ObservableCollection<Accommodation> Accommodations { get; set; }
         private Accommodation _selectedAccommodation;
@@ -53,11 +54,14 @@ namespace BookingApp.ViewModel.Owner
         }
 
         public ICommand ShowMonthlyStatisticsCommand { get; }
-
-        public AccommodationStatisticsViewModel(int ownerId, StatisticsService statisticsService)
+        public ICommand ShowSuggestionsCommand { get; }
+        public ICommand ShowChartsCommand { get; }
+        public AccommodationStatisticsViewModel(int ownerId, StatisticsService statisticsService,
+            Action<object> navigate = null)
         {
             _ownerId = ownerId;
             _statisticsService = statisticsService;
+            _navigate = navigate;
 
             Accommodations = new ObservableCollection<Accommodation>(
                 _statisticsService.GetAccommodationsByOwner(ownerId));
@@ -66,6 +70,7 @@ namespace BookingApp.ViewModel.Owner
             MonthlyStatistics = new ObservableCollection<MonthlyStatisticsDTO>();
 
             ShowMonthlyStatisticsCommand = new RelayCommand(ShowMonthlyStatistics);
+            ShowSuggestionsCommand = new RelayCommand(_ => ExecuteShowSuggestions());
         }
 
         private void LoadYearlyStatistics()
@@ -94,6 +99,19 @@ namespace BookingApp.ViewModel.Owner
 
             MostOccupiedMonth = _statisticsService.GetMostOccupiedMonth(SelectedAccommodation.Id, year.Value);
         }
+        private void ExecuteShowSuggestions()
+        {
+            _navigate?.Invoke(new SuggestionsViewModel(
+                _ownerId,
+                new SuggestionsService(
+                    _statisticsService.ReservationService,
+                    _statisticsService.AccommodationService
+                ),
+                _statisticsService.AccommodationService,
+                vm => _navigate?.Invoke(vm)
+            ));
+        }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string propertyName = null)

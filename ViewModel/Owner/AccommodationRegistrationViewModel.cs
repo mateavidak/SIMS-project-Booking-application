@@ -18,7 +18,7 @@ namespace BookingApp.ViewModel.Owner
         private readonly AccommodationService _accommodationService;
         private readonly LocationService _locationService;
         private readonly ImageService _imageService;
-
+        private readonly Action _onSaved;
         public AccommodationDTO AccommodationDto { get; set; }
         public ObservableCollection<AccommodationType> Types { get; set; }
         public ObservableCollection<Image> Images { get; set; }
@@ -31,12 +31,14 @@ namespace BookingApp.ViewModel.Owner
         public AccommodationRegistrationViewModel(int ownerId,
                                                   AccommodationService accommodationService,
                                                   LocationService locationService,
-                                                  ImageService imageService)
+                                                  ImageService imageService,
+                                                  Action onSaved = null)
         {
             _ownerId = ownerId;
             _accommodationService = accommodationService;
             _locationService = locationService;
             _imageService = imageService;
+            _onSaved = onSaved;
 
             AccommodationDto = new AccommodationDTO
             {
@@ -89,7 +91,7 @@ namespace BookingApp.ViewModel.Owner
 
             MessageBox.Show("Accommodation registered successfully!", "Success",
                             MessageBoxButton.OK, MessageBoxImage.Information);
-
+            _onSaved?.Invoke();
             ResetForm();
         }
 
