@@ -75,7 +75,8 @@ namespace BookingApp.ViewModel.Owner
             RefreshNotifications();
         }));
             GuestReviewsCommand = new RelayCommand(_ => CurrentView = new GuestReviewsViewModel(_currentUser.Id,
-        _mainService.GetReviewService()
+        _mainService.GetReviewService(),
+        () => ShowGuestReviewsCharts()
     ));
             ReservationReschedulingCommand = new RelayCommand(_ => CurrentView = new ReservationReschedulingViewModel(_currentUser.Id,
         _mainService.GetReschedulingService()));
@@ -145,6 +146,23 @@ namespace BookingApp.ViewModel.Owner
 
             if (!IsNotificationsVisible)
                 HasNewNotifications = Notifications.Count > 0;
+        }
+
+        public void ShowGuestReviewsCharts()
+        {
+            CurrentView = new GuestReviewsChartsViewModel(
+                _currentUser.Id,
+                _mainService.GetReviewService(),
+                () => ShowGuestReviews()
+            );
+        }
+        public void ShowGuestReviews()
+        {
+            CurrentView = new GuestReviewsViewModel(
+                _currentUser.Id,
+                _mainService.GetReviewService(),
+                () => ShowGuestReviewsCharts()
+            );
         }
 
 

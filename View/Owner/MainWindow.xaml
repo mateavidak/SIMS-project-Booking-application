@@ -219,7 +219,9 @@
                 <DataTemplate DataType="{x:Type vm:HelpViewModel}">
                     <view:Help/>
                 </DataTemplate>
-
+                <DataTemplate DataType="{x:Type vm:GuestReviewsChartsViewModel}">
+                    <view:GuestReviewsCharts />
+                </DataTemplate>
             </ContentControl.Resources>
         </ContentControl>
     </Grid>

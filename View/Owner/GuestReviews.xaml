@@ -14,12 +14,24 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Guest reviews"
+        <DockPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Guest reviews"
                    FontWeight="Bold"
                    FontSize="20"
                    HorizontalAlignment="Left"
-                   Margin="0,0,0,15"
-                   Grid.Row="0"/>
+                   DockPanel.Dock="Left"/>
+
+            <Button Width="40" Height="40"
+                    HorizontalAlignment="Right"
+                    DockPanel.Dock="Right"
+                    Command="{Binding ShowChartsCommand}"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand">
+                <Image Source="/Resources/Images/Owner/Icons/pieChart.png"
+                    Width="38" Height="38"/>
+            </Button>
+        </DockPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
         <ItemsControl ItemsSource="{Binding Reviews}">

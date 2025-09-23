@@ -22,8 +22,9 @@ namespace BookingApp.ViewModel.Owner
 
         public ICommand NextImageCommand { get; }
         public ICommand PreviousImageCommand { get; }
+        public ICommand ShowChartsCommand { get; }
 
-        public GuestReviewsViewModel(int ownerId, GuestReviewService guestReviewService)
+        public GuestReviewsViewModel(int ownerId, GuestReviewService guestReviewService, Action showChartsAction)
         {
             _ownerId = ownerId;
             _guestReviewService = guestReviewService;
@@ -32,6 +33,8 @@ namespace BookingApp.ViewModel.Owner
 
             NextImageCommand = new RelayCommand(NextImage);
             PreviousImageCommand = new RelayCommand(PreviousImage);
+
+            ShowChartsCommand = new RelayCommand(_ => showChartsAction());
         }
 
         private void LoadReviews()
