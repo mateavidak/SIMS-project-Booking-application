@@ -4,6 +4,7 @@ using BookingApp.Repositories;
 using BookingApp.Services;
 using BookingApp.ViewModel.Tourist;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -65,6 +66,8 @@ namespace BookingApp.ViewModel.Guest
         public ICommand ReviewsCommand { get; }
         public ICommand AccommodationSelectedCommand { get; }
         public ICommand OpenDrawerCommand { get; }
+        public ICommand OpenFlexibleSearchCommand { get; }
+
         public event Action DrawerRequested;
 
         public AccommodationOverviewViewModel(User user, AccommodationService accommodationService,
@@ -83,6 +86,7 @@ namespace BookingApp.ViewModel.Guest
             ReviewsCommand = new Guide.RelayCommand(OpenReviews);
             AccommodationSelectedCommand = new Guide.RelayCommand<AccommodationCard>(OpenAccommodation);
             OpenDrawerCommand = new Guide.RelayCommand<object?>(_ => DrawerRequested?.Invoke());
+            OpenFlexibleSearchCommand = new Guide.RelayCommand(OpenFlexibleSearch);
 
             CheckNotifications();
         }
@@ -120,6 +124,16 @@ namespace BookingApp.ViewModel.Guest
             mainFrame.Navigate(searchPage);
         }
 
+        private void OpenFlexibleSearch()
+        {
+            var flexiblePage = new BookingApp.View.Guest.FlexibleSearchPage(
+                _currentUser,
+                _accommodationService,
+                new AccommodationReservationService(new AccommodationReservationRepository()));
+
+            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(flexiblePage);
+        }
 
         private void OpenReservations()
         {
@@ -181,7 +195,7 @@ namespace BookingApp.ViewModel.Guest
         }
     }
 
-    public class AccommodationCard
+    public class AccommodationCard 
     {
         public string Name { get; set; }
         public string Location { get; set; }
@@ -189,5 +203,9 @@ namespace BookingApp.ViewModel.Guest
         public int MaxGuests { get; set; }
         public int MinDays { get; set; }
         public string ImagePath { get; set; }
+
+        public string SearchDateRange { get; set; }
+        public List<string> AvailablePeriods { get; set; } = new();
+        public string SelectedPeriod { get; set; }
     }
 }

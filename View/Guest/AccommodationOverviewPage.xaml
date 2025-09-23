@@ -111,11 +111,18 @@
 
                 <TextBlock Text="Flexible location?"
                            Foreground="Blue"
-                           FontSize="15"
+                           FontSize="16"
                            FontStyle="Italic"
+                           TextDecorations="Underline"
                            Cursor="Hand"
                            HorizontalAlignment="Right"
-                           Margin="0,8,7,10"/>
+                           Margin="0,10,7,10">
+                    <TextBlock.InputBindings>
+                        <MouseBinding Gesture="LeftClick"
+                      Command="{Binding OpenFlexibleSearchCommand}"/>
+                    </TextBlock.InputBindings>
+                </TextBlock>
+
 
                 <TextBlock Text="Our offer"
                            FontSize="20"

@@ -51,9 +51,10 @@ namespace BookingApp.View.Guest
 
             DrawerMenu.FlexibleClicked += () =>
             {
-                MessageBox.Show("Otvoriti Flexible dates/locations stranicu");
+                MainFrame.Navigate(new FlexibleSearchPage(_currentUser, _accommodationService, _reservationService));
                 CloseDrawer();
             };
+
 
             DrawerMenu.ReviewsClicked += () =>
             {
