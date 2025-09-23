@@ -92,7 +92,9 @@ namespace BookingApp.ViewModel.Guest
                         : "../../placeholder.png",
                     SearchDateRange = (StartDate.HasValue && EndDate.HasValue)
                         ? $"{StartDate:dd.MM.yyyy} - {EndDate:dd.MM.yyyy}"
-                        : "Anytime"
+                        : "Anytime",
+                    GuestsNumber = GuestsNumber ?? 1,                  
+                    ReservationDays = ReservationDays ?? acc.MinReservationDays 
                 };
 
                 if (StartDate.HasValue && EndDate.HasValue)

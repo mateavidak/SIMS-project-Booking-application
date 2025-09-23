@@ -21,6 +21,21 @@ namespace BookingApp.View.Guest
             };
         }
 
+        public AccommodationBookingPage(
+                Accommodation accommodation,
+                User user,
+                AccommodationReservationService service,
+                string selectedPeriod,
+                int guestsNumber,
+                int reservationDays)
+        {
+            InitializeComponent();
+            DataContext = new AccommodationBookingViewModel(
+                accommodation, user, service, this,
+                selectedPeriod, guestsNumber, reservationDays);
+        }
+
+
     }
 
 }

@@ -68,12 +68,19 @@ namespace BookingApp.ViewModel.Guest
 
             if (accommodation == null) return;
 
-            var bookingPage = new BookingApp.View.Guest.AccommodationBookingPage(
-                accommodation, _currentUser, _reservationService);
+            var bookingPage = new AccommodationBookingPage(
+                accommodation,
+                _currentUser,
+                _reservationService,
+                card.SelectedPeriod,
+                card.GuestsNumber,
+                card.ReservationDays
+            );
 
             var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(bookingPage);
         }
+
 
         private void GoBack()
         {

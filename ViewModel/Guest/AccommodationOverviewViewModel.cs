@@ -207,5 +207,7 @@ namespace BookingApp.ViewModel.Guest
         public string SearchDateRange { get; set; }
         public List<string> AvailablePeriods { get; set; } = new();
         public string SelectedPeriod { get; set; }
+        public int GuestsNumber { get; set; }
+        public int ReservationDays { get; set; }
     }
 }

@@ -9,6 +9,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Globalization;
 
 namespace BookingApp.View.Guest
 {
@@ -116,6 +117,32 @@ namespace BookingApp.View.Guest
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
             Days = _accommodation.MinReservationDays;
             GuestsNumber = 1;
+        }
+
+        public AccommodationBookingViewModel(
+                    Accommodation accommodation,
+                    User user,
+                    AccommodationReservationService service,
+                    Page page,
+                    string selectedPeriod,
+                    int guestsNumber,
+                    int reservationDays)
+                    : this(accommodation, user, service, page) 
+        {
+            if (!string.IsNullOrEmpty(selectedPeriod))
+            {
+                var parts = selectedPeriod.Split('-');
+                if (parts.Length == 2)
+                {
+                    StartDate = DateTime.ParseExact(parts[0].Trim(), "dd.MM.yyyy", null);
+                    EndDate = DateTime.ParseExact(parts[1].Trim(), "dd.MM.yyyy", null);
+                    Days = reservationDays;
+                }
+            }
+
+
+            GuestsNumber = guestsNumber;
+            SelectedDateRange = selectedPeriod;
         }
 
         private void GoBack()
@@ -235,7 +262,7 @@ namespace BookingApp.View.Guest
             }
 
             string startDateString = SelectedDateRange.Split('-')[0].Trim();
-            DateTime selectedStartDate = DateTime.Parse(startDateString);
+            DateTime selectedStartDate = DateTime.ParseExact(startDateString, "dd.MM.yyyy", CultureInfo.InvariantCulture);
 
             int requestedDays = Days;
 
