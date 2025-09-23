@@ -19,8 +19,9 @@ namespace BookingApp.Services
         public List<DateTime> GetAvailableStartDates(Accommodation accommodation, DateTime startDate, DateTime endDate, int requestedDays)
         {
             var reservations = _reservationRepository.GetAll()
-                .Where(r => r.Accommodation.Id == accommodation.Id)
-                .ToList();
+               .Where(r => r.Accommodation.Id == accommodation.Id)
+               .Where(r => r.Status == ReservationStatus.Active || r.Status == ReservationStatus.Approved)
+               .ToList();
 
             List<DateTime> availableDates = new List<DateTime>();
 

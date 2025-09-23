@@ -94,7 +94,16 @@
         </DataTemplate>
 
         <DataTemplate x:Key="ListTemplateActive">
-            <ItemsControl ItemsSource="{Binding}" ItemTemplate="{StaticResource ActiveReservationItemTemplate}"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding}" 
+                      ItemTemplate="{StaticResource ActiveReservationItemTemplate}"/>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ListTemplatePast">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding}"/>
+            </ScrollViewer>
         </DataTemplate>
 
         <DataTemplate x:Key="RequestedTemplate">
@@ -115,15 +124,17 @@
                                                 <Image Source="{Binding Reservation.Accommodation.Images[0].Path}" Stretch="UniformToFill"/>
                                             </Border>
                                             <StackPanel VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Reservation.Accommodation.Name}" 
-                                                   FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
-                                                <TextBlock Text="{Binding NewStartDate, StringFormat='New start: {0:dd.MM.yyyy}'}" FontSize="13"/>
+                                                <TextBlock FontSize="14" FontWeight="Bold" Margin="0,0,0,0">
+                                                        <Run Text="🏠 " />
+                                                        <Run Text="{Binding Reservation.Accommodation.Name}" />
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding NewStartDate, StringFormat='New start: {0:dd.MM.yyyy}'}" FontSize="13"  Margin="0,6,0,0"/>
                                                 <TextBlock Text="{Binding NewEndDate, StringFormat='New end: {0:dd.MM.yyyy}'}" FontSize="13"/>
                                             </StackPanel>
                                         </StackPanel>
 
                                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,5,0">
-                                            <TextBlock Text="⏳ Pending" FontSize="14" Foreground="Goldenrod"  Margin="40,0,5,0"/>
+                                            <TextBlock Text="⏳ Pending" FontSize="14" Foreground="Goldenrod"  Margin="42,0,5,0"/>
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>
@@ -146,9 +157,11 @@
                                                 <Image Source="{Binding Reservation.Accommodation.Images[0].Path}" Stretch="UniformToFill"/>
                                             </Border>
                                             <StackPanel VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Reservation.Accommodation.Name}" 
-                               FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
-                                                <TextBlock Text="{Binding NewStartDate, StringFormat='New start: {0:dd.MM.yyyy}'}" FontSize="13"/>
+                                                <TextBlock FontSize="14" FontWeight="Bold" Margin="0,0,0,0">
+                                                     <Run Text="🏠 " />
+                                                     <Run Text="{Binding Reservation.Accommodation.Name}" />
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding NewStartDate, StringFormat='New start: {0:dd.MM.yyyy}'}" FontSize="13" Margin="0,6,0,0"/>
                                                 <TextBlock Text="{Binding NewEndDate, StringFormat='New end: {0:dd.MM.yyyy}'}" FontSize="13"/>
                                             </StackPanel>
                                         </StackPanel>
@@ -274,6 +287,9 @@
                         <DataTrigger Binding="{Binding CurrentTab}" Value="Active">
                             <Setter Property="ContentTemplate" Value="{StaticResource ListTemplateActive}"/>
                         </DataTrigger>
+                        <DataTrigger Binding="{Binding CurrentTab}" Value="Past">
+                            <Setter Property="ContentTemplate" Value="{StaticResource ListTemplatePast}"/>
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding CurrentTab}" Value="Requested">
                             <Setter Property="ContentTemplate" Value="{StaticResource RequestedTemplate}"/>
                         </DataTrigger>
@@ -281,5 +297,6 @@
                 </Style>
             </ContentControl.Style>
         </ContentControl>
+
     </Grid>
 </Page>

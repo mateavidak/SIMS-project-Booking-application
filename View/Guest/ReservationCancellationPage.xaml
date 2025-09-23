@@ -1,0 +1,84 @@
+﻿<Page x:Class="BookingApp.View.Guest.ReservationCancellationPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Cancel Reservation">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#2196F3" Height="50">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="←"
+                    Command="{Binding GoBackCommand}"
+                    Width="40" Height="40"
+                    Background="Transparent"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontSize="20"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Grid.Column="0"/>
+
+            <TextBlock Text="Booking App"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Grid.Column="1"/>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Margin="20" VerticalAlignment="Top">
+
+            <TextBlock Text="Cancel reservation:"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Margin="0,10,0,15"
+                       HorizontalAlignment="Left"/>
+
+            <Border Background="#F5F5F5" CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding Reservation.Accommodation.Name}"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="{Binding Reservation.StartDate, StringFormat='Start date: {0:dd.MM.yyyy}'}"
+                               FontSize="15"
+                               Foreground="Gray"
+                               Margin="0,10,0,3"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="{Binding Reservation.EndDate, StringFormat='End date: {0:dd.MM.yyyy}'}"
+                               FontSize="15"
+                               Foreground="Gray"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                <Button Content="CONFIRM CANCEL"
+                        Command="{Binding ConfirmCancelCommand}"
+                        Background="Red"
+                        Foreground="White"
+                        Width="150" Height="40"
+                        Margin="0,0,10,0"
+                        FontWeight="Bold"/>
+
+                <Button Content="BACK"
+                        Command="{Binding GoBackCommand}"
+                        Background="LightGray"
+                        Width="100" Height="40"
+                        FontWeight="Bold"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

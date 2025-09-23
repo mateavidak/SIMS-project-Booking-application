@@ -177,10 +177,38 @@ namespace BookingApp.View.Guest
         {
             if (reservation == null) return;
 
-            MessageBox.Show($"Cancel clicked for: {reservation.Accommodation?.Name}",
-                "Cancel Reservation", MessageBoxButton.OK, MessageBoxImage.Information);
+            var freshReservation = _reservationService.GetById(reservation.Id);
+            if (freshReservation == null)
+            {
+                MessageBox.Show("Reservation not found in repository.");
+                return;
+            }
 
+            var requiredDays = Math.Max(1, freshReservation.Accommodation.CancellationDeadlineDays);
+            var latestCancelDate = freshReservation.StartDate.AddDays(-requiredDays);
+
+            if (DateTime.Now > latestCancelDate)
+            {
+                MessageBox.Show(
+                    $"You cannot cancel this reservation now because the deadline has passed. " +
+                    $"The last date for cancellation was {latestCancelDate:dd.MM.yyyy}.",
+                    "Cancel Not Allowed",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            var cancelPage = new ReservationCancellationPage(
+                freshReservation,
+                _reservationService
+            );
+
+            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(cancelPage);
         }
+
+
         private void RateReservation(AccommodationReservation? reservation)
         {
             if (reservation == null) return;
