@@ -222,6 +222,10 @@
                 <DataTemplate DataType="{x:Type vm:GuestReviewsChartsViewModel}">
                     <view:GuestReviewsCharts />
                 </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:DeclineCommentViewModel}">
+                    <view:DeclineComment />
+                </DataTemplate>
+
             </ContentControl.Resources>
         </ContentControl>
     </Grid>

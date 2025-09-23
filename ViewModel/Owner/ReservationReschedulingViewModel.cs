@@ -41,7 +41,15 @@ namespace BookingApp.ViewModel.Owner
         public bool IsActionEnabled
         {
             get => _isActionEnabled;
-            set { _isActionEnabled = value; OnPropertyChanged(); }
+            set
+            {
+                if (_isActionEnabled == value) return;
+                _isActionEnabled = value;
+                OnPropertyChanged();
+                AcceptCommand?.RaiseCanExecuteChanged();
+                DeclineCommand?.RaiseCanExecuteChanged();
+                System.Windows.Input.CommandManager.InvalidateRequerySuggested();
+            }
         }
 
         public RelayCommand AcceptCommand { get; }
@@ -51,13 +59,16 @@ namespace BookingApp.ViewModel.Owner
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string p = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
+        private readonly MainWindowViewModel _mainVm;
 
         public ReservationReschedulingViewModel(
             int ownerId,
-            ReservationReschedulingRequestService reschedulingService)
+            ReservationReschedulingRequestService reschedulingService,
+            MainWindowViewModel mainVm)
         {
             _ownerId = ownerId;
             _reschedulingService = reschedulingService;
+            _mainVm = mainVm;
 
             AcceptCommand = new RelayCommand(Accept, () => IsActionEnabled);
             DeclineCommand = new RelayCommand(Decline, () => IsActionEnabled);
@@ -120,29 +131,27 @@ namespace BookingApp.ViewModel.Owner
             if (SelectedRequest == null) return;
             if (!_byId.TryGetValue(SelectedRequest.Id, out var req)) return;
 
-            var parent = Window.GetWindow(Application.Current.Windows
-                  .OfType<BookingApp.View.Owner.MainWindow>()
-                  .FirstOrDefault());
-
-            var win = new DeclineCommentWindow
-            {
-                Owner = parent,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner
-            };
-
-            if (win.ShowDialog() == true)
-            {
-                try
+            var declineVm = new DeclineCommentViewModel(
+                comment =>
                 {
-                    _reschedulingService.RejectRequest(req, win.Comment);
-                    MessageBox.Show("Request successfully declined.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                    Load();
-                }
-                catch (Exception ex)
+                    try
+                    {
+                        _reschedulingService.RejectRequest(req, comment);
+                        MessageBox.Show("Request successfully declined.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                        _mainVm.CurrentView = new ReservationReschedulingViewModel(_ownerId, _reschedulingService, _mainVm);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error while declining: {ex.Message}");
+                    }
+                },
+                () =>
                 {
-                    MessageBox.Show($"Error while declining: {ex.Message}");
-                }
-            }
+                    _mainVm.CurrentView = new ReservationReschedulingViewModel(_ownerId, _reschedulingService, _mainVm);
+                });
+
+            _mainVm.CurrentView = declineVm;
         }
     }
 }

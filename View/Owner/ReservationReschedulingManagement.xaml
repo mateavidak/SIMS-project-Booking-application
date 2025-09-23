@@ -70,12 +70,19 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="Accept"  Width="110" Height="34" Margin="0,0,10,0"
-                    IsEnabled="{Binding IsActionEnabled}"
-                    Command="{Binding AcceptCommand}"/>
-            <Button Content="Decline" Width="110" Height="34"
-                    IsEnabled="{Binding IsActionEnabled}"
-                    Command="{Binding DeclineCommand}"/>
+            <Button Content="Accept"
+                    Width="130" Height="38"
+                    FontSize="14"
+                    Margin="0,0,12,0"
+                    Background="#2196F3"
+                    Foreground="White"
+                    BorderThickness="0"
+            Command="{Binding AcceptCommand}"/>
+            <Button Content="Decline" Width="130" Height="38"
+                    FontSize="14"
+                    BorderThickness="0"
+            Command="{Binding DeclineCommand}"/>
         </StackPanel>
+
     </Grid>
 </UserControl>
