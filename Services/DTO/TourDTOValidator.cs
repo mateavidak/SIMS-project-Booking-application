@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
 
 namespace BookingApp.Services.DTO
 {
@@ -20,34 +15,40 @@ namespace BookingApp.Services.DTO
             return columnName switch
             {
                 nameof(TourDTO.Name) => string.IsNullOrWhiteSpace(dto.Name)
-                                                ? "Name is required."
-                                                : !NameRegex.IsMatch(dto.Name)
-                                                  ? "Name must start with a capital letter "
-                                                  : null,
+                    ? "Name is required."
+                    : !NameRegex.IsMatch(dto.Name) ? "Name must start with a capital letter " : null,
 
                 nameof(TourDTO.Description) => string.IsNullOrWhiteSpace(dto.Description)
-                                                ? "Description is required."
-                                                : !DescRegex.IsMatch(dto.Description)
-                                                  ? "Description must be at least 10 characters."
-                                                  : null,
+                    ? "Description is required."
+                    : !DescRegex.IsMatch(dto.Description) ? "Description must be at least 10 characters." : null,
 
                 nameof(TourDTO.Language) => string.IsNullOrWhiteSpace(dto.Language)
-                                                ? "Language is required."
-                                                : !LanguageRegex.IsMatch(dto.Language)
-                                                  ? "Language must contain only letters."
-                                                  : null,
+                    ? "Language is required."
+                    : !LanguageRegex.IsMatch(dto.Language) ? "Language must contain only letters." : null,
 
-                nameof(TourDTO.LocationId) =>
-                    dto.LocationId <= 0 ? "Location is required."
+                nameof(TourDTO.LocationId) => dto.LocationId <= 0
+                    ? "Location is required."
                     : null,
 
                 nameof(TourDTO.MaxTourists) => dto.MaxTourists <= 0
-                                                ? "MaxTourists must be greater than 0."
-                                                : null,
+                    ? "MaxTourists must be greater than 0."
+                    : null,
 
                 nameof(TourDTO.DurationHours) => dto.DurationHours <= 0
-                                                ? "Duration must be greater than 0."
-                                                : null,
+                    ? "Duration must be greater than 0."
+                    : null,
+
+                nameof(TourDTO.KeyPointsCount) => dto.KeyPointsCount < 2
+                    ? "Please add at least 2 key points."
+                    : null,
+
+                nameof(TourDTO.TourStartTimesCount) => dto.TourStartTimesCount < 1
+                    ? "Please add at least 1 start time."
+                    : null,
+
+                nameof(TourDTO.ImagesCount) => dto.ImagesCount < 1
+                    ? "Please add at least 1 image."
+                    : null,
 
                 _ => null
             };
@@ -61,7 +62,9 @@ namespace BookingApp.Services.DTO
             if (Validate(dto, nameof(TourDTO.LocationId)) is string) return false;
             if (Validate(dto, nameof(TourDTO.MaxTourists)) is string) return false;
             if (Validate(dto, nameof(TourDTO.DurationHours)) is string) return false;
-
+            if (Validate(dto, nameof(TourDTO.KeyPointsCount)) is string) return false;
+            if (Validate(dto, nameof(TourDTO.TourStartTimesCount)) is string) return false;
+            if (Validate(dto, nameof(TourDTO.ImagesCount)) is string) return false;
             return true;
         }
     }
