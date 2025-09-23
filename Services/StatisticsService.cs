@@ -134,5 +134,10 @@ namespace BookingApp.Services
                 ? CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(grouped.Month)
                 : "-";
         }
+        public List<AccommodationReservation> GetReservationsByOwner(int ownerId)
+        {
+            return ReservationService.GetReservationsByOwner(ownerId);
+        }
+
     }
 }

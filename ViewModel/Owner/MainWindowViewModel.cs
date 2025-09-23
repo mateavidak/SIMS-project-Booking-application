@@ -102,7 +102,7 @@ namespace BookingApp.ViewModel.Owner
                         _mainService.GetAccommodationService()
                     ),
                     _mainService.GetAccommodationService(),
-                    vm => CurrentView = vm // <— NAVIGACIJA na bilo koji VM (registration, novi suggestions, ...)
+                    vm => CurrentView = vm
                 )
             );
 
@@ -187,6 +187,16 @@ namespace BookingApp.ViewModel.Owner
                 _currentUser.Id,
                 _mainService.GetReviewService(),
                 () => ShowGuestReviewsCharts()
+            );
+        }
+        public void ShowAccommodationStatisticsCharts()
+        {
+            CurrentView = new AccommodationStatisticsChartsViewModel(
+                _currentUser.Id,
+                _mainService.GetStatisticsService(),
+                () => CurrentView = new AccommodationStatisticsViewModel(_currentUser.Id,
+                    _mainService.GetStatisticsService(),
+                    vm => CurrentView = vm)
             );
         }
 

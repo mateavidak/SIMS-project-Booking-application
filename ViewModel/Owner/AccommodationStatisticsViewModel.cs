@@ -71,6 +71,10 @@ namespace BookingApp.ViewModel.Owner
 
             ShowMonthlyStatisticsCommand = new RelayCommand(ShowMonthlyStatistics);
             ShowSuggestionsCommand = new RelayCommand(_ => ExecuteShowSuggestions());
+            ShowChartsCommand = new RelayCommand(_ => _navigate?.Invoke(
+                                new AccommodationStatisticsChartsViewModel(_ownerId, _statisticsService,
+                                    () => _navigate?.Invoke(this))
+                            ));
         }
 
         private void LoadYearlyStatistics()

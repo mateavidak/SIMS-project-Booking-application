@@ -239,6 +239,9 @@
                 <DataTemplate DataType="{x:Type vm:SuggestionsViewModel}">
                     <view:Suggestions/>
                 </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:AccommodationStatisticsChartsViewModel}">
+                    <view:AccommodationStatisticsCharts/>
+                </DataTemplate>
 
             </ContentControl.Resources>
         </ContentControl>

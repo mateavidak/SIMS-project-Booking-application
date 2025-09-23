@@ -19,7 +19,9 @@
 
                 <StackPanel Grid.Column="0" Margin="10">
                     <TextBlock Text="Most popular locations:" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,10"/>
-                    <ListBox ItemsSource="{Binding PopularLocations}">
+                    <ListBox ItemsSource="{Binding PopularLocations}" 
+                             IsHitTestVisible="False"
+                             Focusable="False">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding}" />
