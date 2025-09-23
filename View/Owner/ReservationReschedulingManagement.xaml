@@ -14,9 +14,24 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Reservation rescheduling requests"
+        <DockPanel Grid.Row="0" LastChildFill="True">
+            <TextBlock Text="Reservation rescheduling requests"
                    FontWeight="Bold" FontSize="20"
-                   Margin="0,0,0,12"/>
+                   Margin="0,0,12,5"
+                   VerticalAlignment="Center"
+                   DockPanel.Dock="Left"/>
+
+            <Button Command="{Binding OpenReportCommand}"
+                    Width="41" Height="41" Margin="0,0,0,5"
+                    HorizontalAlignment="Right"
+                    DockPanel.Dock="Right"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand">
+                <Image Source="pack://application:,,,/BookingApp;component/Resources/Images/Owner/Icons/pdf.png"
+                       Width="38" Height="38"/>
+            </Button>
+        </DockPanel>
 
         <DataGrid Grid.Row="1"
                   ItemsSource="{Binding Requests}"
@@ -28,7 +43,7 @@
                   HeadersVisibility="Column"
                   Margin="0,0,0,16">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Guest"         Binding="{Binding GuestUsername}"     Width="*" />
+                <DataGridTextColumn Header="Guest" Binding="{Binding GuestUsername}" Width="*" />
                 <DataGridTextColumn Header="Accommodation" Binding="{Binding AccommodationName}" Width="*" />
 
                 <DataGridTemplateColumn Header="Current dates" Width="*">

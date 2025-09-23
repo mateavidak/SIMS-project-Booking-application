@@ -55,6 +55,7 @@ namespace BookingApp.ViewModel.Owner
         public RelayCommand AcceptCommand { get; }
         public RelayCommand DeclineCommand { get; }
         public RelayCommand RefreshCommand { get; }
+        public RelayCommand OpenReportCommand { get; }
 
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string p = null)
@@ -73,6 +74,7 @@ namespace BookingApp.ViewModel.Owner
             AcceptCommand = new RelayCommand(Accept, () => IsActionEnabled);
             DeclineCommand = new RelayCommand(Decline, () => IsActionEnabled);
             RefreshCommand = new RelayCommand(Load);
+            OpenReportCommand = new RelayCommand(OpenReport);
 
             Load();
         }
@@ -153,5 +155,11 @@ namespace BookingApp.ViewModel.Owner
 
             _mainVm.CurrentView = declineVm;
         }
+        private void OpenReport()
+        {
+            _mainVm.CurrentView = new BookingApp.ViewModel.Owner.GenerateReportViewModel(
+                _ownerId, _reschedulingService, _mainVm);
+        }
+
     }
 }

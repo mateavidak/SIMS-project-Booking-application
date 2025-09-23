@@ -248,6 +248,9 @@
                 <DataTemplate DataType="{x:Type vm:ForumDetailViewModel}">
                     <view:ForumDetail/>
                 </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:GenerateReportViewModel}">
+                    <view:GenerateReport/>
+                </DataTemplate>
             </ContentControl.Resources>
         </ContentControl>
     </Grid>

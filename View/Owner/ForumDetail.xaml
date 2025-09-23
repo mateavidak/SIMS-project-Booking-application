@@ -9,10 +9,6 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
-        <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
-        <conv:OwnerGuestLabelConverter x:Key="OwnerGuestLabelConverter"/>
-        <conv:OwnerGuestTooltipConverter x:Key="OwnerGuestTooltipConverter"/>
-        <conv:BoolToBrushConverter x:Key="BoolToBrushConverter"/>
     </UserControl.Resources>
 
     <Border Background="White" CornerRadius="10" Padding="20" BorderBrush="#0078D7" BorderThickness="2">

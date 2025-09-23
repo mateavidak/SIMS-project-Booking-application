@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using BookingApp.Domain.Models;
 using BookingApp.Localization;
+using System.Text;
 
 namespace BookingApp
 {
@@ -19,6 +20,12 @@ namespace BookingApp
         public void ChangeLanguage(string lang)
         {
             TranslationSource.Instance.CurrentCulture = new System.Globalization.CultureInfo(lang);
+        }
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
+            base.OnStartup(e);
         }
     }
 }
