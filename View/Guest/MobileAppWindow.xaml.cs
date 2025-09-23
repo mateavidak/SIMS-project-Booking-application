@@ -12,13 +12,17 @@ namespace BookingApp.View.Guest
         private readonly AccommodationRatingService _ratingService;
         private readonly ReservationReschedulingRequestService _reschedulingService;
         private readonly GuestReviewsService _reviewsService;
+        private readonly ForumService _forumService;
+
 
         public MobileAppWindow(
             User user,
             AccommodationService accommodationService,
             AccommodationReservationService reservationService,
             AccommodationRatingService ratingService,
-            ReservationReschedulingRequestService reschedulingService, GuestReviewsService reviewsService)
+            ReservationReschedulingRequestService reschedulingService, 
+            GuestReviewsService reviewsService,
+            ForumService forumService)
         {
             InitializeComponent();
 
@@ -28,6 +32,7 @@ namespace BookingApp.View.Guest
             _ratingService = ratingService;
             _reschedulingService = reschedulingService;
             _reviewsService = reviewsService;
+            _forumService = forumService;
 
             DrawerMenu.CurrentUser = _currentUser;
 
@@ -67,9 +72,11 @@ namespace BookingApp.View.Guest
 
             DrawerMenu.ForumsClicked += () =>
             {
-                MessageBox.Show("Otvoriti Forums stranicu");
+                MainFrame.Navigate(new ForumPage(_currentUser, _forumService));
                 CloseDrawer();
             };
+
+
 
             DrawerMenu.LogoutClicked += () =>
             {

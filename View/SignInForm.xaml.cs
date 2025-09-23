@@ -117,7 +117,8 @@ namespace BookingApp.View
             var ratingRepo = new AccommodationRatingRepository();
             var reschedulingRepo = new ReservationReschedulingRequestRepository();
             var guestRatingRepo = new GuestRatingRepository();    
-            var userRepo = new UserRepository();                  
+            var userRepo = new UserRepository();
+            var forumRepo = new ForumRepository();
 
             var accommodationService = new AccommodationService(accommodationRepo);
             var reservationService = new AccommodationReservationService(reservationRepo);
@@ -130,6 +131,7 @@ namespace BookingApp.View
                 userRepo,         
                 accommodationRepo  
             );
+            var forumService = new ForumService(forumRepo);
 
             return new MobileAppWindow(
                 user,
@@ -137,7 +139,8 @@ namespace BookingApp.View
                 reservationService,
                 ratingService,
                 reschedulingService,
-                reviewsService
+                reviewsService,
+                forumService
             );
         }
 
