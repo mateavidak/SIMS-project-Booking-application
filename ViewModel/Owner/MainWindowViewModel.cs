@@ -11,8 +11,11 @@ namespace BookingApp.ViewModel.Owner
 {
     public class MainWindowViewModel : INotifyPropertyChanged
     {
-        private readonly OwnerMainService _mainService;
+        public OwnerMainService _mainService;
         private readonly User _currentUser;
+        public int CurrentOwnerId => _currentUser.Id;
+        public string CurrentOwnerUsername => _currentUser.Username;
+
         public ObservableCollection<Notification> Notifications { get; set; }
 
         private object _currentView;
@@ -106,9 +109,12 @@ namespace BookingApp.ViewModel.Owner
                 )
             );
 
+            ShowForumsCommand = new RelayCommand(_ =>
+            {
+                CurrentView = BuildForumListViewModel();
+            });
 
-            ShowForumsCommand = new RelayCommand(_ => CurrentView = new ForumsViewModel());
-            ShowCommentsCommand = new RelayCommand(_ => CurrentView = new CommentsViewModel());
+
             ShowNotificationsCommand = new RelayCommand(_ =>
             {
                 RefreshNotifications();
@@ -132,6 +138,24 @@ namespace BookingApp.ViewModel.Owner
 
 
             LogoutCommand = new RelayCommand(_ => Logout());
+        }
+        private ForumListViewModel BuildForumListViewModel()
+        {
+            var vm = new ForumListViewModel(_mainService.GetForumService());
+
+            vm.NavigateToForumRequested += forumId =>
+            {
+                CurrentView = new ForumDetailViewModel(
+                    _mainService.GetForumService(),
+                    forumId,
+                    _currentUser.Id,
+                    true,
+                    _currentUser.Username,
+                    () => CurrentView = BuildForumListViewModel()
+                );
+            };
+
+            return vm;
         }
 
         private void Logout()

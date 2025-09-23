@@ -141,15 +141,15 @@
             </Button>
             </DockPanel>
         <Border Width="470" Height="420"
-        Background="White"
-        CornerRadius="10"
-        VerticalAlignment="Top"
-        HorizontalAlignment="Right"
-        Margin="0,70,20,0"
-        Padding="20"
-        BorderBrush="#0078D7"
-        BorderThickness="2"
-        Visibility="{Binding IsNotificationsVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                Background="White"
+                CornerRadius="10"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Right"
+                Margin="0,70,20,0"
+                Padding="20"
+                BorderBrush="#0078D7"
+                BorderThickness="2"
+                Visibility="{Binding IsNotificationsVisible, Converter={StaticResource BoolToVisibilityConverter}}">    
             <Border.Effect>
                 <DropShadowEffect Color="Black"
                           Direction="320"
@@ -166,9 +166,9 @@
                    Margin="0,0,0,15"/>
 
                 <ListBox ItemsSource="{Binding Notifications}"
-                 Height="300"
-                 BorderThickness="0"
-                 Background="Transparent">
+                         Height="300"
+                         BorderThickness="0"
+                         Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Border Margin="0,0,0,10"
@@ -186,15 +186,15 @@
                 </ListBox>
 
                 <Button Content="Close"
-                Command="{Binding CloseNotificationsCommand}"
-                HorizontalAlignment="Right"
-                Width="100" Height="32"
-                Margin="0,15,0,0"
-                Background="#0078D7"
-                Foreground="White"
-                FontWeight="Bold"
-                BorderThickness="0"
-                Cursor="Hand"/>
+                        Command="{Binding CloseNotificationsCommand}"
+                        HorizontalAlignment="Right"
+                        Width="100" Height="32"
+                        Margin="0,15,0,0"
+                        Background="#0078D7"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Cursor="Hand"/>
             </StackPanel>
         </Border>
 
@@ -242,7 +242,12 @@
                 <DataTemplate DataType="{x:Type vm:AccommodationStatisticsChartsViewModel}">
                     <view:AccommodationStatisticsCharts/>
                 </DataTemplate>
-
+                <DataTemplate DataType="{x:Type vm:ForumListViewModel}">
+                    <view:ForumList/>
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:ForumDetailViewModel}">
+                    <view:ForumDetail/>
+                </DataTemplate>
             </ContentControl.Resources>
         </ContentControl>
     </Grid>

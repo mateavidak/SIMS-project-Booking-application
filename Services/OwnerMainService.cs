@@ -18,6 +18,7 @@ namespace BookingApp.Services
         public ImageService _imageService;
         public NotificationService _notificationService;
         private readonly StatisticsService _statisticsService;
+        private readonly ForumService _forumService;
 
         public OwnerMainService(
             AccommodationService accommodationService,
@@ -28,7 +29,8 @@ namespace BookingApp.Services
             AccommodationReservationService reservationService,
             ImageService imageService,
             NotificationService notificationService,
-            StatisticsService statisticsService)
+            StatisticsService statisticsService,
+            ForumService forumService)
         {
             _accommodationService = accommodationService;
             _locationService = locationService;
@@ -39,6 +41,7 @@ namespace BookingApp.Services
             _imageService = imageService;
             _notificationService = notificationService;
             _statisticsService = statisticsService;
+            _forumService = forumService;
         }
 
         public IEnumerable<AccommodationDTO> GetAccommodationsForOwner(int ownerId)
@@ -110,6 +113,9 @@ namespace BookingApp.Services
         {
             return _statisticsService;
         }
-
+        public ForumService GetForumService() 
+        { 
+            return _forumService; 
+        }
     }
 }

@@ -97,7 +97,7 @@ namespace BookingApp.View
             var imageService = new ImageService(new ImageRepository());
             var notificationService = new NotificationService(guestRatingService);
             var statisticsService = new StatisticsService(reservationService, accommodationService,reschedulingService);
-
+            var forumService = new ForumService(new ForumRepository(), new ForumCommentRepository(), new AccommodationRepository(), notificationService);
 
             return new OwnerMainService(
                 accommodationService,
@@ -108,7 +108,8 @@ namespace BookingApp.View
                 reservationService,
                 imageService,
                 notificationService,
-                statisticsService
+                statisticsService,
+                forumService
             );
         }
 

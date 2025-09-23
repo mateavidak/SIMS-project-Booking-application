@@ -47,10 +47,13 @@
     <None Remove="Resources\Images\Owner\Icons\capacity.png" />
     <None Remove="Resources\Images\Owner\Icons\forums.png" />
     <None Remove="Resources\Images\Owner\Icons\guest.png" />
+    <None Remove="Resources\Images\Owner\Icons\guestNotVisited.png" />
+    <None Remove="Resources\Images\Owner\Icons\guestVisited.png" />
     <None Remove="Resources\Images\Owner\Icons\house.png" />
     <None Remove="Resources\Images\Owner\Icons\location.png" />
     <None Remove="Resources\Images\Owner\Icons\logout.png" />
     <None Remove="Resources\Images\Owner\Icons\notifications.png" />
+    <None Remove="Resources\Images\Owner\Icons\owner.png" />
     <None Remove="Resources\Images\Owner\Icons\rating.png" />
     <None Remove="Resources\Images\Owner\Icons\registration.png" />
     <None Remove="Resources\Images\Owner\Icons\rescheduling.png" />
@@ -199,6 +202,9 @@
     <Resource Include="Resources\Images\Owner\Icons\barChart.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\guestNotVisited.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\Owner\Icons\calendar.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -206,6 +212,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\guest.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\guestVisited.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\help.png">
@@ -224,6 +233,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\notifications.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\owner.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\pieChart.png" />
