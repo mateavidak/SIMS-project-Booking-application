@@ -3,8 +3,14 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:sys="clr-namespace:System;assembly=mscorlib"
       xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+      xmlns:converters="clr-namespace:BookingApp.Converters"
       Title="Book accommodation"
       Background="White">
+
+    <Page.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+    </Page.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -95,16 +101,16 @@
                            HorizontalAlignment="Center"/>
 
                 <StackPanel Orientation="Horizontal" Margin="0,10" VerticalAlignment="Center">
-                    <TextBlock Text="From:" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,6,0"/>
+                    <TextBlock Text="From:" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="16,0,6,0"/>
                     <DatePicker Width="125"
                 DisplayDateStart="{x:Static sys:DateTime.Today}"
                 SelectedDate="{Binding StartDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                Margin="0,0,28,0"/>
+                Margin="0,0,28,0"  IsEnabled="{Binding IsFromFlexibleSearch, Converter={StaticResource InverseBoolConverter}}"/>
 
                     <TextBlock Text="To:" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="-12,0,6,0"/>
                     <DatePicker Width="125"
                 SelectedDate="{Binding EndDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                DisplayDateStart="{Binding MinEndDate, Mode=OneWay}"/>
+                 IsEnabled="{Binding IsFromFlexibleSearch, Converter={StaticResource InverseBoolConverter}}"/>
                 </StackPanel>
 
 
@@ -120,14 +126,17 @@
                         Minimum="{Binding MinDays}"   
                         Maximum="60"
                         AllowTextInput="True"
-                        ParsingNumberStyle="Integer"/>
+                        ParsingNumberStyle="Integer"
+                        IsReadOnly="{Binding IsFromFlexibleSearch}"/>
                 </StackPanel>
 
-
-                <Button Content="SEARCH AVAILABLE DATES"
+                <StackPanel Visibility="{Binding IsFromFlexibleSearch, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
+                    <Button Content="SEARCH AVAILABLE DATES"
                         FontWeight="Bold"
                         FontSize="14"
                         Height="40"
+                        Background="#2196F3"
+                        Foreground="White"
                         Width="330"
                         Margin="0,15,0,0"
                         HorizontalAlignment="Center"
@@ -155,23 +164,27 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-
+                </StackPanel>
+                
                 <StackPanel Orientation="Horizontal" Margin="60,15,0,5" VerticalAlignment="Center">
                     <TextBlock Text="Number of guests:" 
                FontWeight="Bold" 
                FontSize="14"  
                VerticalAlignment="Center"
-               Margin="0,0,10,0"/>
+               Margin="-12,0,10,0"/>
                     <xctk:IntegerUpDown Width="120"
                         Height="28"
                         Value="{Binding GuestsNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                         Minimum="1"
                         Maximum="{Binding MaxGuests}"  
                         AllowTextInput="False"
-                        ParsingNumberStyle="Integer"/>
+                        ParsingNumberStyle="Integer"
+                        IsReadOnly="{Binding IsFromFlexibleSearch}"/>
                 </StackPanel>
 
                 <Button Content="RESERVE"
+                        Background="#2196F3"
+                        Foreground="White"
                         FontWeight="Bold"
                         FontSize="16"
                         Height="40"

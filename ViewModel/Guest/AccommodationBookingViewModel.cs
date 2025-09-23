@@ -5,11 +5,11 @@ using BookingApp.ViewModel.Tourist;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Globalization;
 
 namespace BookingApp.View.Guest
 {
@@ -18,6 +18,7 @@ namespace BookingApp.View.Guest
         private readonly Accommodation _accommodation;
         private readonly User _currentUser;
         private readonly AccommodationReservationService _reservationService;
+        private readonly AccommodationService _accommodationService;   
         private readonly Page _page;
 
         public string Name => _accommodation.Name;
@@ -102,12 +103,24 @@ namespace BookingApp.View.Guest
         public ICommand OpenDrawerCommand { get; }
         public event Action DrawerRequested;
 
+        private bool _isFromFlexibleSearch;
+        public bool IsFromFlexibleSearch
+        {
+            get => _isFromFlexibleSearch;
+            set
+            {
+                _isFromFlexibleSearch = value;
+                OnPropertyChanged();
+            }
+        }
+
         public AccommodationBookingViewModel(Accommodation accommodation, User user,
-            AccommodationReservationService service, Page page)
+            AccommodationReservationService reservationService, AccommodationService accommodationService, Page page)
         {
             _accommodation = accommodation ?? throw new ArgumentNullException(nameof(accommodation));
             _currentUser = user ?? throw new ArgumentNullException(nameof(user));
-            _reservationService = service ?? throw new ArgumentNullException(nameof(service));
+            _reservationService = reservationService ?? throw new ArgumentNullException(nameof(reservationService));
+            _accommodationService = accommodationService ?? throw new ArgumentNullException(nameof(accommodationService));
             _page = page ?? throw new ArgumentNullException(nameof(page));
 
             SearchAvailableDatesCommand = new RelayCommand<object?>(_ => SearchAvailableDates());
@@ -120,14 +133,15 @@ namespace BookingApp.View.Guest
         }
 
         public AccommodationBookingViewModel(
-                    Accommodation accommodation,
-                    User user,
-                    AccommodationReservationService service,
-                    Page page,
-                    string selectedPeriod,
-                    int guestsNumber,
-                    int reservationDays)
-                    : this(accommodation, user, service, page) 
+            Accommodation accommodation,
+            User user,
+            AccommodationReservationService reservationService,
+            AccommodationService accommodationService,
+            Page page,
+            string selectedPeriod,
+            int guestsNumber,
+            int reservationDays)
+            : this(accommodation, user, reservationService, accommodationService, page)
         {
             if (!string.IsNullOrEmpty(selectedPeriod))
             {
@@ -140,7 +154,7 @@ namespace BookingApp.View.Guest
                 }
             }
 
-
+            IsFromFlexibleSearch = true;
             GuestsNumber = guestsNumber;
             SelectedDateRange = selectedPeriod;
         }
@@ -262,7 +276,15 @@ namespace BookingApp.View.Guest
             }
 
             string startDateString = SelectedDateRange.Split('-')[0].Trim();
-            DateTime selectedStartDate = DateTime.ParseExact(startDateString, "dd.MM.yyyy", CultureInfo.InvariantCulture);
+
+            string[] formats = { "dd.MM.yyyy", "MM/dd/yyyy" };
+            DateTime selectedStartDate;
+
+            if (!DateTime.TryParseExact(startDateString, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out selectedStartDate))
+            {
+                MessageBox.Show("Invalid date format.");
+                return;
+            }
 
             int requestedDays = Days;
 
@@ -270,8 +292,8 @@ namespace BookingApp.View.Guest
 
             MessageBox.Show("Reservation confirmed.");
 
-            if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
-                _page.NavigationService.GoBack();
+            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(new AccommodationOverviewPage(_currentUser, _accommodationService));
         }
     }
 }

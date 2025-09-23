@@ -174,7 +174,7 @@ namespace BookingApp.ViewModel.Guest
             IAccommodationReservationRepository repo = new AccommodationReservationRepository();
             var service = new AccommodationReservationService(repo);
 
-            var bookingPage = new BookingApp.View.Guest.AccommodationBookingPage(accommodation, _currentUser, service);
+            var bookingPage = new BookingApp.View.Guest.AccommodationBookingPage(accommodation, _currentUser, service, _accommodationService);
             var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(bookingPage);
         }

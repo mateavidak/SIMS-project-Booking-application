@@ -102,6 +102,8 @@
 
                 <Button Content="SEARCH"
                         FontWeight="Bold"
+                        Background="#2196F3"
+                        Foreground="White"
                         FontSize="17"
                         Height="45"
                         Width="346"

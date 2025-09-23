@@ -89,16 +89,20 @@
                         Width="195" Height="28"/>
                 </StackPanel>
 
-
                 <StackPanel Orientation="Horizontal" Margin="0,5">
-                    <TextBlock Text="📆 Start date:" Width="140" FontSize="14" VerticalAlignment="Center" Margin="10,7,0,10"/>
-                    <DatePicker SelectedDate="{Binding StartDate, Mode=TwoWay}" Width="195" Height="28" Margin="13,10,0,10"/>
+                        <TextBlock Text="📆 Start date:" Width="140" FontSize="14" VerticalAlignment="Center" Margin="10,7,0,10"/>
+                        <DatePicker SelectedDate="{Binding StartDate, Mode=TwoWay}"
+                    Width="195" Height="28" Margin="13,10,0,10"
+                    DisplayDateStart="{Binding MinStartDate, Mode=OneWay}"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Margin="0,5">
-                    <TextBlock Text="📆 End date:" Width="140" FontSize="14" VerticalAlignment="Center" Margin="10,7,0,10"/>
-                    <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}" Width="195" Height="28" Margin="13,7,0,10"/>
+                        <TextBlock Text="📆 End date:" Width="140" FontSize="14" VerticalAlignment="Center" Margin="10,7,0,10"/>
+                        <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}"
+                    Width="195" Height="28" Margin="13,7,0,10"
+                    DisplayDateStart="{Binding MinEndDate, Mode=OneWay}"/>
                 </StackPanel>
+
 
                 <Button Content="SEARCH"
                         FontWeight="Bold"

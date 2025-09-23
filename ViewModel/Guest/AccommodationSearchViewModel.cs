@@ -82,8 +82,8 @@ namespace BookingApp.ViewModel.Guest
             var repo = new AccommodationReservationRepository();
             var service = new AccommodationReservationService(repo);
 
-            var bookingPage = new AccommodationBookingPage(accommodation, _currentUser, service);
-            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            var bookingPage = new BookingApp.View.Guest.AccommodationBookingPage(accommodation, _currentUser, service, _accommodationService);
+            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(bookingPage);
         }
 

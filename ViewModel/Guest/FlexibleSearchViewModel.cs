@@ -22,6 +22,8 @@ namespace BookingApp.ViewModel.Guest
 
         public bool CanSearch => GuestsNumber.HasValue && GuestsNumber > 0
                          && ReservationDays.HasValue && ReservationDays > 0;
+        public DateTime MinStartDate => DateTime.Today;
+        public DateTime MinEndDate => StartDate?.AddDays(1) ?? DateTime.Today.AddDays(1);
 
         private int? _guestsNumber;
         public int? GuestsNumber
@@ -41,7 +43,7 @@ namespace BookingApp.ViewModel.Guest
         public DateTime? StartDate
         {
             get => _startDate;
-            set { _startDate = value; OnPropertyChanged(); }
+            set { _startDate = value; OnPropertyChanged(); OnPropertyChanged(nameof(MinEndDate)); }
         }
 
         private DateTime? _endDate;
@@ -151,7 +153,9 @@ namespace BookingApp.ViewModel.Guest
 
             if (accommodation == null) return;
 
-            var bookingPage = new BookingApp.View.Guest.AccommodationBookingPage(accommodation, _currentUser, _reservationService);
+            var bookingPage = new BookingApp.View.Guest.AccommodationBookingPage(
+                accommodation, _currentUser, _reservationService, _accommodationService);
+
             var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(bookingPage);
         }

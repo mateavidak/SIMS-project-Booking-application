@@ -72,6 +72,7 @@ namespace BookingApp.ViewModel.Guest
                 accommodation,
                 _currentUser,
                 _reservationService,
+                _accommodationService,
                 card.SelectedPeriod,
                 card.GuestsNumber,
                 card.ReservationDays
