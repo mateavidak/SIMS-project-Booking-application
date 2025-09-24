@@ -306,4 +306,16 @@
   <data name="SelectDate" xml:space="preserve">
     <value>Izaberite datum:</value>
   </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+  <data name="TourFollowLive" xml:space="preserve">
+    <value>Praćenje ture</value>
+  </data>
+  <data name="TourDetails" xml:space="preserve">
+    <value>Detalji o turi</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Prihvati</value>
+  </data>
 </root>

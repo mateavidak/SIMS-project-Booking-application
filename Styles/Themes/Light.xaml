@@ -7,16 +7,19 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Color x:Key="C.Fg">#FF1F2328</Color>
     <Color x:Key="C.Muted">#FF6B7280</Color>
 
+    <Color x:Key="C.Accent">#0B6AFF</Color>
+    <Color x:Key="C.AccentHover">#0747B6</Color>
+    <Color x:Key="C.AccentPressed">#063A93</Color>
+    <Color x:Key="C.Focus">#1D4ED8</Color>
 
-    <Color x:Key="C.Accent">#FF0B6AFF</Color>
-    <Color x:Key="C.AccentHover">#FF0747B6</Color>
-    <Color x:Key="C.AccentPressed">#FF063A93</Color>
-    <Color x:Key="C.Focus">#FF1D4ED8</Color>
-
+    <Color x:Key="C.AccentSoft">#140B6AFF</Color>
+    <Color x:Key="C.AccentFg">#FFFFFFFF</Color>
+    <Color x:Key="C.Error">#D92D20</Color>
 
     <Color x:Key="C.SidebarText">#444A57</Color>
     <Color x:Key="C.SidebarTextSelected">#000000</Color>
-
+    <Color x:Key="C.Disabled">#FFE5E7EB</Color>
+    <SolidColorBrush x:Key="Guide.DisabledBrush" Color="{StaticResource C.Disabled}"/>
 
     <SolidColorBrush x:Key="Guide.BackgroundBrush" Color="{StaticResource C.Bg}"/>
     <SolidColorBrush x:Key="Guide.PanelBrush" Color="{StaticResource C.Panel}"/>
@@ -25,16 +28,17 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <SolidColorBrush x:Key="Guide.ForegroundBrush" Color="{StaticResource C.Fg}"/>
     <SolidColorBrush x:Key="Guide.MutedTextBrush" Color="{StaticResource C.Muted}"/>
 
-
     <SolidColorBrush x:Key="Guide.AccentBrush" Color="{StaticResource C.Accent}"/>
     <SolidColorBrush x:Key="Guide.AccentHoverBrush" Color="{StaticResource C.AccentHover}"/>
     <SolidColorBrush x:Key="Guide.AccentPressedBrush" Color="{StaticResource C.AccentPressed}"/>
     <SolidColorBrush x:Key="Guide.FocusBrush" Color="{StaticResource C.Focus}"/>
 
+    <SolidColorBrush x:Key="Guide.AccentSoftBrush" Color="{StaticResource C.AccentSoft}"/>
+    <SolidColorBrush x:Key="Guide.AccentForegroundBrush" Color="{StaticResource C.AccentFg}"/>
+    <SolidColorBrush x:Key="Guide.ErrorBrush" Color="{StaticResource C.Error}"/>
 
     <SolidColorBrush x:Key="Guide.SidebarTextBrush" Color="{StaticResource C.SidebarText}"/>
     <SolidColorBrush x:Key="Guide.SidebarTextSelectedBrush" Color="{StaticResource C.SidebarTextSelected}"/>
-
 
     <LinearGradientBrush x:Key="Guide.AccentGradient" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="{StaticResource C.Accent}" Offset="0.0"/>

@@ -7,16 +7,19 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Color x:Key="C.Fg">#F4F6FF</Color>
     <Color x:Key="C.Muted">#A7AEC6</Color>
 
-
     <Color x:Key="C.Accent">#7C62FF</Color>
     <Color x:Key="C.AccentHover">#9B84FF</Color>
     <Color x:Key="C.AccentPressed">#6B53EB</Color>
     <Color x:Key="C.Focus">#3B82F6</Color>
 
+    <Color x:Key="C.AccentSoft">#331C8CFF</Color>
+    <Color x:Key="C.AccentFg">#FFFFFFFF</Color>
+    <Color x:Key="C.Error">#FF445A</Color>
 
     <Color x:Key="C.SidebarText">#C7CBFF</Color>
     <Color x:Key="C.SidebarTextSelected">#FFFFFF</Color>
 
+    <Color x:Key="C.Disabled">#2D325A</Color>
 
     <SolidColorBrush x:Key="Guide.BackgroundBrush" Color="{StaticResource C.Bg}"/>
     <SolidColorBrush x:Key="Guide.PanelBrush" Color="{StaticResource C.Panel}"/>
@@ -25,16 +28,18 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <SolidColorBrush x:Key="Guide.ForegroundBrush" Color="{StaticResource C.Fg}"/>
     <SolidColorBrush x:Key="Guide.MutedTextBrush" Color="{StaticResource C.Muted}"/>
 
-
     <SolidColorBrush x:Key="Guide.AccentBrush" Color="{StaticResource C.Accent}"/>
     <SolidColorBrush x:Key="Guide.AccentHoverBrush" Color="{StaticResource C.AccentHover}"/>
     <SolidColorBrush x:Key="Guide.AccentPressedBrush" Color="{StaticResource C.AccentPressed}"/>
     <SolidColorBrush x:Key="Guide.FocusBrush" Color="{StaticResource C.Focus}"/>
 
+    <SolidColorBrush x:Key="Guide.AccentSoftBrush" Color="{StaticResource C.AccentSoft}"/>
+    <SolidColorBrush x:Key="Guide.AccentForegroundBrush" Color="{StaticResource C.AccentFg}"/>
+    <SolidColorBrush x:Key="Guide.ErrorBrush" Color="{StaticResource C.Error}"/>
 
     <SolidColorBrush x:Key="Guide.SidebarTextBrush" Color="{StaticResource C.SidebarText}"/>
     <SolidColorBrush x:Key="Guide.SidebarTextSelectedBrush" Color="{StaticResource C.SidebarTextSelected}"/>
-
+    <SolidColorBrush x:Key="Guide.DisabledBrush" Color="{StaticResource C.Disabled}"/>
 
     <LinearGradientBrush x:Key="Guide.AccentGradient" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="{StaticResource C.Accent}" Offset="0.0"/>

@@ -91,6 +91,23 @@ namespace BookingApp.Services.DTO
         public string Error => null;
         public string this[string columnName] => _validator.Validate(this, columnName);
 
+        private double averageRating;
+        public double AverageRating
+        {
+            get => averageRating;
+            set { if (Math.Abs(averageRating - value) > 1e-9) { averageRating = value; OnPropertyChanged(); } }
+        }
+
+        private int reviewCount;
+        public int ReviewCount
+        {
+            get => reviewCount;
+            set { if (reviewCount != value) { reviewCount = value; OnPropertyChanged(); } }
+        }
+
+        public bool HasReviews => ReviewCount > 0;
+
+
         public bool IsValid
         {
             get

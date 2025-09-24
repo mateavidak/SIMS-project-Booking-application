@@ -43,15 +43,16 @@
 
         <StackPanel Grid.Row="0" HorizontalAlignment="Center">
             <TextBlock Text="{ns:Loc TourStatistics}"
-                       FontSize="24" FontWeight="Bold"
-                       HorizontalAlignment="Center" Margin="0,0,0,10"
+                       FontSize="26" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,14"
                        Foreground="{DynamicResource Guide.ForegroundBrush}"/>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
-                <TextBlock Text="{ns:Loc MostVisitedTour}" VerticalAlignment="Center" Margin="0,0,10,0"
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,24">
+                <TextBlock Text="{ns:Loc MostVisitedTour}" VerticalAlignment="Center" Margin="0,0,12,0"
+                           FontSize="14"
                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
 
-                <ComboBox Width="120" Height="22" Margin="0,0,10,0"
+                <ComboBox Width="140" Height="28" Margin="0,0,12,0"
                           Style="{StaticResource ThemedComboBox}"
                           SelectionChanged="YearFilter_SelectionChanged">
                     <ComboBoxItem Content="{ns:Loc AllTime}" IsSelected="True"/>
@@ -59,13 +60,12 @@
                     <ComboBoxItem Content="2024"/>
                 </ComboBox>
 
-                <Button Width="160"
+                <Button Width="170" Height="36"
                         Style="{DynamicResource Btn.Primary}"
                         Command="{Binding GeneratePdfCommand}">
-                    <StackPanel Orientation="Horizontal">
-                        <fa:ImageAwesome Icon="Play" Width="14" Height="14" VerticalAlignment="Center"
-                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
-                        <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc GeneratePDF}"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <fa:ImageAwesome Icon="FilePdfOutline" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock FontSize="15" FontWeight="Bold" Text="{ns:Loc GeneratePDF}"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -273,14 +273,5 @@
                 </ScrollViewer>
             </Border>
         </Grid>
-
-        <Button Grid.Row="2"
-                HorizontalAlignment="Right"
-                Width="220"
-                Margin="0,10,0,0"
-                Style="{DynamicResource Btn.Secondary}"
-                Command="{Binding GeneratePdfCommand}">
-
-        </Button>
     </Grid>
 </UserControl>

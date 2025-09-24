@@ -67,7 +67,29 @@
 
                                     <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,0,16,0">
                                         <TextBlock FontWeight="Bold" FontSize="{StaticResource Fs.H2}" Text="{Binding TouristName}"/>
-                                        <TextBlock Text="{Binding JoinedKeyPointName}" Style="{StaticResource Text.Muted}" FontStyle="Italic" Margin="0,2,0,6"/>
+                                        <TextBlock Text="{Binding JoinedKeyPointName}" Style="{StaticResource Text.Muted}" FontStyle="Italic" Margin="0,2,0,4"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+                                            <ItemsControl ItemsSource="{Binding StarIcons}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel Orientation="Horizontal"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <fa:ImageAwesome Icon="{Binding}" Width="18" Height="18"
+                                                                         Foreground="{DynamicResource Guide.AccentBrush}"
+                                                                         Margin="1,0"/>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <TextBlock Text="{Binding Rating, StringFormat={}{0:0.0}}"
+                                                       Margin="6,0,0,0"
+                                                       VerticalAlignment="Center"
+                                                       Style="{StaticResource Text.Muted}"/>
+                                        </StackPanel>
+
                                         <WrapPanel Margin="0,0,0,8">
                                             <TextBlock Text="{ns:Loc KnowledgeColon}" FontWeight="Bold"/>
                                             <TextBlock Text="{Binding GuideKnowledge}" Margin="4,0,12,0"/>

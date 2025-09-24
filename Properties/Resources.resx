@@ -306,4 +306,16 @@
   <data name="SelectDate" xml:space="preserve">
     <value>Select Date:</value>
   </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="TourFollowLive" xml:space="preserve">
+    <value>Monitoring Tour</value>
+  </data>
+  <data name="TourDetails" xml:space="preserve">
+    <value>Tour Details</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
 </root>

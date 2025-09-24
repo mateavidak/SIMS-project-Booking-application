@@ -61,6 +61,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Accept.
+        /// </summary>
+        internal static string Accept {
+            get {
+                return ResourceManager.GetString("Accept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add Tour.
         /// </summary>
         internal static string AddTour {
@@ -129,6 +138,15 @@ namespace BookingApp.Properties {
         internal static string Comment {
             get {
                 return ResourceManager.GetString("Comment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm.
+        /// </summary>
+        internal static string Confirm {
+            get {
+                return ResourceManager.GetString("Confirm", resourceCulture);
             }
         }
         
@@ -552,6 +570,24 @@ namespace BookingApp.Properties {
         internal static string TodaysTours {
             get {
                 return ResourceManager.GetString("TodaysTours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tour Details.
+        /// </summary>
+        internal static string TourDetails {
+            get {
+                return ResourceManager.GetString("TourDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Monitoring Tour.
+        /// </summary>
+        internal static string TourFollowLive {
+            get {
+                return ResourceManager.GetString("TourFollowLive", resourceCulture);
             }
         }
         
