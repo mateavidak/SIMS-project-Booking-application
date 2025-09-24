@@ -128,7 +128,14 @@
                                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                             </StackPanel>
 
-                            <ItemsControl ItemsSource="{Binding MostVisited.StartTimes}" Margin="0,0,0,6">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
+                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                <TextBlock Text="{Binding MostVisited.AttendedCount}"
+                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                            </StackPanel>
+
+                            <ItemsControl ItemsSource="{Binding MostVisited.StartTimes}" Margin="0,0,0,0">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
@@ -140,13 +147,6 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-
-                            <StackPanel Orientation="Horizontal">
-                                <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
-                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
-                                <TextBlock Text="{Binding MostVisited.AttendedCount}"
-                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                            </StackPanel>
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -224,7 +224,21 @@
                                                     </TextBlock>
                                                 </StackPanel>
 
-                                                <ItemsControl ItemsSource="{Binding Tour.TourStartTimes}" Margin="0,0,0,6">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                    <fa:ImageAwesome Icon="Language" Width="16" Height="16" Margin="0,0,6,0"
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                    <TextBlock Text="{Binding Tour.Language}"
+                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                    <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                    <TextBlock Text="{Binding Stats.Attended, StringFormat='{}{0}'}"
+                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                </StackPanel>
+
+                                                <ItemsControl ItemsSource="{Binding Tour.TourStartTimes}" Margin="0,0,0,8">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal"
@@ -238,31 +252,25 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
-
-                                                <StackPanel Orientation="Horizontal">
-                                                    <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
-                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
-                                                    <TextBlock Text="{Binding Stats.Attended, StringFormat='{}{0}'}"
-                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                                                </StackPanel>
                                             </StackPanel>
 
-                                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                            <StackPanel Grid.Column="1" Margin="12,0,0,0" HorizontalAlignment="Left">
                                                 <TextBlock Text="{ns:Loc TouristAgeColon}"
                                                            FontWeight="Bold"
+                                                           FontSize="16"
                                                            Margin="0,0,0,6"
                                                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <TextBlock FontSize="14" Foreground="{DynamicResource Guide.MutedTextBrush}">
                                                     <Run Text="{ns:Loc Under18Label}"/>
                                                     <Run Text=": "/>
                                                     <Run Text="{Binding Stats.Under18}"/>
                                                 </TextBlock>
-                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <TextBlock FontSize="14" Foreground="{DynamicResource Guide.MutedTextBrush}">
                                                     <Run Text="{ns:Loc Age18to50Label}"/>
                                                     <Run Text=": "/>
                                                     <Run Text="{Binding Stats.Between18And50}"/>
                                                 </TextBlock>
-                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <TextBlock FontSize="14" Foreground="{DynamicResource Guide.MutedTextBrush}">
                                                     <Run Text="{ns:Loc Over50Label}"/>
                                                     <Run Text=": "/>
                                                     <Run Text="{Binding Stats.Over50}"/>
