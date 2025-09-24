@@ -46,8 +46,8 @@
                         Margin="200,10,6,0"
                         Command="{Binding GenerateReportCommand}">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="📄" FontSize="16" Margin="0,0,6,0"/>
-                        <TextBlock Text="Generate a report" FontSize="14"/>
+                        <TextBlock Text="📄" FontSize="16" Margin="0,-1,3,0"/>
+                        <TextBlock Text="Generate a report" Margin="0,0,3,0" FontSize="15"/>
                     </StackPanel>
                 </Button>
 
@@ -85,11 +85,11 @@
                         <DataTemplate>
                             <Border BorderBrush="LightGray" Background="#F8FBFF"
                                     BorderThickness="1" CornerRadius="10"
-                                    Padding="15" Margin="0,0,0,10" Width="373">
+                                    Padding="15" Margin="0,0,0,10" Width="360">
                                 <StackPanel Orientation="Vertical">
 
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <TextBlock Text="👤" FontSize="17" Margin="0,-3,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="👤" FontSize="17" Margin="0,-1,3,0" VerticalAlignment="Center"/>
 
                                         <TextBlock Text="{Binding OwnerUsername}" 
                                                FontWeight="Bold" 
@@ -106,17 +106,17 @@
 
 
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <TextBlock Text="Cleanliness:" FontWeight="Bold" FontSize="14" Margin="0,7,5,0"/>
+                                        <TextBlock Text="Cleanliness:" FontWeight="Bold" FontSize="15" Margin="0,7,5,0"/>
                                         <TextBlock Text="{Binding CleanlinessStars}" FontSize="20" Margin="4,2,5,0" Foreground="Goldenrod"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <TextBlock Text="Rules compliance:" FontWeight="Bold" FontSize="14" Margin="0,0,5,0"/>
+                                        <TextBlock Text="Rules compliance:" FontWeight="Bold" FontSize="15" Margin="0,0,5,0"/>
                                         <TextBlock Text="{Binding RuleComplianceStars}" Foreground="Goldenrod" Margin="4,-4,5,0" FontSize="20"/>
                                     </StackPanel>
 
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <TextBlock Text="Comment:" FontWeight="Bold" Margin="0,0,5,0" FontSize="14"/>
-                                        <TextBlock Text="{Binding Comment}" FontStyle="Italic" TextWrapping="Wrap" FontSize="13" Margin="0,1,5,0"/>
+                                        <TextBlock Text="Comment:" FontWeight="Bold" Margin="0,0,5,0" FontSize="15"/>
+                                        <TextBlock Text="{Binding Comment}" FontStyle="Italic" TextWrapping="Wrap" FontSize="14" Margin="3,0.5,5,0"/>
                                     </StackPanel>
 
                                 </StackPanel>

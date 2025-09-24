@@ -38,19 +38,30 @@ namespace BookingApp.View.Guest
 
         private void ConfirmCancel()
         {
-            _reservation.Status = ReservationStatus.Cancelled;
-            _reservationService.UpdateReservationStatus(_reservation);
+            var result = MessageBox.Show(
+                "Are you sure you want to cancel this reservation?",
+                "Confirm Cancel",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
 
-            MessageBox.Show("Reservation canceled successfully.", "Canceled",
-                            MessageBoxButton.OK, MessageBoxImage.Information);
-
-            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
-            if (mainFrame.CanGoBack) mainFrame.GoBack();
-            if (mainFrame.Content is GuestReservationsPage guestPage && guestPage.DataContext is GuestReservationsViewModel vm)
+            if (result == MessageBoxResult.Yes)
             {
-                vm.RefreshData();
+                _reservation.Status = ReservationStatus.Cancelled;
+                _reservationService.UpdateReservationStatus(_reservation);
+
+                MessageBox.Show("Reservation canceled successfully.", "Canceled",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
+
+                var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+                if (mainFrame.CanGoBack) mainFrame.GoBack();
+                if (mainFrame.Content is GuestReservationsPage guestPage && guestPage.DataContext is GuestReservationsViewModel vm)
+                {
+                    vm.RefreshData();
+                }
             }
+            
         }
+
 
 
         private void GoBack()

@@ -63,31 +63,56 @@
                 <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,20">
                     <StackPanel>
 
-                        <Image Source="{Binding ImagePath, Mode=OneWay}" Height="200" Stretch="UniformToFill" Margin="0,0,0,10"/>
+                        <Grid Height="200" Margin="0,0,0,10">
+
+                            <Image Source="{Binding CurrentImagePath}" Stretch="UniformToFill"/>
+
+
+                            <Button Content="◀"
+                                Command="{Binding PreviousImageCommand}"
+                                Width="30" Height="30"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                Margin="10"
+                                Background="#80000000"
+                                Foreground="White"
+                                BorderThickness="0"/>
+
+                            <Button Content="▶"
+                                Command="{Binding NextImageCommand}"
+                                Width="30" Height="30"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                Margin="10"
+                                Background="#80000000"
+                                Foreground="White"
+                                BorderThickness="0"/>
+                        </Grid>
+
 
                         <TextBlock Text="{Binding Name, Mode=OneWay}" 
                            FontSize="20" 
                            FontWeight="Bold" 
                            Margin="0,0,0,10"/>      
 
-                        <TextBlock Margin="0,2,0,2">
-                            <Run Text="📍 Location: " FontWeight="Bold"/>
-                            <Run Text="{Binding Location, Mode=OneWay}"/>           
+                        <TextBlock Margin="0,0,0,2">
+                            <Run Text="📍 Location: " FontWeight="Bold" FontSize="14" />
+                            <Run Text="{Binding Location, Mode=OneWay}" FontSize="14" />           
                         </TextBlock>
 
                         <TextBlock Margin="0,2,0,2">
-                            <Run Text="🏘 Type: " FontWeight="Bold"/>
-                            <Run Text="{Binding Type, Mode=OneWay}"/>       
+                            <Run Text="🏘 Type: " FontWeight="Bold" FontSize="14"/>
+                            <Run Text="{Binding Type, Mode=OneWay}" FontSize="14"/>       
                         </TextBlock>
 
                         <TextBlock Margin="0,2,0,2">
-                            <Run Text="👥 Max guests: " FontWeight="Bold"/>
-                            <Run Text="{Binding MaxGuests, Mode=OneWay}"/>
+                            <Run Text="👥 Max guests: " FontWeight="Bold" FontSize="14"/>
+                            <Run Text="{Binding MaxGuests, Mode=OneWay}" FontSize="14"/>
                         </TextBlock>
 
                         <TextBlock Margin="0,2,0,2">
-                            <Run Text="📅 Min days: " FontWeight="Bold"/>
-                            <Run Text="{Binding MinDays, Mode=OneWay}"/>    
+                            <Run Text="📅 Min days: " FontWeight="Bold" FontSize="14"/>
+                            <Run Text="{Binding MinDays, Mode=OneWay}" FontSize="14"/>    
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -110,6 +135,7 @@
                     <TextBlock Text="To:" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="-12,0,6,0"/>
                     <DatePicker Width="125"
                 SelectedDate="{Binding EndDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                DisplayDateStart="{Binding MinEndDate,  Mode=OneWay}"
                  IsEnabled="{Binding IsFromFlexibleSearch, Converter={StaticResource InverseBoolConverter}}"/>
                 </StackPanel>
 
@@ -131,18 +157,27 @@
                 </StackPanel>
 
                 <StackPanel Visibility="{Binding IsFromFlexibleSearch, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
-                    <Button Content="SEARCH AVAILABLE DATES"
-                        FontWeight="Bold"
-                        FontSize="14"
-                        Height="40"
-                        Background="#2196F3"
-                        Foreground="White"
-                        Width="330"
-                        Margin="0,15,0,0"
-                        HorizontalAlignment="Center"
-                        Command="{Binding SearchAvailableDatesCommand}"/>
+                    <Button FontWeight="Bold"
+                            FontSize="14"
+                            Height="40"
+                            Background="#2196F3"
+                            Foreground="White"
+                            Width="330"
+                            Margin="0,15,0,0"
+                            HorizontalAlignment="Center"
+                            Command="{Binding SearchAvailableDatesCommand}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock FontFamily="Segoe MDL2 Assets"
+                                   Text="&#xE721;"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"
+                                   FontWeight="Bold"
+                                   Margin="0,0,6,0"/>
+                            <TextBlock Text="SEARCH AVAILABLE DATES" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
 
-                <TextBlock Text="Available dates:" 
+                    <TextBlock Text="Available dates:" 
                    FontWeight="Bold" 
                    FontSize="14" 
                    Margin="10,15,0,0"/>
@@ -182,8 +217,7 @@
                         IsReadOnly="{Binding IsFromFlexibleSearch}"/>
                 </StackPanel>
 
-                <Button Content="RESERVE"
-                        Background="#2196F3"
+                <Button Background="#2196F3"
                         Foreground="White"
                         FontWeight="Bold"
                         FontSize="16"
@@ -191,7 +225,19 @@
                         Width="330"
                         Margin="0,20,0,0"
                         HorizontalAlignment="Center"
-                        Command="{Binding ConfirmReservationCommand}"/>
+                        Command="{Binding ConfirmReservationCommand}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Segoe MDL2 Assets"
+                                       Text="&#xE73E;"
+                                       FontSize="18"
+                                       FontWeight="Bold" 
+                                       VerticalAlignment="Center"
+                                       Margin="0,2,4,0"/>
+                        <TextBlock Text="RESERVE"
+                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
 
             </StackPanel>
         </ScrollViewer>

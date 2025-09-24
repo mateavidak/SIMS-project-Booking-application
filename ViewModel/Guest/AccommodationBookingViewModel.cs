@@ -26,9 +26,22 @@ namespace BookingApp.View.Guest
         public string Type => _accommodation.Type.ToString();
         public int MaxGuests => _accommodation.MaxGuests;
         public int MinDays => _accommodation.MinReservationDays;
-        public string ImagePath => _accommodation.Images != null && _accommodation.Images.Any()
-            ? "../../" + _accommodation.Images.First().Path
-            : "../../placeholder.png";
+        
+        private int _currentImageIndex = 0;
+        private string _currentImagePath;
+        public string CurrentImagePath
+        {
+            get => _currentImagePath;
+            set
+            {
+                if (_currentImagePath != value)
+                {
+                    _currentImagePath = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
 
         private DateTime? _startDate;
         public DateTime? StartDate
@@ -100,6 +113,8 @@ namespace BookingApp.View.Guest
         public ICommand ConfirmReservationCommand { get; }
         public ICommand GoBackCommand { get; }
 
+        public ICommand NextImageCommand { get; }
+        public ICommand PreviousImageCommand { get; }
         public ICommand OpenDrawerCommand { get; }
         public event Action DrawerRequested;
 
@@ -126,10 +141,17 @@ namespace BookingApp.View.Guest
             SearchAvailableDatesCommand = new RelayCommand<object?>(_ => SearchAvailableDates());
             ConfirmReservationCommand = new RelayCommand<object?>(_ => ConfirmReservation());
             GoBackCommand = new RelayCommand<object?>(_ => GoBack());
+            NextImageCommand = new RelayCommand<object?>(_ => ShowNextImage());
+            PreviousImageCommand = new RelayCommand<object?>(_ => ShowPreviousImage());
 
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
             Days = _accommodation.MinReservationDays;
             GuestsNumber = 1;
+            if (_accommodation.Images != null && _accommodation.Images.Any())
+                CurrentImagePath = "../../" + _accommodation.Images[0].Path;
+            else
+                CurrentImagePath = "../../placeholder.png";
+
         }
 
         public AccommodationBookingViewModel(
@@ -158,6 +180,23 @@ namespace BookingApp.View.Guest
             GuestsNumber = guestsNumber;
             SelectedDateRange = selectedPeriod;
         }
+
+        private void ShowNextImage()
+        {
+            if (_accommodation.Images == null || !_accommodation.Images.Any()) return;
+
+            _currentImageIndex = (_currentImageIndex + 1) % _accommodation.Images.Count;
+            CurrentImagePath = "../../" + _accommodation.Images[_currentImageIndex].Path;
+        }
+
+        private void ShowPreviousImage()
+        {
+            if (_accommodation.Images == null || !_accommodation.Images.Any()) return;
+
+            _currentImageIndex = (_currentImageIndex - 1 + _accommodation.Images.Count) % _accommodation.Images.Count;
+            CurrentImagePath = "../../" + _accommodation.Images[_currentImageIndex].Path;
+        }
+
 
         private void GoBack()
         {
@@ -288,6 +327,15 @@ namespace BookingApp.View.Guest
 
             int requestedDays = Days;
 
+            var result = MessageBox.Show(
+                "Are you sure you want to reserve this accommodation?",
+                "Confirm reservation",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
             _reservationService.CreateReservation(_accommodation, _currentUser, selectedStartDate, requestedDays, guestsNumber);
 
             MessageBox.Show("Reservation confirmed.");
@@ -295,5 +343,6 @@ namespace BookingApp.View.Guest
             var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(new AccommodationOverviewPage(_currentUser, _accommodationService));
         }
+
     }
 }

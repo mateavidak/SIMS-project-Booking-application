@@ -52,10 +52,20 @@ namespace BookingApp.ViewModel.Guest
 
         private void CloseForum()
         {
+            var result = System.Windows.MessageBox.Show(
+                "Are you sure you want to close this forum? Once closed, no more comments can be added.",
+                "Confirm Close Forum",
+                System.Windows.MessageBoxButton.YesNo,
+                System.Windows.MessageBoxImage.Warning);
+
+            if (result != System.Windows.MessageBoxResult.Yes)
+                return;
+
             _forumService.CloseForum(_forumId);
             IsClosed = true;
             OnPropertyChanged(nameof(IsClosed));
         }
+
 
         private void Load()
         {
@@ -86,10 +96,22 @@ namespace BookingApp.ViewModel.Guest
         private void PostComment()
         {
             if (string.IsNullOrWhiteSpace(NewComment)) return;
+
+            var result = System.Windows.MessageBox.Show(
+                "Are you sure you want to post this comment?",
+                "Confirm Comment",
+                System.Windows.MessageBoxButton.YesNo,
+                System.Windows.MessageBoxImage.Question);
+
+            if (result != System.Windows.MessageBoxResult.Yes)
+                return;
+
             _forumService.AddComment(_forumId, _currentUser.Username, NewComment.Trim());
+
             NewComment = "";
             OnPropertyChanged(nameof(NewComment));
             Load();
         }
+
     }
 }

@@ -167,7 +167,7 @@ namespace BookingApp.View.Guest
                 Comment,
                 new System.Collections.Generic.List<string>(ImagePaths));
 
-            MessageBox.Show("Rating submitted successfully!");
+            MessageBox.Show("Thank you for rating!");
 
             if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
                 _page.NavigationService.GoBack();

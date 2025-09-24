@@ -124,13 +124,25 @@ namespace BookingApp.View.Guest
 
         private void TrySendRequest(DateTime newStart, DateTime newEnd)
         {
+            var result = MessageBox.Show(
+                $"Are you sure you want to send a rescheduling request?\n\nNew dates: {newStart:dd.MM.yyyy} - {newEnd:dd.MM.yyyy}",
+                "Confirm Request",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes)
+                return; 
+
             try
             {
                 _reservation.Status = ReservationStatus.Requested;
                 _reservationService.UpdateReservationStatus(_reservation);
                 _service.CreateRequest(_reservation.Id, newStart, newEnd);
 
-                MessageBox.Show("Your request has been sent to the owner.");
+                MessageBox.Show("Your request has been sent to the owner.",
+                                "Request Sent",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Information);
 
                 if (_page.DataContext is GuestReservationsViewModel guestVm)
                 {
@@ -142,10 +154,12 @@ namespace BookingApp.View.Guest
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error sending request: {ex.Message}");
+                MessageBox.Show($"Error sending request: {ex.Message}",
+                                "Error",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Error);
             }
         }
-
 
 
         private void Cancel()

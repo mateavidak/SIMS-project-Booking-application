@@ -49,14 +49,31 @@ namespace BookingApp.ViewModel.Guest
         {
             if (SelectedLocation == null || string.IsNullOrWhiteSpace(Comment))
             {
-                MessageBox.Show("Please select a location and write a comment.");
+                MessageBox.Show("Please select a location and write a comment.",
+                                "Validation Error",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Warning);
                 return;
             }
 
+            var result = MessageBox.Show(
+                $"Are you sure you want to open a forum for {SelectedLocation.DisplayName}?",
+                "Confirm Forum Post",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
             _forumService.Create(SelectedLocation.Id, Comment, _currentUser.Username);
 
-            MessageBox.Show($"Forum opened for {SelectedLocation.DisplayName}!");
+            MessageBox.Show($"Forum opened for {SelectedLocation.DisplayName}!",
+                            "Success",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Information);
+
             GoBackRequested?.Invoke();
         }
+
     }
 }

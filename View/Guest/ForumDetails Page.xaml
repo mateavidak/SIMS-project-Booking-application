@@ -109,7 +109,7 @@
                 </Border>
 
                 <TextBlock Text="Leave a comment:" 
-                   FontSize="16" 
+                   FontSize="18" 
                    FontWeight="Bold"
                    Margin="0,0,0,5"/>
 
@@ -119,13 +119,13 @@
 
                 <Button Content="POST COMMENT"
                 Command="{Binding PostCommentCommand}"
-                Margin="0,8,0,15" Height="40" FontSize="16"
+                Margin="0,15,0,15" Height="40" FontSize="17"
                 Background="#2196F3" Foreground="White" FontWeight="Bold"/>
 
                 <ItemsControl ItemsSource="{Binding Comments}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Margin="0,6,0,0" Padding="10">
+                            <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Margin="0,10,0,0" Padding="10">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="50"/>
