@@ -1,5 +1,6 @@
 ﻿using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
+using BookingApp.Repositories;
 using BookingApp.Services.DTO;
 using System;
 using System.Collections.Generic;
@@ -11,11 +12,20 @@ namespace BookingApp.Services
     {
         private readonly IForumRepository _repository;
         private readonly ILocationRepository _locationRepository;
+        private readonly IForumCommentRepository _commentRepository;
         private const char CommentInnerSep = '|';   
         private const char CommentListSep = ';';
 
         private static string EncodeComment(string author, string text)
               => $"{author}{CommentInnerSep}{text}";
+
+       
+        public ForumService(IForumRepository repository, ILocationRepository locationRepository, IForumCommentRepository commentRepository)
+        {
+            _repository = repository;
+            _locationRepository = locationRepository;
+            _commentRepository = commentRepository;
+        }
 
         private static ForumCommentDTO DecodeComment(string raw, string defaultAuthorIfMissing = "unknown")
         {
@@ -27,32 +37,28 @@ namespace BookingApp.Services
                 Text = raw[(idx + 1)..]
             };
         }
-        public ForumService(IForumRepository repository, ILocationRepository locationRepository)
-        {
-            _repository = repository;
-            _locationRepository = locationRepository;
-        }
-
         public List<ForumDTO> GetAll()
         {
-            return _repository.GetAll()
-              .Select(f =>
-              {
-                  var location = _locationRepository.GetById(f.LocationId);
-                  return new ForumDTO
-                  {
-                      Id = f.Id,
-                      Location = location != null ? location.ToString() : "Unknown", 
-                      LocationName = location != null ? location.ToString() : "Unknown", 
-                      FirstComment = f.FirstComment,
-                      Creator = f.Creator,
-                      CommentsCount = f.Comments.Count,
-                      IsClosed = f.IsClosed
-                  };
-              })
-              .ToList();
+            var forums = _repository.GetAll();
 
+            return forums.Select(f =>
+            {
+                var location = _locationRepository.GetById(f.LocationId);
+                var comments = _commentRepository.GetByForumId(f.Id);
+
+                return new ForumDTO
+                {
+                    Id = f.Id,
+                    Location = f.LocationId.ToString(),
+                    LocationName = location != null ? location.ToString() : "Unknown",
+                    FirstComment = comments.FirstOrDefault()?.Text ?? "", 
+                    Creator = f.Creator,
+                    CommentsCount = comments.Count, 
+                    IsClosed = f.IsClosed
+                };
+            }).ToList();
         }
+
 
 
         public void Create(int locationId, string firstComment, string creator)
@@ -64,32 +70,52 @@ namespace BookingApp.Services
             var forum = new Forum
             {
                 LocationId = location.Id,
-                FirstComment = firstComment,
-                Creator = creator
+                Creator = creator,
+                IsClosed = false
             };
-            forum.Comments.Add(EncodeComment(creator, firstComment));
 
             _repository.Save(forum);
+
+            var comment = new ForumComment
+            {
+                ForumId = forum.Id,
+                Author = creator,
+                Text = firstComment,
+                IsGuestVisited = false,
+                IsOwnerOnLocation = false
+            };
+
+            _commentRepository.Save(comment);
         }
 
-        public ForumDetailsDTO GetDetails(int id)
-        {
-            var f = _repository.GetById(id);
-            if (f == null) return null;
 
-            var loc = _locationRepository.GetById(f.LocationId);
-            var comments = f.Comments.Select((c, i) =>
-                DecodeComment(c, i == 0 ? f.Creator : "unknown")).ToList();
+        public ForumDetailsDTO GetDetails(int forumId)
+        {
+            var forum = _repository.GetById(forumId);
+            if (forum == null) return null;
+
+            var location = _locationRepository.GetById(forum.LocationId);
+
+            var comments = _commentRepository.GetByForumId(forumId)
+                .Select(c => new ForumCommentDTO
+                {
+                    Author = c.Author,
+                    Text = c.Text,
+                    IsGuestVisited = c.IsGuestVisited,
+                    IsOwnerOnLocation = c.IsOwnerOnLocation
+                })
+                .ToList();
 
             return new ForumDetailsDTO
             {
-                Id = f.Id,
-                LocationName = loc != null ? loc.ToString() : "Unknown",
-                Creator = f.Creator,
-                IsClosed = f.IsClosed,
+                Id = forum.Id,
+                LocationName = location != null ? location.ToString() : "Unknown",
+                Creator = forum.Creator,
+                IsClosed = forum.IsClosed,
                 Comments = comments
             };
         }
+
 
         public void AddComment(int forumId, string author, string text)
         {
@@ -99,8 +125,45 @@ namespace BookingApp.Services
             if (forum == null) throw new Exception("Forum not found");
             if (forum.IsClosed) throw new Exception("Forum is closed");
 
-            forum.Comments.Add(EncodeComment(author, text));
-            _repository.Update(forum);
+            var comment = new ForumComment
+            {
+                ForumId = forumId,
+                Author = author,
+                Text = text,
+                IsGuestVisited = false, 
+                IsOwnerOnLocation = false
+            };
+
+            _commentRepository.Save(comment);
+        }
+
+
+        public ForumDetailsDTO GetForumDetails(int forumId)
+        {
+            var forum = _repository.GetById(forumId);
+            if (forum == null) return null;
+
+            var comments = _commentRepository.GetByForumId(forumId)
+                .Select(c => new ForumCommentDTO
+                {
+                    Author = c.Author,
+                    Text = c.Text,
+                    IsGuestVisited = c.IsGuestVisited,
+                    IsOwnerOnLocation = c.IsOwnerOnLocation
+                }).ToList();
+
+            var location = _locationRepository.GetById(forum.LocationId);
+
+            return new ForumDetailsDTO
+            {
+                Id = forum.Id,
+                LocationName = location?.ToString() ?? "Unknown",
+                Creator = forum.Creator,
+                IsClosed = forum.IsClosed,
+                Comments = comments,
+                IsVeryUseful = comments.Count(c => c.IsGuestVisited) >= 20
+                               && comments.Count(c => c.IsOwnerOnLocation) >= 10
+            };
         }
 
     }

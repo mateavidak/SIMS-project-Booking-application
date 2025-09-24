@@ -120,6 +120,7 @@ namespace BookingApp.View
             var userRepo = new UserRepository();
             var forumRepo = new ForumRepository();
             var locationRepo = new LocationRepository();
+            var forumCommentRepo = new ForumCommentRepository();
 
             var accommodationService = new AccommodationService(accommodationRepo);
             var reservationService = new AccommodationReservationService(reservationRepo);
@@ -132,8 +133,9 @@ namespace BookingApp.View
                 userRepo,         
                 accommodationRepo  
             );
-            var forumService = new ForumService(forumRepo, locationRepo);
             var locationService = new LocationService(locationRepo);
+            var forumService = new ForumService(forumRepo, locationRepo, forumCommentRepo);
+            var forumCommentService = new ForumCommentService(forumCommentRepo);
 
             return new MobileAppWindow(
                 user,

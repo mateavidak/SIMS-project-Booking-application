@@ -19,6 +19,7 @@ namespace BookingApp.ViewModel.Guest
         public string LocationTitle { get; private set; } = "";
         public string Creator { get; private set; } = "";
         public bool IsClosed { get; private set; }
+        public string FirstComment { get; private set; } = "";
 
         public ObservableCollection<ForumCommentDTO> Comments { get; } = new();
 
@@ -63,9 +64,16 @@ namespace BookingApp.ViewModel.Guest
             OnPropertyChanged(nameof(IsClosed));
             OnPropertyChanged(nameof(ShowCloseButton));
 
-            foreach (var c in dto.Comments)
-                Comments.Add(c);
+            if (dto.Comments.Any())
+            {
+                FirstComment = dto.Comments.First().Text;
+                OnPropertyChanged(nameof(FirstComment));
+
+                foreach (var c in dto.Comments.Skip(1))
+                    Comments.Add(c);
+            }
         }
+
 
         private void PostComment()
         {

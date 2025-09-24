@@ -51,30 +51,62 @@
         </Grid>
 
         <StackPanel Grid.Row="1" Margin="15,15,15,5">
-            <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left">
-                    <TextBlock Text="{Binding LocationTitle}"
-                               FontSize="22" FontWeight="Bold"/>
-                    <TextBlock Text="{Binding Creator, StringFormat=Creator: {0}}"
-                               Foreground="Gray" Margin="0,2,0,0"/>
-                </StackPanel>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-                <Button Content="CLOSE FORUM"
-                        Visibility="{Binding ShowCloseButton, Converter={StaticResource BoolToVisibilityConverter}}"
-                        Margin="10,0,0,0" Padding="10,4"
-                        VerticalAlignment="Center"/>
-            </DockPanel>
+                <Button Grid.Row="0" Grid.Column="1"
+                Content="✖ CLOSE FORUM"
+                Visibility="{Binding ShowCloseButton, Converter={StaticResource BoolToVisibilityConverter}}"
+                Margin="10,0,0,18"
+                Padding="10,4"
+                Background="#2196F3"
+                Height="35"
+                Foreground="White"
+                FontWeight="Bold"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+            <Run Text="Forum: " FontSize="24" FontWeight="Bold"/>
+            <Run Text="{Binding LocationTitle, Mode=OneWay}" FontSize="22" FontWeight="Bold"/>
+                </TextBlock>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                   Text="{Binding Creator, StringFormat=Creator: {0}}"
+                   Foreground="Gray"
+                   FontStyle="Italic"
+                   FontSize="17" 
+                   Margin="0,30,0,0"/>
+            </Grid>
         </StackPanel>
+
 
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="15">
+                <TextBlock Text="{Binding FirstComment}"
+                   FontSize="15"
+                   TextWrapping="Wrap"
+                   Foreground="Black"
+                   Margin="0,10,0,15"/>
+
+                <TextBlock Text="Add comment:" 
+                   FontSize="16" 
+                   FontWeight="Bold"
+                   Margin="0,0,0,5"/>
+
                 <TextBox Text="{Binding NewComment, UpdateSourceTrigger=PropertyChanged}"
-                         AcceptsReturn="True" Height="80" Padding="6"
-                         IsEnabled="{Binding IsClosed, Converter={StaticResource InverseBoolConverter}}"/>
+                 AcceptsReturn="True" Height="80" Padding="6"
+                 IsEnabled="{Binding IsClosed, Converter={StaticResource InverseBoolConverter}}"/>
+
                 <Button Content="POST COMMENT"
-                        Command="{Binding PostCommentCommand}"
-                        Margin="0,8,0,15" Height="36"
-                        Background="#2196F3" Foreground="White" FontWeight="Bold"/>
+                Command="{Binding PostCommentCommand}"
+                Margin="0,8,0,15" Height="36"
+                Background="#2196F3" Foreground="White" FontWeight="Bold"/>
 
                 <ItemsControl ItemsSource="{Binding Comments}">
                     <ItemsControl.ItemTemplate>
@@ -93,5 +125,6 @@
                 </ItemsControl>
             </StackPanel>
         </ScrollViewer>
+
     </Grid>
 </Page>

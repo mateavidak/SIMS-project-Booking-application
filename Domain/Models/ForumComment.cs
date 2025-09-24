@@ -4,26 +4,31 @@ namespace BookingApp.Domain.Models
 {
     public class ForumComment
     {
+        public int ForumId { get; set; }
         public string Author { get; set; } = "";   
         public string Text { get; set; } = "";     
         public bool IsGuestVisited { get; set; }  
-        public bool IsOwnerOnLocation { get; set; } 
+        public bool IsOwnerOnLocation { get; set; }
 
         public string ToCSV()
         {
-            return $"{Author}~{Text}~{IsGuestVisited}~{IsOwnerOnLocation}";
+            return $"{ForumId}|{Author}|{Text}|{IsGuestVisited}|{IsOwnerOnLocation}";
         }
 
         public static ForumComment FromCSV(string line)
         {
-            var parts = line.Split('~'); 
+            var parts = line.Split('|');
+            if (parts.Length < 5) return new ForumComment();
+
             return new ForumComment
             {
-                Author = parts.Length > 0 ? parts[0] : "",
-                Text = parts.Length > 1 ? parts[1] : "",
-                IsGuestVisited = parts.Length > 2 && bool.Parse(parts[2]),
-                IsOwnerOnLocation = parts.Length > 3 && bool.Parse(parts[3])
+                ForumId = int.Parse(parts[0]),
+                Author = parts[1],
+                Text = parts[2],
+                IsGuestVisited = bool.Parse(parts[3]),
+                IsOwnerOnLocation = bool.Parse(parts[4])
             };
         }
+
     }
 }
