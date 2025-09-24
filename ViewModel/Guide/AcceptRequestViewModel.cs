@@ -14,7 +14,8 @@ namespace BookingApp.ViewModel.Guide
 
         public event Action RequestClose;
         public event PropertyChangedEventHandler PropertyChanged;
-        void OnPropertyChanged([CallerMemberName] string n = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
+        void OnPropertyChanged([CallerMemberName] string n = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
 
         public string RangeText { get; }
         public ObservableCollection<DateTime> Dates { get; } = new();
@@ -54,7 +55,13 @@ namespace BookingApp.ViewModel.Guide
         {
             _request = request;
             _onConfirm = onConfirm;
+
             RangeText = $"{request.StartDate:dd.MM.yyyy} - {request.EndDate:dd.MM.yyyy}";
+
+            for (var d = request.StartDate.Date; d <= request.EndDate.Date; d = d.AddDays(1))
+                Dates.Add(d);
+            if (Dates.Count > 0) SelectedDate = Dates[0];
+
             ConfirmCommand = new RelayCommand(Confirm);
             CancelCommand = new RelayCommand(Close);
         }
@@ -63,17 +70,15 @@ namespace BookingApp.ViewModel.Guide
         {
             if (SelectedDate.HasValue)
             {
-                var dt = new DateTime(SelectedDate.Value.Year, SelectedDate.Value.Month, SelectedDate.Value.Day,
-                                      int.TryParse(Hour, out var h) ? h : 0,
-                                      int.TryParse(Minute, out var m) ? m : 0, 0);
+                var dt = new DateTime(
+                    SelectedDate.Value.Year, SelectedDate.Value.Month, SelectedDate.Value.Day,
+                    int.TryParse(Hour, out var h) ? h : 0,
+                    int.TryParse(Minute, out var m) ? m : 0, 0);
                 _onConfirm?.Invoke(dt);
                 RequestClose?.Invoke();
             }
         }
 
-        private void Close()
-        {
-            RequestClose?.Invoke();
-        }
+        private void Close() => RequestClose?.Invoke();
     }
 }

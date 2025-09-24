@@ -84,7 +84,7 @@
                         </TextBlock>
                         <TextBlock Text="   ·   " Margin="6,0,6,0" Foreground="{DynamicResource Guide.MutedTextBrush}"/>
                         <fa:ImageAwesome Icon="ClockOutline" Width="16" Height="16" Margin="0,0,6,0"
-                                         Foreground="{DynamicResource Guide.MutedTextBrush}"/>
+                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
                         <TextBlock Foreground="{DynamicResource Guide.ForegroundBrush}">
                             <Run FontWeight="Bold" Text="{ns:Loc DurationColon}"/>
                             <Run Text="{Binding Tour.DurationHours, StringFormat={}{0} h}"/>

@@ -17,6 +17,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
                 <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
+                <ResourceDictionary Source="/Styles/Themes/Light.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
@@ -28,7 +29,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Style="{StaticResource Card}" Padding="12" Margin="0,0,0,12">
+        <Border Grid.Row="0" Style="{StaticResource Card}" Padding="12" Margin="0,0,0,12"
+                Background="{DynamicResource Guide.CardBrush}"
+                BorderBrush="{DynamicResource Guide.BorderBrush}">
             <StackPanel Orientation="Vertical">
                 <DockPanel LastChildFill="True" Margin="0,0,0,6">
                     <fa:ImageAwesome Icon="MapMarker" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
@@ -39,14 +42,16 @@
                     <TextBlock Text="{Binding Language}" FontSize="14"/>
                 </DockPanel>
                 <DockPanel LastChildFill="True" Margin="0,0,0,6">
-                    <fa:ImageAwesome Icon="InfoCircle" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Top"/>
+                    <fa:ImageAwesome Icon="InfoCircle" Width="18" Height="18" Margin="0,2,8,0" VerticalAlignment="Top"/>
                     <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="13"/>
                 </DockPanel>
-                <TextBlock Text="{Binding RangeText}" FontSize="12" Opacity="0.8" Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding RangeText}" FontSize="12" Margin="0,4,0,0"/>
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0"
+                Background="{DynamicResource Guide.CardBrush}"
+                BorderBrush="{DynamicResource Guide.BorderBrush}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -64,40 +69,92 @@
                 <ListBox Grid.Row="1"
                          ItemsSource="{Binding Dates}"
                          SelectedItem="{Binding SelectedDate, Mode=TwoWay}"
+                         SelectionMode="Single"
                          Background="{DynamicResource Guide.CardBrush}"
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
                          Margin="12"
                          Padding="6"
                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.Resources>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="Transparent"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{x:Static Colors.Black}"/>
+                    </ListBox.Resources>
+
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.ForegroundBrush}"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Margin" Value="2"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd"
+                                                CornerRadius="8"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}">
+                                            <ContentPresenter VerticalAlignment="Center" Margin="6,4"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Guide.Control.HoverBrush}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Guide.AccentBrush}"/>
+                                                <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter Property="Foreground" Value="{DynamicResource Guide.MutedBrush}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border Padding="8" CornerRadius="8" Background="{DynamicResource Guide.Control.BackgroundBrush}">
-                                <TextBlock Text="{Binding Path=., StringFormat='{}{0:dddd, dd.MM.yyyy}'}"/>
-                            </Border>
+                            <StackPanel Orientation="Horizontal" Margin="4,2">
+                                <fa:ImageAwesome Icon="Calendar" Width="14" Height="14" Margin="0,0,6,0"
+                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                <TextBlock Text="{Binding StringFormat='{}{0:dd.MM.yyyy}'}" VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontWeight" Value="Normal"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected}" Value="True">
+                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
 
                 <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="12,0,12,12">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
-                        <fa:ImageAwesome Icon="ClockOutline" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <fa:ImageAwesome Icon="ClockOutline" Width="14" Height="14" Margin="0,0,6,0"/>
                         <TextBlock Text="{ns:Loc Time}" VerticalAlignment="Center"/>
                     </StackPanel>
-
                     <TextBox Width="40"
                              HorizontalContentAlignment="Center"
                              Text="{Binding Hour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Background="{DynamicResource Guide.Control.BackgroundBrush}"
-                             BorderBrush="{DynamicResource Guide.BorderBrush}"
                              Margin="6,0,0,0"/>
-
                     <TextBlock Text=":" VerticalAlignment="Center" Margin="4,0"/>
-
                     <TextBox Width="40"
                              HorizontalContentAlignment="Center"
                              Text="{Binding Minute, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Background="{DynamicResource Guide.Control.BackgroundBrush}"
-                             BorderBrush="{DynamicResource Guide.BorderBrush}"
                              Margin="4,0,0,0"/>
                 </StackPanel>
             </Grid>

@@ -196,7 +196,7 @@
                                         <StackPanel Orientation="Horizontal" Margin="0,3,0,3">
                                             <fa:ImageAwesome Icon="ClockOutline" Width="14" Height="14"
                                                              VerticalAlignment="Center"
-                                                             Foreground="{DynamicResource Guide.MutedTextBrush}" 
+                                                             Foreground="{DynamicResource Guide.AccentBrush}" 
                                                              Margin="0,0,6,0"/>
                                             <TextBlock FontWeight="Bold" Text="{Binding WhenFormatted}"/>
                                             <TextBlock Margin="6,0,0,0" Text="{Binding Extra}"/>

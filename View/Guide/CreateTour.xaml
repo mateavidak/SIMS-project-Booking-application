@@ -26,6 +26,51 @@
                 <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
                 <ResourceDictionary Source="/Styles/Themes/Light.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="SmallActionButton" TargetType="Button" BasedOn="{StaticResource Btn.Secondary}">
+                <Setter Property="Width" Value="32"/>
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Foreground" Value="{DynamicResource Guide.AccentForegroundBrush}"/>
+                <Setter Property="Background" Value="{DynamicResource Guide.AccentBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Guide.FocusBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="Bd"
+                                        CornerRadius="16"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ContentPresenter x:Name="BtnContent"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"
+                                                      TextElement.Foreground="{TemplateBinding Foreground}"/>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Guide.AccentHoverBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Guide.AccentPressedBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Guide.DisabledBrush}"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Guide.BorderBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource Guide.MutedTextBrush}"/>
+                                    <Setter TargetName="BtnContent" Property="Opacity" Value="0.75"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -136,11 +181,11 @@
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
                          Text="{Binding NewKeyPointName, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="2"/>
                 <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,4">
-                    <Button Width="32" Height="32" Command="{Binding AddKeyPointCommand}" Style="{StaticResource Btn.Secondary}" Padding="0">
-                        <TextBlock Text="+" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Button Command="{Binding AddKeyPointCommand}" Style="{StaticResource SmallActionButton}">
+                        <TextBlock Text="+" FontSize="16"/>
                     </Button>
-                    <Button Width="32" Height="32" Command="{Binding RemoveSelectedKeyPointCommand}" Style="{StaticResource Btn.Secondary}" Padding="0" Margin="8,0,0,0">
-                        <TextBlock Text="−" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Button Command="{Binding RemoveSelectedKeyPointCommand}" Style="{StaticResource SmallActionButton}" Margin="0">
+                        <TextBlock Text="−" FontSize="16"/>
                     </Button>
                 </StackPanel>
 
@@ -178,11 +223,11 @@
                                         Value="{Binding MinuteNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                 </Grid>
                 <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,4">
-                    <Button Width="32" Height="32" Command="{Binding AddStartTimeCommand}" Style="{StaticResource Btn.Secondary}" Padding="0">
-                        <TextBlock Text="+" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Button Command="{Binding AddStartTimeCommand}" Style="{StaticResource SmallActionButton}">
+                        <TextBlock Text="+" FontSize="16"/>
                     </Button>
-                    <Button Width="32" Height="32" Command="{Binding RemoveSelectedStartTimeCommand}" Style="{StaticResource Btn.Secondary}" Padding="0" Margin="8,0,0,0">
-                        <TextBlock Text="−" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Button Command="{Binding RemoveSelectedStartTimeCommand}" Style="{StaticResource SmallActionButton}" Margin="0">
+                        <TextBlock Text="−" FontSize="16"/>
                     </Button>
                 </StackPanel>
 
@@ -205,11 +250,11 @@
 
                 <TextBlock Grid.Row="4" Grid.Column="0" Text="{ns:Loc ImageColon}" Style="{StaticResource LabelCell}" Margin="0,0,8,0" VerticalAlignment="Center"/>
                 <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,4">
-                    <Button Width="32" Height="32" Command="{Binding AddImagesCommand}" Style="{StaticResource Btn.Secondary}" Padding="0">
-                        <TextBlock Text="+" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Button Command="{Binding AddImagesCommand}" Style="{StaticResource SmallActionButton}">
+                        <TextBlock Text="+" FontSize="16"/>
                     </Button>
-                    <Button Width="32" Height="32" Command="{Binding RemoveSelectedImageCommand}" Style="{StaticResource Btn.Secondary}" Padding="0" Margin="8,0,0,0">
-                        <TextBlock Text="−" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Button Command="{Binding RemoveSelectedImageCommand}" Style="{StaticResource SmallActionButton}" Margin="0">
+                        <TextBlock Text="−" FontSize="16"/>
                     </Button>
                 </StackPanel>
 
@@ -239,7 +284,7 @@
                     <TextBlock Text="{ns:Loc AddTour}"/>
                 </StackPanel>
             </Button>
-            <Button Style="{StaticResource Btn.Secondary}" Width="120" Height="34" Command="{Binding CancelCommand}">
+            <Button Style="{StaticResource Btn.Primary}" Width="150" Height="34" Command="{Binding CancelCommand}">
                 <StackPanel Orientation="Horizontal">
                     <fa:ImageAwesome Icon="Times" Width="14" Height="14" Margin="0,0,6,0"/>
                     <TextBlock Text="{ns:Loc Cancel}"/>

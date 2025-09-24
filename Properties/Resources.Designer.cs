@@ -124,6 +124,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancel Tour.
+        /// </summary>
+        internal static string CancelTourTitle {
+            get {
+                return ResourceManager.GetString("CancelTourTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Clear.
         /// </summary>
         internal static string Clear {
@@ -664,6 +673,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No reservations!.
+        /// </summary>
+        internal static string NoReservations {
+            get {
+                return ResourceManager.GetString("NoReservations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Number of people.
         /// </summary>
         internal static string NumberOfPeople {
@@ -723,6 +741,15 @@ namespace BookingApp.Properties {
         internal static string Requests {
             get {
                 return ResourceManager.GetString("Requests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Review is reported!.
+        /// </summary>
+        internal static string ReviewReportedMessage {
+            get {
+                return ResourceManager.GetString("ReviewReportedMessage", resourceCulture);
             }
         }
         
@@ -831,6 +858,33 @@ namespace BookingApp.Properties {
         internal static string TotalRequestsColon {
             get {
                 return ResourceManager.GetString("TotalRequestsColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tour already finished!.
+        /// </summary>
+        internal static string TourAlreadyFinished {
+            get {
+                return ResourceManager.GetString("TourAlreadyFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tour could not be cancelled.
+        /// </summary>
+        internal static string TourCancelledFail {
+            get {
+                return ResourceManager.GetString("TourCancelledFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tour cancelled successfully.
+        /// </summary>
+        internal static string TourCancelledSuccess {
+            get {
+                return ResourceManager.GetString("TourCancelledSuccess", resourceCulture);
             }
         }
         

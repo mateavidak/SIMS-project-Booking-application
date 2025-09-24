@@ -44,7 +44,7 @@
                 <DockPanel Grid.Column="0">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
                         <fa:ImageAwesome Icon="List" Width="14" Height="14"
-                                         Foreground="{DynamicResource Guide.ForegroundSubtleBrush}" Margin="0,0,6,0"/>
+                                         Foreground="{DynamicResource Guide.AccentBrush}" Margin="0,0,6,0"/>
                         <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Guide.ForegroundBrush}">
                             <Run Text="{ns:Loc ComplexRequests}"/>
                         </TextBlock>
@@ -141,7 +141,7 @@
                 <DockPanel Grid.Column="2">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
                         <fa:ImageAwesome Icon="PuzzlePiece" Width="14" Height="14"
-                                         Foreground="{DynamicResource Guide.ForegroundSubtleBrush}" Margin="0,0,6,0"/>
+                                         Foreground="{DynamicResource Guide.AccentBrush}" Margin="0,0,6,0"/>
                         <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Guide.ForegroundBrush}">
                             <Run Text="{ns:Loc Parts}"/>
                         </TextBlock>
@@ -218,7 +218,7 @@
                                                         AutomationProperties.Name="{ns:Loc Accept}">
                                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                                         <fa:ImageAwesome Icon="CheckCircle" Width="14" Height="14" Margin="0,0,6,0"
-                                                                         Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"/>
+                                                        Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                                         <TextBlock FontWeight="Bold" Text="{ns:Loc Accept}"/>
                                                     </StackPanel>
                                                 </Button>

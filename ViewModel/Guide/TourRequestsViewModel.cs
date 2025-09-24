@@ -140,7 +140,6 @@ namespace BookingApp.ViewModel.Guide
 
             if (item.Status != TourRequestStatus.Pending)
             {
-                MessageBox.Show("Možeš prihvatiti samo zahtev koji je u statusu Pending.");
                 return;
             }
 

@@ -151,18 +151,20 @@
                         AutomationProperties.Name="{ns:Loc Search}">
                     <StackPanel Orientation="Horizontal">
                         <fa:ImageAwesome Icon="Search" Width="14" Height="14" VerticalAlignment="Center"
-                                         Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"/>
+                                                          Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
                         <TextBlock Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Search}"/>
                     </StackPanel>
                 </Button>
 
                 <Button Width="140" Margin="6,0"
-                        Style="{DynamicResource Btn.Secondary}"
+                        Style="{DynamicResource Btn.Primary}"
                         Command="{Binding ClearCommand}"
                         AutomationProperties.Name="{ns:Loc ClearFilters}">
                     <StackPanel Orientation="Horizontal">
                         <fa:ImageAwesome Icon="Eraser" Width="14" Height="14" VerticalAlignment="Center"
-                                         Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"/>
+                                                         Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
                         <TextBlock Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Clear}"/>
                     </StackPanel>
                 </Button>
@@ -284,7 +286,7 @@
                                                             AutomationProperties.Name="{ns:Loc Accept}">
                                                         <StackPanel Orientation="Horizontal">
                                                             <fa:ImageAwesome Icon="CheckCircle" Width="14" Height="14" VerticalAlignment="Center"
-                                                                             Foreground="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"/>
+                                                                 Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                                             <TextBlock Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Accept}"/>
                                                         </StackPanel>
                                                     </Button>
