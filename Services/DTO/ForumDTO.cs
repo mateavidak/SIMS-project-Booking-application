@@ -10,9 +10,13 @@ namespace BookingApp.Services.DTO
     {
         public int Id { get; set; }
         public string Location { get; set; }
+        public string LocationName { get; set; }
+
         public string FirstComment { get; set; }
         public string Creator { get; set; }
         public int CommentsCount { get; set; }
         public bool IsClosed { get; set; }
     }
+
+
 }

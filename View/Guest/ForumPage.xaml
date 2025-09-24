@@ -41,16 +41,27 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="15">
 
-                <TextBlock Text="Forums"
-                           FontSize="28"
-                           FontWeight="Bold"
-                           HorizontalAlignment="Center"
-                           Margin="0,13,0,20"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,13,0,20">
+                    <TextBlock Text="💬"
+                       FontSize="28"
+                       Margin="0,0,3,0"/>
+                    <TextBlock Text="Forums"
+                       FontSize="28"
+                       FontWeight="Bold"/>
+                </StackPanel>
 
-                <TextBlock Text="Search forums by location:"
-                       FontSize="18"
-                       HorizontalAlignment="Left"
-                       Margin="0,10,0,7"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,7">
+                    <TextBlock FontFamily="Segoe MDL2 Assets"
+                           Text="&#xE721;"
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           Margin="2,4,5,0"/>
+                    <TextBlock Text="Search forums by location:"
+                           FontSize="18"
+                           VerticalAlignment="Center"/>
+                </StackPanel>
+                
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
                     <TextBox Width="280"
                              Height="30"
@@ -79,7 +90,7 @@
                                     Margin="0,5"
                                     Padding="8">
                                 <StackPanel>
-                                    <TextBlock Text="{Binding Location}"
+                                    <TextBlock Text="{Binding LocationName}"
                                                FontWeight="Bold"
                                                FontSize="14"/>
                                     <TextBlock Text="{Binding FirstComment}"
@@ -89,8 +100,9 @@
                                                 Margin="0,5,0,0">
                                         <TextBlock Text="{Binding Creator}"
                                                    FontSize="12"
+                                                   Margin="1,0,0,0"
                                                    Foreground="Black"/>
-                                        <TextBlock Text="{Binding CommentsCount}"
+                                        <TextBlock Text="{Binding CommentsCount, StringFormat=💬 {0}}"
                                                    FontSize="12"
                                                    Margin="10,0,0,0"
                                                    Foreground="Black"/>
@@ -104,14 +116,19 @@
             </StackPanel>
         </ScrollViewer>
 
-        <Button Content="START NEW FORUM"
-                Grid.Row="2"
-                Height="50"
-                Background="#2196F3"
-                Foreground="White"
-                FontWeight="Bold"
-                FontSize="16"
-                Margin="15,0,15,30"
-                Command="{Binding StartNewForumCommand}"/>
+        <Button Grid.Row="2"
+        Height="50"
+        Background="#2196F3"
+        Foreground="White"
+        FontWeight="Bold"
+        FontSize="16"
+        Margin="15,0,15,30"
+        Command="{Binding StartNewForumCommand}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="➕" FontSize="17" Margin="0,-1,6,0"/>
+                <TextBlock Text="START NEW FORUM"/>
+            </StackPanel>
+        </Button>
+
     </Grid>
 </Page>

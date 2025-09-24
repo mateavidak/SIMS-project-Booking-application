@@ -13,7 +13,8 @@ namespace BookingApp.View.Guest
         private readonly ReservationReschedulingRequestService _reschedulingService;
         private readonly GuestReviewsService _reviewsService;
         private readonly ForumService _forumService;
-
+        private readonly LocationService _locationService;
+        public LocationService LocationService => _locationService;
 
         public MobileAppWindow(
             User user,
@@ -22,7 +23,9 @@ namespace BookingApp.View.Guest
             AccommodationRatingService ratingService,
             ReservationReschedulingRequestService reschedulingService, 
             GuestReviewsService reviewsService,
-            ForumService forumService)
+            ForumService forumService,
+            LocationService locationService)
+
         {
             InitializeComponent();
 
@@ -33,6 +36,7 @@ namespace BookingApp.View.Guest
             _reschedulingService = reschedulingService;
             _reviewsService = reviewsService;
             _forumService = forumService;
+            _locationService = locationService;
 
             DrawerMenu.CurrentUser = _currentUser;
 

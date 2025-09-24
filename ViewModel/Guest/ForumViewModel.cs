@@ -1,10 +1,12 @@
-﻿using BookingApp.Services.DTO;
-using BookingApp.Domain.Models;
+﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.Services.DTO;
+using BookingApp.View.Guest;
 using BookingApp.ViewModel.Guide;
 using BookingApp.ViewModel.Tourist;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Guest
@@ -16,8 +18,20 @@ namespace BookingApp.ViewModel.Guest
 
         public ObservableCollection<ForumDTO> Forums { get; set; }
 
+        private string _searchQuery;
+        public string SearchQuery
+        {
+            get => _searchQuery;
+            set
+            {
+                _searchQuery = value;
+                OnPropertyChanged();
+            }
+        }
+
         public ICommand StartNewForumCommand { get; }
         public ICommand OpenDrawerCommand { get; }
+        public ICommand SearchCommand { get; }
 
         public event Action DrawerRequested;
         public event Action StartNewForumRequested;
@@ -31,7 +45,16 @@ namespace BookingApp.ViewModel.Guest
 
             StartNewForumCommand = new RelayCommand<object?>(_ => StartNewForumRequested?.Invoke());
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
+            SearchCommand = new RelayCommand<object?>(_ => Search());
         }
+
+        private void Search()
+        {
+            var mainFrame = ((MobileAppWindow)System.Windows.Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(new SearchForumsPage(SearchQuery, _forumService, _currentUser));
+
+        }
+
 
         public void RefreshForums()
         {

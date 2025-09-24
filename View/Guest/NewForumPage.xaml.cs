@@ -8,10 +8,10 @@ namespace BookingApp.View.Guest
 {
     public partial class NewForumPage : Page
     {
-        public NewForumPage(User user, ForumService forumService)
+        public NewForumPage(User user, ForumService forumService, LocationService locationService)
         {
             InitializeComponent();
-            var vm = new NewForumViewModel(user, forumService);
+            var vm = new NewForumViewModel(user, forumService, locationService);
             DataContext = vm;
 
             vm.GoBackRequested += () =>
@@ -19,6 +19,14 @@ namespace BookingApp.View.Guest
                 var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
                 mainFrame.Navigate(new ForumPage(user, forumService));
             };
+
+            vm.DrawerRequested += () =>
+            {
+                var mainWindow = Window.GetWindow(this) as MobileAppWindow;
+                mainWindow?.OpenDrawer();
+            };
         }
+
+
     }
 }

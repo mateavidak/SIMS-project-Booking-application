@@ -24,8 +24,11 @@ namespace BookingApp.View.Guest
             _vm.StartNewForumRequested += () =>
             {
                 var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
-                mainFrame.Navigate(new NewForumPage(_currentUser, _forumService));
+                var mainWindow = (MobileAppWindow)Application.Current.MainWindow;
+
+                mainFrame.Navigate(new NewForumPage(_currentUser, _forumService, mainWindow.LocationService));
             };
+
 
             _vm.DrawerRequested += () =>
             {

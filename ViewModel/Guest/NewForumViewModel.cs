@@ -1,8 +1,11 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.Services.DTO;
 using BookingApp.ViewModel.Guide;
 using BookingApp.ViewModel.Tourist;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
@@ -12,34 +15,47 @@ namespace BookingApp.ViewModel.Guest
     {
         private readonly User _currentUser;
         private readonly ForumService _forumService;
+        private readonly LocationService _locationService;
 
-        public string Location { get; set; }
+        public List<LocationDTO> AvailableLocations { get; }
+        public LocationDTO SelectedLocation { get; set; }
         public string Comment { get; set; }
 
         public ICommand PostCommand { get; }
+        public ICommand OpenDrawerCommand { get; }
         public ICommand GoBackCommand { get; }
-        public event Action GoBackRequested;
 
-        public NewForumViewModel(User user, ForumService forumService)
+        public event Action GoBackRequested;
+        public event Action DrawerRequested;
+
+
+
+        public NewForumViewModel(User user, ForumService forumService, LocationService locationService)
         {
             _currentUser = user;
             _forumService = forumService;
+            _locationService = locationService;
+
+            AvailableLocations = _locationService.GetAll()
+                .Select(l => new LocationDTO(l))
+                .ToList();
 
             PostCommand = new RelayCommand<object?>(_ => Post());
             GoBackCommand = new RelayCommand<object?>(_ => GoBackRequested?.Invoke());
+            OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
         }
 
         private void Post()
         {
-            if (string.IsNullOrWhiteSpace(Location) || string.IsNullOrWhiteSpace(Comment))
+            if (SelectedLocation == null || string.IsNullOrWhiteSpace(Comment))
             {
-                MessageBox.Show("Please fill in both fields.");
+                MessageBox.Show("Please select a location and write a comment.");
                 return;
             }
 
-            _forumService.Create(Location, Comment, _currentUser.Username);
+            _forumService.Create(SelectedLocation.Id, Comment, _currentUser.Username);
 
-            MessageBox.Show($"Forum opened for {Location}!");
+            MessageBox.Show($"Forum opened for {SelectedLocation.DisplayName}!");
             GoBackRequested?.Invoke();
         }
     }
