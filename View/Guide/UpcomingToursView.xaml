@@ -9,7 +9,11 @@
              SnapsToDevicePixels="True"
              TextOptions.TextFormattingMode="Display"
              TextOptions.TextRenderingMode="ClearType">
-
+    <UserControl.InputBindings>
+    <KeyBinding Key="N" Modifiers="Control" Command="{Binding AddTourCommand}"/>
+        <KeyBinding Key="C" Modifiers="Control" Command="{Binding CancelTourCommand}" />
+        <KeyBinding Key="I" Modifiers="Control" Command="{Binding ShowInfo}" />
+    </UserControl.InputBindings>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                   Background="{DynamicResource Guide.BackgroundBrush}">
         <StackPanel Margin="10">

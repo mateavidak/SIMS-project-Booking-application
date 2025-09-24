@@ -10,6 +10,12 @@
              SnapsToDevicePixels="True"
              TextOptions.TextFormattingMode="Display"
              TextOptions.TextRenderingMode="ClearType">
+    <UserControl.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SearchCommand}" />
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding ClearFiltersCommand}" />
+        <KeyBinding Key="K" Modifiers="Control" Command="{Binding CreateTourByLocationCommand}" />
+        <KeyBinding Key="G" Modifiers="Control" Command="{Binding CreateTourByLanguageCommand}" />
+    </UserControl.InputBindings>
 
     <UserControl.Resources>
         <ResourceDictionary>

@@ -9,6 +9,11 @@
              SnapsToDevicePixels="True" 
              TextOptions.TextFormattingMode="Display" 
              TextOptions.TextRenderingMode="ClearType">
+    <UserControl.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SearchCommand}" />
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding ClearCommand}" />
+    </UserControl.InputBindings>
+
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

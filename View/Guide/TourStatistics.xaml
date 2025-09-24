@@ -10,6 +10,10 @@
              TextOptions.TextFormattingMode="Display"
              TextOptions.TextRenderingMode="ClearType"
              Width="800" Height="600">
+    <UserControl.InputBindings>
+        <KeyBinding Key="P" Modifiers="Control" Command="{Binding GeneratePdfCommand}" />
+    </UserControl.InputBindings>
+
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
