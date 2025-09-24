@@ -9,6 +9,9 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using MigraDoc.DocumentObjectModel;
+using MigraDoc.Rendering;
+using System.Diagnostics;
 
 namespace BookingApp.View.Guest
 {
@@ -50,7 +53,8 @@ namespace BookingApp.View.Guest
             _guestReviewService = service ?? throw new ArgumentNullException(nameof(service));
             _page = page ?? throw new ArgumentNullException(nameof(page));
 
-            GenerateReportCommand = new RelayCommand<object?>(_ => MessageBox.Show("TODO: Generate PDF report"));
+            GenerateReportCommand = new RelayCommand<object?>(_ => GenerateReport());
+
 
 
             OpenDrawerCommand = new RelayCommand<object?>(_ =>
@@ -86,5 +90,81 @@ namespace BookingApp.View.Guest
                 InfoVisibility = Visibility.Visible;
             }
         }
+
+        private void GenerateReport()
+        {
+            var document = new Document();
+            document.Info.Title = "Izveštaj o ocenama gosta";
+            document.Info.Author = "BookingApp";
+
+            document.Styles["Normal"].Font.Name = "Arial";
+            document.Styles["Normal"].Font.Size = 12;
+
+            var section = document.AddSection();
+
+            var title = section.AddParagraph("Izveštaj o prosečnim ocenama");
+            title.Format.Font.Name = "Arial";
+            title.Format.Font.Size = 18;
+            title.Format.Font.Bold = true;
+            title.Format.SpaceAfter = "1cm";
+            title.Format.Alignment = ParagraphAlignment.Center;
+
+            var guestInfo = section.AddParagraph($"Gost: {_currentUser.Username}");
+            guestInfo.Format.Font.Name = "Arial";
+            guestInfo.Format.SpaceAfter = "0.5cm";
+
+            var total = section.AddParagraph($"Ukupan broj ocena: {TotalReviews}");
+            total.Format.Font.Name = "Arial";
+            total.Format.SpaceAfter = "0.5cm";
+
+            var avg = section.AddParagraph($"Prosečna ukupna ocena: {AverageRating:F2}");
+            avg.Format.Font.Name = "Arial";
+            avg.Format.SpaceAfter = "1cm";
+
+            var table = section.AddTable();
+            table.Borders.Width = 0.75;
+
+            table.AddColumn("6cm");
+            table.AddColumn("3cm");
+
+            var headerRow = table.AddRow();
+            headerRow.Shading.Color = Colors.LightGray;
+            headerRow.Cells[0].AddParagraph("Kategorija").Format.Font.Name = "Arial";
+            headerRow.Cells[1].AddParagraph("Prosečna ocena").Format.Font.Name = "Arial";
+
+            if (Reviews.Count > 0)
+            {
+                double avgClean = Reviews.Average(r => r.Cleanliness);
+                double avgRules = Reviews.Average(r => r.RuleCompliance);
+
+                var row1 = table.AddRow();
+                row1.Cells[0].AddParagraph("Čistoća").Format.Font.Name = "Arial";
+                row1.Cells[1].AddParagraph($"{avgClean:F2}").Format.Font.Name = "Arial";
+
+                var row2 = table.AddRow();
+                row2.Cells[0].AddParagraph("Poštovanje pravila").Format.Font.Name = "Arial";
+                row2.Cells[1].AddParagraph($"{avgRules:F2}").Format.Font.Name = "Arial";
+            }
+            else
+            {
+                var row = table.AddRow();
+                row.Cells[0].MergeRight = 1;
+                row.Cells[0].AddParagraph("Nema dostupnih ocena.").Format.Font.Name = "Arial";
+            }
+
+            var renderer = new PdfDocumentRenderer(true) { Document = document };
+            renderer.RenderDocument();
+
+            string filename = System.IO.Path.Combine(
+                System.IO.Path.GetTempPath(),
+                $"Izvestaj_{_currentUser.Username}_{DateTime.Now:yyyyMMddHHmmss}.pdf");
+
+            renderer.PdfDocument.Save(filename);
+
+            Process.Start(new ProcessStartInfo(filename) { UseShellExecute = true });
+        }
+
+
+
     }
 }

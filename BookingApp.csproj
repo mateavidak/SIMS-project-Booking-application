@@ -158,6 +158,7 @@
   <ItemGroup>
     <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
     <PackageReference Include="FontAwesome.WPF" Version="4.7.0.9" />
+    <PackageReference Include="PdfSharp-MigraDoc-GDI" Version="6.2.2" />
   </ItemGroup>
 
   <ItemGroup>
