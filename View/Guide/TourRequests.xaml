@@ -287,7 +287,7 @@
                                                         <StackPanel Orientation="Horizontal">
                                                             <fa:ImageAwesome Icon="CheckCircle" Width="14" Height="14" VerticalAlignment="Center"
                                                                  Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                                                            <TextBlock Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Accept}"/>
+                                                            <TextBlock  Foreground="{DynamicResource Guide.ForegroundBrush}" Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Accept}"/>
                                                         </StackPanel>
                                                     </Button>
                                                 </StackPanel>

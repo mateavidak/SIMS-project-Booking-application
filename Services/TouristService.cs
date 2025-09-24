@@ -41,7 +41,7 @@ namespace BookingApp.Services
                     .Where(r => r.TourId == tour.Id)
                     .SelectMany(r => r.Tourists ?? Enumerable.Empty<Tourists>())
                     .Where(t => t.TourStartTimeId == ts.Id)
-                    .Select(t => { t.JoinedKeyPointName = kp.TryGetValue(t.JoinedKeyPoint, out var n) ? n : "Unknown"; return t; })
+                    .Select(t => { t.JoinedKeyPointName = kp.TryGetValue(t.JoinedKeyPoint, out var n) ? n : ""; return t; })
             );
         }
 
@@ -78,7 +78,7 @@ namespace BookingApp.Services
             var dtos = fresh.Select(t =>
             {
                 var dto = TouristDTO.FromDomain(t);
-                dto.JoinedKeyPointName = kpMap.TryGetValue(dto.JoinedKeyPoint, out var name) ? name : "Unknown";
+                dto.JoinedKeyPointName = kpMap.TryGetValue(dto.JoinedKeyPoint, out var name) ? name : "";
                 return dto;
             });
 
