@@ -45,7 +45,7 @@
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,16">
                 <TextBlock Text="{ns:Loc TourRequests}"
-                           FontSize="28" FontWeight="Bold"
+                           FontSize="24" FontWeight="Bold"
                            HorizontalAlignment="Center"
                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
             </StackPanel>

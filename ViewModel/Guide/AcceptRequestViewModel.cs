@@ -4,7 +4,10 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
+using BookingApp.Services;
 using BookingApp.Services.DTO;
+using BookingApp.Domain.Models;
+using System.Linq;
 
 namespace BookingApp.ViewModel.Guide
 {
@@ -41,7 +44,9 @@ namespace BookingApp.ViewModel.Guide
 
         public ICommand ConfirmCommand { get; }
         public ICommand CancelCommand { get; }
-
+        private readonly User _guide;
+        private readonly TourService _tourService;
+        private readonly TourRequestService _tourRequestService;
         public AcceptRequestViewModel(TourRequestDTO request, Action<DateTime> onConfirm)
         {
             _request = request;
@@ -64,23 +69,68 @@ namespace BookingApp.ViewModel.Guide
             }
         }
 
+
+
         private void Confirm()
         {
             if (SelectedDate == null) return;
+
             if (!int.TryParse(Hour, out var h) || h < 0 || h > 23)
             {
-                MessageBox.Show("Please enter valid hour (0–23).");
+                MessageBox.Show("Unesi ispravan sat (0–23).");
                 return;
             }
             if (!int.TryParse(Minute, out var m) || m < 0 || m > 59)
             {
-                MessageBox.Show("Please enter valid minute (0–59).");
+                MessageBox.Show("Unesi ispravne minute (0–59).");
                 return;
             }
+
             var when = SelectedDate.Value.Date.AddHours(h).AddMinutes(m);
+
+            if (HasTourOverlap(_guide, when))
+            {
+                MessageBox.Show("Vodič je zauzet: već postoji tura koja se preklapa sa izabranim terminom.");
+                return;
+            }
+
             _onConfirm?.Invoke(when);
             RequestClose?.Invoke();
         }
+
+        private bool HasTourOverlap(User guide, DateTime when)
+        {
+            var tours = _tourService.GetToursByGuideDTO(guide);
+            if (tours == null) return false;
+
+            foreach (var t in tours)
+            {
+                var durationHours = t.DurationHours;
+                var duration = durationHours > 0
+                    ? TimeSpan.FromHours(durationHours)
+                    : TimeSpan.FromMinutes(1);
+
+                var starts = t.TourStartTimes?
+                                .Select(st => st.DateStart)   
+                                ?? Enumerable.Empty<DateTime>();
+
+                foreach (var startAt in starts)
+                {
+                    var endAt = startAt + duration;
+                    if (when >= startAt && when < endAt)
+                        return true;
+                }
+            }
+            return false;
+        }
+
+
+
+
+
+        private static DateTime TruncateToMinute(DateTime dt) =>
+            new DateTime(dt.Year, dt.Month, dt.Day, dt.Hour, dt.Minute, 0, dt.Kind);
+
 
         private void Cancel()
         {

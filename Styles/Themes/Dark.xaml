@@ -1,25 +1,26 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Color x:Key="C.Bg">#0A0F1C</Color>
-    <Color x:Key="C.Panel">#121A2E</Color>
-    <Color x:Key="C.Card">#1A2540</Color>
-    <Color x:Key="C.Border">#2C3B66</Color>
-    <Color x:Key="C.Fg">#E6ECFF</Color>
-    <Color x:Key="C.Muted">#9AA6C6</Color>
+    <Color x:Key="C.Bg">#0B0F14</Color>
+    <Color x:Key="C.Panel">#141B28</Color>
+    <Color x:Key="C.Card">#1A2235</Color>
+    <Color x:Key="C.Border">#4A5A7A</Color>
 
-    <Color x:Key="C.Accent">#3B82F6</Color>
-    <Color x:Key="C.AccentHover">#60A5FA</Color>
-    <Color x:Key="C.AccentPressed">#2563EB</Color>
-    <Color x:Key="C.Focus">#38BDF8</Color>
+    <Color x:Key="C.Fg">#FFFFFF</Color>
+    <Color x:Key="C.Muted">#A0AEC0</Color>
 
-    <Color x:Key="C.AccentSoft">#1E3A8A</Color>
+    <Color x:Key="C.Accent">#00B5D8</Color>
+    <Color x:Key="C.AccentHover">#33CFFF</Color>
+    <Color x:Key="C.AccentPressed">#0090AA</Color>
+    <Color x:Key="C.Focus">#38E8B0</Color>
+
+    <Color x:Key="C.AccentSoft">#005566</Color>
     <Color x:Key="C.AccentFg">#FFFFFF</Color>
-    <Color x:Key="C.Error">#EF4444</Color>
+    <Color x:Key="C.Error">#FF4D4D</Color>
 
-    <Color x:Key="C.SidebarText">#A5B4FC</Color>
+    <Color x:Key="C.SidebarText">#66E0FF</Color>
     <Color x:Key="C.SidebarTextSelected">#FFFFFF</Color>
 
-    <Color x:Key="C.Disabled">#37456B</Color>
+    <Color x:Key="C.Disabled">#3A4A66</Color>
 
     <SolidColorBrush x:Key="Guide.BackgroundBrush" Color="{StaticResource C.Bg}"/>
     <SolidColorBrush x:Key="Guide.PanelBrush" Color="{StaticResource C.Panel}"/>
@@ -44,6 +45,6 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <LinearGradientBrush x:Key="Guide.AccentGradient" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="{StaticResource C.Accent}" Offset="0.0"/>
         <GradientStop Color="{StaticResource C.Focus}" Offset="0.5"/>
-        <GradientStop Color="#8B5CF6" Offset="1.0"/>
+        <GradientStop Color="#00FFCC" Offset="1.0"/>
     </LinearGradientBrush>
 </ResourceDictionary>

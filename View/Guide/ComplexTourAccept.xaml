@@ -19,7 +19,7 @@
 
         <StackPanel Grid.Row="0" Orientation="Vertical" HorizontalAlignment="Center" Margin="0,0,0,16">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
-                <TextBlock FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Guide.ForegroundBrush}">
+                <TextBlock FontSize="24" FontWeight="Bold" Foreground="{DynamicResource Guide.ForegroundBrush}">
                     <Run Text="{ns:Loc ComplexTourRequests}"/>
                 </TextBlock>
             </StackPanel>

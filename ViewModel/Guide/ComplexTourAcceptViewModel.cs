@@ -30,7 +30,6 @@ namespace BookingApp.ViewModel.Guide
         }
 
         public ICommand AcceptPartCommand { get; }
-        public ICommand DeclinePartCommand { get; }
 
         private readonly ComplexTourService _service;
         private readonly TourRequestService tourRequestService;
@@ -42,9 +41,12 @@ namespace BookingApp.ViewModel.Guide
             _service = new ComplexTourService();
             tourRequestService= new TourRequestService(new TourRequestRepository());
 
-            AcceptPartCommand = new RelayCommand<TourRequestDTO>(AcceptPart, CanAccept);
-            DeclinePartCommand = new RelayCommand<TourRequestDTO>(DeclinePart);
 
+
+            AcceptPartCommand = new RelayCommand<TourRequestDTO>(
+                execute: AcceptPart,
+                canExecute: part => part != null && part.Status == TourRequestStatus.Pending
+            );
             Load();
         }
 
@@ -64,6 +66,11 @@ namespace BookingApp.ViewModel.Guide
         {
             if (part == null) return;
 
+            if (part.Status != TourRequestStatus.Pending)
+            {
+                return;
+            }
+
             var win = new AcceptRequest(part, chosenDateTime =>
             {
                 tourRequestService.Accept(part.Id, chosenDateTime);
@@ -73,9 +80,7 @@ namespace BookingApp.ViewModel.Guide
             win.ShowDialog();
         }
 
-        void DeclinePart(TourRequestDTO part)
-        {
-            if (part == null) return;
-        }
+
+
     }
 }
