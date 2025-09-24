@@ -1,5 +1,7 @@
-﻿using BookingApp.Services;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Services;
 using BookingApp.Services.DTO;
+using BookingApp.View.Guest;
 using BookingApp.ViewModel.Guide;
 using BookingApp.ViewModel.Tourist;
 using System;
@@ -14,6 +16,9 @@ namespace BookingApp.ViewModel.Guest
         private readonly ForumService _forumService;
         public ICommand GoBackCommand { get; }
         public ICommand OpenDrawerCommand { get; }
+        public ICommand OpenForumCommand { get; }
+        private readonly User _currentUser;
+
 
         public event Action GoBackRequested;
 
@@ -21,9 +26,10 @@ namespace BookingApp.ViewModel.Guest
         public ObservableCollection<ForumDTO> Forums { get; set; }
         public string Query { get; }
 
-        public SearchForumsViewModel(string query, ForumService forumService)
+        public SearchForumsViewModel(string query, ForumService forumService, User currentUser)
         {
             _forumService = forumService;
+            _currentUser = currentUser;
             Query = query;
 
             var allForums = _forumService.GetAll();
@@ -39,6 +45,14 @@ namespace BookingApp.ViewModel.Guest
             Forums = new ObservableCollection<ForumDTO>(results);
             GoBackCommand = new RelayCommand<object?>(_ => GoBackRequested?.Invoke());
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
+            OpenForumCommand = new RelayCommand<object?>(OpenForum);
+        }
+
+        private void OpenForum(object? p)
+        {
+            if (p is not int forumId) return;
+            var frame = ((MobileAppWindow)System.Windows.Application.Current.MainWindow).MainFrame;
+            frame.Navigate(new ForumDetailsPage(forumId, _forumService, _currentUser));
         }
     }
 }

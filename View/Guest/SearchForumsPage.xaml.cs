@@ -11,12 +11,12 @@ namespace BookingApp.View.Guest
         public SearchForumsPage(string query, ForumService forumService, User currentUser)
         {
             InitializeComponent();
-            var vm = new SearchForumsViewModel(query, forumService);
+            var vm = new SearchForumsViewModel(query, forumService, currentUser);
             DataContext = vm;
 
             vm.GoBackRequested += () =>
             {
-                var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+                var mainFrame = ((MobileAppWindow)System.Windows.Application.Current.MainWindow).MainFrame;
                 mainFrame.Navigate(new ForumPage(currentUser, forumService));
             };
 
@@ -27,5 +27,6 @@ namespace BookingApp.View.Guest
             };
         }
     }
+
 
 }

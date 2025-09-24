@@ -32,6 +32,7 @@ namespace BookingApp.ViewModel.Guest
         public ICommand StartNewForumCommand { get; }
         public ICommand OpenDrawerCommand { get; }
         public ICommand SearchCommand { get; }
+        public ICommand OpenForumCommand { get; }
 
         public event Action DrawerRequested;
         public event Action StartNewForumRequested;
@@ -46,6 +47,7 @@ namespace BookingApp.ViewModel.Guest
             StartNewForumCommand = new RelayCommand<object?>(_ => StartNewForumRequested?.Invoke());
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
             SearchCommand = new RelayCommand<object?>(_ => Search());
+            OpenForumCommand = new RelayCommand<object?>(OpenForum);
         }
 
         private void Search()
@@ -54,7 +56,12 @@ namespace BookingApp.ViewModel.Guest
             mainFrame.Navigate(new SearchForumsPage(SearchQuery, _forumService, _currentUser));
 
         }
-
+        private void OpenForum(object? param)
+        {
+            if (param is not int forumId) return;
+            var frame = ((MobileAppWindow)System.Windows.Application.Current.MainWindow).MainFrame;
+            frame.Navigate(new ForumDetailsPage(forumId, _forumService, _currentUser));
+        }
 
         public void RefreshForums()
         {

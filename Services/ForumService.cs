@@ -11,7 +11,22 @@ namespace BookingApp.Services
     {
         private readonly IForumRepository _repository;
         private readonly ILocationRepository _locationRepository;
+        private const char CommentInnerSep = '|';   
+        private const char CommentListSep = ';';
 
+        private static string EncodeComment(string author, string text)
+              => $"{author}{CommentInnerSep}{text}";
+
+        private static ForumCommentDTO DecodeComment(string raw, string defaultAuthorIfMissing = "unknown")
+        {
+            var idx = raw.IndexOf(CommentInnerSep);
+            if (idx < 0) return new ForumCommentDTO { Author = defaultAuthorIfMissing, Text = raw };
+            return new ForumCommentDTO
+            {
+                Author = raw[..idx],
+                Text = raw[(idx + 1)..]
+            };
+        }
         public ForumService(IForumRepository repository, ILocationRepository locationRepository)
         {
             _repository = repository;
@@ -52,9 +67,40 @@ namespace BookingApp.Services
                 FirstComment = firstComment,
                 Creator = creator
             };
-            forum.Comments.Add(firstComment);
+            forum.Comments.Add(EncodeComment(creator, firstComment));
 
             _repository.Save(forum);
+        }
+
+        public ForumDetailsDTO GetDetails(int id)
+        {
+            var f = _repository.GetById(id);
+            if (f == null) return null;
+
+            var loc = _locationRepository.GetById(f.LocationId);
+            var comments = f.Comments.Select((c, i) =>
+                DecodeComment(c, i == 0 ? f.Creator : "unknown")).ToList();
+
+            return new ForumDetailsDTO
+            {
+                Id = f.Id,
+                LocationName = loc != null ? loc.ToString() : "Unknown",
+                Creator = f.Creator,
+                IsClosed = f.IsClosed,
+                Comments = comments
+            };
+        }
+
+        public void AddComment(int forumId, string author, string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return;
+
+            var forum = _repository.GetById(forumId);
+            if (forum == null) throw new Exception("Forum not found");
+            if (forum.IsClosed) throw new Exception("Forum is closed");
+
+            forum.Comments.Add(EncodeComment(author, text));
+            _repository.Update(forum);
         }
 
     }

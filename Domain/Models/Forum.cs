@@ -25,13 +25,16 @@ namespace BookingApp.Domain.Models
             return new Forum
             {
                 Id = int.Parse(parts[0]),
-                LocationId = int.Parse(parts[1]),  
+                LocationId = int.Parse(parts[1]),
                 FirstComment = parts[2],
                 Creator = parts[3],
-                Comments = new List<string>(parts[4].Split(';', StringSplitOptions.RemoveEmptyEntries)),
-                IsClosed = bool.Parse(parts[5])
+                Comments = parts.Length > 4 && !string.IsNullOrWhiteSpace(parts[4])
+                    ? new List<string>(parts[4].Split(';', StringSplitOptions.RemoveEmptyEntries))
+                    : new List<string>(),
+                IsClosed = parts.Length > 5 && bool.TryParse(parts[5], out var isClosed) ? isClosed : false
             };
         }
+
     }
 
 }

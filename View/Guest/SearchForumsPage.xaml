@@ -72,37 +72,46 @@
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="15">
 
-                <ItemsControl ItemsSource="{Binding Forums}">
+                <ItemsControl ItemsSource="{Binding Forums}" >
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border BorderBrush="Gray"
-                                    BorderThickness="1"
-                                    CornerRadius="6"
-                                    Margin="0,5"
-                                    Padding="8">
-                                <StackPanel>
-                                    <TextBlock Text="{Binding LocationName}"
-                                               FontWeight="Bold"
-                                               FontSize="16"/>
-                                    <TextBlock Text="{Binding FirstComment}"
-                                               FontSize="12"
-                                               Foreground="Gray"
-                                               Margin="0,3,0,0"/>
-                                    <StackPanel Orientation="Horizontal"
-                                                Margin="0,5,0,0">
-                                        <TextBlock Text="{Binding Creator}"
-                                                   FontSize="12"
-                                                   Foreground="Black"/>
-                                        <TextBlock Text="{Binding CommentsCount, StringFormat=💬 {0}}"
-                                                   FontSize="12"
-                                                   Margin="10,0,0,0"
-                                                   Foreground="Black"/>
+                            <Button Command="{Binding DataContext.OpenForumCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                    CommandParameter="{Binding Id}"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="0"
+                    HorizontalContentAlignment="Stretch">
+
+                                <Border BorderBrush="Gray"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Margin="0,5"
+                        Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding LocationName}"
+                                   FontWeight="Bold"
+                                   FontSize="16"/>
+                                        <TextBlock Text="{Binding FirstComment}"
+                                   FontSize="12"
+                                   Foreground="Gray"
+                                   Margin="0,3,0,0"/>
+                                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,5,0,0">
+                                            <TextBlock Text="{Binding Creator}"
+                                       FontSize="12"
+                                       Foreground="Black"/>
+                                            <TextBlock Text="{Binding CommentsCount, StringFormat=💬 {0}}"
+                                       FontSize="12"
+                                       Margin="10,0,0,0"
+                                       Foreground="Black"/>
+                                        </StackPanel>
                                     </StackPanel>
-                                </StackPanel>
-                            </Border>
+                                </Border>
+                            </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+
 
             </StackPanel>
         </ScrollViewer>
