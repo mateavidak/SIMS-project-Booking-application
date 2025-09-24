@@ -46,7 +46,15 @@ namespace BookingApp.ViewModel.Guest
             PostCommentCommand = new RelayCommand<object?>(_ => PostComment(), _ => !IsClosed);
             GoBackCommand = new RelayCommand<object?>(_ => GoBackRequested?.Invoke());
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
-            CloseForumCommand = new RelayCommand<object?>(_ => { }, _ => ShowCloseButton);
+            CloseForumCommand = new RelayCommand<object?>(_ => CloseForum(), _ => ShowCloseButton && !IsClosed);
+
+        }
+
+        private void CloseForum()
+        {
+            _forumService.CloseForum(_forumId);
+            IsClosed = true;
+            OnPropertyChanged(nameof(IsClosed));
         }
 
         private void Load()

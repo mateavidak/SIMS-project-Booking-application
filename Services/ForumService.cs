@@ -166,5 +166,15 @@ namespace BookingApp.Services
             };
         }
 
+        public void CloseForum(int forumId)
+        {
+            var forum = _repository.GetById(forumId);
+            if (forum == null) return;
+
+            forum.IsClosed = true;
+            _repository.Update(forum);
+        }
+
+
     }
 }
