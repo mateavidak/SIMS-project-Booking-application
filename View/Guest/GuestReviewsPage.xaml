@@ -43,7 +43,7 @@
                         Background="#2196F3"
                         Foreground="White"
                         FontWeight="Bold"
-                        Margin="220,10,6,0"
+                        Margin="200,10,6,0"
                         Command="{Binding GenerateReportCommand}">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock Text="📄" FontSize="16" Margin="0,0,6,0"/>
