@@ -13,6 +13,10 @@ namespace BookingApp.Services
         private readonly IForumRepository _repository;
         private readonly ILocationRepository _locationRepository;
         private readonly IForumCommentRepository _commentRepository;
+        private readonly IAccommodationReservationRepository _reservationRepository;
+        private readonly IAccommodationRepository _accommodationRepository;
+
+
         private const char CommentInnerSep = '|';   
         private const char CommentListSep = ';';
 
@@ -20,11 +24,13 @@ namespace BookingApp.Services
               => $"{author}{CommentInnerSep}{text}";
 
        
-        public ForumService(IForumRepository repository, ILocationRepository locationRepository, IForumCommentRepository commentRepository)
+        public ForumService(IForumRepository repository, ILocationRepository locationRepository, IForumCommentRepository commentRepository, IAccommodationReservationRepository reservationRepository, IAccommodationRepository accommodationRepository)
         {
             _repository = repository;
             _locationRepository = locationRepository;
             _commentRepository = commentRepository;
+            _reservationRepository = reservationRepository;
+            _accommodationRepository = accommodationRepository;
         }
 
         private static ForumCommentDTO DecodeComment(string raw, string defaultAuthorIfMissing = "unknown")
@@ -54,7 +60,9 @@ namespace BookingApp.Services
                     FirstComment = comments.FirstOrDefault()?.Text ?? "", 
                     Creator = f.Creator,
                     CommentsCount = comments.Count, 
-                    IsClosed = f.IsClosed
+                    IsClosed = f.IsClosed,
+                    IsVeryUseful = comments.Count(c => c.IsGuestVisited) >= 20
+                           && comments.Count(c => c.IsOwnerOnLocation) >= 10
                 };
             }).ToList();
         }
@@ -116,7 +124,6 @@ namespace BookingApp.Services
             };
         }
 
-
         public void AddComment(int forumId, string author, string text)
         {
             if (string.IsNullOrWhiteSpace(text)) return;
@@ -125,13 +132,30 @@ namespace BookingApp.Services
             if (forum == null) throw new Exception("Forum not found");
             if (forum.IsClosed) throw new Exception("Forum is closed");
 
+            bool hasVisited = _reservationRepository.GetAll()
+                .Any(r => r.Guest.Username == author
+                       && r.Accommodation.Location.Id == forum.LocationId
+                       && r.Status == ReservationStatus.Past);
+
+            bool isOwnerOnLocation = _accommodationRepository.GetAll()
+                .Any(a =>
+                {
+                    var userRepo = new UserRepository();
+                    var owner = userRepo.GetById(a.OwnerId);
+                    return owner != null
+                           && owner.Username == author
+                           && a.Location.Id == forum.LocationId;
+                });
+
+
+
             var comment = new ForumComment
             {
                 ForumId = forumId,
                 Author = author,
                 Text = text,
-                IsGuestVisited = false, 
-                IsOwnerOnLocation = false
+                IsGuestVisited = hasVisited,
+                IsOwnerOnLocation = isOwnerOnLocation
             };
 
             _commentRepository.Save(comment);

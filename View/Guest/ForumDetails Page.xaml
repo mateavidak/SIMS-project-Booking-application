@@ -73,10 +73,16 @@
                         FontWeight="Bold"/>
 
 
-                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
-            <Run Text="Forum: " FontSize="24" FontWeight="Bold"/>
-            <Run Text="{Binding LocationTitle, Mode=OneWay}" FontSize="22" FontWeight="Bold"/>
-                </TextBlock>
+                <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+                    <TextBlock Text="Forum: " FontSize="24" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding LocationTitle}" FontSize="22" FontWeight="Bold"  Margin="0,2.5,0,0"/>
+                    <TextBlock Text=" (Closed)" 
+                           FontSize="22" 
+                           FontWeight="Bold" 
+                           Foreground="Black"
+                           Margin="-1,2,0,0"
+                           Visibility="{Binding IsClosed, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                </StackPanel>
 
                 <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
                    Text="{Binding Creator, StringFormat=Creator: {0}}"
@@ -84,6 +90,7 @@
                    FontStyle="Italic"
                    FontSize="17" 
                    Margin="0,30,0,0"/>
+
             </Grid>
         </StackPanel>
 
@@ -101,7 +108,7 @@
                        Foreground="Black"/>
                 </Border>
 
-                <TextBlock Text="Add comment:" 
+                <TextBlock Text="Leave a comment:" 
                    FontSize="16" 
                    FontWeight="Bold"
                    Margin="0,0,0,5"/>
@@ -112,7 +119,7 @@
 
                 <Button Content="POST COMMENT"
                 Command="{Binding PostCommentCommand}"
-                Margin="0,8,0,15" Height="36"
+                Margin="0,8,0,15" Height="40" FontSize="16"
                 Background="#2196F3" Foreground="White" FontWeight="Bold"/>
 
                 <ItemsControl ItemsSource="{Binding Comments}">
@@ -123,35 +130,43 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="50"/>
                                         <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
                                     </Grid.ColumnDefinitions>
 
                                     <StackPanel Grid.Column="0" HorizontalAlignment="Center">
                                         <Grid Width="40" Height="40">
                                             <Ellipse Fill="#DDD" Stroke="Gray" StrokeThickness="0"/>
-
                                             <TextBlock Text="&#xE77B;"
-                                               FontFamily="Segoe MDL2 Assets"
-                                               Foreground="Black"
-                                               FontSize="20"
-                                               HorizontalAlignment="Center"
-                                               VerticalAlignment="Center"/>
+                                   FontFamily="Segoe MDL2 Assets"
+                                   Foreground="Black"
+                                   FontSize="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
                                         </Grid>
-
                                         <TextBlock Text="{Binding Author}" 
-                                           FontWeight="Bold" 
-                                           FontSize="12" 
-                                           HorizontalAlignment="Center"
-                                           Margin="0,4,0,0"/>
+                               FontWeight="Bold" 
+                               FontSize="12" 
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
                                     </StackPanel>
 
                                     <TextBlock Grid.Column="1" Text="{Binding Text}" 
-                                       TextWrapping="Wrap"
-                                       VerticalAlignment="Center"
-                                       Margin="10,0,0,0"/>
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center"
+                           Margin="10,0,0,0"/>
+
+                                    <TextBlock Grid.Column="2"
+                           Text="✔"
+                           FontSize="16"
+                           Foreground="Green"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Visibility="{Binding IsGuestVisited, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
+
                 </ItemsControl>
             </StackPanel>
         </ScrollViewer>

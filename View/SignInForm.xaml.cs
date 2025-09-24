@@ -134,7 +134,7 @@ namespace BookingApp.View
                 accommodationRepo  
             );
             var locationService = new LocationService(locationRepo);
-            var forumService = new ForumService(forumRepo, locationRepo, forumCommentRepo);
+            var forumService = new ForumService(forumRepo, locationRepo, forumCommentRepo, reservationRepo, accommodationRepo);
             var forumCommentService = new ForumCommentService(forumCommentRepo);
 
             return new MobileAppWindow(

@@ -16,6 +16,7 @@ namespace BookingApp.Services.DTO
         public string Creator { get; set; }
         public int CommentsCount { get; set; }
         public bool IsClosed { get; set; }
+        public bool IsVeryUseful { get; set; }
     }
 
 
