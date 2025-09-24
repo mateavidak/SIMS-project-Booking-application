@@ -73,20 +73,30 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
-
                 <MenuItem>
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
-                            <fa:ImageAwesome Icon="MoonOutline" Style="{StaticResource Icon.Primary}" Width="14" Height="14"/>
+                            <fa:ImageAwesome Icon="Adjust" Style="{StaticResource Icon.Primary}" Width="14" Height="14"/>
                             <TextBlock Text="{ns:Loc Theme}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
                     <MenuItem.ItemContainerStyle>
                         <StaticResource ResourceKey="Guide.SubmenuItem"/>
                     </MenuItem.ItemContainerStyle>
-                    <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+Shift+D"/>
-                    <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+Shift+D"/>
+
+                    <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+Shift+D">
+                        <MenuItem.Icon>
+                            <fa:ImageAwesome Icon="SunOutline" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+Shift+D">
+                        <MenuItem.Icon>
+                            <fa:ImageAwesome Icon="MoonOutline" Width="14" Height="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
+
 
                 <MenuItem Command="{Binding ShortcutsCommand}">
                     <MenuItem.Header>

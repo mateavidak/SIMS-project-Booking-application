@@ -35,8 +35,8 @@
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.9*"/>
-            <ColumnDefinition Width="2.1*"/>
+            <ColumnDefinition Width="1.6*"/>
+            <ColumnDefinition Width="2.4*"/>
         </Grid.ColumnDefinitions>
 
         <Border Grid.Row="0" Grid.ColumnSpan="2" Padding="12" Margin="0,0,0,10"
@@ -56,9 +56,10 @@
                         <fa:ImageAwesome Icon="Tag" Width="18" Height="18" Margin="0,0,6,0"
                                          Foreground="{DynamicResource Guide.AccentBrush}"/>
                         <TextBlock FontSize="18" FontWeight="Bold" TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource Guide.ForegroundBrush}"
                                    Text="{Binding Tour.Name}"/>
                     </StackPanel>
-                    <TextBlock Margin="0,4,0,0">
+                    <TextBlock Margin="0,4,0,0" Foreground="{DynamicResource Guide.ForegroundBrush}">
                         <Run FontWeight="Bold" Text="{ns:Loc TourStartTimeColon}"/>
                         <Run Text="{Binding TourStartTime.DateStart, StringFormat={}{0:dd.MM.yyyy HH\\:mm}}"/>
                     </TextBlock>
@@ -68,7 +69,7 @@
                     <StackPanel Orientation="Horizontal">
                         <fa:ImageAwesome Icon="MapMarker" Width="16" Height="16" Margin="0,0,6,0"
                                          Foreground="{DynamicResource Guide.AccentBrush}"/>
-                        <TextBlock>
+                        <TextBlock Foreground="{DynamicResource Guide.ForegroundBrush}">
                             <Run FontWeight="Bold" Text="{ns:Loc LocationColon}"/>
                             <Run Text="{Binding Tour.Location, Mode=OneWay, StringFormat={}{0}, TargetNullValue=— }"/>
                         </TextBlock>
@@ -77,14 +78,14 @@
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                         <fa:ImageAwesome Icon="Language" Width="16" Height="16" Margin="0,0,6,0"
                                          Foreground="{DynamicResource Guide.AccentBrush}"/>
-                        <TextBlock>
+                        <TextBlock Foreground="{DynamicResource Guide.ForegroundBrush}">
                             <Run FontWeight="Bold" Text="{ns:Loc LanguageColon}"/>
                             <Run Text="{Binding Tour.Language}"/>
                         </TextBlock>
-                        <TextBlock Text="   ·   " Margin="6,0,6,0"/>
+                        <TextBlock Text="   ·   " Margin="6,0,6,0" Foreground="{DynamicResource Guide.MutedTextBrush}"/>
                         <fa:ImageAwesome Icon="ClockOutline" Width="16" Height="16" Margin="0,0,6,0"
                                          Foreground="{DynamicResource Guide.MutedTextBrush}"/>
-                        <TextBlock>
+                        <TextBlock Foreground="{DynamicResource Guide.ForegroundBrush}">
                             <Run FontWeight="Bold" Text="{ns:Loc DurationColon}"/>
                             <Run Text="{Binding Tour.DurationHours, StringFormat={}{0} h}"/>
                         </TextBlock>
@@ -99,7 +100,8 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <fa:ImageAwesome Icon="MapSigns" Width="16" Height="16" Margin="0,0,6,0"
                                      Foreground="{DynamicResource Guide.AccentBrush}"/>
-                    <TextBlock Text="{ns:Loc KeyPoints}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{ns:Loc KeyPoints}" FontWeight="SemiBold"
+                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                 </StackPanel>
             </GroupBox.Header>
             <Border Margin="0" Padding="6"
@@ -107,15 +109,17 @@
                     BorderBrush="{DynamicResource Guide.BorderBrush}"
                     BorderThickness="1"
                     CornerRadius="{DynamicResource R.Card}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{DynamicResource Guide.CardBrush}">
                     <ListBox ItemsSource="{Binding Keypoints}"
                              Background="{DynamicResource Guide.CardBrush}"
+                             Foreground="{DynamicResource Guide.ForegroundBrush}"
                              BorderThickness="0"
                              HorizontalContentAlignment="Stretch">
                         <ListBox.ItemContainerStyle>
                             <Style TargetType="ListBoxItem">
                                 <Setter Property="Padding" Value="6,4"/>
                                 <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Guide.ForegroundBrush}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ListBoxItem">
@@ -150,10 +154,12 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <CheckBox Grid.Column="0"
+                                              Foreground="{DynamicResource Guide.ForegroundBrush}"
                                               IsChecked="{Binding IsVisited, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                               Command="{Binding DataContext.VisitKeypointCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                               CommandParameter="{Binding}"/>
-                                    <TextBlock Grid.Column="2" Text="{Binding Name}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Name}" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -168,7 +174,8 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
                                      Foreground="{DynamicResource Guide.AccentBrush}"/>
-                    <TextBlock Text="{ns:Loc Tourists}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{ns:Loc Tourists}" FontWeight="SemiBold"
+                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                 </StackPanel>
             </GroupBox.Header>
             <Border Margin="0" Padding="6"
@@ -178,30 +185,82 @@
                     CornerRadius="{DynamicResource R.Card}">
                 <ListView ItemsSource="{Binding Tourists}"
                           Background="{DynamicResource Guide.CardBrush}"
+                          Foreground="{DynamicResource Guide.ForegroundBrush}"
                           BorderThickness="0">
                     <ListView.Resources>
                         <Style TargetType="{x:Type GridViewColumnHeader}">
-                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.ForegroundBrush}"/>
+                            <Setter Property="Background" Value="{DynamicResource Guide.CardBrush}"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
                             <Setter Property="Padding" Value="6,4"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
+                                        <Border Background="{TemplateBinding Background}"
+                                                Padding="{TemplateBinding Padding}"
+                                                BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                                BorderThickness="0,0,1,2">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+
+                        <Style TargetType="{x:Type ListViewItem}">
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.ForegroundBrush}"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Padding" Value="6,4"/>
+                            <Setter Property="Margin" Value="0,2,0,2"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                        <Border x:Name="Bd"
+                                                CornerRadius="8"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                                BorderThickness="0">
+                                            <GridViewRowPresenter Content="{TemplateBinding Content}"
+                                                                  Columns="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=View.Columns}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Guide.PanelBrush}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Guide.CardBrush}"/>
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Guide.FocusBrush}"/>
+                                                <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter Property="Foreground" Value="{DynamicResource Guide.MutedTextBrush}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
                         </Style>
                     </ListView.Resources>
+
                     <ListView.View>
                         <GridView>
                             <GridViewColumn Header="{ns:Loc Attended}" Width="90">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <CheckBox IsChecked="{Binding HasArrived, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Foreground="{DynamicResource Guide.ForegroundBrush}"
                                                   Command="{Binding DataContext.ToggleTouristArrivedCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                   CommandParameter="{Binding}"/>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Header="{ns:Loc FirstName}" DisplayMemberBinding="{Binding FirstName}" Width="150"/>
-                            <GridViewColumn Header="{ns:Loc LastName}"  DisplayMemberBinding="{Binding LastName}"  Width="150"/>
+
+                            <GridViewColumn Header="{ns:Loc FirstName}" DisplayMemberBinding="{Binding FirstName}" Width="140"/>
+                            <GridViewColumn Header="{ns:Loc LastName}"  DisplayMemberBinding="{Binding LastName}"  Width="140"/>
                             <GridViewColumn Header="{ns:Loc KeyPoint}" Width="180">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding JoinedKeyPointName}"/>
+                                        <TextBlock Text="{Binding JoinedKeyPointName}" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

@@ -124,6 +124,24 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clear.
+        /// </summary>
+        internal static string Clear {
+            get {
+                return ResourceManager.GetString("Clear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear filters.
+        /// </summary>
+        internal static string ClearFilters {
+            get {
+                return ResourceManager.GetString("ClearFilters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Close.
         /// </summary>
         internal static string Close {
@@ -138,6 +156,33 @@ namespace BookingApp.Properties {
         internal static string Comment {
             get {
                 return ResourceManager.GetString("Comment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Complex Tour Requests.
+        /// </summary>
+        internal static string ComplexRequests {
+            get {
+                return ResourceManager.GetString("ComplexRequests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Complex Tour.
+        /// </summary>
+        internal static string ComplexTourRequest {
+            get {
+                return ResourceManager.GetString("ComplexTourRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Complex Tour Requests.
+        /// </summary>
+        internal static string ComplexTourRequests {
+            get {
+                return ResourceManager.GetString("ComplexTourRequests", resourceCulture);
             }
         }
         
@@ -160,11 +205,38 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dates.
+        /// </summary>
+        internal static string Dates {
+            get {
+                return ResourceManager.GetString("Dates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Description:.
         /// </summary>
         internal static string DescriptionColon {
             get {
                 return ResourceManager.GetString("DescriptionColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description is required..
+        /// </summary>
+        internal static string DescriptionRequired {
+            get {
+                return ResourceManager.GetString("DescriptionRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description must be at least 10 characters..
+        /// </summary>
+        internal static string DescriptionTooShort {
+            get {
+                return ResourceManager.GetString("DescriptionTooShort", resourceCulture);
             }
         }
         
@@ -183,6 +255,15 @@ namespace BookingApp.Properties {
         internal static string DurationHoursColon {
             get {
                 return ResourceManager.GetString("DurationHoursColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration must be greater than 0..
+        /// </summary>
+        internal static string DurationInvalid {
+            get {
+                return ResourceManager.GetString("DurationInvalid", resourceCulture);
             }
         }
         
@@ -250,6 +331,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please add at least 1 image..
+        /// </summary>
+        internal static string ImagesTooFew {
+            get {
+                return ResourceManager.GetString("ImagesTooFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Info.
         /// </summary>
         internal static string Info {
@@ -273,6 +363,15 @@ namespace BookingApp.Properties {
         internal static string InterestingColon {
             get {
                 return ResourceManager.GetString("InterestingColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joined:.
+        /// </summary>
+        internal static string JoinedColon {
+            get {
+                return ResourceManager.GetString("JoinedColon", resourceCulture);
             }
         }
         
@@ -304,6 +403,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please add at least 2 key points..
+        /// </summary>
+        internal static string KeyPointsTooFew {
+            get {
+                return ResourceManager.GetString("KeyPointsTooFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Knowledge:.
         /// </summary>
         internal static string KnowledgeColon {
@@ -322,11 +430,29 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Language:.
+        ///   Looks up a localized string similar to Language:.
         /// </summary>
         internal static string LanguageColon {
             get {
                 return ResourceManager.GetString("LanguageColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language must contain only letters..
+        /// </summary>
+        internal static string LanguageInvalid {
+            get {
+                return ResourceManager.GetString("LanguageInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language is required..
+        /// </summary>
+        internal static string LanguageRequired {
+            get {
+                return ResourceManager.GetString("LanguageRequired", resourceCulture);
             }
         }
         
@@ -340,11 +466,29 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Location.
+        /// </summary>
+        internal static string Location {
+            get {
+                return ResourceManager.GetString("Location", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Location:.
         /// </summary>
         internal static string LocationColon {
             get {
                 return ResourceManager.GetString("LocationColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location is required..
+        /// </summary>
+        internal static string LocationRequired {
+            get {
+                return ResourceManager.GetString("LocationRequired", resourceCulture);
             }
         }
         
@@ -367,6 +511,33 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Max tourists must be greater than 0..
+        /// </summary>
+        internal static string MaxTouristsInvalid {
+            get {
+                return ResourceManager.GetString("MaxTouristsInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Most requested language.
+        /// </summary>
+        internal static string MostRequestedLanguage {
+            get {
+                return ResourceManager.GetString("MostRequestedLanguage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Most requested location.
+        /// </summary>
+        internal static string MostRequestedLocation {
+            get {
+                return ResourceManager.GetString("MostRequestedLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Most Visited Tour:.
         /// </summary>
         internal static string MostVisitedTour {
@@ -381,6 +552,24 @@ namespace BookingApp.Properties {
         internal static string NameColon {
             get {
                 return ResourceManager.GetString("NameColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name must start with a capital letter..
+        /// </summary>
+        internal static string NameInvalid {
+            get {
+                return ResourceManager.GetString("NameInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name is required..
+        /// </summary>
+        internal static string NameRequired {
+            get {
+                return ResourceManager.GetString("NameRequired", resourceCulture);
             }
         }
         
@@ -475,11 +664,47 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Number of people.
+        /// </summary>
+        internal static string NumberOfPeople {
+            get {
+                return ResourceManager.GetString("NumberOfPeople", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Over 50.
         /// </summary>
         internal static string Over50Label {
             get {
                 return ResourceManager.GetString("Over50Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parts.
+        /// </summary>
+        internal static string Parts {
+            get {
+                return ResourceManager.GetString("Parts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to parts.
+        /// </summary>
+        internal static string PartsLower {
+            get {
+                return ResourceManager.GetString("PartsLower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to people.
+        /// </summary>
+        internal static string PeopleLower {
+            get {
+                return ResourceManager.GetString("PeopleLower", resourceCulture);
             }
         }
         
@@ -493,11 +718,29 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Requests.
+        /// </summary>
+        internal static string Requests {
+            get {
+                return ResourceManager.GetString("Requests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reviews.
         /// </summary>
         internal static string Reviews {
             get {
                 return ResourceManager.GetString("Reviews", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search.
+        /// </summary>
+        internal static string Search {
+            get {
+                return ResourceManager.GetString("Search", resourceCulture);
             }
         }
         
@@ -538,6 +781,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please add at least 1 start time..
+        /// </summary>
+        internal static string StartTimesTooFew {
+            get {
+                return ResourceManager.GetString("StartTimesTooFew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start Tour.
         /// </summary>
         internal static string StartTour {
@@ -574,6 +826,15 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Total requests: .
+        /// </summary>
+        internal static string TotalRequestsColon {
+            get {
+                return ResourceManager.GetString("TotalRequestsColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tour Details.
         /// </summary>
         internal static string TourDetails {
@@ -606,6 +867,15 @@ namespace BookingApp.Properties {
         internal static string Tourists {
             get {
                 return ResourceManager.GetString("Tourists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tour Requests.
+        /// </summary>
+        internal static string TourRequests {
+            get {
+                return ResourceManager.GetString("TourRequests", resourceCulture);
             }
         }
         
@@ -660,6 +930,15 @@ namespace BookingApp.Properties {
         internal static string UpcomingTours {
             get {
                 return ResourceManager.GetString("UpcomingTours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Year.
+        /// </summary>
+        internal static string Year {
+            get {
+                return ResourceManager.GetString("Year", resourceCulture);
             }
         }
     }

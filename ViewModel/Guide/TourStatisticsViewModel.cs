@@ -135,7 +135,7 @@ namespace BookingApp.ViewModel.Guide
                     : null;
                 var lang = string.IsNullOrWhiteSpace(t.Language) ? null : t.Language;
                 var dur = t.DurationHours > 0 ? $"{t.DurationHours:0.#} h" : null;
-                var cap = t.MaxTourists > 0 ? $"{t.MaxTourists} people max" : null;
+                var cap = t.MaxTourists > 0 ? $"{t.MaxTourists} " : null;
                 return string.Join(" • ", new[] { loc, lang, dur, cap }.Where(s => !string.IsNullOrWhiteSpace(s)));
             }
 
@@ -190,7 +190,15 @@ namespace BookingApp.ViewModel.Guide
             var mvTour = MostVisited.Tour;
             var mvImage = ResolveImagePath(mvTour.Images?.FirstOrDefault()?.Path);
             var mvDetails = BuildTourDetails(mvTour);
-            var dataTop = new TopVisitedData(_guide.Username, SelectedYear, mvTour.Name ?? "—", MostVisited.AttendedCount, mvImage, mvDetails);
+            var dataTop = new TopVisitedData(
+                _guide.Username,
+                SelectedYear,
+                mvTour.Name ?? "—",
+                MostVisited.AttendedCount,
+                mvImage,
+                mvDetails,
+                null 
+            );
             var docTop = new GuideReportTopVisited(dataTop, style);
             var pathTop = _pdfExporter.Export(docTop, $"TopVisited_{(SelectedYear?.ToString() ?? "AllTime")}");
             ShowPdf(pathTop);

@@ -20,7 +20,7 @@ namespace BookingApp.Services.Reports
 
             var best = source.FirstOrDefault();
             if (best == null)
-                return new TopVisitedData(guideName, year, "—", 0, null, null);
+                return new TopVisitedData(guideName, year, "—", 0, null, null, null);
 
             var firstImagePath = best.t.Images?.FirstOrDefault()?.Path;
             var details = BuildTourDetails(best.t);
@@ -31,8 +31,10 @@ namespace BookingApp.Services.Reports
                 best.t.Name ?? "—",
                 best.Visitors,
                 firstImagePath,
-                details
+                details,
+                null
             );
+
         }
 
         public AgeBreakdownData BuildAgeBreakdown(User guide, Tour tour)
@@ -71,7 +73,7 @@ namespace BookingApp.Services.Reports
 
             var lang = string.IsNullOrWhiteSpace(t.Language) ? null : t.Language;
             var dur = t.DurationHours > 0 ? $"{t.DurationHours:0.#} h" : null;
-            var cap = t.MaxTourists > 0 ? $"{t.MaxTourists} people max" : null;
+            var cap = t.MaxTourists > 0 ? $"{t.MaxTourists} " : null;
 
             var parts = new[] { loc, lang, dur, cap }.Where(s => !string.IsNullOrWhiteSpace(s));
             return string.Join(" • ", parts);

@@ -35,16 +35,20 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                 <fa:ImageAwesome Icon="Star" Width="18" Height="18" Margin="0,0,8,0"
                                  Foreground="{DynamicResource Guide.AccentBrush}"/>
-                <TextBlock Text="{ns:Loc Reviews}" Style="{StaticResource Title.H1}"/>
+                <TextBlock Text="{ns:Loc Reviews}" Style="{StaticResource Title.H1}"
+                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
             </StackPanel>
         </Border>
 
         <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0" Margin="0,0,0,12">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Background="{DynamicResource Guide.CardBrush}">
                 <ListBox x:Name="ReviewsListBox"
                          ItemsSource="{Binding Reviews}"
                          SelectionMode="Extended"
                          BorderThickness="0"
+                         Background="{DynamicResource Guide.CardBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
                          HorizontalContentAlignment="Stretch"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemContainerStyle>
@@ -52,12 +56,16 @@
                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                             <Setter Property="Padding" Value="0"/>
                             <Setter Property="Margin" Value="0,0,0,12"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.ForegroundBrush}"/>
                         </Style>
                     </ListBox.ItemContainerStyle>
 
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border Style="{StaticResource Card}" Margin="12" Padding="16">
+                            <Border Style="{StaticResource Card}" Margin="12" Padding="16"
+                                    Background="{DynamicResource Guide.CardBrush}"
+                                    BorderBrush="{DynamicResource Guide.BorderBrush}">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -65,9 +73,14 @@
                                         <ColumnDefinition Width="56"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,0,16,0">
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,0,16,0"
+                             TextElement.Foreground="{DynamicResource Guide.ForegroundBrush}">
                                         <TextBlock FontWeight="Bold" FontSize="{StaticResource Fs.H2}" Text="{Binding TouristName}"/>
-                                        <TextBlock Text="{Binding JoinedKeyPointName}" Style="{StaticResource Text.Muted}" FontStyle="Italic" Margin="0,2,0,4"/>
+                                        <TextBlock FontStyle="Italic" Margin="0,2,0,4">
+                                        <Run Text="{ns:Loc JoinedColon}"/>
+                                            <Run Text=": "/>
+                                    <Run Text="{Binding JoinedKeyPointName}"/>
+                                        </TextBlock>
 
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
                                             <ItemsControl ItemsSource="{Binding StarIcons}">
@@ -98,10 +111,13 @@
                                             <TextBlock Text="{ns:Loc InterestingColon}" FontWeight="Bold"/>
                                             <TextBlock Text="{Binding TourInterest}" Margin="4,0,0,0"/>
                                         </WrapPanel>
-                                        <Border Style="{StaticResource Card}">
+                                        <Border Style="{StaticResource Card}"
+                                                Background="{DynamicResource Guide.CardBrush}"
+                                                BorderBrush="{DynamicResource Guide.BorderBrush}">
                                             <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="120"
                                                           Background="{DynamicResource Guide.CardBrush}">
-                                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="6,4"/>
+                                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="6,4"
+                                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                             </ScrollViewer>
                                         </Border>
                                     </StackPanel>
@@ -146,6 +162,7 @@
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Muted}">
                                                     <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource Guide.MutedBrush}"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding Images.Count}" Value="0">
                                                             <Setter Property="Visibility" Value="Visible"/>

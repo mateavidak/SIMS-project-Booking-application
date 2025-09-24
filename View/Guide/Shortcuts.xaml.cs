@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Windows;
+using BookingApp.Services;
 using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.View.Guide
@@ -13,6 +14,8 @@ namespace BookingApp.View.Guide
             this.Owner = Application.Current.Windows
                 .OfType<MainWindowGuide>()
                 .FirstOrDefault();
+
+            GuideThemeService.ApplyFromOwner(this);
         }
     }
 }
