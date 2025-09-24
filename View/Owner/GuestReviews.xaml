@@ -16,20 +16,28 @@
 
         <DockPanel Grid.Row="0" Margin="0,0,0,15">
             <TextBlock Text="Guest reviews"
-                   FontWeight="Bold"
-                   FontSize="20"
-                   HorizontalAlignment="Left"
-                   DockPanel.Dock="Left"/>
+               FontWeight="Bold"
+               FontSize="20"
+               HorizontalAlignment="Left"
+               DockPanel.Dock="Left"/>
 
-            <Button Width="40" Height="40"
-                    HorizontalAlignment="Right"
-                    DockPanel.Dock="Right"
-                    Command="{Binding ShowChartsCommand}"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Cursor="Hand">
-                <Image Source="/Resources/Images/Owner/Icons/pieChart.png"
-                    Width="38" Height="38"/>
+            <Button Width="140" Height="41"
+            HorizontalAlignment="Right"
+            DockPanel.Dock="Right"
+            Command="{Binding ShowChartsCommand}"
+            Background="#f0f0f0"
+            BorderBrush="#cccccc"
+            BorderThickness="1"
+            Cursor="Hand">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Image Source="/Resources/Images/Owner/Icons/pieChart.png"
+                   Width="30" Height="30" Margin="0,0,6,0"/>
+                    <TextBlock Text="View charts"
+                       VerticalAlignment="Center"
+                       Foreground="#333333"
+                       FontSize="14"
+                       FontWeight="SemiBold"/>
+                </StackPanel>
             </Button>
         </DockPanel>
 

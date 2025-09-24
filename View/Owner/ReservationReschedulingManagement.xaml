@@ -16,20 +16,28 @@
 
         <DockPanel Grid.Row="0" LastChildFill="True">
             <TextBlock Text="Reservation rescheduling requests"
-                   FontWeight="Bold" FontSize="20"
-                   Margin="0,0,12,5"
-                   VerticalAlignment="Center"
-                   DockPanel.Dock="Left"/>
+               FontWeight="Bold" FontSize="20"
+               Margin="0,0,12,5"
+               VerticalAlignment="Center"
+               DockPanel.Dock="Left"/>
 
             <Button Command="{Binding OpenReportCommand}"
-                    Width="41" Height="41" Margin="0,0,0,5"
-                    HorizontalAlignment="Right"
-                    DockPanel.Dock="Right"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Cursor="Hand">
-                <Image Source="pack://application:,,,/BookingApp;component/Resources/Images/Owner/Icons/pdf.png"
-                       Width="38" Height="38"/>
+            Width="150" Height="41" Margin="0,0,0,5"
+            HorizontalAlignment="Right"
+            DockPanel.Dock="Right"
+            Background="#cccccc"
+            BorderBrush="Black"
+            BorderThickness="0"
+            Cursor="Hand">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Image Source="pack://application:,,,/BookingApp;component/Resources/Images/Owner/Icons/pdf.png"
+                   Width="30" Height="30" Margin="0,0,6,0"/>
+                    <TextBlock Text="Generate report"
+                       VerticalAlignment="Center"
+                       Foreground="Black"
+                       FontSize="14"
+                       FontWeight="SemiBold"/>
+                </StackPanel>
             </Button>
         </DockPanel>
 

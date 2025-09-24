@@ -111,6 +111,8 @@ namespace BookingApp.ViewModel.Owner
                 Type = AccommodationType.Apartment
             };
             Images.Clear();
+            AccommodationDto.RefreshImages();
+
             OnPropertyChanged(nameof(AccommodationDto));
             OnPropertyChanged(nameof(Images));
         }
@@ -135,6 +137,7 @@ namespace BookingApp.ViewModel.Owner
                         AccommodationDto.Images.Add(img);
                 }
             }
+            AccommodationDto.RefreshImages();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

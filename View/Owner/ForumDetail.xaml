@@ -48,15 +48,13 @@
                     <Button Content="Post Comment"
                             Width="140" Height="36"
                             Background="#2196F3" Foreground="White"
-                            FontSize="14" FontWeight="Bold"
+                            FontSize="14"
                             BorderThickness="0"
                             Command="{Binding AddCommentCommand}"
                             Margin="0,0,10,0"/>
                     <Button Content="Close"
                             Width="100" Height="36"
-                            Background="#2196F3" Foreground="White"
-                            FontSize="14" FontWeight="Bold"
-                            BorderThickness="0"
+                            FontSize="14"
                             Command="{Binding CloseCommand}"/>
                 </StackPanel>
                 <Separator Margin="0,16,0,0"/>
@@ -105,7 +103,7 @@
                                             Width="100" Height="32"
                                             HorizontalAlignment="Right" VerticalAlignment="Bottom"
                                             Background="#2196F3" Foreground="White"
-                                            FontSize="14" FontWeight="Bold"
+                                            FontSize="14"
                                             BorderThickness="0"
                                             Command="{Binding DataContext.ReportCommentCommand, RelativeSource={RelativeSource AncestorType={x:Type local:ForumDetail}}}"
                                             CommandParameter="{Binding}"
