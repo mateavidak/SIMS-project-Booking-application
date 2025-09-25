@@ -205,8 +205,8 @@
     <Resource Include="Resources\Images\Tourist\Icons\clear_icon.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\Images\Tourist\Icons\log_out_icon.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    <Resource Include="Resources\Images\Tourist\Icons\logout_icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Tourist\Icons\help_icon.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>

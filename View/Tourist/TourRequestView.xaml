@@ -1,25 +1,390 @@
-﻿<Window x:Class="BookingApp.View.Tourist.TourRequestView"
+﻿<UserControl x:Class="BookingApp.View.Tourist.TourRequestView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Tour Requests" Height="400" Width="600">
-    <Grid>
-        <DataGrid ItemsSource="{Binding Requests}" AutoGenerateColumns="False" Margin="10,10,10,50">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="City" Binding="{Binding City}" Width="*"/>
-                <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="*"/>
-                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="2*"/>
-                <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="*"/>
-                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
-                <DataGridTextColumn Header="Date range start" Binding="{Binding StartDate}" Width="*"/>
-                <DataGridTextColumn Header="Date range end" Binding="{Binding EndDate}" Width="*"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        Background="White">
+    <UserControl.Resources>
 
-        <Button Content="Create New"
-                Width="120" Height="30"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
-                Margin="10"
-                Command="{Binding CreateNewCommand}"/>
+        <!-- Rounded pastel dugme -->
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Background" Value="#FFDEE9"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="BorderBrush" Value="#FFB6C1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFAACF"/>
+                                <Setter Property="BorderBrush" Value="#FF6F9B"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF8DB8"/>
+                                <Setter Property="BorderBrush" Value="#FF4F7A"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Pastelni TextBlock za naslove -->
+        <Style x:Key="PastelTitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <!-- Tab button style -->
+        <Style x:Key="TabButtonStyle" TargetType="RadioButton">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Border" 
+                                Background="#FFF7FA" 
+                                BorderBrush="#FFDEE9" 
+                                BorderThickness="1,1,1,0" 
+                                CornerRadius="8,8,0,0"
+                                Padding="20,10"
+                                Margin="0,0,2,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="White"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#FFDEE9"/>
+                                <Setter TargetName="Border" Property="BorderThickness" Value="1,1,1,0"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#FFEAF2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+
+        <!-- Status badge styles -->
+        <Style x:Key="StatusBadgePending" TargetType="Border">
+            <Setter Property="Background" Value="#FFF3CD"/>
+            <Setter Property="BorderBrush" Value="#FFEAA7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,3"/>
+        </Style>
+
+        <Style x:Key="StatusBadgeApproved" TargetType="Border">
+            <Setter Property="Background" Value="#D4EDDA"/>
+            <Setter Property="BorderBrush" Value="#C3E6CB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,3"/>
+        </Style>
+
+        <Style x:Key="StatusBadgeExpired" TargetType="Border">
+            <Setter Property="Background" Value="#F8D7DA"/>
+            <Setter Property="BorderBrush" Value="#F5C6CB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,3"/>
+        </Style>
+
+        <!-- BooleanToVisibilityConverter kao resurs -->
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="My Requests" Style="{StaticResource PastelTitleStyle}" 
+                   HorizontalAlignment="Center" Margin="20,20,20,20"/>
+
+        <!-- Tab Headers -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20,10,20,0">
+            <RadioButton x:Name="SimpleToursTab" Content="Simple Tour Requests" 
+                         Style="{StaticResource TabButtonStyle}"
+                         IsChecked="{Binding IsSimpleToursSelected}"
+                         GroupName="TourTabs"/>
+            <RadioButton x:Name="ComplexToursTab" Content="Complex Tour Requests" 
+                         Style="{StaticResource TabButtonStyle}"
+                         IsChecked="{Binding IsComplexToursSelected}"
+                         GroupName="TourTabs"/>
+        </StackPanel>
+
+        <!-- Tab Content Border -->
+        <Border Grid.Row="2" Grid.RowSpan="2" Background="White" BorderBrush="#FFDEE9" BorderThickness="1" CornerRadius="0,0,8,8" Margin="20,0,20,0">
+            <Grid>
+                <!-- Simple Tours Content -->
+                <ScrollViewer Visibility="{Binding IsSimpleToursSelected, Converter={StaticResource BooleanToVisibilityConverter}}" 
+                              Padding="20" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding SimpleRequests}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="8" Margin="0,0,0,15" Padding="15" Background="#FFF7FA">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Request Information -->
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Description}" FontSize="16" FontWeight="Bold" Foreground="Black" Margin="0,0,0,8"/>
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0">
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{Binding City}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text=", "/>
+                                                        <TextBlock Text="{Binding Country}"/>
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/language.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{Binding Language}"/>
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/people.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{Binding NumberOfTourists}"/>
+                                                        <TextBlock Text=" people"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="1">
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="From: "/>
+                                                        <TextBlock Text="{Binding StartDate, StringFormat=dd.MM.yyyy}"/>
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="To: "/>
+                                                        <TextBlock Text="{Binding EndDate, StringFormat=dd.MM.yyyy}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <!-- Status Badge -->
+                                        <Border Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Top">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                            <Setter Property="Background" Value="#FFF3CD"/>
+                                                            <Setter Property="BorderBrush" Value="#FFEAA7"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                            <Setter Property="Background" Value="#D4EDDA"/>
+                                                            <Setter Property="BorderBrush" Value="#C3E6CB"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Expired">
+                                                            <Setter Property="Background" Value="#F8D7DA"/>
+                                                            <Setter Property="BorderBrush" Value="#F5C6CB"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                    <Setter Property="CornerRadius" Value="12"/>
+                                                    <Setter Property="Padding" Value="8,3"/>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding Status}" FontSize="12" FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                                <Setter Property="Foreground" Value="#856404"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                <Setter Property="Foreground" Value="#155724"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Expired">
+                                                                <Setter Property="Foreground" Value="#721C24"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+
+                                        <!-- See Details Button -->
+                                        <Button Grid.Column="2" Content="See Details" 
+                                                Style="{StaticResource RoundedButtonStyle}"
+                                                Width="100" Height="32"
+                                                Command="{Binding DataContext.SeeDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Complex Tours Content -->
+                <ScrollViewer Visibility="{Binding IsComplexToursSelected, Converter={StaticResource BooleanToVisibilityConverter}}" 
+                              Padding="20" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding ComplexRequests}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="8" Margin="0,0,0,15" Padding="15" Background="#FFF7FA">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Request Information -->
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Description}" FontSize="16" FontWeight="Bold" Foreground="Black" Margin="0,0,0,8"/>
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0">
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{Binding City}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text=", "/>
+                                                        <TextBlock Text="{Binding Country}"/>
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/language.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{Binding Language}"/>
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/people.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="{Binding NumberOfTourists}"/>
+                                                        <TextBlock Text=" people"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="1">
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="From: "/>
+                                                        <TextBlock Text="{Binding StartDate, StringFormat=dd.MM.yyyy}"/>
+                                                    </StackPanel>
+
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Image Source="../../Resources/Images/Owner/Icons/calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                        <TextBlock Text="To: "/>
+                                                        <TextBlock Text="{Binding EndDate, StringFormat=dd.MM.yyyy}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <!-- Status Badge -->
+                                        <Border Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Top">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                            <Setter Property="Background" Value="#FFF3CD"/>
+                                                            <Setter Property="BorderBrush" Value="#FFEAA7"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                            <Setter Property="Background" Value="#D4EDDA"/>
+                                                            <Setter Property="BorderBrush" Value="#C3E6CB"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Expired">
+                                                            <Setter Property="Background" Value="#F8D7DA"/>
+                                                            <Setter Property="BorderBrush" Value="#F5C6CB"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                    <Setter Property="CornerRadius" Value="12"/>
+                                                    <Setter Property="Padding" Value="8,3"/>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding Status}" FontSize="12" FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                                <Setter Property="Foreground" Value="#856404"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                <Setter Property="Foreground" Value="#155724"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Expired">
+                                                                <Setter Property="Foreground" Value="#721C24"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+
+                                        <!-- See Details Button -->
+                                        <Button Grid.Column="2" Content="See Details" 
+                                                Style="{StaticResource RoundedButtonStyle}"
+                                                Width="100" Height="32"
+                                                Command="{Binding DataContext.SeeDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Bottom Buttons -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,20,20,20">
+            <Button Content="Statistics" 
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Width="120" Height="36"
+                    Margin="0,0,10,0"
+                    Command="{Binding StatisticsCommand}"/>
+            <Button Content="Create New" 
+                    Style="{StaticResource RoundedButtonStyle}"
+                    Width="120" Height="36"
+                    Command="{Binding CreateNewCommand}"/>
+        </StackPanel>
     </Grid>
-</Window>
+</UserControl>
