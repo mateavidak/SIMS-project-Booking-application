@@ -1,7 +1,7 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.ViewModel.Tourist.Interfaces;
-using BookingApp.ViewModels;
+using BookingApp.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;

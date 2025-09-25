@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using BookingApp.Domain.Models;
 using BookingApp.Serializer;
 using System.IO;
@@ -11,10 +8,9 @@ using BookingApp.Domain.IRepositories;
 
 namespace BookingApp.Repositories
 {
-    public class TouristRepository :ITouristRepository
+    public class TouristRepository : ITouristRepository
     {
         private const string FilePath = "../../../Resources/Data/tourists.csv";
-
         private readonly Serializer<Tourists> _serializer;
         private List<Tourists> _tourists;
 
@@ -59,15 +55,16 @@ namespace BookingApp.Repositories
             }
         }
 
-        // TouristRepository.Update — bez FromCSV unutra
         public Tourists Update(Tourists tourist)
         {
             var idx = _tourists.FindIndex(t => t.TouristId == tourist.TouristId);
-            if (idx >= 0) _tourists[idx] = tourist; else _tourists.Add(tourist);
+            if (idx >= 0)
+                _tourists[idx] = tourist;
+            else
+                _tourists.Add(tourist);
             _serializer.ToCSV(FilePath, _tourists);
             return tourist;
         }
-
 
         public Tourists? GetById(int id)
         {

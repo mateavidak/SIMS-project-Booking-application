@@ -48,6 +48,17 @@
     <None Remove="Resources\Images\Owner\Mara.jpg" />
     <None Remove="Resources\Images\Owner\Maria.jpg" />
     <None Remove="Resources\Images\Owner\Tara.jpg" />
+    <None Remove="Resources\Images\Tourist\airplane_icon.png" />
+    <None Remove="Resources\Images\Tourist\bell_icon.png" />
+    <None Remove="Resources\Images\Tourist\calendar_icon.png" />
+    <None Remove="Resources\Images\Tourist\clear_icon.png" />
+    <None Remove="Resources\Images\Tourist\exit_icon.png" />
+    <None Remove="Resources\Images\Tourist\help_icon.png" />
+    <None Remove="Resources\Images\Tourist\home_icon.png" />
+    <None Remove="Resources\Images\Tourist\pen_icon.png" />
+    <None Remove="Resources\Images\Tourist\search_icon.png" />
+    <None Remove="Resources\Images\Tourist\shortcuts_icon.png" />
+    <None Remove="Resources\Images\Tourist\wizard_icon.png" />
     <None Remove="Resources\Images\view.png" />
   </ItemGroup>
 
@@ -117,31 +128,16 @@
     <Content Include="Resources\Images\edit.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-
     <Content Include="Resources\Images\Guide\BG.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-
     <Content Include="Resources\Images\Guide\rome.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-
     <Content Include="Resources\Images\Guide\vienna.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\Owner\Boom.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Images\Tourist\belgrade-serbia.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Images\Tourist\BG.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Images\Tourist\nice.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Images\Tourist\paris.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\view.png">
@@ -196,6 +192,39 @@
     </Resource>
     <Resource Include="Resources\Images\Owner\Tara.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\airplane_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\notification_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\calendar_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\clear_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\logout_icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\help_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\home_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\request_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\search_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\shortcuts_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Tourist\Icons\wizard_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Styles\Themes\Dark.xaml">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
