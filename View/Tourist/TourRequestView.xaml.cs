@@ -1,6 +1,6 @@
 using System.Windows.Controls;
 using System.Windows;
-using BookingApp.ViewModels;
+using BookingApp.ViewModel;
 
 using BookingApp.ViewModel.Tourist;
 
