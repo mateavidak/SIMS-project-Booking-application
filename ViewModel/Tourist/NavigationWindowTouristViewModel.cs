@@ -189,6 +189,22 @@ namespace BookingApp.ViewModel.Tourist
             }
         }
 
+        public void OpenTourRequestStatistics()
+        {
+            try
+            {
+                Console.WriteLine("OpenTourRequestStatistics called");
+                CurrentView = new TourRequestStatisticsView(this);
+                Console.WriteLine("TourRequestStatisticsView opened successfully");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error opening TourRequestStatisticsView: {ex.Message}");
+                MessageBox.Show($"Error opening statistics: {ex.Message}", "Error",
+                               MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
 
