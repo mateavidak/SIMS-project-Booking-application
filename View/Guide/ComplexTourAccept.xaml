@@ -123,8 +123,7 @@
                                                                      Foreground="{DynamicResource Guide.AccentBrush}" Margin="0,0,4,0"/>
                                                     <TextBlock Foreground="{DynamicResource Guide.ForegroundSubtleBrush}">
                                                         <Run Text="{Binding TourRequests.Count, Mode=OneWay}"/>
-                                                        <Run Text=" "/>
-                                                        <Run Text="{ns:Loc PartsLower}"/>
+                                                        <Run Text=""/>
                                                     </TextBlock>
                                                 </StackPanel>
                                             </WrapPanel>
@@ -195,17 +194,12 @@
                                                                          Foreground="{DynamicResource Guide.AccentBrush}" Margin="0,0,4,0"/>
                                                         <TextBlock Foreground="{DynamicResource Guide.ForegroundSubtleBrush}">
                                                             <Run Text="{Binding NumberOfPeople}"/>
-                                                            <Run Text=" "/>
+                                                            <Run Text=""/>
                                                             <Run Text="{ns:Loc PeopleLower}"/>
                                                         </TextBlock>
                                                     </StackPanel>
 
-                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <fa:ImageAwesome Icon="InfoCircle" Width="12" Height="12" VerticalAlignment="Center"
-                                                                         Foreground="{DynamicResource Guide.AccentBrush}" Margin="0,0,4,0"/>
-                                                        <TextBlock Foreground="{DynamicResource Guide.ForegroundSubtleBrush}"
-                                                                   Text="{Binding Status}"/>
-                                                    </StackPanel>
+
                                                 </WrapPanel>
                                             </StackPanel>
 
