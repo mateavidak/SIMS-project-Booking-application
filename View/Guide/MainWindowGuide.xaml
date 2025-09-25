@@ -86,13 +86,13 @@
 
                     <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+Shift+D">
                         <MenuItem.Icon>
-                            <fa:ImageAwesome Icon="SunOutline" Width="14" Height="14"/>
+                            <fa:ImageAwesome Icon="SunOutline" Width="14" Height="14" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                         </MenuItem.Icon>
                     </MenuItem>
 
                     <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+Shift+D">
                         <MenuItem.Icon>
-                            <fa:ImageAwesome Icon="MoonOutline" Width="14" Height="14"/>
+                            <fa:ImageAwesome Icon="MoonOutline" Width="14" Height="14" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
