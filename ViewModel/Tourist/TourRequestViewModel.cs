@@ -1,12 +1,13 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
+
 using System.Windows.Input;
 using System.Collections.ObjectModel;
 
 namespace BookingApp.ViewModel.Tourist
 {
     public class TourRequestViewModel : INotifyPropertyChanged
-    {
+
         private bool _isSimpleToursSelected = true;
         private bool _isComplexToursSelected = false;
 
@@ -46,8 +47,10 @@ namespace BookingApp.ViewModel.Tourist
         // Reference na navigation ViewModel
         private NavigationWindowTouristViewModel _navigationViewModel;
 
+
         public TourRequestViewModel(NavigationWindowTouristViewModel navigationViewModel = null)
         {
+
             _navigationViewModel = navigationViewModel;
 
             // Inicijalizujte kolekcije
@@ -65,20 +68,19 @@ namespace BookingApp.ViewModel.Tourist
 
         private void ShowStatistics(object parameter)
         {
-            // Implementirajte logiku za prikaz opštih statistika svih zahteva
-            // TODO: Otvorite statistike za sve zahteve
+            
         }
 
         private void SeeDetails(object parameter)
         {
-            // Implementirajte logiku za prikaz detalja odabranog zahteva
+
             var request = parameter as TourRequestModel;
-            // TODO: Otvorite detalje za odabrani zahtev
+          
         }
 
         private void CreateNew(object parameter)
         {
-            // Proverava koji tab je selektovan i otvara odgovarajući create view
+            
             if (_navigationViewModel != null)
             {
                 if (IsSimpleToursSelected)
@@ -87,7 +89,7 @@ namespace BookingApp.ViewModel.Tourist
                 }
                 else if (IsComplexToursSelected)
                 {
-                    // TODO: Ovde ćete otvoriti Complex Tour Request view kada ga napravite
+                   
                     System.Windows.MessageBox.Show("Complex Tour Request creation will be implemented later.",
                         "Info", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
                 }
@@ -96,8 +98,7 @@ namespace BookingApp.ViewModel.Tourist
 
         private void LoadTourRequests()
         {
-            // TODO: Učitajte podatke iz servisa ili repozitorijuma
-            // Privremeni test podaci:
+            
             SimpleRequests.Add(new TourRequestModel
             {
                 Description = "City Tour of Belgrade",
@@ -128,10 +129,11 @@ namespace BookingApp.ViewModel.Tourist
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
         }
     }
 
-    // Model klasa za TourRequest
+
     public class TourRequestModel
     {
         public string Description { get; set; }

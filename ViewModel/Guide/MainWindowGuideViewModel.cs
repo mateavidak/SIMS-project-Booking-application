@@ -70,7 +70,6 @@ namespace BookingApp.ViewModel.Guide
 
         private bool _isDark;
 
-
         private readonly Action<string> _changeLanguage;
         private readonly Action<Theme> _applyTheme;
         private readonly Action _logout;
@@ -108,23 +107,15 @@ namespace BookingApp.ViewModel.Guide
             ToggleLanguageCommand = new RelayCommand(_ =>
             {
                 var ts = TranslationSource.Instance;
-                var cur = ts.CurrentCulture?.Name
-                          ?? System.Globalization.CultureInfo.CurrentUICulture.Name;
-
-                var next = cur.StartsWith("sr", StringComparison.OrdinalIgnoreCase)
-                    ? "en-US"
-                    : "sr-Latn-RS";
-
+                var cur = ts.CurrentCulture?.Name ?? System.Globalization.CultureInfo.CurrentUICulture.Name;
+                var next = cur.StartsWith("sr", StringComparison.OrdinalIgnoreCase) ? "en-US" : "sr-Latn-RS";
                 _changeLanguage(next);
             });
-
-
             ToggleThemeCommand = new RelayCommand(_ =>
             {
                 _applyTheme(_isDark ? Theme.Light : Theme.Dark);
                 _isDark = !_isDark;
             });
-
         }
 
         private void BuildNavFlat()
@@ -158,10 +149,13 @@ namespace BookingApp.ViewModel.Guide
                     CurrentView = new TourStatistics(LoggedInUser);
                     break;
                 case "stats.tourRequests":
+                    CurrentView = new TourRequestsStatistics(LoggedInUser);
+
                     break;
                 case "req.complex":
                     break;
                 case "req.tour":
+                    CurrentView = new TourRequests(LoggedInUser);
                     break;
                 default:
                     CurrentView = new TodaysToursView(LoggedInUser);

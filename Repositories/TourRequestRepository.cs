@@ -86,5 +86,25 @@ namespace BookingApp.Repositories
             }
             _serializer.ToCSV(FilePath, _requests);
         }
+
+        private void UpdateStatus(int id, string newStatus)
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            var i = _requests.FindIndex(r => r.Id == id);
+            if (i < 0) return;
+            _requests[i].Status = newStatus;
+            _serializer.ToCSV(FilePath, _requests);
+        }
+
+        public void MarkAccepted(int id)
+        {
+            UpdateStatus(id, "accepted");
+        }
+
+        public void MarkDeclined(int id)
+        {
+            UpdateStatus(id, "declined");
+        }
+
     }
 }

@@ -27,17 +27,6 @@
                         <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc ShowReviews}"/>
                     </StackPanel>
                 </Button>
-
-                <Button Margin="6,0,0,0"
-                        MinWidth="40"
-                        Height="{Binding ElementName=BtnReviews, Path=ActualHeight}"
-                        Padding="0"
-                        Style="{DynamicResource Btn.Secondary}"
-                        Command="{Binding ShowInfo}">
-                    <fa:ImageAwesome Icon="InfoCircle" Width="16" Height="16"
-                                     VerticalAlignment="Center" HorizontalAlignment="Center"
-                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
-                </Button>
             </StackPanel>
 
             <Grid Width="650" Height="400">
@@ -175,6 +164,30 @@
                                                             </StackPanel>
                                                         </StackPanel>
                                                     </Grid>
+
+                                                    <Button Grid.Row="1" Grid.Column="1"
+                                                            HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                            Width="Auto" Height="28"
+                                                            Style="{DynamicResource Btn.Secondary}"
+                                                            Command="{Binding DataContext.ShowInfo, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                            CommandParameter="{Binding}"
+                                                            Padding="8,0"
+                                                            ToolTip="{ns:Loc InfoTooltip}"
+                                                            ToolTipService.InitialShowDelay="0"
+                                                            ToolTipService.ShowDuration="60000"
+                                                            ToolTipService.BetweenShowDelay="0">
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <fa:ImageAwesome Icon="InfoCircle" Width="14" Height="14"
+                                                                             VerticalAlignment="Center"
+                                                                             HorizontalAlignment="Center"
+                                                                             Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                            <TextBlock Text="{ns:Loc Info}"
+                                                                       Margin="6,0,0,0"
+                                                                       VerticalAlignment="Center"
+                                                                       Foreground="{DynamicResource Guide.AccentBrush}"
+                                                                       FontWeight="Bold"/>
+                                                        </StackPanel>
+                                                    </Button>
                                                 </Grid>
                                             </Grid>
                                         </Border>

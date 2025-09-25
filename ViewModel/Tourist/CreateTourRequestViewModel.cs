@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -75,6 +75,7 @@ namespace BookingApp.ViewModel.Tourist
             }
         }
 
+
         public DateTime? EndDate
         {
             get => _endDate;
@@ -83,6 +84,7 @@ namespace BookingApp.ViewModel.Tourist
                 _endDate = value;
                 OnPropertyChanged();
             }
+
         }
 
         public string NumberOfPeople
@@ -148,6 +150,7 @@ namespace BookingApp.ViewModel.Tourist
             // Initialize default values
             StartDate = DateTime.Now.AddDays(7);
             EndDate = DateTime.Now.AddDays(14);
+
         }
 
         private bool CanAddPerson(object parameter)
@@ -266,5 +269,6 @@ namespace BookingApp.ViewModel.Tourist
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
     }
 }

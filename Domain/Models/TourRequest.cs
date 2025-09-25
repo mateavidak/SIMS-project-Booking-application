@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using BookingApp.Repositories;
 using BookingApp.Serializer;
@@ -10,73 +9,101 @@ namespace BookingApp.Domain.Models
     public class TourRequest : ISerializable
     {
         public int Id { get; set; }
-        public string City { get; set; }
-        public string Country { get; set; }
+
+        public Location Location { get; set; }
+
         public string Description { get; set; }
         public string Language { get; set; }
         public int NumberOfPeople { get; set; }
         public List<Tourists> PeopleInfo { get; set; } = new();
+
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        public string Status { get; set; } = "pending"; 
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
+        public string Status { get; set; } = "pending";
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public TourRequest() { }
 
-        public TourRequest(string city, string country, string description, string language,
-                           int numberOfPeople, List<Tourists> peopleInfo,
-                           DateTime startDate, DateTime endDate, string status, DateTime createdAt)
+        public TourRequest(
+            Location location,
+            string description,
+            string language,
+            int numberOfPeople,
+            List<Tourists> peopleInfo,
+            DateTime startDate,
+            DateTime endDate,
+            string status,
+            DateTime createdAt)
         {
-            City = city;
-            Country = country;
+            Location = location;
             Description = description;
             Language = language;
             NumberOfPeople = numberOfPeople;
-            PeopleInfo = peopleInfo;
+            PeopleInfo = peopleInfo ?? new List<Tourists>();
             StartDate = startDate;
             EndDate = endDate;
             Status = status;
             CreatedAt = createdAt;
         }
 
+
         public string[] ToCSV()
         {
             string peopleIds = string.Join(",", PeopleInfo.Select(p => p.TouristId.ToString()));
 
-            string[] values = {
+            return new[]
+            {
                 Id.ToString(),
-                City,
-                Country,
-                Description,
-                Language,
+                (Location?.Id ?? 0).ToString(),     
+                Description ?? string.Empty,
+                Language ?? string.Empty,
                 NumberOfPeople.ToString(),
-                StartDate.ToString("o"), // ISO 8601 format
+                StartDate.ToString("o"),
                 EndDate.ToString("o"),
-                Status,
+                Status ?? string.Empty,
                 CreatedAt.ToString("o"),
                 peopleIds
             };
-            return values;
         }
 
         public void FromCSV(string[] values)
         {
+            if (values == null || values.Length < 9)
+                throw new ArgumentException("Invalid CSV data for TourRequest.");
+
             Id = int.Parse(values[0]);
-            City = values[1];
-            Country = values[2];
-            Description = values[3];
-            Language = values[4];
-            NumberOfPeople = int.Parse(values[5]);
-            StartDate = DateTime.Parse(values[6]);
-            EndDate = DateTime.Parse(values[7]);
-            Status = values[8];
-            CreatedAt = DateTime.Parse(values[9]);
+
+            int locationId = int.TryParse(values[1], out var lid) ? lid : 0;
+            var locationRepo = new LocationRepository();
+            Location = locationId > 0
+                ? locationRepo.GetAll().FirstOrDefault(l => l.Id == locationId)
+                : null;
+
+            Description = values[2];
+            Language = values[3];
+            NumberOfPeople = int.Parse(values[4]);
+            StartDate = DateTime.Parse(values[5]);
+            EndDate = DateTime.Parse(values[6]);
+            Status = values[7];
+            CreatedAt = DateTime.Parse(values[8]);
 
             var touristRepo = new TouristRepository();
-            PeopleInfo = values.Length > 10 && values[10].Length > 0
-                ? touristRepo.GetAll().Where(t => values[10].Split(',').Select(int.Parse).Contains(t.TouristId)).ToList()
-                : new List<Tourists>();
+            if (values.Length > 9 && !string.IsNullOrWhiteSpace(values[9]))
+            {
+                var ids = values[9].Split(',')
+                                   .Select(s => s.Trim())
+                                   .Where(s => s.Length > 0)
+                                   .Select(int.Parse)
+                                   .ToHashSet();
+                PeopleInfo = touristRepo.GetAll()
+                                        .Where(t => ids.Contains(t.TouristId))
+                                        .ToList();
+            }
+            else
+            {
+                PeopleInfo = new List<Tourists>();
+            }
         }
     }
 }

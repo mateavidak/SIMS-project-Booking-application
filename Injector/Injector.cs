@@ -21,6 +21,7 @@ namespace BookingApp.Injector
     { typeof(ILocationRepository), new LocationRepository() },
     { typeof(IImageRepository), new ImageRepository() },
     { typeof(IKeyPointRepository), new KeyPointRepository() },
+    { typeof(ITourRequestRepository), new TourRequestRepository() },
 
   };
 
