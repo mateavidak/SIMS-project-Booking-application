@@ -1,8 +1,9 @@
+using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-
+using System.Windows;
 using System.Windows.Input;
-using System.Collections.ObjectModel;
 
 namespace BookingApp.ViewModel.Tourist
 {
@@ -67,12 +68,30 @@ namespace BookingApp.ViewModel.Tourist
         LoadTourRequests();
     }
 
-    private void ShowStatistics(object parameter)
-    {
+        private void ShowStatistics(object parameter)
+        {
+            try
+            {
+                if (_navigationViewModel != null)
+                {
+                    Console.WriteLine("Opening Tour Request Statistics...");
+                    _navigationViewModel.OpenTourRequestStatistics();
+                }
+                else
+                {
+                    MessageBox.Show("Navigation not available.", "Error",
+                                   MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error opening statistics: {ex.Message}");
+                MessageBox.Show($"Error opening statistics: {ex.Message}", "Error",
+                               MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
-    }
-
-    private void SeeDetails(object parameter)
+        private void SeeDetails(object parameter)
     {
 
         var request = parameter as TourRequestModel;
