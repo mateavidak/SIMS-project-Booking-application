@@ -1,4 +1,37 @@
-1|ivona|Koji su restorani dobri u Kragujevcu?|False|False
-2|Zika|Koji su kafici dobri u Beogradu?|False|False
-3|ivona|Gde popiti najbolju kafu?|False|False
-4|ivona|Kakva je?|False|False
+1|ivona|Koji restorani su najbolji u Kragujevcu?|False|False
+2|ivona|Sta posetiti u Parizu?|False|False
+1|Zika|Preporucio bih restoran Tabor|False|False
+3|Zika|Gde popiti najbolju kafu?|False|False
+3|ivona|Ja bih preporucila kafeteriju|True|False
+2|Zika|Ajfelov toranj obavezno|False|False
+4|Zika|Koji je najbolji vidikovac na Tari?|False|False
+3|ivona|Petrus|True|False
+3|ivona|Loft|True|False
+3|ivona|Brunch|True|False
+3|ivona|CoffeeDream|True|False
+3|ivona|Masa|True|False
+3|ivona|Akva doria|True|False
+3|ivona|Gondola|True|False
+3|ivona|Corso|True|False
+3|ivona|Djardino|True|False
+3|ivona|Juliet|True|False
+3|ivona|Pasent|True|False
+3|ivona|Machiato|True|False
+3|ivona|Ribarac|True|False
+3|ivona|Stendal|True|False
+3|ivona|Cibic Korner|True|False
+3|ivona|Sedmica|True|False
+3|ivona|Monami|True|False
+3|ivona|Td rock caffe|True|False
+3|ivona|Terasa|True|False
+3|ivona|Djava|True|False
+3|jelena|Kombinat|False|True
+3|jelena|Kod brke|False|True
+3|jelena|Balkan ekspres|False|True
+3|jelena|Lounge bar|False|True
+3|jelena|Tifanny|False|True
+3|jelena|Petrus|False|True
+3|jelena|Tata Brada|False|True
+3|jelena|Piknik|False|True
+3|jelena|View|False|True
+3|jelena|Diskont|False|True
