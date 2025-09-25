@@ -112,6 +112,8 @@
                          Margin="0,0,0,24"
                          Background="{DynamicResource Guide.CardBrush}"
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
+                         CaretBrush="{DynamicResource Guide.ForegroundBrush}"
                          Text="{Binding Tour.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
@@ -119,6 +121,7 @@
                 <ComboBox Grid.Row="1" Grid.Column="1" Height="28" Margin="0,12,0,24"
                           Background="{DynamicResource Guide.CardBrush}"
                           BorderBrush="{DynamicResource Guide.BorderBrush}"
+                          Foreground="{DynamicResource Guide.ForegroundBrush}"
                           ItemsSource="{Binding Locations}"
                           DisplayMemberPath="DisplayName"
                           SelectedValuePath="Id"
@@ -129,6 +132,8 @@
                 <TextBox Grid.Row="2" Grid.Column="1" Height="140" Margin="0,12,0,24" AcceptsReturn="True" TextWrapping="Wrap"
                          Background="{DynamicResource Guide.CardBrush}"
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
+                         CaretBrush="{DynamicResource Guide.ForegroundBrush}"
                          Text="{Binding Tour.Description, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
@@ -136,6 +141,7 @@
                 <ComboBox Grid.Row="3" Grid.Column="1" Height="28" Margin="0,12,0,24"
                           Background="{DynamicResource Guide.CardBrush}"
                           BorderBrush="{DynamicResource Guide.BorderBrush}"
+                          Foreground="{DynamicResource Guide.ForegroundBrush}"
                           ItemsSource="{Binding Languages}"
                           SelectedItem="{Binding Tour.Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
@@ -144,6 +150,7 @@
                 <xctk:IntegerUpDown Grid.Row="4" Grid.Column="1" Height="28" Margin="0,12,0,24"
                                     Background="{DynamicResource Guide.CardBrush}"
                                     BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                    Foreground="{DynamicResource Guide.ForegroundBrush}"
                                     Minimum="1" Maximum="1000"
                                     Value="{Binding Tour.MaxTourists, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
@@ -152,6 +159,7 @@
                 <xctk:DecimalUpDown Grid.Row="5" Grid.Column="1" Height="28" Margin="0,12,0,8"
                                     Background="{DynamicResource Guide.CardBrush}"
                                     BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                    Foreground="{DynamicResource Guide.ForegroundBrush}"
                                     Minimum="0.1" Maximum="48" Increment="0.1"
                                     Value="{Binding Tour.DurationHours, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
@@ -179,6 +187,8 @@
                          Margin="120,2,10,4"
                          Background="{DynamicResource Guide.CardBrush}"
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
+                         CaretBrush="{DynamicResource Guide.ForegroundBrush}"
                          Text="{Binding NewKeyPointName, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="2"/>
                 <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,4">
                     <Button Command="{Binding AddKeyPointCommand}" Style="{StaticResource SmallActionButton}">
@@ -192,6 +202,7 @@
                 <ListBox Grid.Row="1" Grid.ColumnSpan="3" Margin="0,11,0,40"
                          Background="{DynamicResource Guide.CardBrush}"
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
                          ItemsSource="{Binding Tour.KeyPoints}"
                          SelectedItem="{Binding SelectedKeyPoint}"
                          Tag="{Binding Tour.KeyPointsCount, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
@@ -214,12 +225,20 @@
                         <ColumnDefinition Width="58"/>
                     </Grid.ColumnDefinitions>
                     <DatePicker Grid.Column="0" SelectedDateFormat="Short"
+                                Background="{DynamicResource Guide.CardBrush}"
+                                BorderBrush="{DynamicResource Guide.BorderBrush}"
                                 SelectedDate="{Binding SelectedDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,33,0"/>
                     <xctk:IntegerUpDown Height="28" Margin="107,0,47,0"
                                         Minimum="0" Maximum="23" FormatString="00"
+                                        Background="{DynamicResource Guide.CardBrush}"
+                                        BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                        Foreground="{DynamicResource Guide.ForegroundBrush}"
                                         Value="{Binding HourNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="2"/>
                     <xctk:IntegerUpDown Grid.Column="1" Height="28" Margin="12,0,7,0"
                                         Minimum="0" Maximum="59" FormatString="00" Increment="1"
+                                        Background="{DynamicResource Guide.CardBrush}"
+                                        BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                        Foreground="{DynamicResource Guide.ForegroundBrush}"
                                         Value="{Binding MinuteNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                 </Grid>
                 <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,4">
@@ -234,6 +253,7 @@
                 <ListBox Grid.Row="3" Grid.ColumnSpan="3" Margin="0,10,0,40"
                          Background="{DynamicResource Guide.CardBrush}"
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
                          ItemsSource="{Binding Tour.TourStartTimes}"
                          SelectedItem="{Binding SelectedStartTime}"
                          Tag="{Binding Tour.TourStartTimesCount, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"
@@ -261,6 +281,7 @@
                 <ListBox Grid.Row="5" Grid.ColumnSpan="3" Margin="0,10,0,60"
                          Background="{DynamicResource Guide.CardBrush}"
                          BorderBrush="{DynamicResource Guide.BorderBrush}"
+                         Foreground="{DynamicResource Guide.ForegroundBrush}"
                          ItemsSource="{Binding Tour.Images}"
                          SelectedItem="{Binding SelectedImage}"
                          Tag="{Binding Tour.ImagesCount, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"

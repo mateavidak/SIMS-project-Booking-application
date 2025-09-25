@@ -24,7 +24,7 @@ namespace BookingApp
         protected override void OnStartup(StartupEventArgs e)
         {
             QuestPDF.Settings.License = LicenseType.Community;
-            QuestPDF.Settings.CheckIfAllTextGlyphsAreAvailable = false; // opcionalno
+            QuestPDF.Settings.CheckIfAllTextGlyphsAreAvailable = false;
             base.OnStartup(e);
         }
     }
