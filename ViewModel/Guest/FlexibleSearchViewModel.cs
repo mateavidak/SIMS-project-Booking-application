@@ -57,6 +57,8 @@ namespace BookingApp.ViewModel.Guest
         public ICommand BookCommand { get; }
         public ICommand GoBackCommand { get; }
         public ICommand OpenDrawerCommand { get; }
+        public ICommand OpenTutorialCommand { get; }
+
         public event Action DrawerRequested;
 
         public FlexibleSearchViewModel(User user, AccommodationService accommodationService, AccommodationReservationService reservationService)
@@ -71,6 +73,15 @@ namespace BookingApp.ViewModel.Guest
             BookCommand = new RelayCommand<AccommodationCard>(Book);
             GoBackCommand = new RelayCommand<object?>(_ => GoBack());
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
+            OpenTutorialCommand = new RelayCommand<object?>(_ => OpenTutorial());
+
+        }
+
+        private void OpenTutorial()
+        {
+            var tutorialPage = new BookingApp.View.Guest.TutorialPage("../../../Resources/Videos/SecondTutorial1.mp4");
+            var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(tutorialPage);
         }
 
         private void Search()

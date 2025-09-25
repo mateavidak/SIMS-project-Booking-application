@@ -33,6 +33,8 @@ namespace BookingApp.ViewModel.Guest
         public ICommand OpenDrawerCommand { get; }
         public ICommand SearchCommand { get; }
         public ICommand OpenForumCommand { get; }
+        public ICommand OpenTutorialCommand { get; }
+
 
         public event Action DrawerRequested;
         public event Action StartNewForumRequested;
@@ -48,6 +50,15 @@ namespace BookingApp.ViewModel.Guest
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
             SearchCommand = new RelayCommand<object?>(_ => Search());
             OpenForumCommand = new RelayCommand<object?>(OpenForum);
+            OpenTutorialCommand = new RelayCommand<object?>(_ => OpenTutorial());
+
+        }
+
+        private void OpenTutorial()
+        {
+            var tutorialPage = new BookingApp.View.Guest.TutorialPage("../../../Resources/Videos/ThirdTutorial1.mp4");
+            var mainFrame = ((MobileAppWindow)System.Windows.Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(tutorialPage);
         }
 
         private void Search()

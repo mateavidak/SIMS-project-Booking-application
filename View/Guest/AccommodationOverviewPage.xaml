@@ -5,11 +5,44 @@
       Title="Accommodation overview"
       Background="White">
 
-        <Grid>
+    <Page.Resources>
+        <Style x:Key="HelpButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#B0B0B0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#2196F3"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+
         <Grid Grid.Row="0" Background="#2196F3" Height="50">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="50"/>
@@ -17,29 +50,49 @@
                 <ColumnDefinition Width="50"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Text="Booking App" 
-                       FontSize="20" 
-                       FontWeight="Bold" 
-                       Foreground="White" 
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Center"
-                       Grid.Column="1"/>
+            <TextBlock Text="Booking App"
+                     FontSize="20"
+                     FontWeight="Bold"
+                     Foreground="White"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Center"
+                     Grid.Column="1"/>
 
             <Button Content="≡"
-                    FontSize="40"
-                    Foreground="White"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    VerticalAlignment="Center"
-                    HorizontalAlignment="Center"
-                    Margin="0,-8,0,0"
-                    Command="{Binding OpenDrawerCommand}"
-                    Grid.Column="2"/>
+                  FontSize="40"
+                  Foreground="White"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Margin="0,-8,0,0"
+                  Command="{Binding OpenDrawerCommand}"
+                  Grid.Column="2"/>
         </Grid>
 
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="20">
+
+                <Button Style="{StaticResource HelpButtonStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="8,0,-3,3"
+                        ToolTip="Open tutorial"
+                        Command="{Binding OpenTutorialCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe MDL2 Assets"
+                                   Text="&#xE714;"
+                                   FontSize="18"
+                                   Margin="3,2,6,0"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="Need help?"
+                                   FontSize="15"
+                                   Foreground="#444"
+                                   Margin="0,0,6,0"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
 
                 <TextBlock Text="Search filters"
                            FontSize="22"

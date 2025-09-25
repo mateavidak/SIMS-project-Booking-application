@@ -67,6 +67,8 @@ namespace BookingApp.ViewModel.Guest
         public ICommand AccommodationSelectedCommand { get; }
         public ICommand OpenDrawerCommand { get; }
         public ICommand OpenFlexibleSearchCommand { get; }
+        public ICommand OpenTutorialCommand { get; }
+
 
         public event Action DrawerRequested;
 
@@ -87,6 +89,7 @@ namespace BookingApp.ViewModel.Guest
             AccommodationSelectedCommand = new Guide.RelayCommand<AccommodationCard>(OpenAccommodation);
             OpenDrawerCommand = new Guide.RelayCommand<object?>(_ => DrawerRequested?.Invoke());
             OpenFlexibleSearchCommand = new Guide.RelayCommand(OpenFlexibleSearch);
+            OpenTutorialCommand = new Guide.RelayCommand(OpenTutorial);
 
             CheckNotifications();
         }
@@ -111,6 +114,12 @@ namespace BookingApp.ViewModel.Guest
             }
         }
 
+        private void OpenTutorial()
+        {
+            var tutorialPage = new BookingApp.View.Guest.TutorialPage("../../../Resources/Videos/FirstTutorial1.mp4");
+            var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
+            mainFrame.Navigate(tutorialPage);
+        }
         private void Search()
         {
             int? guests = GuestsNumber;
