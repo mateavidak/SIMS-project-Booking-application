@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -43,12 +44,13 @@ namespace BookingApp.Services
             var req = all.FirstOrDefault(r => r.Id == requestId);
             if (req == null) throw new InvalidOperationException("Tour request not found.");
 
-            req.Status = "accepted";
+            req.Status = TourRequestStatus.Accepted;
             req.StartDate = chosenDateTime;
             req.EndDate = chosenDateTime;
 
             _repo.Update(req);
         }
+
 
         public void Decline(int requestId) => _repo.MarkDeclined(requestId);
     }

@@ -6,12 +6,17 @@ using BookingApp.Serializer;
 
 namespace BookingApp.Domain.Models
 {
+    public enum TourRequestStatus
+    {
+        Pending,
+        Accepted,
+        Invalid
+    }
+
     public class TourRequest : ISerializable
     {
         public int Id { get; set; }
-
         public Location Location { get; set; }
-
         public string Description { get; set; }
         public string Language { get; set; }
         public int NumberOfPeople { get; set; }
@@ -20,7 +25,7 @@ namespace BookingApp.Domain.Models
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
 
-        public string Status { get; set; } = "pending";
+        public TourRequestStatus Status { get; set; } = TourRequestStatus.Pending;
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public TourRequest() { }
@@ -33,7 +38,7 @@ namespace BookingApp.Domain.Models
             List<Tourists> peopleInfo,
             DateTime startDate,
             DateTime endDate,
-            string status,
+            TourRequestStatus status,
             DateTime createdAt)
         {
             Location = location;
@@ -47,7 +52,6 @@ namespace BookingApp.Domain.Models
             CreatedAt = createdAt;
         }
 
-
         public string[] ToCSV()
         {
             string peopleIds = string.Join(",", PeopleInfo.Select(p => p.TouristId.ToString()));
@@ -55,13 +59,13 @@ namespace BookingApp.Domain.Models
             return new[]
             {
                 Id.ToString(),
-                (Location?.Id ?? 0).ToString(),     
+                (Location?.Id ?? 0).ToString(),
                 Description ?? string.Empty,
                 Language ?? string.Empty,
                 NumberOfPeople.ToString(),
                 StartDate.ToString("o"),
                 EndDate.ToString("o"),
-                Status ?? string.Empty,
+                Status.ToString(),
                 CreatedAt.ToString("o"),
                 peopleIds
             };
@@ -85,7 +89,12 @@ namespace BookingApp.Domain.Models
             NumberOfPeople = int.Parse(values[4]);
             StartDate = DateTime.Parse(values[5]);
             EndDate = DateTime.Parse(values[6]);
-            Status = values[7];
+
+            if (Enum.TryParse(values[7], true, out TourRequestStatus parsedStatus))
+                Status = parsedStatus;
+            else
+                Status = TourRequestStatus.Invalid;
+
             CreatedAt = DateTime.Parse(values[8]);
 
             var touristRepo = new TouristRepository();
