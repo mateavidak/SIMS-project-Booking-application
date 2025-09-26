@@ -95,7 +95,7 @@ namespace BookingApp.ViewModel.Owner
             {
                 var requests = _reschedulingService
                                 .GetRequestsForOwner(_ownerId)
-                                .Where(r => r.CreatedAt.Date >= StartDate.Date && r.CreatedAt.Date <= EndDate.Date)
+                                .Where(r => r.NewStartDate.Date >= StartDate.Date && r.NewEndDate.Date <= EndDate.Date)
                                 .Select(r => new ReservationReschedulingRequestDTO
                                 {
                                     Id = r.Id,
@@ -113,7 +113,6 @@ namespace BookingApp.ViewModel.Owner
 
                 var pdfPath = PdfReportGenerator.GenerateReschedulingReport(requests, StartDate, EndDate);
 
-
                 if (string.IsNullOrWhiteSpace(pdfPath) || !System.IO.File.Exists(pdfPath))
                 {
                     MessageBox.Show("Report generation failed.", "Error",
@@ -121,16 +120,11 @@ namespace BookingApp.ViewModel.Owner
                     return;
                 }
 
-                MessageBox.Show($"Report generated:\n{pdfPath}", "Success",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
-
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                _mainVm.CurrentView = new BookingApp.View.Owner.PdfViewer
                 {
-                    FileName = pdfPath,
-                    UseShellExecute = true
-                });
+                    DataContext = new PdfViewerViewModel(pdfPath, _mainVm, _ownerId, _reschedulingService)
+                };
 
-                _mainVm.CurrentView = new ReservationReschedulingViewModel(_ownerId, _reschedulingService, _mainVm);
             }
             catch (Exception ex)
             {

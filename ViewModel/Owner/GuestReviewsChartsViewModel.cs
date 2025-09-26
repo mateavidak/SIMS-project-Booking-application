@@ -32,11 +32,11 @@ namespace BookingApp.ViewModel.Owner
 
         public ICommand CloseCommand { get; }
 
-        private static readonly Brush Color5 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2D8CFF")); // plava
-        private static readonly Brush Color4 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF6B6B")); // crvena
-        private static readonly Brush Color3 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFD166")); // žuta
-        private static readonly Brush Color2 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#06D6A0")); // zelena
-        private static readonly Brush Color1 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#A78BFA")); // ljubičasta
+        private static readonly Brush Color5 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2D8CFF"));
+        private static readonly Brush Color4 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF6B6B"));
+        private static readonly Brush Color3 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFD166"));
+        private static readonly Brush Color2 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#06D6A0"));
+        private static readonly Brush Color1 = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#A78BFA"));
 
         private static Brush BrushFor(int rating) => rating switch
         {

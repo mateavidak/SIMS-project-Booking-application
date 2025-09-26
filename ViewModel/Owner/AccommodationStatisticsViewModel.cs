@@ -46,11 +46,11 @@ namespace BookingApp.ViewModel.Owner
             set { _mostOccupiedYear = value; OnPropertyChanged(); }
         }
 
-        private string _mostOccupiedMonth;
-        public string MostOccupiedMonth
+        private ObservableCollection<string> _mostOccupiedMonths = new();
+        public ObservableCollection<string> MostOccupiedMonths
         {
-            get => _mostOccupiedMonth;
-            set { _mostOccupiedMonth = value; OnPropertyChanged(); }
+            get => _mostOccupiedMonths;
+            set { _mostOccupiedMonths = value; OnPropertyChanged(); }
         }
 
         public ICommand ShowMonthlyStatisticsCommand { get; }
@@ -81,6 +81,7 @@ namespace BookingApp.ViewModel.Owner
         {
             YearlyStatistics.Clear();
             MonthlyStatistics.Clear();
+            MostOccupiedMonths.Clear();
 
             if (SelectedAccommodation == null) return;
 
@@ -93,16 +94,38 @@ namespace BookingApp.ViewModel.Owner
         private void ShowMonthlyStatistics()
         {
             MonthlyStatistics.Clear();
-            if (SelectedAccommodation == null) return;
+            MostOccupiedMonths.Clear();
+
+            if (SelectedAccommodation == null)
+            {
+                MostOccupiedMonths.Add("-");
+                return;
+            }
 
             var year = YearlyStatistics.LastOrDefault()?.Year;
-            if (year == null) return;
+            if (year == null)
+            {
+                MostOccupiedMonths.Add("-");
+                return;
+            }
 
             var stats = _statisticsService.GetMonthlyStatistics(SelectedAccommodation.Id, year.Value, _ownerId);
-            foreach (var s in stats) MonthlyStatistics.Add(s);
+            foreach (var s in stats)
+                MonthlyStatistics.Add(s);
 
-            MostOccupiedMonth = _statisticsService.GetMostOccupiedMonth(SelectedAccommodation.Id, year.Value);
+            var months = _statisticsService.GetMostOccupiedMonths(SelectedAccommodation.Id, year.Value);
+
+            if (months == null || !months.Any())
+            {
+                MostOccupiedMonths.Add("-");
+            }
+            else
+            {
+                foreach (var m in months)
+                    MostOccupiedMonths.Add(m);
+            }
         }
+
         private void ExecuteShowSuggestions()
         {
             _navigate?.Invoke(new SuggestionsViewModel(

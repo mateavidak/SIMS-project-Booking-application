@@ -19,7 +19,7 @@ public static class PdfReportGenerator
         var fontHeader = new XFont("Verdana", 10, XFontStyle.Bold);
         var fontRow = new XFont("Verdana", 9, XFontStyle.Regular);
 
-        gfx.DrawString($"PDF report for the chosen date range ({start:dd/MM/yyyy} - {end:dd/MM/yyyy})",
+        gfx.DrawString($"Reservation rescheduling requests within {start:dd/MM/yyyy} - {end:dd/MM/yyyy}",
             new XFont("Verdana", 14, XFontStyle.Bold), XBrushes.Black,
             new XRect(0, 20, page.Width, 30), XStringFormats.Center);
 

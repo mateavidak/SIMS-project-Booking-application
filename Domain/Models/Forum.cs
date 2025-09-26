@@ -15,5 +15,6 @@ namespace BookingApp.Domain.Models
         public string Title { get; set; } = "";
         public bool IsVeryUseful { get; set; }
         public List<ForumComment> Comments { get; set; } = new();
+        public bool NotificationsSent { get; set; }
     }
 }

@@ -34,12 +34,12 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border Margin="0,0,0,10"
-                    Padding="10"
-                    Background="White"
-                    BorderBrush="#ddd"
-                    BorderThickness="1"
-                    CornerRadius="6"
-                    Width="400" Height="60">
+                                Padding="10"
+                                Background="White"
+                                BorderBrush="#ddd"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                HorizontalAlignment="Stretch">
                             <TextBlock Text="{Binding Message}"
                            TextWrapping="Wrap"
                            Foreground="#333"
@@ -51,10 +51,10 @@
             </ListBox>
 
             <TextBlock Text="No notifications"
-           Foreground="#888"
-           FontSize="16"
-           HorizontalAlignment="Center"
-           Margin="0,15,0,0">
+                       Foreground="#888"
+                       FontSize="16"
+                       HorizontalAlignment="Center"
+                       Margin="0,15,0,0">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Setter Property="Visibility" Value="Collapsed"/>

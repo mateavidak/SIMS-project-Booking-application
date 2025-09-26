@@ -4,9 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookingApp.View.Owner"
-             xmlns:conv="clr-namespace:BookingApp.Converters"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             xmlns:conv="clr-namespace:BookingApp.Converters">
     <UserControl.Resources>
         <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
 
@@ -57,30 +55,47 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
+
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16"/>
-                                        <TextBlock FontSize="13" Foreground="Gray">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" 
+                                                       FontWeight="SemiBold" 
+                                                       FontSize="16"
+                                                       VerticalAlignment="Center"/>
+                                            <Border Background="#E8FFF0"
+                                                    BorderBrush="#6BCC7B"
+                                                    BorderThickness="1"
+                                                    Padding="6,2"
+                                                    CornerRadius="6"
+                                                    Margin="12,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    Visibility="{Binding IsVeryUseful, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="✓ Very useful forum"
+                                                           Foreground="#0A7A0A"
+                                                           FontSize="14"
+                                                           FontWeight="SemiBold"/>
+                                            </Border>
+                                        </StackPanel>
+
+                                        <TextBlock FontSize="13" Foreground="Gray" Margin="0,2,0,0">
                                             <Run Text="{Binding Country}"/>, <Run Text="{Binding City}"/>
                                         </TextBlock>
                                         <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                            <TextBlock Text="Owners: "/>
+                                            <TextBlock Text="Commented - Owners: "/>
                                             <TextBlock Text="{Binding OwnerCommentsCount}" FontWeight="Bold"/>
                                             <TextBlock Text="   Guests: " Margin="8,0,0,0"/>
                                             <TextBlock Text="{Binding ValidGuestCommentsCount}" FontWeight="Bold"/>
-                                            <TextBlock Text="   Reported: " Margin="8,0,0,0"/>
+                                            <TextBlock Text="   Intruders: " Margin="8,0,0,0"/>
                                             <TextBlock Text="{Binding InvalidGuestCommentsCount}" Margin="0,0,10,0" FontWeight="Bold"/>
                                         </StackPanel>
-                                        <TextBlock Text="✓ Very useful forum" 
-                                                   Foreground="#0A7A0A"
-                                                   FontWeight="Bold"
-                                                   Margin="0,6,0,0"
-                                                   Visibility="{Binding IsVeryUseful, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                     </StackPanel>
+
                                     <Button Grid.Column="1"
                                             Content="Open"
                                             Command="{Binding DataContext.OpenSelectedForumCommand, RelativeSource={RelativeSource AncestorType={x:Type local:ForumList}}}"
                                             CommandParameter="{Binding}"
-                                            Style="{StaticResource BlueButton}"/>
+                                            Style="{StaticResource BlueButton}"
+                                            VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>

@@ -46,7 +46,6 @@ namespace BookingApp.ViewModel.Owner
         public ICommand ShowStatisticsCommand { get; }
         public ICommand ShowSuggestionsCommand { get; }
         public ICommand ShowForumsCommand { get; }
-        public ICommand ShowCommentsCommand { get; }
         public ICommand NotificationsCommand { get; }
         public ICommand LogoutCommand { get; }
         public ICommand ShowNotificationsCommand { get; }

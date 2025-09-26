@@ -23,7 +23,7 @@ namespace BookingApp.Services
                 {
                     Id = Guid.NewGuid().GetHashCode(),
                     OwnerId = ownerId,
-                    Message = $"Don't forget to rate guest {r.GuestUsername} for {r.Period}",
+                    Message = $"Don't forget to rate guest {r.GuestUsername} for {r.Period} in accommodation {r.AccommodationName}.",
                     CreatedAt = DateTime.Now,
                     ExpirationDate = DateTime.Now.AddDays(5),
                     IsRead = false

@@ -99,41 +99,66 @@ namespace BookingApp.Services
         {
             var reservations = _reservationService
                 .GetAllReservations()
-                .Where(r => r.Accommodation.Id == accommodationId);
+                .Where(r => r.Accommodation.Id == accommodationId)
+                .ToList();
 
             var grouped = reservations
                 .GroupBy(r => r.StartDate.Year)
-                .Select(g => new
+                .Select(g =>
                 {
-                    Year = g.Key,
-                    OccupiedDays = g.Sum(r => (r.EndDate - r.StartDate).Days + 1)
+                    int daysInYear = DateTime.IsLeapYear(g.Key) ? 366 : 365;
+                    int occupied = g.Sum(r => (r.EndDate - r.StartDate).Days + 1);
+                    return new
+                    {
+                        Year = g.Key,
+                        Occupancy = occupied / (double)daysInYear
+                    };
                 })
-                .OrderByDescending(x => x.OccupiedDays)
-                .FirstOrDefault();
+                .ToList();
 
-            return grouped?.Year.ToString() ?? "-";
+            if (!grouped.Any())
+                return "-";
+
+            double maxOcc = grouped.Max(x => x.Occupancy);
+            var years = grouped
+                .Where(x => Math.Abs(x.Occupancy - maxOcc) < 0.0001)
+                .Select(x => x.Year.ToString());
+
+            return string.Join(", ", years);
         }
 
-        public string GetMostOccupiedMonth(int accommodationId, int year)
+        public List<string> GetMostOccupiedMonths(int accommodationId, int year)
         {
             var reservations = _reservationService
                 .GetAllReservations()
-                .Where(r => r.Accommodation.Id == accommodationId && r.StartDate.Year == year);
+                .Where(r => r.Accommodation.Id == accommodationId && r.StartDate.Year == year)
+                .ToList();
 
             var grouped = reservations
                 .GroupBy(r => r.StartDate.Month)
-                .Select(g => new
+                .Select(g =>
                 {
-                    Month = g.Key,
-                    OccupiedDays = g.Sum(r => (r.EndDate - r.StartDate).Days + 1)
+                    int daysInMonth = DateTime.DaysInMonth(year, g.Key);
+                    int occupied = g.Sum(r => (r.EndDate - r.StartDate).Days + 1);
+                    return new
+                    {
+                        Month = g.Key,
+                        Occupancy = occupied / (double)daysInMonth
+                    };
                 })
-                .OrderByDescending(x => x.OccupiedDays)
-                .FirstOrDefault();
+                .ToList();
 
-            return grouped != null
-                ? CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(grouped.Month)
-                : "-";
+            if (!grouped.Any())
+                return new List<string> { "-" };
+
+            double maxOcc = grouped.Max(x => x.Occupancy);
+
+            return grouped
+                .Where(x => Math.Abs(x.Occupancy - maxOcc) < 0.0001)
+                .Select(x => CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(x.Month))
+                .ToList();
         }
+
         public List<AccommodationReservation> GetReservationsByOwner(int ownerId)
         {
             return ReservationService.GetReservationsByOwner(ownerId);

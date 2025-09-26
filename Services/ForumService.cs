@@ -62,8 +62,19 @@ namespace BookingApp.Services
                 return null;
             }
 
-            NotifyOwnersForLocation(forum.LocationId, $"A forum has been opened for {forum.City}. You can join the discussion.");
+            if (!forum.NotificationsSent)
+            {
+                NotifyOwnersForLocation(forum.LocationId,
+                    $"A forum has been opened for {forum.City}. You can join the discussion.");
+                forum.NotificationsSent = true;
+                _forumRepo.Update(forum);
+            }
+
             return MapForumToDto(forum);
+        }
+        public bool OwnerHasAccommodationAtLocation(int ownerId, int locationId)
+        {
+            return _accRepo.HasAccommodation(ownerId, locationId);
         }
 
         public (ForumDTO forum, List<ForumCommentDTO> comments) GetDetails(int forumId)
@@ -199,6 +210,10 @@ namespace BookingApp.Services
         private ForumDTO MapForumToDto(Forum f)
         {
             var comments = _commentRepo.GetByForum(f.Id);
+            var owners = comments.Count(c => c.IsOwner);
+            var guestsValid = comments.Count(c => !c.IsOwner && c.HasVisitedLocation);
+            var guestsInvalid = comments.Count(c => !c.IsOwner && !c.HasVisitedLocation);
+
             return new ForumDTO
             {
                 Id = f.Id,
@@ -206,12 +221,13 @@ namespace BookingApp.Services
                 Country = f.Country,
                 City = f.City,
                 Title = f.Title,
-                IsVeryUseful = f.IsVeryUseful,
-                OwnerCommentsCount = comments.Count(c => c.IsOwner),
-                ValidGuestCommentsCount = comments.Count(c => !c.IsOwner && c.HasVisitedLocation),
-                InvalidGuestCommentsCount = comments.Count(c => !c.IsOwner && !c.HasVisitedLocation) // novo
+                IsVeryUseful = owners >= 10 && guestsValid >= 20,
+                OwnerCommentsCount = owners,
+                ValidGuestCommentsCount = guestsValid,
+                InvalidGuestCommentsCount = guestsInvalid
             };
         }
+
 
         private ForumCommentDTO MapCommentToDto(ForumComment c) => new ForumCommentDTO
         {
