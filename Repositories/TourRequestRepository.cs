@@ -79,32 +79,37 @@ namespace BookingApp.Repositories
             _requests = _serializer.FromCSV(FilePath);
             foreach (var req in _requests)
             {
-                if (req.Status == "pending" && DateTime.Now > req.StartDate.AddDays(-2))
+                if (req.Status == TourRequestStatus.Pending && DateTime.Now > req.StartDate.AddDays(-2))
                 {
-                    req.Status = "invalid";
+                    req.Status = TourRequestStatus.Invalid;
                 }
             }
             _serializer.ToCSV(FilePath, _requests);
         }
 
-        private void UpdateStatus(int id, string newStatus)
+
+        private void UpdateStatus(int id, TourRequestStatus newStatus)
         {
             _requests = _serializer.FromCSV(FilePath);
             var i = _requests.FindIndex(r => r.Id == id);
             if (i < 0) return;
+
             _requests[i].Status = newStatus;
+
             _serializer.ToCSV(FilePath, _requests);
         }
 
+
         public void MarkAccepted(int id)
         {
-            UpdateStatus(id, "accepted");
+            UpdateStatus(id, TourRequestStatus.Accepted);
         }
 
         public void MarkDeclined(int id)
         {
-            UpdateStatus(id, "declined");
+            UpdateStatus(id, TourRequestStatus.Invalid);
         }
+
 
     }
 }

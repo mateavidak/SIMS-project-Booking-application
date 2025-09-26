@@ -45,13 +45,52 @@
     <ScrollViewer Padding="30">
         <StackPanel MaxWidth="900">
 
-            <!-- Naslov -->
-            <TextBlock Text="TOUR DETAILS" 
-                       FontSize="28" 
-                       FontWeight="Bold" 
-                       Foreground="#2E4C6D" 
-                       Margin="0,0,0,30"
-                       HorizontalAlignment="Center"/>
+            <!-- Header sa back arrow dugmetom i naslovom -->
+            <Grid Margin="0,0,0,30">
+                <!-- Back Arrow u rozom pravougaoniku -->
+                <Button HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Width="60" 
+                        Height="40"
+                        Background="#FFDEE9"
+                        BorderBrush="#FFB6C1"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Command="{Binding BackToToursCommand}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8">
+                                <TextBlock Text="←" 
+                                           Foreground="#2E4C6D" 
+                                           FontSize="24" 
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FFE4EC"/>
+                                    <Setter Property="BorderBrush" Value="#FF9EBB"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#FFD6E2"/>
+                                    <Setter Property="BorderBrush" Value="#FF7A9A"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Naslov u centru -->
+                <TextBlock Text="TOUR DETAILS" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           Foreground="#2E4C6D"
+                           HorizontalAlignment="Center"/>
+            </Grid>
 
             <!-- Tour Name -->
             <TextBlock Text="{Binding TourName}" 

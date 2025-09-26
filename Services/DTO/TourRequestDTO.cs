@@ -22,7 +22,7 @@ namespace BookingApp.Services.DTO
 
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        public string Status { get; set; }
+        public TourRequestStatus Status { get; set; } = TourRequestStatus.Pending;
         public DateTime CreatedAt { get; set; }
 
         public TourRequestDTO() { }
@@ -60,7 +60,7 @@ namespace BookingApp.Services.DTO
                 PeopleInfo = (PeopleInfo ?? new()).Select(p => p.ToDomain()).ToList(),
                 StartDate = StartDate,
                 EndDate = EndDate,
-                Status = string.IsNullOrWhiteSpace(Status) ? "pending" : Status,
+                Status = Status,
                 CreatedAt = CreatedAt == default ? DateTime.Now : CreatedAt
             };
         }

@@ -62,7 +62,7 @@ namespace BookingApp.ViewModel.Tourist
             CurrentView = new TourSearchView(_currentUser, this);
         }
 
-     
+
         public void OpenReservations()
         {
             Console.WriteLine("OpenReservations called");
@@ -109,13 +109,9 @@ namespace BookingApp.ViewModel.Tourist
                                MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
         private void OpenNotifications()
         {
-            // Kada dodaš NotificationsView kao UserControl, ovde ćeš staviti:
-            // CurrentView = new TourNotificationsView(_currentUser);
-
-            MessageBox.Show("Opening Notifications View", "Navigation", MessageBoxButton.OK, MessageBoxImage.Information);
+            CurrentView = new TourNotificationsView(this);
         }
 
         private void OpenWizard()
