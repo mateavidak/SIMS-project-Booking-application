@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
+using BookingApp.Services.Validation;
 
 namespace BookingApp.Services.DTO
 {
@@ -20,34 +16,40 @@ namespace BookingApp.Services.DTO
             return columnName switch
             {
                 nameof(TourDTO.Name) => string.IsNullOrWhiteSpace(dto.Name)
-                                                ? "Name is required."
-                                                : !NameRegex.IsMatch(dto.Name)
-                                                  ? "Name must start with a capital letter "
-                                                  : null,
+                    ? ValidationText.Warn("NameRequired")
+                    : !NameRegex.IsMatch(dto.Name) ? ValidationText.Warn("NameInvalid") : null,
 
                 nameof(TourDTO.Description) => string.IsNullOrWhiteSpace(dto.Description)
-                                                ? "Description is required."
-                                                : !DescRegex.IsMatch(dto.Description)
-                                                  ? "Description must be at least 10 characters."
-                                                  : null,
+                    ? ValidationText.Warn("DescriptionRequired")
+                    : !DescRegex.IsMatch(dto.Description) ? ValidationText.Warn("DescriptionTooShort") : null,
 
                 nameof(TourDTO.Language) => string.IsNullOrWhiteSpace(dto.Language)
-                                                ? "Language is required."
-                                                : !LanguageRegex.IsMatch(dto.Language)
-                                                  ? "Language must contain only letters."
-                                                  : null,
+                    ? ValidationText.Warn("LanguageRequired")
+                    : !LanguageRegex.IsMatch(dto.Language) ? ValidationText.Warn("LanguageInvalid") : null,
 
-                nameof(TourDTO.LocationId) =>
-                    dto.LocationId <= 0 ? "Location is required."
+                nameof(TourDTO.LocationId) => dto.LocationId <= 0
+                    ? ValidationText.Warn("LocationRequired")
                     : null,
 
                 nameof(TourDTO.MaxTourists) => dto.MaxTourists <= 0
-                                                ? "MaxTourists must be greater than 0."
-                                                : null,
+                    ? ValidationText.Warn("MaxTouristsInvalid")
+                    : null,
 
                 nameof(TourDTO.DurationHours) => dto.DurationHours <= 0
-                                                ? "Duration must be greater than 0."
-                                                : null,
+                    ? ValidationText.Warn("DurationInvalid")
+                    : null,
+
+                nameof(TourDTO.KeyPointsCount) => dto.KeyPointsCount < 2
+                    ? ValidationText.Warn("KeyPointsTooFew")
+                    : null,
+
+                nameof(TourDTO.TourStartTimesCount) => dto.TourStartTimesCount < 1
+                    ? ValidationText.Warn("StartTimesTooFew")
+                    : null,
+
+                nameof(TourDTO.ImagesCount) => dto.ImagesCount < 1
+                    ? ValidationText.Warn("ImagesTooFew")
+                    : null,
 
                 _ => null
             };
@@ -61,7 +63,9 @@ namespace BookingApp.Services.DTO
             if (Validate(dto, nameof(TourDTO.LocationId)) is string) return false;
             if (Validate(dto, nameof(TourDTO.MaxTourists)) is string) return false;
             if (Validate(dto, nameof(TourDTO.DurationHours)) is string) return false;
-
+            if (Validate(dto, nameof(TourDTO.KeyPointsCount)) is string) return false;
+            if (Validate(dto, nameof(TourDTO.TourStartTimesCount)) is string) return false;
+            if (Validate(dto, nameof(TourDTO.ImagesCount)) is string) return false;
             return true;
         }
     }

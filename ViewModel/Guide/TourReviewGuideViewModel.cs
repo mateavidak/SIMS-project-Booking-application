@@ -9,6 +9,7 @@ using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
+using BookingApp.Properties;
 
 namespace BookingApp.ViewModel.Guide
 {
@@ -53,7 +54,7 @@ namespace BookingApp.ViewModel.Guide
                 foreach (var dto in list)
                     dto.IsReported = true;
 
-                MessageBox.Show("Review is reported");
+                MessageBox.Show(Resources.ReviewReportedMessage);
             }
             catch (Exception ex)
             {

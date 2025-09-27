@@ -1,5 +1,17 @@
-﻿Gesture|EN|SR
-Ctrl+Q       | Log Out of application      | Odjavi se iz aplikacije        
-Ctrl+Shift+L | Toggle language (EN ↔ SR)   | Promjeni jezik (EN ↔ SR)         
-Ctrl+Shift+D | Toggle theme (Dark ↔ Light) | Promjeni temu (Tamna ↔ Svijetla) 
-Ctrl+F1      | Show shortcuts help window  | Prikaži prozor sa prečicama      
+﻿Gesture       | EN                                | SR
+Ctrl+Q        | Log Out of application            | Odjavi se iz aplikacije
+Ctrl+Shift+L  | Toggle language (EN ↔ SR)         | Promjeni jezik (EN ↔ SR)
+Ctrl+Shift+D  | Toggle theme (Dark ↔ Light)       | Promjeni temu (Tamna ↔ Svijetla)
+Ctrl+F1       | Show shortcuts help window        | Prikaži prozor sa prečicama
+Ctrl+S        | Start today’s tour                | Započni današnju turu
+Ctrl+N        | Add upcoming tour                 | Dodaj predstojeću turu
+Ctrl+C        | Cancel upcoming tour              | Otkaži predstojeću turu
+Ctrl+I        | Show info about tour              | Prikaži informacije o turi
+Ctrl+R        | Show reviews of finished tour     | Prikaži recenzije završene ture
+Ctrl+P        | Generate PDF (tour statistics)    | Generiši PDF (statistika tura)
+Ctrl+S        | Search in tour requests stats     | Pretraga u statistici zahtjeva
+Ctrl+E        | Clear filters                     | Očisti filtere
+Ctrl+K        | Create tour by location           | Kreiraj turu po lokaciji
+Ctrl+G        | Create tour by language           | Kreiraj turu po jeziku
+Ctrl+S        | Search in tour requests           | Pretraga u zahtjevima za ture
+Ctrl+E        | Clear filters in tour requests    | Očisti filtere u zahtjevima

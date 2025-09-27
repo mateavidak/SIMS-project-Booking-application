@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
@@ -68,15 +69,59 @@ namespace BookingApp.ViewModel.Guide
         private void LoadFinishedTours()
         {
             FinishedTours.Clear();
-            foreach (var t in _tourService.GetFinishedToursDTO(_guide)) 
+
+            foreach (var t in _tourService.GetFinishedToursDTO(_guide))
+            {
+                try
+                {
+                    var (reviews, _, _, reservations) = _tourReviewService.GetTourReviewsData(t);
+
+                    var myReservationIds = new HashSet<int>(
+                        reservations?.Where(r => r.TourId == t.Id)
+                                     .Select(r => r.TourReservationId)
+                        ?? Enumerable.Empty<int>()
+                    );
+
+                    var myReviews = reviews?
+                        .Where(rv => rv != null && myReservationIds.Contains(rv.TourReservationId))
+                        .ToList()
+                        ?? new List<TourReviewDTO>();
+
+                    int count = myReviews.Count;
+                    double sum = 0;
+
+                    foreach (var r in myReviews)
+                    {
+                        double fused = r.Rating > 0
+                            ? r.Rating
+                            : (r.GuideKnowledge + r.GuideLanguage + r.TourInterest) / 3.0;
+
+                        sum += fused;
+                    }
+
+                    t.ReviewCount = count;
+                    t.AverageRating = count > 0 ? Math.Round(sum / count, 1) : 0.0;
+                }
+                catch
+                {
+                    t.ReviewCount = 0;
+                    t.AverageRating = 0.0;
+                }
+
                 FinishedTours.Add(t);
+            }
+
+            ShowInfo?.RaiseCanExecuteChanged();
         }
+
+
 
         public void Refresh()
         {
             LoadFinishedTours();
             ShowInfo?.RaiseCanExecuteChanged();
         }
+
 
         private void ExecuteShowReviews()
         {

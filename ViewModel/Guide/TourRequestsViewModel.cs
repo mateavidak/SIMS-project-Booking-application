@@ -79,8 +79,10 @@ namespace BookingApp.ViewModel.Guide
 
             SearchCommand = new RelayCommand(Search);
             ClearCommand = new RelayCommand(Clear);
-            AcceptCommand = new RelayCommand<TourRequestDTO>(Accept, r => r != null);
-            DeclineCommand = new RelayCommand<TourRequestDTO>(Decline, r => r != null);
+            AcceptCommand = new RelayCommand<TourRequestDTO>(
+                execute: Accept,
+                canExecute: request => request != null && request.Status == TourRequestStatus.Pending
+            );
 
             LoadSources();
             LoadAll();
@@ -136,6 +138,11 @@ namespace BookingApp.ViewModel.Guide
         {
             if (item == null) return;
 
+            if (item.Status != TourRequestStatus.Pending)
+            {
+                return;
+            }
+
             var win = new AcceptRequest(item, chosenDateTime =>
             {
                 _service.Accept(item.Id, chosenDateTime);
@@ -144,6 +151,7 @@ namespace BookingApp.ViewModel.Guide
 
             win.ShowDialog();
         }
+
 
         private void Decline(TourRequestDTO item)
         {

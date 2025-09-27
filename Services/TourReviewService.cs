@@ -79,7 +79,7 @@ namespace BookingApp.Services
                     TourReservationId = review.TourReservationId,
                     TouristName = $"{tourist.FirstName} {tourist.LastName}, {tourist.Age}",
                     TouristAge = tourist.Age,
-                    JoinedKeyPointName = "Joined: " + (keyPoints.FirstOrDefault(kp => kp.Id == tourist.JoinedKeyPoint)?.Name ?? "Unknown"),
+                    JoinedKeyPointName = keyPoints.FirstOrDefault(kp => kp.Id == tourist.JoinedKeyPoint)?.Name ?? "Unknown",
                     GuideKnowledge = review.GuideKnowledge,
                     GuideLanguage = review.GuideLanguage,
                     TourInterest = review.TourInterest,
