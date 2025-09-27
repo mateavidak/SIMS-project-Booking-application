@@ -7,10 +7,10 @@
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized">
 
-    <Window.Resources>
+   <Window.Resources>
         <!-- Logo/Brand Style -->
         <Style x:Key="BrandStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="20"/>
+             <Setter Property="FontSize" Value="20"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="#2E4C6D"/>
             <Setter Property="Margin" Value="15,10"/>

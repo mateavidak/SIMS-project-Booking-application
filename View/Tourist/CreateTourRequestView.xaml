@@ -112,6 +112,18 @@
             <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
             <Setter Property="VerticalContentAlignment" Value="Top"/>
         </Style>
+
+        <!-- ComboBox Style -->
+        <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="#FFF7FA"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="BorderBrush" Value="#FFDEE9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
     </UserControl.Resources>
 
     <Grid Margin="20">
@@ -149,9 +161,11 @@
                         <TextBlock Text="State :" Style="{StaticResource LabelStyle}"/>
                         <TextBox Text="{Binding State, UpdateSourceTrigger=PropertyChanged}"/>
 
-                        <!-- Language -->
+                        <!-- Language ComboBox -->
                         <TextBlock Text="Language :" Style="{StaticResource LabelStyle}"/>
-                        <TextBox Text="{Binding Language, UpdateSourceTrigger=PropertyChanged}"/>
+                        <ComboBox ItemsSource="{Binding AvailableLanguages}"
+                                  SelectedValue="{Binding Language, UpdateSourceTrigger=PropertyChanged}"
+                                  Style="{StaticResource ComboBoxStyle}"/>
 
                         <!-- Date Range -->
                         <TextBlock Text="Date Range :" Style="{StaticResource LabelStyle}"/>
@@ -173,6 +187,14 @@
                         <TextBlock Text="Number of People :" Style="{StaticResource LabelStyle}"/>
                         <TextBox Text="{Binding NumberOfPeople, UpdateSourceTrigger=PropertyChanged}" 
                                  Width="150" HorizontalAlignment="Left"/>
+
+                        <!-- Validation Message -->
+                        <TextBlock Text="{Binding TouristValidationMessage}" 
+                                   FontSize="12"
+                                   HorizontalAlignment="Left"
+                                   Margin="3,5,3,0"
+                                   Foreground="Orange"
+                                   FontWeight="SemiBold"/>
 
                         <!-- Add Person Section -->
                         <TextBlock Text="Add Tourist Information :" 
@@ -252,7 +274,7 @@
 
                                                     <Button Grid.Column="2" 
                                                             Content="Remove" 
-                                                            Command="{Binding DataContext.RemovePersonCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            Command="{Binding RemovePersonCommand}"
                                                             CommandParameter="{Binding}" 
                                                             Style="{StaticResource RoundedButtonStyle}" 
                                                             Height="32"

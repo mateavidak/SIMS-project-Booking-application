@@ -167,12 +167,12 @@ namespace BookingApp.Services.DTO
             }
         }
 
-        /*
+        
         public string InfoEmptySpots
         {
             get
             {
-                var src = TourStartTimes?.OrderBy(t => t.DateStart) ?? Enumerable.Empty<TourStartTime>();
+                var src = TourStartTimes?.OrderBy(t => t.DateStart) ?? Enumerable.Empty<TourStartTimeDTO>();
                 var sb = new StringBuilder();
                 foreach (var ts in src)
                 {
@@ -186,6 +186,6 @@ namespace BookingApp.Services.DTO
                 }
                 return sb.ToString().TrimEnd();
             }
-        }*/
+        }
     }
 }

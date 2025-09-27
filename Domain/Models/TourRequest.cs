@@ -1,8 +1,12 @@
-﻿using System;
+﻿using BookingApp.Repositories;
+using BookingApp.Serializer;
+using BookingApp.View.Guide;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using BookingApp.Repositories;
-using BookingApp.Serializer;
+using System.Numerics;
+using System.Runtime.Intrinsics.X86;
+using System.Windows.Media.Animation;
 
 namespace BookingApp.Domain.Models
 {
@@ -16,6 +20,7 @@ namespace BookingApp.Domain.Models
     public class TourRequest : ISerializable
     {
         public int Id { get; set; }
+        public int TouristId { get; set; }
         public Location Location { get; set; }
         public string Description { get; set; }
         public string Language { get; set; }
@@ -58,17 +63,18 @@ namespace BookingApp.Domain.Models
 
             return new[]
             {
-                Id.ToString(),
-                (Location?.Id ?? 0).ToString(),
-                Description ?? string.Empty,
-                Language ?? string.Empty,
-                NumberOfPeople.ToString(),
-                StartDate.ToString("o"),
-                EndDate.ToString("o"),
-                Status.ToString(),
-                CreatedAt.ToString("o"),
-                peopleIds
-            };
+        Id.ToString(),
+        TouristId.ToString(),
+        (Location?.Id ?? 0).ToString(),
+        Description ?? string.Empty,
+        Language ?? string.Empty,
+        NumberOfPeople.ToString(),
+        StartDate.ToString("yyyy-MM-dd HH:mm:ss"), // PROMENJENO
+        EndDate.ToString("yyyy-MM-dd HH:mm:ss"),   // PROMENJENO
+        Status.ToString(),
+        CreatedAt.ToString("yyyy-MM-dd HH:mm:ss"), // PROMENJENO
+        peopleIds
+    };
         }
 
         public void FromCSV(string[] values)
@@ -77,30 +83,33 @@ namespace BookingApp.Domain.Models
                 throw new ArgumentException("Invalid CSV data for TourRequest.");
 
             Id = int.Parse(values[0]);
-
-            int locationId = int.TryParse(values[1], out var lid) ? lid : 0;
+            TouristId = int.Parse(values[1]);
+            int locationId = int.TryParse(values[2], out var lid) ? lid : 0;
             var locationRepo = new LocationRepository();
             Location = locationId > 0
                 ? locationRepo.GetAll().FirstOrDefault(l => l.Id == locationId)
                 : null;
 
-            Description = values[2];
-            Language = values[3];
-            NumberOfPeople = int.Parse(values[4]);
-            StartDate = DateTime.Parse(values[5]);
-            EndDate = DateTime.Parse(values[6]);
+            Description = values[3];
+            Language = values[4];
+            NumberOfPeople = int.Parse(values[5]);
 
-            if (Enum.TryParse(values[7], true, out TourRequestStatus parsedStatus))
+            // DODAJ SAFE PARSING
+            StartDate = DateTime.TryParse(values[6], out var startDate) ? startDate : DateTime.Now;
+            EndDate = DateTime.TryParse(values[7], out var endDate) ? endDate : DateTime.Now;
+
+            if (Enum.TryParse(values[8], true, out TourRequestStatus parsedStatus))
                 Status = parsedStatus;
             else
                 Status = TourRequestStatus.Invalid;
 
-            CreatedAt = DateTime.Parse(values[8]);
+            CreatedAt = DateTime.TryParse(values[9], out var createdAt) ? createdAt : DateTime.Now;
 
+            // Ostatak koda za PeopleInfo...
             var touristRepo = new TouristRepository();
-            if (values.Length > 9 && !string.IsNullOrWhiteSpace(values[9]))
+            if (values.Length > 10 && !string.IsNullOrWhiteSpace(values[10])) // PROMENI SA 9 NA 10
             {
-                var ids = values[9].Split(',')
+                var ids = values[10].Split(',')
                                    .Select(s => s.Trim())
                                    .Where(s => s.Length > 0)
                                    .Select(int.Parse)
@@ -114,5 +123,6 @@ namespace BookingApp.Domain.Models
                 PeopleInfo = new List<Tourists>();
             }
         }
+
     }
 }

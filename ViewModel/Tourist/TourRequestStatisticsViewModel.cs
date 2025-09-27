@@ -1,4 +1,6 @@
 ﻿using BookingApp.ViewModel;
+using BookingApp.Domain.Models; // DODANO
+using BookingApp.Services.DTO;  // DODANO
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -127,8 +129,8 @@ namespace BookingApp.ViewModel.Tourist
         public ObservableCollection<ChartDataItem> LanguageStatistics { get; } = new();
         public ObservableCollection<ChartDataItem> LocationStatistics { get; } = new();
 
-        // Sample data - replace with real data from repositories
-        private readonly ObservableCollection<TourRequestModel> _sampleRequests = new();
+        // POPRAVKA: Koristi TourRequestDTO umesto TourRequestModel
+        private readonly ObservableCollection<TourRequestDTO> _sampleRequests = new();
 
         // Commands
         public ICommand BackCommand { get; }
@@ -145,126 +147,125 @@ namespace BookingApp.ViewModel.Tourist
 
         private void InitializeSampleData()
         {
-            // Sample data - replace with actual data from repositories
-            _sampleRequests.Add(new TourRequestModel
+            // POPRAVKA: Koristi TourRequestDTO sa pravilnim property imenima
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "English",
                 City = "Belgrade",
                 Country = "Serbia",
-                NumberOfTourists = 4,
+                NumberOfPeople = 4, // Promenjeno sa NumberOfTourists
                 StartDate = new DateTime(2025, 3, 15),
-                Status = "Approved"
+                Status = TourRequestStatus.Accepted // Promenjeno sa string "Approved"
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "Serbian",
                 City = "Novi Sad",
                 Country = "Serbia",
-                NumberOfTourists = 2,
+                NumberOfPeople = 2,
                 StartDate = new DateTime(2025, 5, 20),
-                Status = "Pending"
+                Status = TourRequestStatus.Pending
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "English",
                 City = "Paris",
                 Country = "France",
-                NumberOfTourists = 6,
+                NumberOfPeople = 6,
                 StartDate = new DateTime(2024, 8, 10),
-                Status = "Approved"
+                Status = TourRequestStatus.Accepted
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "French",
                 City = "Paris",
                 Country = "France",
-                NumberOfTourists = 3,
+                NumberOfPeople = 3,
                 StartDate = new DateTime(2024, 12, 1),
-                Status = "Rejected"
+                Status = TourRequestStatus.Invalid // za "Rejected"
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "German",
                 City = "Berlin",
                 Country = "Germany",
-                NumberOfTourists = 5,
+                NumberOfPeople = 5,
                 StartDate = new DateTime(2025, 1, 15),
-                Status = "Approved"
+                Status = TourRequestStatus.Accepted
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "English",
                 City = "London",
                 Country = "UK",
-                NumberOfTourists = 8,
+                NumberOfPeople = 8,
                 StartDate = new DateTime(2024, 6, 30),
-                Status = "Rejected"
+                Status = TourRequestStatus.Invalid
             });
 
-            // Additional test data
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "English",
                 City = "Belgrade",
                 Country = "Serbia",
-                NumberOfTourists = 3,
+                NumberOfPeople = 3,
                 StartDate = new DateTime(2025, 7, 22),
-                Status = "Approved"
+                Status = TourRequestStatus.Accepted
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "English",
                 City = "Paris",
                 Country = "France",
-                NumberOfTourists = 4,
+                NumberOfPeople = 4,
                 StartDate = new DateTime(2025, 9, 5),
-                Status = "Rejected"
+                Status = TourRequestStatus.Invalid
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "Spanish",
                 City = "Barcelona",
                 Country = "Spain",
-                NumberOfTourists = 7,
+                NumberOfPeople = 7,
                 StartDate = new DateTime(2025, 2, 14),
-                Status = "Approved"
+                Status = TourRequestStatus.Accepted
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "German",
                 City = "Munich",
                 Country = "Germany",
-                NumberOfTourists = 2,
+                NumberOfPeople = 2,
                 StartDate = new DateTime(2024, 11, 8),
-                Status = "Rejected"
+                Status = TourRequestStatus.Invalid
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "French",
                 City = "Lyon",
                 Country = "France",
-                NumberOfTourists = 5,
+                NumberOfPeople = 5,
                 StartDate = new DateTime(2025, 4, 18),
-                Status = "Approved"
+                Status = TourRequestStatus.Accepted
             });
 
-            _sampleRequests.Add(new TourRequestModel
+            _sampleRequests.Add(new TourRequestDTO
             {
                 Language = "Serbian",
                 City = "Belgrade",
                 Country = "Serbia",
-                NumberOfTourists = 6,
+                NumberOfPeople = 6,
                 StartDate = new DateTime(2024, 10, 3),
-                Status = "Approved"
+                Status = TourRequestStatus.Accepted
             });
         }
 
@@ -296,8 +297,9 @@ namespace BookingApp.ViewModel.Tourist
                 var totalRequests = filteredRequests.Count;
                 if (totalRequests > 0)
                 {
-                    var acceptedCount = filteredRequests.Count(r => r.Status == "Approved");
-                    var rejectedCount = filteredRequests.Count(r => r.Status == "Rejected");
+                    // POPRAVKA: Koristi TourRequestStatus enum
+                    var acceptedCount = filteredRequests.Count(r => r.Status == TourRequestStatus.Accepted);
+                    var rejectedCount = filteredRequests.Count(r => r.Status == TourRequestStatus.Invalid);
 
                     AcceptedPercentage = (acceptedCount * 100.0) / totalRequests;
                     RejectedPercentage = (rejectedCount * 100.0) / totalRequests;
@@ -305,10 +307,11 @@ namespace BookingApp.ViewModel.Tourist
                     TotalRequestsText = $"Total requests: {totalRequests}";
 
                     // Calculate average people per accepted tour
-                    var acceptedRequests = filteredRequests.Where(r => r.Status == "Approved").ToList();
+                    var acceptedRequests = filteredRequests.Where(r => r.Status == TourRequestStatus.Accepted).ToList();
                     if (acceptedRequests.Any())
                     {
-                        AveragePeoplePerAcceptedTour = acceptedRequests.Average(r => r.NumberOfTourists);
+                        // POPRAVKA: Koristi NumberOfPeople umesto NumberOfTourists
+                        AveragePeoplePerAcceptedTour = acceptedRequests.Average(r => r.NumberOfPeople);
                         AcceptedToursText = $"Based on {acceptedRequests.Count} accepted requests";
                     }
                     else
@@ -341,19 +344,16 @@ namespace BookingApp.ViewModel.Tourist
             {
                 var filteredRequests = GetFilteredRequests();
 
-                // Language filter works differently - if specific language is selected, show ONLY that language
                 var languageGroups = filteredRequests
                     .GroupBy(r => r.Language)
                     .Select(g => new { Language = g.Key, Count = g.Count() })
-                    .ToList(); // Materialize the query first
+                    .ToList();
 
-                // Apply language filter
                 if (SelectedLanguageFilter != "All Languages")
                 {
                     languageGroups = languageGroups.Where(g => g.Language == SelectedLanguageFilter).ToList();
                 }
 
-                // Order after filtering
                 var orderedGroups = languageGroups.OrderByDescending(x => x.Count).ToList();
                 LanguageStatistics.Clear();
 
@@ -395,19 +395,16 @@ namespace BookingApp.ViewModel.Tourist
             {
                 var filteredRequests = GetFilteredRequests();
 
-                // Location filter works similarly
                 var locationGroups = filteredRequests
                     .GroupBy(r => $"{r.City}, {r.Country}")
                     .Select(g => new { Location = g.Key, Count = g.Count() })
-                    .ToList(); // Materialize the query first
+                    .ToList();
 
-                // Apply location filter
                 if (SelectedLocationFilter != "All Locations")
                 {
                     locationGroups = locationGroups.Where(g => g.Location == SelectedLocationFilter).ToList();
                 }
 
-                // Order after filtering
                 var orderedGroups = locationGroups.OrderByDescending(x => x.Count).ToList();
                 LocationStatistics.Clear();
 
@@ -443,18 +440,17 @@ namespace BookingApp.ViewModel.Tourist
             }
         }
 
-        private System.Collections.Generic.List<TourRequestModel> GetFilteredRequests()
+        // POPRAVKA: Return tip je sada TourRequestDTO
+        private System.Collections.Generic.List<TourRequestDTO> GetFilteredRequests()
         {
             var requests = _sampleRequests.AsEnumerable();
 
-            // Filter by time period
             if (ShowForOneYear)
             {
                 Console.WriteLine($"Filtering by year: {SelectedYear}");
                 var filteredByYear = requests.Where(r => r.StartDate.Year == SelectedYear).ToList();
                 Console.WriteLine($"Found {filteredByYear.Count} requests for year {SelectedYear}");
 
-                // Debug: show which requests were found
                 foreach (var req in filteredByYear)
                 {
                     Console.WriteLine($"  - {req.Language}, {req.City}, {req.StartDate:yyyy-MM-dd}, {req.Status}");
