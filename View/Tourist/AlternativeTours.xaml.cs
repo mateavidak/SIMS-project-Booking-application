@@ -1,32 +1,22 @@
-﻿using BookingApp.Domain.Models;
+﻿using System.Windows.Controls;
+using BookingApp.ViewModel.Tourist;
+using BookingApp.Domain.Models;
 using BookingApp.Services;
-using BookingApp.Services.DTO;
-using BookingApp.ViewModel;
-using global::BookingApp.ViewModel.Tourist;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows;
 
 namespace BookingApp.View.Tourist
 {
-    public partial class AlternativeTours : Window
+    public partial class AlternativeTours : UserControl
     {
-        public AlternativeTours(TourReservationViewService service, Location lokacija, Tour originalTour, int numberOfPeople)
+        public AlternativeTours(TourReservationViewService service, Location location, Tour originalTour, int numberOfPeople, NavigationWindowTouristViewModel navigationViewModel = null)
         {
             InitializeComponent();
-            var viewModel = new AlternativeToursViewModel(service, lokacija, originalTour, numberOfPeople);
-            DataContext = viewModel;
-
-            viewModel.CloseAction = Close;
-            viewModel.SetDialogResult = (result) => DialogResult = result;
+            DataContext = new AlternativeToursViewModel(service, location, originalTour, numberOfPeople, navigationViewModel);
         }
 
+        // Default konstruktor za design-time
         public AlternativeTours()
         {
             InitializeComponent();
         }
     }
 }
-
-   

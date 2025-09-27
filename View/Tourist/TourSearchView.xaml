@@ -1,54 +1,343 @@
-﻿<Window x:Class="BookingApp.View.Tourist.TourSearchView"
+﻿<UserControl x:Class="BookingApp.View.Tourist.TourSearchView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Tour Search" Height="700" Width="920"
-        WindowStartupLocation="CenterScreen"
         Background="White">
+    <UserControl.Resources>
+
+        <!-- Dugme za sidebar meni -->
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="#FFDEE9"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="BorderBrush" Value="#FFB6C1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFAACF"/>
+                                <Setter Property="BorderBrush" Value="#FF6F9B"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF8DB8"/>
+                                <Setter Property="BorderBrush" Value="#FF4F7A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- Rounded pastel dugme -->
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Background" Value="#FFDEE9"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="BorderBrush" Value="#FFB6C1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFAACF"/>
+                                <!-- jača roze -->
+                                <Setter Property="BorderBrush" Value="#FF6F9B"/>
+                                <!-- tamniji rub -->
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF8DB8"/>
+                                <!-- još tamnija roze -->
+                                <Setter Property="BorderBrush" Value="#FF4F7A"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Pastelni TextBox -->
+        <Style x:Key="RoundedTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#FFF7FA"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="BorderBrush" Value="#FFDEE9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="6">
+                            <ScrollViewer Margin="0" x:Name="PART_ContentHost"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#FFEAF2"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#FF6F9B"/>
+                                <Setter TargetName="Border" Property="BorderThickness" Value="2"/>
+                                <!-- podebljan -->
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#FF4F7A"/>
+                                <Setter TargetName="Border" Property="BorderThickness" Value="2"/>
+                                <!-- podebljan -->
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- Pastelni ComboBox -->
+        <Style x:Key="PastelComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="#FFF7FA"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="BorderBrush" Value="#FFDEE9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+
+        <!-- Pastelni ListBox -->
+        <Style x:Key="PastelListBoxStyle" TargetType="ListBox">
+            <Setter Property="Background" Value="#FFF7FA"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="BorderBrush" Value="#FFDEE9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+        </Style>
+
+
+        <!-- Pastelni TextBlock za naslove -->
+        <Style x:Key="PastelTitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#2E4C6D"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+
+        <!-- Pastelni ScrollViewer -->
+        <Style TargetType="ScrollViewer">
+            <Setter Property="Background" Value="#FFF0F5"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+
+        <!-- Converter for boolean to visibility -->
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+    </UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Filter Section -->
-        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="20,20,20,10" VerticalAlignment="Top">
-            <StackPanel Width="130" Margin="0,0,10,0">
-                <TextBlock Text="City:"/>
-                <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,0"/>
+        <!-- Pretraga -->
+        <Grid Margin="20,20,20,10" Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <TextBlock Text="City:" FontWeight="Bold"/>
+                <TextBox Text="{Binding City}" Style="{StaticResource RoundedTextBoxStyle}" Margin="0,5,0,0"/>
             </StackPanel>
-            <StackPanel Width="130" Margin="0,0,10,0">
-                <TextBlock Text="State:"/>
-                <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,0"/>
+            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                <TextBlock Text="State:" FontWeight="Bold"/>
+                <TextBox Text="{Binding Country}" Style="{StaticResource RoundedTextBoxStyle}" Margin="0,5,0,0"/>
             </StackPanel>
-            <StackPanel Width="130" Margin="0,0,10,0">
-                <TextBlock Text="Language:"/>
-                <TextBox Text="{Binding Language, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,0"/>
+            <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                <TextBlock Text="Language:" FontWeight="Bold"/>
+                <TextBox Text="{Binding Language}" Style="{StaticResource RoundedTextBoxStyle}" Margin="0,5,0,0"/>
             </StackPanel>
-            <StackPanel Width="130" Margin="0,0,10,0">
-                <TextBlock Text="Duration (in hours):"/>
-                <TextBox Text="{Binding DurationText, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,0"/>
+            <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                <TextBlock Text="Duration (in hours):" FontWeight="Bold"/>
+                <TextBox Text="{Binding DurationText}" Style="{StaticResource RoundedTextBoxStyle}" Margin="0,5,0,0"/>
             </StackPanel>
-            <StackPanel Width="130">
-                <TextBlock Text="Number of people:"/>
-                <TextBox Text="{Binding PeopleText, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,0"/>
+            <StackPanel Grid.Column="4" Margin="0,0,20,0">
+                <TextBlock Text="Number of people:" FontWeight="Bold"/>
+                <TextBox Text="{Binding PeopleText}" Style="{StaticResource RoundedTextBoxStyle}" Margin="0,5,0,0"/>
             </StackPanel>
 
-            <Button Content="Search" Width="100" Height="40" Margin="20,20,0,0"
-                    Command="{Binding SearchCommand}"/>
-        </StackPanel>
+            <Button Grid.Column="5" Style="{StaticResource RoundedButtonStyle}" Command="{Binding SearchCommand}" Margin="0,22,10,0" Width="120">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Image Source="pack://application:,,,/Resources/Images/Tourist/Icons/search_icon.png" Width="18" Height="18" Margin="0,0,6,0"/>
+                    <TextBlock Text="Search" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
 
-        <!-- Tour List -->
-        <ScrollViewer Grid.Row="1" Margin="20" VerticalScrollBarVisibility="Auto">
-            <ListBox ItemsSource="{Binding Tours}" SelectedItem="{Binding SelectedTour}">
+            <Button Grid.Column="6" Style="{StaticResource RoundedButtonStyle}" Command="{Binding ClearCommand}" Margin="0,22,0,0" Width="120">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Image Source="pack://application:,,,/Resources/Images/Tourist/Icons/clear_icon.png" Width="18" Height="18" Margin="0,0,6,0"/>
+                    <TextBlock Text="Clear" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- Lista tura -->
+        <ScrollViewer Grid.Row="1" Margin="20,0,20,0" VerticalScrollBarVisibility="Auto">
+            <ListBox ItemsSource="{Binding Tours}" SelectedItem="{Binding SelectedTour}" HorizontalContentAlignment="Stretch">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="8" Margin="0,0,0,10" Padding="10" Background="White">
-                            <DockPanel>
-                                <Image Source="{Binding ImagePath}" Width="140" Height="90" Stretch="UniformToFill" Margin="0,0,10,0" DockPanel.Dock="Left"/>
-                                <StackPanel VerticalAlignment="Top">
-                                    <TextBlock Text="{Binding TourName}" FontSize="16" FontWeight="Bold" Foreground="#2E4C6D" Margin="0,0,0,5"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="220"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Image Carousel -->
+                                <Grid Grid.Column="0" Width="140" Height="90" Margin="0,0,10,0">
+                                    <Image Source="{Binding CurrentImagePath}" Stretch="UniformToFill"/>
+
+                                    <!-- Navigation buttons - visible only on mouse over -->
+                                    <Grid x:Name="NavigationOverlay" Opacity="0" Background="Transparent">
+                                        <Grid.Triggers>
+                                            <EventTrigger RoutedEvent="MouseEnter">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                            <EventTrigger RoutedEvent="MouseLeave">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </Grid.Triggers>
+
+                                        <!-- Previous button -->
+                                        <Button HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                                Width="30" Height="30" 
+                                                Background="#80000000" 
+                                                BorderBrush="Transparent"
+                                                Cursor="Hand"
+                                                Command="{Binding DataContext.PreviousImageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" 
+                                                            CornerRadius="15">
+                                                        <TextBlock Text="◀" Foreground="White" 
+                                                                   FontSize="14" 
+                                                                   HorizontalAlignment="Center" 
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#B0000000"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+
+                                        <!-- Next button -->
+                                        <Button HorizontalAlignment="Right" VerticalAlignment="Center" 
+                                                Width="30" Height="30" 
+                                                Background="#80000000" 
+                                                BorderBrush="Transparent"
+                                                Cursor="Hand"
+                                                Command="{Binding DataContext.NextImageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" 
+                                                            CornerRadius="15">
+                                                        <TextBlock Text="▶" Foreground="White" 
+                                                                   FontSize="14" 
+                                                                   HorizontalAlignment="Center" 
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#B0000000"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+
+                                        <!-- Image counter -->
+                                        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" 
+                                                Background="#80000000" 
+                                                CornerRadius="8" 
+                                                Padding="6,2"
+                                                Margin="0,0,0,5"
+                                                Visibility="{Binding HasMultipleImages, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding ImageCounterText}" 
+                                                       Foreground="White" 
+                                                       FontSize="10"/>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+
+                                <!-- Informacije -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding TourName}" FontSize="16" FontWeight="Bold" Foreground="Black" Margin="0,0,0,5"/>
                                     <StackPanel Orientation="Horizontal">
                                         <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="18" Height="18" Margin="0,0,5,0"/>
                                         <TextBlock Text="{Binding LocationText}"/>
@@ -80,38 +369,25 @@
                                                    ToolTip="Broj mesta koji je trenutno slobodan na turi."/>
                                     </StackPanel>
                                 </StackPanel>
-                            </DockPanel>
+
+                                <!-- Dugmići desno -->
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0">
+                                    <Button Content="See Details"
+                                            Style="{StaticResource RoundedButtonStyle}"
+                                            Width="120" Height="36" Margin="0,0,0,10"
+                                            Command="{Binding DataContext.SeeDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    <Button Content="Book"
+                                            Style="{StaticResource RoundedButtonStyle}"
+                                            Width="120" Height="36"
+                                            Command="{Binding DataContext.BookCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
         </ScrollViewer>
-
-        <!-- Bottom Buttons -->
-        <Grid Grid.Row="2" Margin="20,10,20,20">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <!-- Logout dugme skroz levo -->
-            <Button Content="🚪 Log Out"
-                    Width="100"
-                    Height="35"
-                    Margin="0,0,10,0"
-                    Background="#f2f2f2"
-                    Foreground="Black"
-                    FontWeight="SemiBold"
-                    Command="{Binding LogoutCommand}"
-                    Grid.Column="0"/>
-
-            <!-- Ostala dugmad desno -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1">
-                <Button Content="My Tours" Width="100" Height="35" Margin="0,0,10,0" Command="{Binding MyToursCommand}"/>
-                <Button Content="Book now" Width="100" Height="35" Margin="0,0,10,0" Command="{Binding BookCommand}"/>
-                <Button Content="Request" Width="97" Margin="0,0,10,0" Command="{Binding RequestCommand}"/>
-                <Button Content="Close" Width="100" Height="35" Command="{Binding CloseCommand}"/>
-            </StackPanel>
-        </Grid>
     </Grid>
-</Window>
+</UserControl>

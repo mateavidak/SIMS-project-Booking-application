@@ -49,7 +49,7 @@ namespace BookingApp.Services
                 return (false, msg);
 
             UpdateTourStartTime(tourStartTime, numberOfPeople);
-            var newReservation = CreateReservation(selectedTour, enteredTourists);
+            var newReservation = CreateReservation(selectedTour, enteredTourists, tourStartTime);
 
             foreach (var t in enteredTourists)
             {
@@ -85,14 +85,16 @@ namespace BookingApp.Services
             _tourStartRepo.Update(tourStartTime);
         }
 
-        private TourReservation CreateReservation(Tour selectedTour, List<Tourists> enteredTourists)
+        private TourReservation CreateReservation(Tour selectedTour, List<Tourists> enteredTourists, TourStartTime tourStartTime)
         {
             return new TourReservation
             {
-                TourReservationId = GenerateUniqueReservationId(),
+                TourReservationId = 0, // Biće postavljen u Save()
                 TourId = selectedTour.Id,
+                TourStartTimeId = tourStartTime.Id,
                 TourName = selectedTour.Name,
                 ReservationDate = DateTime.Now,
+                Tour = selectedTour,
                 Tourists = new List<Tourists>(enteredTourists)
             };
         }

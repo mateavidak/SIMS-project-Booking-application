@@ -1,119 +1,217 @@
 ﻿using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
+using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 
 namespace BookingApp.Repositories
 {
     public class TourReservationRepository : ITourReservationRepository
     {
-        private const string ReservationPath = "../../../Resources/Data/tour_reservations.csv";
-        private const string TouristsPath = "../../../Resources/Data/tourists.csv";
-
+        private const string FilePath = "../../../Resources/Data/tour_reservations.csv";
+        private readonly Serializer<TourReservation> _serializer;
+        private readonly TouristRepository _touristRepository;
         private List<TourReservation> _reservations;
-        private List<Tourists> _tourists;
 
         public TourReservationRepository()
         {
-            LoadData();
-        }
-
-        private void LoadData()
-        {
-            _tourists = LoadCsv(TouristsPath, parts => new Tourists
-            {
-                TouristId = int.Parse(parts[0]),
-                FirstName = parts[1],
-                LastName = parts[2],
-                Age = int.Parse(parts[3]),
-                ReservationId = int.Parse(parts[4]),
-                JoinedKeyPoint = int.Parse(parts[5]),
-                TourStartTimeId = int.Parse(parts[6]),
-                HasArrived = bool.Parse(parts[7])
-            });
-
-            var allTours = new TourRepository().GetAll();
-
-            _reservations = LoadCsv(ReservationPath, parts =>
-            {
-                var res = new TourReservation
-                {
-                    TourReservationId = int.Parse(parts[0]),
-                    TourId = int.Parse(parts[1]),
-                    Tourists = parts[3].Split(',', StringSplitOptions.RemoveEmptyEntries)
-                                      .Select(id => _tourists.FirstOrDefault(t => t.TouristId == int.Parse(id)))
-                                      .Where(t => t != null)
-                                      .Select(t => { t.ReservationId = int.Parse(parts[0]); return t; })
-                                      .ToList()
-                };
-                var tour = allTours.FirstOrDefault(t => t.Id == res.TourId);
-                res.Tour = tour;
-                res.TourName = tour?.Name;
-                res.ReservationDate = tour?.TourStartTimes.FirstOrDefault()?.DateStart ?? DateTime.Today;
-                return res;
-            });
-        }
-
-        private List<T> LoadCsv<T>(string path, Func<string[], T> parser)
-        {
-            if (!File.Exists(path)) return new List<T>();
-            return File.ReadAllLines(path)
-                       .Select(line => parser(line.Split('|')))
-                       .ToList();
-        }
-
-        private void SaveData()
-        {
-            File.WriteAllLines(TouristsPath, _tourists.Select(t =>
-                $"{t.TouristId}|{t.FirstName}|{t.LastName}|{t.Age}|{t.ReservationId}|{t.JoinedKeyPoint}|{t.TourStartTimeId}|{t.HasArrived}"
-            ));
-
-            File.WriteAllLines(ReservationPath, _reservations.Select(r =>
-                $"{r.TourReservationId}|{r.TourId}|{r.TouristNumber}|{string.Join(",", r.Tourists.Select(t => t.TouristId))}"
-            ));
-        }
-
-        private void CommitChanges(Action<List<TourReservation>> action)
-        {
-            action(_reservations);
-            _tourists = _reservations.SelectMany(r => r.Tourists).ToList();
-            SaveData();
+            _serializer = new Serializer<TourReservation>();
+            _touristRepository = new TouristRepository();
+            _reservations = _serializer.FromCSV(FilePath);
+            Console.WriteLine($"Loaded {_reservations.Count} reservations from {FilePath}");
         }
 
         public TourReservation Save(TourReservation reservation)
         {
-            reservation.TourReservationId = NextId();
-            CommitChanges(res => res.Add(reservation));
-            return reservation;
+            try
+            {
+                Console.WriteLine($"=== STARTING SAVE RESERVATION ===");
+                Console.WriteLine($"Reservation data: TourID={reservation.TourId}, TourStartTimeID={reservation.TourStartTimeId}");
+                Console.WriteLine($"Number of tourists: {reservation.Tourists.Count}");
+
+                if (reservation.TourReservationId == 0)
+                {
+                    reservation.TourReservationId = NextId();
+                    Console.WriteLine($"Generated new reservation ID: {reservation.TourReservationId}");
+                }
+
+                // Sačuvaj turiste prvo
+                Console.WriteLine($"=== SAVING TOURISTS ===");
+                foreach (var tourist in reservation.Tourists)
+                {
+                    tourist.ReservationId = reservation.TourReservationId;
+                    Console.WriteLine($"About to save tourist: {tourist.FirstName} {tourist.LastName}");
+
+                    if (tourist.TouristId == 0)
+                    {
+                        tourist.TouristId = _touristRepository.NextId();
+                        Console.WriteLine($"Generated tourist ID: {tourist.TouristId}");
+                    }
+
+                    var savedTourist = _touristRepository.Save(tourist);
+                    Console.WriteLine($"Saved tourist: {savedTourist.FirstName} (ID: {savedTourist.TouristId})");
+                }
+
+                // Sačuvaj rezervaciju
+                Console.WriteLine($"=== SAVING RESERVATION ===");
+                _reservations = _serializer.FromCSV(FilePath);
+                Console.WriteLine($"Current reservations count before add: {_reservations.Count}");
+
+                _reservations.Add(reservation);
+                Console.WriteLine($"Current reservations count after add: {_reservations.Count}");
+
+                _serializer.ToCSV(FilePath, _reservations);
+                Console.WriteLine($"Called ToCSV for file: {FilePath}");
+
+                // Proveri da li je stvarno sačuvano
+                var reloadedReservations = _serializer.FromCSV(FilePath);
+                Console.WriteLine($"After save, file contains {reloadedReservations.Count} reservations");
+
+                Console.WriteLine($"=== SAVE COMPLETED SUCCESSFULLY ===");
+                return reservation;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"ERROR in Save: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+                throw;
+            }
         }
 
         public TourReservation Update(TourReservation reservation)
         {
-            CommitChanges(res =>
+            try
             {
-                int index = res.FindIndex(r => r.TourReservationId == reservation.TourReservationId);
-                if (index >= 0) res[index] = reservation;
-            });
-            return reservation;
+                _reservations = _serializer.FromCSV(FilePath);
+                var index = _reservations.FindIndex(r => r.TourReservationId == reservation.TourReservationId);
+
+                if (index >= 0)
+                {
+                    _reservations[index] = reservation;
+                    _serializer.ToCSV(FilePath, _reservations);
+
+                    // Ažuriraj turiste
+                    foreach (var tourist in reservation.Tourists)
+                    {
+                        _touristRepository.Update(tourist);
+                    }
+
+                    Console.WriteLine($"Updated reservation ID: {reservation.TourReservationId}");
+                }
+                else
+                {
+                    Console.WriteLine($"Reservation ID {reservation.TourReservationId} not found for update");
+                }
+
+                return reservation;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating reservation: {ex.Message}");
+                throw;
+            }
         }
 
         public void Delete(TourReservation reservation)
         {
-            CommitChanges(res => res.RemoveAll(r => r.TourReservationId == reservation.TourReservationId));
+            try
+            {
+                _reservations = _serializer.FromCSV(FilePath);
+                var removed = _reservations.RemoveAll(r => r.TourReservationId == reservation.TourReservationId);
+
+                if (removed > 0)
+                {
+                    _serializer.ToCSV(FilePath, _reservations);
+
+                    // Obriši povezane turiste
+                    foreach (var tourist in reservation.Tourists)
+                    {
+                        _touristRepository.Delete(tourist);
+                    }
+
+                    Console.WriteLine($"Deleted {removed} reservation(s) with ID: {reservation.TourReservationId}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting reservation: {ex.Message}");
+                throw;
+            }
         }
 
         public void SaveAll(List<TourReservation> reservations)
         {
-            CommitChanges(_ => _reservations = reservations);
+            try
+            {
+                _serializer.ToCSV(FilePath, reservations);
+                Console.WriteLine($"Saved all {reservations.Count} reservations");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error saving all reservations: {ex.Message}");
+                throw;
+            }
         }
 
-        public List<TourReservation> GetAll() => _reservations;
+        public List<TourReservation> GetAll()
+        {
+            try
+            {
+                _reservations = _serializer.FromCSV(FilePath);
 
-        public TourReservation GetById(int id) =>
-            _reservations.FirstOrDefault(r => r.TourReservationId == id);
+                // Učitaj turiste za svaku rezervaciju
+                foreach (var reservation in _reservations)
+                {
+                    reservation.Tourists = _touristRepository.GetByReservationId(reservation.TourReservationId);
+                }
 
-        public int NextId() => _reservations.Count > 0 ? _reservations.Max(r => r.TourReservationId) + 1 : 1;
+                return _reservations;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error getting all reservations: {ex.Message}");
+                return new List<TourReservation>();
+            }
+        }
+
+        public TourReservation GetById(int id)
+        {
+            try
+            {
+                _reservations = _serializer.FromCSV(FilePath);
+                var reservation = _reservations.FirstOrDefault(r => r.TourReservationId == id);
+
+                if (reservation != null)
+                {
+                    reservation.Tourists = _touristRepository.GetByReservationId(id);
+                }
+
+                return reservation;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error getting reservation by ID {id}: {ex.Message}");
+                return null;
+            }
+        }
+
+        public int NextId()
+        {
+            try
+            {
+                _reservations = _serializer.FromCSV(FilePath);
+                if (_reservations.Count < 1)
+                {
+                    return 1;
+                }
+                return _reservations.Max(r => r.TourReservationId) + 1;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error getting next ID: {ex.Message}");
+                return 1;
+            }
+        }
     }
 }

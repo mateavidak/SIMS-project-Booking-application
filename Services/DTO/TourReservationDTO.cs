@@ -8,6 +8,7 @@ namespace BookingApp.Services.DTO
     {
         public int TourReservationId { get; set; }
         public int TourId { get; set; }
+        public int TourStartTimeId { get; set; } // Dodano
         public string TourName { get; set; }
         public TourDTO Tour { get; set; }
         public List<TouristDTO> Tourists { get; set; } = new();
@@ -21,6 +22,7 @@ namespace BookingApp.Services.DTO
             {
                 TourReservationId = r.TourReservationId,
                 TourId = r.TourId,
+                TourStartTimeId = r.TourStartTimeId, // Dodano
                 TourName = r.TourName,
                 Tourists = (r.Tourists ?? new List<Tourists>()).ConvertAll(TouristDTO.FromDomain),
                 ReservationDate = r.ReservationDate
@@ -33,6 +35,7 @@ namespace BookingApp.Services.DTO
             {
                 TourReservationId = this.TourReservationId,
                 TourId = this.TourId,
+                TourStartTimeId = this.TourStartTimeId, // Dodano
                 TourName = this.TourName,
                 Tourists = (this.Tourists ?? new List<TouristDTO>()).ConvertAll(t => t.ToDomain()),
                 ReservationDate = this.ReservationDate

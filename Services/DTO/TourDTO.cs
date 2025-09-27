@@ -84,6 +84,7 @@ namespace BookingApp.Services.DTO
         public int KeyPointsCount => KeyPoints?.Count ?? 0;
         public int TourStartTimesCount => TourStartTimes?.Count ?? 0;
         public int ImagesCount => Images?.Count ?? 0;
+        private int _currentImageIndex = 0;
 
         public Location Location => new Location { City = City, Country = Country };
 
@@ -169,5 +170,46 @@ namespace BookingApp.Services.DTO
         public string ImagePath => Images != null && Images.Count > 0
             ? Images[0].Path
             : "../../Resources/Images/Owner/Icons/tour_default.png";
+
+        public string CurrentImagePath
+        {
+            get
+            {
+                if (Images == null || Images.Count == 0)
+                    return "../../Resources/Images/Owner/Icons/tour_default.png";
+
+                return Images[_currentImageIndex].Path;
+            }
+        }
+
+        public bool HasMultipleImages => true; 
+
+        public string ImageCounterText => Images != null && Images.Count > 0 ? $"{_currentImageIndex + 1}/{Images.Count}" : "0/0";
+
+        public string TourName => Name;
+
+        public void NextImage()
+        {
+            if (Images != null && Images.Count > 1)
+            {
+                _currentImageIndex = (_currentImageIndex + 1) % Images.Count;
+                OnPropertyChanged(nameof(CurrentImagePath));
+                OnPropertyChanged(nameof(ImagePath));
+                OnPropertyChanged(nameof(ImageCounterText));
+            }
+        }
+
+        public void PreviousImage()
+        {
+            if (Images != null && Images.Count > 1)
+            {
+                _currentImageIndex = (_currentImageIndex - 1 + Images.Count) % Images.Count;
+                OnPropertyChanged(nameof(CurrentImagePath));
+                OnPropertyChanged(nameof(ImagePath));
+                OnPropertyChanged(nameof(ImageCounterText));
+            }
+        }
+
+
     }
 }
