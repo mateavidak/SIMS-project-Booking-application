@@ -1,0 +1,142 @@
+﻿<UserControl x:Class="BookingApp.View.Owner.MyAccommodations"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="#f9f9f9" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="My accommodations"
+                   FontSize="20" FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <Border Grid.Row="1"
+                Background="White" Padding="12"
+                CornerRadius="6" BorderBrush="#ddd"
+                BorderThickness="1" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Country:" VerticalAlignment="Center" Margin="0,0,5,0" FontSize="14"/>
+                <ComboBox Width="120"
+                          ItemsSource="{Binding Countries}"
+                          SelectedItem="{Binding SelectedCountry}"
+                          Margin="0,0,15,0"/>
+
+                <TextBlock Text="City:" VerticalAlignment="Center" Margin="0,0,5,0" FontSize="14"/>
+                <ComboBox Width="120"
+                          ItemsSource="{Binding Cities}"
+                          SelectedItem="{Binding SelectedCity}"
+                          Margin="0,0,15,0"/>
+
+                <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,5,0" FontSize="14"/>
+                <TextBox Width="150"
+                         Text="{Binding SearchName, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,15,0"/>
+
+                <Button Content="Search"
+                        Width="90" Height="28" FontSize="14"
+                        Background="#2196F3" Foreground="White"
+                        BorderThickness="0"
+                        Command="{Binding SearchCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <Button Grid.Row="2"
+                Content="Register accommodation"
+                Width="200" Height="35" FontSize="14"
+                HorizontalAlignment="Left"
+                Background="#2196F3" Foreground="White"
+                BorderThickness="0"
+                Margin="0,0,0,20"
+                Command="{Binding AccommodationRegistrationCommand}"/>
+
+        <ScrollViewer Grid.Row="3"
+                      VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding FilteredAccommodations}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#ddd" BorderThickness="1"
+                                CornerRadius="8" Margin="12"
+                                Background="#f5f5f5"
+                                Width="385" Height="165">
+                            <Border.Effect>
+                                <DropShadowEffect Color="Gray" BlurRadius="6" ShadowDepth="2"/>
+                            </Border.Effect>
+
+                            <StackPanel Margin="10">
+                                <TextBlock Text="{Binding Name}"
+                                           FontSize="17" FontWeight="Bold"
+                                           Foreground="#2196F3"
+                                           Margin="0,0,0,8"/>
+
+                                <DockPanel>
+                                    <Grid Width="180" Height="120" DockPanel.Dock="Left" Margin="0,0,10,0">
+                                        <Image Source="{Binding CurrentImage}" Stretch="UniformToFill"/>
+
+                                        <Button Content="◀"
+                                                Command="{Binding PreviousImageCommand}"
+                                                Width="22" Height="22"
+                                                HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                Margin="2,0,0,0"
+                                                Background="#66000000" Foreground="White"
+                                                BorderThickness="0"/>
+
+                                        <Button Content="▶"
+                                                Command="{Binding NextImageCommand}"
+                                                Width="22" Height="22"
+                                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                Margin="0,0,2,0"
+                                                Background="#66000000" Foreground="White"
+                                                BorderThickness="0"/>
+                                    </Grid>
+
+                                    <StackPanel VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <Image Source="pack://application:,,,/Resources/Images/Owner/Icons/location.png"
+                                                   Width="18" Height="18" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding LocationText}" FontSize="14"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Image Source="pack://application:,,,/Resources/Images/Owner/Icons/house.png"
+                                                   Width="19" Height="19" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding Type}" FontSize="14"/>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Image Source="pack://application:,,,/Resources/Images/Owner/Icons/capacity.png"
+                                                   Width="18" Height="18" Margin="0,0,5,0"/>
+                                            <TextBlock FontSize="14">
+                                                <Run Text="Max: "/>
+                                                <Run Text="{Binding MaxGuests}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Image Source="pack://application:,,,/Resources/Images/Owner/Icons/calendar.png"
+                                                   Width="18" Height="18" Margin="0,0,5,0"/>
+                                            <TextBlock FontSize="14">
+                                                <Run Text="Min days: "/>
+                                                <Run Text="{Binding MinReservationDays}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -9,12 +9,16 @@ namespace BookingApp.Services
 {
     public class OwnerMainService
     {
-        private readonly AccommodationService _accommodationService;
-        private readonly LocationService _locationService;
-        private readonly GuestRatingService _guestRatingService;
-        private readonly GuestReviewService _guestReviewService;
-        private readonly ReservationReschedulingRequestService _reschedulingService;
-        private readonly AccommodationReservationService _reservationService;
+        public AccommodationService _accommodationService;
+        public LocationService _locationService;
+        public GuestRatingService _guestRatingService;
+        public GuestReviewService _guestReviewService;
+        public ReservationReschedulingRequestService _reschedulingService;
+        public AccommodationReservationService _reservationService;
+        public ImageService _imageService;
+        public NotificationService _notificationService;
+        private readonly StatisticsService _statisticsService;
+        private readonly ForumService _forumService;
 
         public OwnerMainService(
             AccommodationService accommodationService,
@@ -22,7 +26,11 @@ namespace BookingApp.Services
             GuestRatingService guestRatingService,
             GuestReviewService guestReviewService,
             ReservationReschedulingRequestService reschedulingService,
-            AccommodationReservationService reservationService)
+            AccommodationReservationService reservationService,
+            ImageService imageService,
+            NotificationService notificationService,
+            StatisticsService statisticsService,
+            ForumService forumService)
         {
             _accommodationService = accommodationService;
             _locationService = locationService;
@@ -30,6 +38,10 @@ namespace BookingApp.Services
             _guestReviewService = guestReviewService;
             _reschedulingService = reschedulingService;
             _reservationService = reservationService;
+            _imageService = imageService;
+            _notificationService = notificationService;
+            _statisticsService = statisticsService;
+            _forumService = forumService;
         }
 
         public IEnumerable<AccommodationDTO> GetAccommodationsForOwner(int ownerId)
@@ -44,6 +56,10 @@ namespace BookingApp.Services
                 .ToList();
         }
 
+        public ImageService GetImageService()
+        {
+            return _imageService;
+        }
         public bool HasPendingRatings(int ownerId)
         {
             var pending = _guestRatingService.GetPendingRatingsForOwner(ownerId);
@@ -89,6 +105,17 @@ namespace BookingApp.Services
         {
             return _guestRatingService.GetPendingRatingsForOwner(ownerId);
         }
-
+        public NotificationService GetNotificationService()
+        {
+            return _notificationService;
+        }
+        public StatisticsService GetStatisticsService()
+        {
+            return _statisticsService;
+        }
+        public ForumService GetForumService() 
+        { 
+            return _forumService; 
+        }
     }
 }

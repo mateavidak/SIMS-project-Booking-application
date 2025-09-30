@@ -44,8 +44,8 @@ namespace BookingApp.Services
                     GuestUsername = rating.Guest.Username,
                     AccommodationName = rating.Accommodation.Name,
                     Period = period,
-                    CleanlinessStars = StarsFromRating(rating.Cleanliness),
-                    CorrectnessStars = StarsFromRating(rating.OwnerCorrectness),
+                    Cleanliness = rating.Cleanliness,
+                    Correctness = rating.OwnerCorrectness,
                     Comment = rating.Comment,
                     Images = rating.ImagePaths
                 });
@@ -54,10 +54,5 @@ namespace BookingApp.Services
             return displayList;
         }
 
-        private string StarsFromRating(int rating)
-        {
-            return new string('★', rating) + new string('☆', 5 - rating);
-        }
     }
 }
-

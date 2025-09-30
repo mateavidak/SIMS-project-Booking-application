@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media.Imaging;
 using System.Xml.Linq;
 
 namespace BookingApp.Domain.Models
@@ -27,6 +28,25 @@ namespace BookingApp.Domain.Models
         {
             Path = path;
         }
+
+        public BitmapImage Bitmap
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(Path)) return null;
+
+                try
+                {
+                    var fullPath = System.IO.Path.GetFullPath(Path);
+                    return new BitmapImage(new Uri(fullPath, UriKind.Absolute));
+                }
+                catch
+                {
+                    return null;
+                }
+            }
+        }
+
         public string[] ToCSV()
         {
             string[] csvValues = { 

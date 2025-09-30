@@ -90,5 +90,16 @@ namespace BookingApp.Services
                 _reservationRepository.Save();
             }
         }
+        public List<AccommodationReservation> GetAllReservations()
+        {
+            return _reservationRepository.GetAll();
+        }
+        public List<AccommodationReservation> GetReservationsByOwner(int ownerId)
+        {
+            return _reservationRepository.GetAll()
+                        .Where(r => r.Accommodation.OwnerId == ownerId)
+                        .ToList();
+        }
+
     }
 }

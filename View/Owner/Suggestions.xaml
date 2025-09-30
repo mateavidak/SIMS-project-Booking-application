@@ -1,0 +1,74 @@
+﻿<UserControl x:Class="BookingApp.View.Owner.Suggestions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BookingApp.View.Owner"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Border Background="White" CornerRadius="10" Padding="20" BorderBrush="#0078D7" BorderThickness="2">
+        <StackPanel>
+            <TextBlock Text="Suggestions based on reservation statistics from the past month"
+                       FontWeight="Bold" FontSize="18" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="10">
+                    <TextBlock Text="Most popular locations:" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,10"/>
+                    <ListBox ItemsSource="{Binding PopularLocations}" 
+                             IsHitTestVisible="False"
+                             Focusable="False">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Button Content="Register new accommodation"
+                            Command="{Binding RegisterCommand}"
+                            Margin="0,10,12,0"
+                            Width="200" Height="33" FontSize="14"
+                            Background="#2196F3" Foreground="White"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="10">
+                    <TextBlock Text="Least popular locations:" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,10"/>
+                    <ListBox ItemsSource="{Binding UnpopularLocations}"
+                             SelectedItem="{Binding SelectedUnpopularLocation}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="Accommodations on selected location:" FontWeight="SemiBold" FontSize="16" Margin="0,20,0,10"/>
+                    <ListBox ItemsSource="{Binding AccommodationsOnSelectedLocation}"
+                             SelectedItem="{Binding SelectedAccommodation}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="(" />
+                                    <TextBlock Text="{Binding Location.City}" />
+                                    <TextBlock Text=", " />
+                                    <TextBlock Text="{Binding Location.Country}" />
+                                    <TextBlock Text=")" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Button Content="Remove accommodation"
+                            Command="{Binding RemoveCommand}"
+                            Margin="0,10,0,0"
+                            Width="190" Height="33" FontSize="14"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

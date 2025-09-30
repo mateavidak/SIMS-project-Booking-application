@@ -57,6 +57,20 @@ namespace BookingApp.Repositories
         {
             return _accommodations.Where(a => a.OwnerId == ownerId).ToList();
         }
+        public bool HasAccommodation(int ownerId, int locationId)
+        {
+            _accommodations = _serializer.FromCSV(FilePath);
+            return _accommodations.Any(a => a.OwnerId == ownerId && a.LocationId == locationId);
+        }
 
+        public List<int> GetOwnerIdsByLocation(int locationId)
+        {
+            _accommodations = _serializer.FromCSV(FilePath);
+            return _accommodations
+                .Where(a => a.LocationId == locationId)
+                .Select(a => a.OwnerId)
+                .Distinct()
+                .ToList();
+        }
     }
 }

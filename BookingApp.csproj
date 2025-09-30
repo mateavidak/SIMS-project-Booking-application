@@ -26,23 +26,40 @@
     <None Remove="Resources\Images\GuideIcons\england.png" />
     <None Remove="Resources\Images\GuideIcons\serbia1.png" />
     <None Remove="Resources\Images\Guide\athens.jpg" />
-    <None Remove="Resources\Images\Guide\belgrade-serbia.jpg" />
+    <None Remove="Resources\Images\Guide\belgrade-serbia.jpg" /> 
     <None Remove="Resources\Images\Guide\BG.jpg" />
     <None Remove="Resources\Images\Guide\budapest.jpg" />
     <None Remove="Resources\Images\Guide\fortress.jpg" />
     <None Remove="Resources\Images\Guide\louvre.jpg" />
-    <None Remove="Resources\Images\Guide\nice.jpg" />
+    <None Remove="Resources\Images\Guide\nice.jpg" /> 
     <None Remove="Resources\Images\Guide\paris.jpg" />
     <None Remove="Resources\Images\Guide\rome.jpg" />
     <None Remove="Resources\Images\Guide\vienna.jpg" />
     <None Remove="Resources\Images\hotelBB.jpg" />
     <None Remove="Resources\Images\Owner\Alisa.jpg" />
     <None Remove="Resources\Images\Owner\CottageMilan.jpeg" />
+    <None Remove="Resources\Images\Owner\Icons\accommodations.png" />
     <None Remove="Resources\Images\Owner\Icons\accommodationType.png" />
     <None Remove="Resources\Images\Owner\Icons\accType.png" />
-    <None Remove="Resources\Images\Owner\Icons\calendar.png" />
+    <None Remove="Resources\Images\Owner\Icons\apartment.png" />
+    <None Remove="Resources\Images\Owner\Icons\app_logo.png" />
+    <None Remove="Resources\Images\Owner\Icons\barChart.png" />
     <None Remove="Resources\Images\Owner\Icons\capacity.png" />
+    <None Remove="Resources\Images\Owner\Icons\forums.png" />
+    <None Remove="Resources\Images\Owner\Icons\guest.png" />
+    <None Remove="Resources\Images\Owner\Icons\guestNotVisited.png" />
+    <None Remove="Resources\Images\Owner\Icons\guestVisited.png" />
+    <None Remove="Resources\Images\Owner\Icons\house.png" />
     <None Remove="Resources\Images\Owner\Icons\location.png" />
+    <None Remove="Resources\Images\Owner\Icons\logout.png" />
+    <None Remove="Resources\Images\Owner\Icons\notifications.png" />
+    <None Remove="Resources\Images\Owner\Icons\owner.png" />
+    <None Remove="Resources\Images\Owner\Icons\pdf.png" />
+    <None Remove="Resources\Images\Owner\Icons\rating.png" />
+    <None Remove="Resources\Images\Owner\Icons\registration.png" />
+    <None Remove="Resources\Images\Owner\Icons\rescheduling.png" />
+    <None Remove="Resources\Images\Owner\Icons\statistics.png" />
+    <None Remove="Resources\Images\Owner\Icons\suggestions.png" />
     <None Remove="Resources\Images\Owner\Icons\user.png" />
     <None Remove="Resources\Images\Owner\Lisa.jpg" />
     <None Remove="Resources\Images\Owner\Mara.jpg" />
@@ -128,17 +145,20 @@
     <Content Include="Resources\Images\edit.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+
     <Content Include="Resources\Images\Guide\BG.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+
     <Content Include="Resources\Images\Guide\rome.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+
     <Content Include="Resources\Images\Guide\vienna.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\Owner\Boom.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Images\view.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -147,20 +167,19 @@
 
   <ItemGroup>
     <Content Include="Resources\Images\Owner\BB.jpg">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
     <PackageReference Include="FontAwesome.WPF" Version="4.7.0.9" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3485.44" />
-    <PackageReference Include="MigraDocCore.DocumentObjectModel" Version="1.3.67" />
-    <PackageReference Include="MigraDocCore.Rendering" Version="1.3.67" />
-    <PackageReference Include="PdfSharp-MigraDoc-GDI" Version="6.2.1" />
-    <PackageReference Include="QuestPDF" Version="2025.7.1" />
-    <PackageReference Include="SkiaSharp" Version="3.119.0" />
-    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.0" />
+    <PackageReference Include="PdfSharp" Version="1.50.5147" />
+    <PackageReference Include="PdfSharpCore" Version="1.3.67" />
+    <PackageReference Include="QuestPDF" Version="2025.7.2" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.8" />
   </ItemGroup>
 
   <ItemGroup>
@@ -170,10 +189,25 @@
     <Resource Include="Resources\Images\GuideIcons\serbia1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\Images\Owner\Alisa.jpg">
+    <Content Include="Resources\Images\Owner\Alisa.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Resources\Images\Owner\Icons\accommodations.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\accommodationType.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\apartment.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\app_logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\barChart.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\guestNotVisited.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\calendar.png">
@@ -182,25 +216,73 @@
     <Resource Include="Resources\Images\Owner\Icons\capacity.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\guest.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\guestVisited.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\help.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\forums.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\house.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\Owner\Icons\location.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\logout.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\notifications.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\owner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\pdf.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\pieChart.png">
+  	<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\rating.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\registration.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\rescheduling.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\reviews.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\statistics.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Owner\Icons\suggestions.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Owner\Icons\user.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\Images\Owner\Lisa.jpg">
+    <Content Include="Resources\Images\Owner\Lisa.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Resources\Images\Owner\Mara.jpg">
+    </Content>
+    <Content Include="Resources\Images\Owner\Mara.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Resources\Images\Owner\Maria.jpg">
+    </Content>
+    <Content Include="Resources\Images\Owner\Maria.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Resources\Images\Owner\Tara.jpg">
+    </Content>
+    <Content Include="Resources\Images\Owner\Tara.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Resources\Images\Tourist\Icons\airplane_icon.png">
+    </Content>
+     <Resource Include="Resources\Images\Tourist\Icons\airplane_icon.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\Tourist\Icons\notification_icon.png">
@@ -254,10 +336,6 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Resources\PDF\" />
   </ItemGroup>
 
 </Project>
