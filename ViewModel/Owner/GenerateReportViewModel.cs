@@ -57,11 +57,11 @@ namespace BookingApp.ViewModel.Owner
                 if (value == _canGenerate) return;
                 _canGenerate = value;
                 OnPropertyChanged();
-                _generateReportCommand?.RaiseCanExecuteChanged();
+                (_generateReportCommand as RelayCommand<object?>)?.RaiseCanExecuteChanged();
             }
         }
 
-        private readonly RelayCommand _generateReportCommand;
+        private readonly BookingApp.ViewModel.Guide.RelayCommand _generateReportCommand;
         public ICommand GenerateReportCommand => _generateReportCommand;
 
         public ICommand CancelCommand { get; }
@@ -78,8 +78,8 @@ namespace BookingApp.ViewModel.Owner
             _reschedulingService = service ?? throw new ArgumentNullException(nameof(service));
             _mainVm = mainVm ?? throw new ArgumentNullException(nameof(mainVm));
 
-            _generateReportCommand = new RelayCommand(GenerateReport, () => CanGenerate);
-            CancelCommand = new RelayCommand(Cancel);
+            _generateReportCommand = new BookingApp.ViewModel.Guide.RelayCommand(_ => GenerateReport(), _ => CanGenerate);
+            CancelCommand = new BookingApp.ViewModel.Guide.RelayCommand(_ => Cancel());
 
             UpdateCanGenerate();
         }

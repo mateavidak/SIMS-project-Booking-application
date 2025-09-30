@@ -52,10 +52,10 @@ namespace BookingApp.ViewModel.Owner
             }
         }
 
-        public RelayCommand AcceptCommand { get; }
-        public RelayCommand DeclineCommand { get; }
-        public RelayCommand RefreshCommand { get; }
-        public RelayCommand OpenReportCommand { get; }
+        public BookingApp.ViewModel.Guide.RelayCommand AcceptCommand { get; }
+        public BookingApp.ViewModel.Guide.RelayCommand DeclineCommand { get; }
+        public BookingApp.ViewModel.Guide.RelayCommand RefreshCommand { get; }
+        public BookingApp.ViewModel.Guide.RelayCommand OpenReportCommand { get; }
 
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string p = null)
@@ -71,10 +71,10 @@ namespace BookingApp.ViewModel.Owner
             _reschedulingService = reschedulingService;
             _mainVm = mainVm;
 
-            AcceptCommand = new RelayCommand(Accept, () => IsActionEnabled);
-            DeclineCommand = new RelayCommand(Decline, () => IsActionEnabled);
-            RefreshCommand = new RelayCommand(Load);
-            OpenReportCommand = new RelayCommand(OpenReport);
+            AcceptCommand = new BookingApp.ViewModel.Guide.RelayCommand(Accept, () => IsActionEnabled);
+            DeclineCommand = new BookingApp.ViewModel.Guide.RelayCommand(Decline, () => IsActionEnabled);
+            RefreshCommand = new BookingApp.ViewModel.Guide.RelayCommand(Load);
+            OpenReportCommand = new BookingApp.ViewModel.Guide.RelayCommand(OpenReport);
 
             Load();
         }

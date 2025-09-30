@@ -69,7 +69,7 @@ namespace BookingApp.ViewModel.Owner
             YearlyStatistics = new ObservableCollection<YearlyStatisticsDTO>();
             MonthlyStatistics = new ObservableCollection<MonthlyStatisticsDTO>();
 
-            ShowMonthlyStatisticsCommand = new RelayCommand(ShowMonthlyStatistics);
+            ShowMonthlyStatisticsCommand = new RelayCommand(_ => ShowMonthlyStatistics());
             ShowSuggestionsCommand = new RelayCommand(_ => ExecuteShowSuggestions());
             ShowChartsCommand = new RelayCommand(_ => _navigate?.Invoke(
                                 new AccommodationStatisticsChartsViewModel(_ownerId, _statisticsService,
