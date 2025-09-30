@@ -75,14 +75,14 @@ namespace BookingApp.ViewModel.Owner
             {
                 if (p == null) return;
                 int idx = p is int i ? i : int.Parse(p.ToString());
-                Cleanliness = idx + 1;          // 0..4  ->  1..5
+                Cleanliness = idx + 1;
             });
 
             SetRuleComplianceCommand = new RelayCommand(p =>
             {
                 if (p == null) return;
                 int idx = p is int i ? i : int.Parse(p.ToString());
-                RuleCompliance = idx + 1;       // 0..4  ->  1..5
+                RuleCompliance = idx + 1;
             });
 
             SaveCommand = new RelayCommand(SaveRating);
