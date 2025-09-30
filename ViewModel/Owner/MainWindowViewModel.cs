@@ -108,10 +108,10 @@ namespace BookingApp.ViewModel.Owner
                 )
             );
 
-            ShowForumsCommand = new RelayCommand(_ =>
+            /*ShowForumsCommand = new RelayCommand(_ =>
             {
                 CurrentView = BuildForumListViewModel();
-            });
+            });*/
 
 
             ShowNotificationsCommand = new RelayCommand(_ =>
@@ -138,7 +138,7 @@ namespace BookingApp.ViewModel.Owner
 
             LogoutCommand = new RelayCommand(_ => Logout());
         }
-        private ForumListViewModel BuildForumListViewModel()
+        /*private ForumListViewModel BuildForumListViewModel()
         {
             var vm = new ForumListViewModel(_mainService.GetForumService());
 
@@ -155,7 +155,7 @@ namespace BookingApp.ViewModel.Owner
             };
 
             return vm;
-        }
+        }*/
 
         private void Logout()
         {

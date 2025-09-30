@@ -13,8 +13,8 @@ using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Owner
 {
-    public class ForumListViewModel : INotifyPropertyChanged
-    {
+    public class ForumListViewModel //: INotifyPropertyChanged
+    {/*
         private readonly ForumService _forumService;
 
         public ObservableCollection<ForumDTO> Forums { get; } = new();
@@ -71,7 +71,7 @@ namespace BookingApp.ViewModel.Owner
             LoadCountries();
             Search();
         }
-
+        
         private void LoadCountries()
         {
             AvailableCountries.Clear();
@@ -94,8 +94,9 @@ namespace BookingApp.ViewModel.Owner
             foreach (var f in _forumService.SearchForums(Country, City))
                 Forums.Add(f);
         }
-
+        
         private void OnPropertyChanged([CallerMemberName] string p = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
+        */
     }
 }

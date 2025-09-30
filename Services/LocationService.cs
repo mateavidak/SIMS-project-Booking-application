@@ -1,6 +1,7 @@
 ﻿using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Repositories;
+using System.Collections.Generic;
 
 namespace BookingApp.Services
 {
@@ -24,6 +25,10 @@ namespace BookingApp.Services
         public Location Save(Location location)
         {
             return _locationRepository.Save(location);
+        }
+        public List<Location> GetAll()  
+        {
+            return _locationRepository.GetAll();
         }
     }
 }

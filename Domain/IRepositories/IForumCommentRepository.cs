@@ -9,9 +9,10 @@ namespace BookingApp.Domain.IRepositories
 {
     public interface IForumCommentRepository
     {
-        IEnumerable<ForumComment> GetByForum(int forumId);
-        ForumComment Add(ForumComment comment);
-        void IncrementReport(int commentId);
+        List<ForumComment> GetByForumId(int forumId);
+        void Save(ForumComment comment);
+       // IEnumerable<ForumComment> GetByForum(int forumId);
+       // ForumComment Add(ForumComment comment);
+       // void IncrementReport(int commentId);
     }
 }
-

@@ -14,8 +14,8 @@ using System.Windows;
 
 namespace BookingApp.ViewModel.Owner
 {
-    public class ForumDetailViewModel : INotifyPropertyChanged
-    {
+    public class ForumDetailViewModel //: INotifyPropertyChanged
+    {/*
         private readonly ForumService _forumService;
         private readonly int _currentUserId;
         private readonly bool _currentUserIsOwner;
@@ -154,6 +154,6 @@ namespace BookingApp.ViewModel.Owner
 
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string p = null) =>
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));*/
     }
 }

@@ -1,0 +1,244 @@
+﻿<Page x:Class="BookingApp.View.Guest.AccommodationOverviewPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:xctk="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+      Title="Accommodation overview"
+      Background="White">
+
+    <Page.Resources>
+        <Style x:Key="HelpButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#B0B0B0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#2196F3"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#2196F3" Height="50">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Booking App"
+                     FontSize="20"
+                     FontWeight="Bold"
+                     Foreground="White"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Center"
+                     Grid.Column="1"/>
+
+            <Button Content="≡"
+                  FontSize="40"
+                  Foreground="White"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  Margin="0,-8,0,0"
+                  Command="{Binding OpenDrawerCommand}"
+                  Grid.Column="2"/>
+        </Grid>
+
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+
+                <Button Style="{StaticResource HelpButtonStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="8,0,-3,3"
+                        ToolTip="Open tutorial"
+                        Command="{Binding OpenTutorialCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe MDL2 Assets"
+                                   Text="&#xE714;"
+                                   FontSize="18"
+                                   Margin="3,2,6,0"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="Need help?"
+                                   FontSize="15"
+                                   Foreground="#444"
+                                   Margin="0,0,6,0"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <TextBlock Text="Search filters"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Margin="118,5,0,14"
+                           Foreground="Black"/>
+
+                <StackPanel Orientation="Vertical" Margin="0,0,0,0">
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <TextBlock Text="🏠 Name:"  Width="140" FontSize="15" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        <TextBox Text="{Binding Name}"  Width="195" Height="28" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <TextBlock Text="🏙 City:" Width="140" FontSize="15" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        <TextBox Text="{Binding City}" Width="195" Height="28" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <TextBlock Text="🌍 Country:" Width="140" FontSize="15" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        <TextBox Text="{Binding Country}" Width="195" Height="28" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <TextBlock Text="👥 Guests number:" Width="140" FontSize="15" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        <xctk:IntegerUpDown
+                            Value="{Binding GuestsNumber, Mode=TwoWay}"
+                            Minimum="1"
+                            Maximum="20"
+                            Width="195" Height="28"
+                            Margin="10,0,0,0"
+                            PreviewTextInput="IntegerUpDown_PreviewTextInput"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <TextBlock Text="📅 Reservation days:" Width="140" FontSize="15" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        <xctk:IntegerUpDown 
+                            Value="{Binding ReservationDays, Mode=TwoWay}"
+                            Minimum="1"
+                            Maximum="60"
+                            Width="195" Height="28" 
+                            Margin="10,0,0,0"
+                            PreviewTextInput="IntegerUpDown_PreviewTextInput"/>
+                    </StackPanel>
+
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <TextBlock Text="🏘 Type:" Width="140" FontSize="15" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        <ComboBox SelectedValue="{Binding SelectedType}" 
+                                  SelectedValuePath="Content"
+                                  Width="195" Height="28" Margin="10,0,0,0">
+                            <ComboBoxItem Content="Any"/>
+                            <ComboBoxItem Content="Apartment"/>
+                            <ComboBoxItem Content="House"/>
+                            <ComboBoxItem Content="Cottage"/>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Background="#2196F3"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        FontSize="17"
+                        Height="45"
+                        Width="346"
+                        Margin="0,14,0,0"
+                        HorizontalAlignment="Center"
+                        Command="{Binding SearchCommand}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Segoe MDL2 Assets"
+                           Text="&#xE721;" FontSize="15" Margin="0,5,5,0"/>
+                        <TextBlock Text="SEARCH"/>
+                    </StackPanel>
+                </Button>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,7,10">
+                    <TextBlock Text="Flexible location?"
+               Foreground="Blue"
+               FontSize="17.5"
+               FontStyle="Italic"
+               TextDecorations="Underline"
+               Cursor="Hand"
+               VerticalAlignment="Center"
+               ToolTip="If you don't mind when and where you travel">
+                        <TextBlock.InputBindings>
+                            <MouseBinding Gesture="LeftClick"
+                          Command="{Binding OpenFlexibleSearchCommand}"/>
+                        </TextBlock.InputBindings>
+                    </TextBlock>
+
+                    <TextBlock Text="(?)"
+               Foreground="Gray"
+               FontSize="16"
+               Margin="5,-1,0,0"
+               VerticalAlignment="Center"
+               ToolTip="If you don't mind when and where you travel"/>
+                </StackPanel>
+
+
+
+                <TextBlock Text="Our offer"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           TextDecorations="Underline"
+                           Margin="6,7,0,10"/>
+
+                <ItemsControl ItemsSource="{Binding Accommodations}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Margin="5" Padding="10">
+                                <Border.InputBindings>
+                                    <MouseBinding Gesture="LeftClick"
+                                  Command="{Binding DataContext.AccommodationSelectedCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                  CommandParameter="{Binding}"/>
+                                </Border.InputBindings>
+                                <DockPanel>
+                                    <Image Source="{Binding ImagePath}" Width="120" Height="100" Stretch="UniformToFill" DockPanel.Dock="Left" Margin="0,0,10,0"/>
+                                    <StackPanel>
+                                        <TextBlock Margin="0,2,0,2">
+                            <Run Text="🏠 Name: " FontWeight="Bold"/>
+                            <Run Text="{Binding Name}"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,2,0,2">
+                            <Run Text="📍 Location: " FontWeight="Bold"/>
+                            <Run Text="{Binding Location}"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,2,0,2">
+                            <Run Text="🏘 Type: " FontWeight="Bold"/>
+                            <Run Text="{Binding Type}"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,2,0,2">
+                            <Run Text="👥 Max guests: " FontWeight="Bold"/>
+                            <Run Text="{Binding MaxGuests}"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,2,0,2">
+                            <Run Text="📅 Min days: " FontWeight="Bold"/>
+                            <Run Text="{Binding MinDays}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

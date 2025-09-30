@@ -16,11 +16,11 @@ public static class PdfReportGenerator
         var page = doc.AddPage();
         var gfx = XGraphics.FromPdfPage(page);
 
-        var fontHeader = new XFont("Verdana", 10, XFontStyle.Bold);
-        var fontRow = new XFont("Verdana", 9, XFontStyle.Regular);
+        var fontHeader = new XFont("Verdana", 10, XFontStyleEx.Bold);
+        var fontRow = new XFont("Verdana", 9, XFontStyleEx.Regular);
 
         gfx.DrawString($"Reservation rescheduling requests within {start:dd/MM/yyyy} - {end:dd/MM/yyyy}",
-            new XFont("Verdana", 14, XFontStyle.Bold), XBrushes.Black,
+            new XFont("Verdana", 14, XFontStyleEx.Bold), XBrushes.Black,
             new XRect(0, 20, page.Width, 30), XStringFormats.Center);
 
         double margin = 20;

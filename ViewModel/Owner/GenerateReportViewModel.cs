@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 using BookingApp.ViewModel.Guide;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.ViewModel.Owner
 {

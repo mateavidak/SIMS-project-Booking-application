@@ -19,8 +19,9 @@ namespace BookingApp.Services
         public List<DateTime> GetAvailableStartDates(Accommodation accommodation, DateTime startDate, DateTime endDate, int requestedDays)
         {
             var reservations = _reservationRepository.GetAll()
-                .Where(r => r.Accommodation.Id == accommodation.Id)
-                .ToList();
+               .Where(r => r.Accommodation.Id == accommodation.Id)
+               .Where(r => r.Status == ReservationStatus.Active || r.Status == ReservationStatus.Approved)
+               .ToList();
 
             List<DateTime> availableDates = new List<DateTime>();
 
@@ -55,7 +56,10 @@ namespace BookingApp.Services
 
         public AccommodationReservation CreateReservation(Accommodation accommodation, User user, DateTime startDate, int days, int guests)
         {
-            int newId = _reservationRepository.GetAll().Count + 1;
+            int newId = _reservationRepository.GetAll().Any()
+                ? _reservationRepository.GetAll().Max(r => r.Id) + 1
+                : 1;
+
 
             var reservation = new AccommodationReservation(
                 newId,
@@ -71,6 +75,11 @@ namespace BookingApp.Services
             _reservationRepository.Save();
 
             return reservation;
+        }
+
+        public AccommodationReservation? GetById(int id)
+        {
+            return _reservationRepository.GetById(id);
         }
 
         public List<AccommodationReservation> GetReservationsByGuest(User guest)
