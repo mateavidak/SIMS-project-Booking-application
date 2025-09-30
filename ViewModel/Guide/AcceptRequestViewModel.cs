@@ -2,7 +2,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Input;
 using BookingApp.Services.DTO;
 
@@ -14,6 +13,9 @@ namespace BookingApp.ViewModel.Guide
         private readonly Action<DateTime> _onConfirm;
 
         public event Action RequestClose;
+        public event PropertyChangedEventHandler PropertyChanged;
+        void OnPropertyChanged([CallerMemberName] string n = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
 
         public string RangeText { get; }
         public ObservableCollection<DateTime> Dates { get; } = new();
@@ -39,6 +41,13 @@ namespace BookingApp.ViewModel.Guide
             set { _minute = value; OnPropertyChanged(); }
         }
 
+        public string LocationText => string.IsNullOrWhiteSpace(_request.City) && string.IsNullOrWhiteSpace(_request.Country)
+            ? string.Empty
+            : $"{_request.City}, {_request.Country}";
+
+        public string Language => _request.Language;
+        public string Description => _request.Description;
+
         public ICommand ConfirmCommand { get; }
         public ICommand CancelCommand { get; }
 
@@ -46,49 +55,30 @@ namespace BookingApp.ViewModel.Guide
         {
             _request = request;
             _onConfirm = onConfirm;
-            RangeText = $"{_request.StartDate:dd.MM.yyyy} - {_request.EndDate:dd.MM.yyyy}";
-            BuildDateRange(_request.StartDate.Date, _request.EndDate.Date);
-            if (Dates.Count > 0) SelectedDate = Dates[0];
-            ConfirmCommand = new RelayCommand(Confirm);
-            CancelCommand = new RelayCommand(Cancel);
-        }
 
-        private void BuildDateRange(DateTime start, DateTime end)
-        {
-            if (end < start) return;
-            var d = start;
-            while (d <= end)
-            {
+            RangeText = $"{request.StartDate:dd.MM.yyyy} - {request.EndDate:dd.MM.yyyy}";
+
+            for (var d = request.StartDate.Date; d <= request.EndDate.Date; d = d.AddDays(1))
                 Dates.Add(d);
-                d = d.AddDays(1);
-            }
+            if (Dates.Count > 0) SelectedDate = Dates[0];
+
+            ConfirmCommand = new RelayCommand(Confirm);
+            CancelCommand = new RelayCommand(Close);
         }
 
         private void Confirm()
         {
-            if (SelectedDate == null) return;
-            if (!int.TryParse(Hour, out var h) || h < 0 || h > 23)
+            if (SelectedDate.HasValue)
             {
-                MessageBox.Show("Please enter valid hour (0–23).");
-                return;
+                var dt = new DateTime(
+                    SelectedDate.Value.Year, SelectedDate.Value.Month, SelectedDate.Value.Day,
+                    int.TryParse(Hour, out var h) ? h : 0,
+                    int.TryParse(Minute, out var m) ? m : 0, 0);
+                _onConfirm?.Invoke(dt);
+                RequestClose?.Invoke();
             }
-            if (!int.TryParse(Minute, out var m) || m < 0 || m > 59)
-            {
-                MessageBox.Show("Please enter valid minute (0–59).");
-                return;
-            }
-            var when = SelectedDate.Value.Date.AddHours(h).AddMinutes(m);
-            _onConfirm?.Invoke(when);
-            RequestClose?.Invoke();
         }
 
-        private void Cancel()
-        {
-            RequestClose?.Invoke();
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged([CallerMemberName] string n = null) =>
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
+        private void Close() => RequestClose?.Invoke();
     }
 }

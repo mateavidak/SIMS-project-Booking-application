@@ -76,7 +76,7 @@ namespace BookingApp.View
                 UserType.Owner => BuildOwnerWindow(user),
                 UserType.Guest => BuildGuestWindow(user),
                 UserType.Guide => new MainWindowGuide(user),
-                UserType.Tourist => new TourSearchView(user),
+                UserType.Tourist => new NavigationWindow(user),
                 _ => new CommentsOverview(user)
             };
 

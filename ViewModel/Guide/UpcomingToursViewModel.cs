@@ -8,6 +8,7 @@ using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
 using BookingApp.View.Guide;
+using BookingApp.Properties;
 
 namespace BookingApp.ViewModel.Guide
 {
@@ -97,8 +98,8 @@ namespace BookingApp.ViewModel.Guide
             Refresh();
 
             MessageBox.Show(
-                deleted ? "Tour cancelled successfully." : "Tour could not be cancelled.",
-                "Cancel tour",
+                deleted ? Resources.TourCancelledSuccess : Resources.TourCancelledFail,
+                Resources.CancelTourTitle,
                 MessageBoxButton.OK,
                 deleted ? MessageBoxImage.Information : MessageBoxImage.Warning
             );

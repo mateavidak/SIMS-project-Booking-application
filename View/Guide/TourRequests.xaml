@@ -1,15 +1,18 @@
 ﻿<UserControl x:Class="BookingApp.View.Guide.TourRequests"
-          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-          xmlns:ns="clr-namespace:BookingApp.Localization"
-          xmlns:fa="http://schemas.fontawesome.io/icons/"
-          xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
-          Background="{DynamicResource Guide.BackgroundBrush}"
-          MinHeight="400" MinWidth="650"
-          UseLayoutRounding="True"
-          SnapsToDevicePixels="True"
-          TextOptions.TextFormattingMode="Display"
-          TextOptions.TextRenderingMode="ClearType">
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             xmlns:ns="clr-namespace:BookingApp.Localization"
+             xmlns:fa="http://schemas.fontawesome.io/icons/" 
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             Background="{DynamicResource Guide.BackgroundBrush}"
+             MinHeight="400" MinWidth="650" UseLayoutRounding="True" 
+             SnapsToDevicePixels="True" 
+             TextOptions.TextFormattingMode="Display" 
+             TextOptions.TextRenderingMode="ClearType">
+    <UserControl.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SearchCommand}" />
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding ClearCommand}" />
+    </UserControl.InputBindings>
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -17,6 +20,24 @@
                 <ResourceDictionary Source="/Styles/Guide.Tokens.xaml"/>
                 <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="ThemedComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Guide.Control.BorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="8,2"/>
+                <Setter Property="MinHeight" Value="28"/>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                            <Setter Property="Padding" Value="6,2"/>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -27,28 +48,28 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,12">
-            <TextBlock Text="Tour Requests"
-                   FontSize="28" FontWeight="Bold"
-                   HorizontalAlignment="Center" Margin="0,0,0,16"
-                   Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,16">
+                <TextBlock Text="{ns:Loc TourRequests}"
+                           FontSize="24" FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+            </StackPanel>
 
             <WrapPanel HorizontalAlignment="Center" ItemHeight="32" ItemWidth="340" Margin="0,0,0,6">
                 <StackPanel Orientation="Horizontal" Margin="6,4" Width="340">
                     <fa:ImageAwesome Icon="MapMarker" Width="16" Height="16" Margin="0,0,6,0"
-                                 VerticalAlignment="Center"
-                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
-                    <TextBlock Text="Location:" VerticalAlignment="Center" Margin="0,0,6,0"
-                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                     VerticalAlignment="Center"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc Location}" VerticalAlignment="Center" Margin="0,0,6,0"
+                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <ComboBox Width="240" Height="28"
-                          Padding="8,0,20,0"
-                          ItemsSource="{Binding Locations}"
-                          SelectedValue="{Binding LocationId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          SelectedValuePath="Id"
-                          Background="{DynamicResource Guide.CardBrush}"
-                          BorderBrush="{DynamicResource Guide.BorderBrush}"
-                          Foreground="{DynamicResource Guide.ForegroundBrush}"
-                          HorizontalContentAlignment="Stretch"
-                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                              Padding="8,0,20,0"
+                              Style="{StaticResource ThemedComboBox}"
+                              ItemsSource="{Binding Locations}"
+                              SelectedValue="{Binding LocationId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              SelectedValuePath="Id"
+                              HorizontalContentAlignment="Stretch"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock>
@@ -66,44 +87,40 @@
 
                 <StackPanel Orientation="Horizontal" Margin="6,4" Width="340">
                     <fa:ImageAwesome Icon="Language" Width="16" Height="16" Margin="0,0,6,0"
-                                 VerticalAlignment="Center"
-                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
-                    <TextBlock Text="Language:" VerticalAlignment="Center" Margin="0,0,6,0"
-                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                     VerticalAlignment="Center"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc Language}" VerticalAlignment="Center" Margin="0,0,6,0"
+                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <ComboBox Width="240" Height="28"
-                          Padding="8,0,20,0"
-                          ItemsSource="{Binding Languages}"
-                          SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          Background="{DynamicResource Guide.CardBrush}"
-                          BorderBrush="{DynamicResource Guide.BorderBrush}"
-                          Foreground="{DynamicResource Guide.ForegroundBrush}"
-                          HorizontalContentAlignment="Stretch"
-                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                              Padding="8,0,20,0"
+                              Style="{StaticResource ThemedComboBox}"
+                              ItemsSource="{Binding Languages}"
+                              SelectedItem="{Binding Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              HorizontalContentAlignment="Stretch"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Margin="6,4" Width="340">
                     <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
-                                 VerticalAlignment="Center"
-                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
-                    <TextBlock Text="Number of people:" VerticalAlignment="Center" Margin="0,0,6,0"
-                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                     VerticalAlignment="Center"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc NumberOfPeople}" VerticalAlignment="Center" Margin="0,0,6,0"
+                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <xctk:IntegerUpDown Width="120" Height="28"
-                    Minimum="1"
-                    Maximum="100"
-                    Value="{Binding NumberOfPeople, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                    AllowTextInput="True"
-                    ShowButtonSpinner="True"
-                    Style="{x:Null}"/>
-
-
+                                        Minimum="1"
+                                        Maximum="100"
+                                        Value="{Binding NumberOfPeople, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        AllowTextInput="True"
+                                        ShowButtonSpinner="True"
+                                        Style="{x:Null}"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Margin="6,4" Width="340">
                     <fa:ImageAwesome Icon="Calendar" Width="16" Height="16" Margin="0,0,6,0"
-                                 VerticalAlignment="Center"
-                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
-                    <TextBlock Text="Dates:" VerticalAlignment="Center" Margin="0,0,6,0"
-                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                     VerticalAlignment="Center"
+                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                    <TextBlock Text="{ns:Loc Dates}" VerticalAlignment="Center" Margin="0,0,6,0"
+                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     <Grid Width="240" Height="28">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -111,40 +128,44 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <DatePicker Grid.Column="0"
-                                SelectedDate="{Binding From, UpdateSourceTrigger=PropertyChanged}"
-                                Background="{DynamicResource Guide.CardBrush}"
-                                BorderBrush="{DynamicResource Guide.BorderBrush}"
-                                Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                    SelectedDate="{Binding From, UpdateSourceTrigger=PropertyChanged}"
+                                    Background="{DynamicResource Guide.CardBrush}"
+                                    BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                    Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                         <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center"
-                               HorizontalAlignment="Center"
-                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                         <DatePicker Grid.Column="2"
-                                SelectedDate="{Binding To, UpdateSourceTrigger=PropertyChanged}"
-                                Background="{DynamicResource Guide.CardBrush}"
-                                BorderBrush="{DynamicResource Guide.BorderBrush}"
-                                Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                    SelectedDate="{Binding To, UpdateSourceTrigger=PropertyChanged}"
+                                    Background="{DynamicResource Guide.CardBrush}"
+                                    BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                    Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                     </Grid>
                 </StackPanel>
             </WrapPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
-                <Button Width="140" Margin="6,0"
-                    Style="{DynamicResource Btn.Primary}"
-                    Command="{Binding SearchCommand}">
+                <Button Width="160" Margin="6,0"
+                        Style="{DynamicResource Btn.Primary}"
+                        Command="{Binding SearchCommand}"
+                        AutomationProperties.Name="{ns:Loc Search}">
                     <StackPanel Orientation="Horizontal">
                         <fa:ImageAwesome Icon="Search" Width="14" Height="14" VerticalAlignment="Center"
-                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
-                        <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Search}"/>
+                                                          Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
+                        <TextBlock Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Search}"/>
                     </StackPanel>
                 </Button>
 
-                <Button Width="120" Margin="6,0"
-                    Style="{DynamicResource Btn.Secondary}"
-                    Command="{Binding ClearCommand}">
+                <Button Width="140" Margin="6,0"
+                        Style="{DynamicResource Btn.Primary}"
+                        Command="{Binding ClearCommand}"
+                        AutomationProperties.Name="{ns:Loc ClearFilters}">
                     <StackPanel Orientation="Horizontal">
-                        <fa:ImageAwesome Icon="TimesCircle" Width="14" Height="14" VerticalAlignment="Center"
-                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
-                        <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Clear}"/>
+                        <fa:ImageAwesome Icon="Eraser" Width="14" Height="14" VerticalAlignment="Center"
+                                                         Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+
+                        <TextBlock Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Clear}"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -152,50 +173,50 @@
 
         <Grid Grid.Row="1" HorizontalAlignment="Center" MaxWidth="750" MinWidth="650">
             <Border CornerRadius="{DynamicResource R.Card}"
-                Background="{DynamicResource Guide.CardBrush}"
-                BorderBrush="{DynamicResource Guide.BorderBrush}"
-                BorderThickness="1"
-                MinHeight="360">
+                    Background="{DynamicResource Guide.CardBrush}"
+                    BorderBrush="{DynamicResource Guide.BorderBrush}"
+                    BorderThickness="1"
+                    MinHeight="360">
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.12" Color="#000000"/>
                 </Border.Effect>
             </Border>
 
             <Border Background="{DynamicResource Guide.CardBrush}"
-                BorderBrush="{DynamicResource Guide.BorderBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource R.Card}"
-                Padding="{DynamicResource T.CardPadding}"
-                SnapsToDevicePixels="True"
-                MinHeight="360">
+                    BorderBrush="{DynamicResource Guide.BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource R.Card}"
+                    Padding="{DynamicResource T.CardPadding}"
+                    SnapsToDevicePixels="True"
+                    MinHeight="360">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                          Background="{DynamicResource Guide.CardBrush}">
+                              Background="{DynamicResource Guide.CardBrush}">
                     <ListBox ItemsSource="{Binding TourRequests}"
-                         BorderThickness="0"
-                         Background="{DynamicResource Guide.CardBrush}"
-                         HorizontalContentAlignment="Stretch"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                         Foreground="{DynamicResource Guide.ForegroundBrush}"
-                         MinHeight="340">
+                             BorderThickness="0"
+                             Background="{DynamicResource Guide.CardBrush}"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             Foreground="{DynamicResource Guide.ForegroundBrush}"
+                             MinHeight="340">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid Margin="6" HorizontalAlignment="Stretch">
                                     <Border CornerRadius="{DynamicResource R.Card}"
-                                        Background="{DynamicResource Guide.CardBrush}"
-                                        BorderBrush="{DynamicResource Guide.BorderBrush}"
-                                        BorderThickness="1">
+                                            Background="{DynamicResource Guide.CardBrush}"
+                                            BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                            BorderThickness="1">
                                         <Border.Effect>
                                             <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.16" Color="#000000"/>
                                         </Border.Effect>
                                     </Border>
 
                                     <Border Background="{DynamicResource Guide.CardBrush}"
-                                        BorderBrush="{DynamicResource Guide.BorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="{DynamicResource R.Card}"
-                                        Padding="{DynamicResource T.CardPadding}"
-                                        SnapsToDevicePixels="True"
-                                        MinHeight="110">
+                                            BorderBrush="{DynamicResource Guide.BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="{DynamicResource R.Card}"
+                                            Padding="{DynamicResource T.CardPadding}"
+                                            SnapsToDevicePixels="True"
+                                            MinHeight="110">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="3*"/>
@@ -204,15 +225,15 @@
 
                                             <StackPanel Grid.Column="0">
                                                 <TextBlock Text="{Binding Description}"
-                                                       FontWeight="Bold"
-                                                       FontSize="16"
-                                                       TextWrapping="Wrap"
-                                                       Margin="0,0,0,6"
-                                                       Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                           FontWeight="Bold"
+                                                           FontSize="16"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,0,0,6"
+                                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
 
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                     <fa:ImageAwesome Icon="MapMarker" Width="16" Height="16" Margin="0,0,6,0"
-                                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
                                                     <TextBlock Foreground="{DynamicResource Guide.ForegroundBrush}">
                                                         <TextBlock.Text>
                                                             <MultiBinding StringFormat="{}{0}, {1}" FallbackValue="—">
@@ -225,21 +246,21 @@
 
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                     <fa:ImageAwesome Icon="Language" Width="16" Height="16" Margin="0,0,6,0"
-                                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
                                                     <TextBlock Text="{Binding Language}"
-                                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                                 </StackPanel>
 
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                     <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
-                                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
                                                     <TextBlock Text="{Binding NumberOfPeople}"
-                                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                                                 </StackPanel>
 
                                                 <StackPanel Orientation="Horizontal">
                                                     <fa:ImageAwesome Icon="Calendar" Width="16" Height="16" Margin="0,0,6,0"
-                                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
                                                     <TextBlock Foreground="{DynamicResource Guide.ForegroundBrush}">
                                                         <TextBlock.Text>
                                                             <MultiBinding StringFormat="{}{0:dd.MM.yyyy} - {1:dd.MM.yyyy}">
@@ -251,33 +272,26 @@
                                                 </StackPanel>
                                             </StackPanel>
 
-                                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
-                                                <TextBlock Text="{ns:Loc Actions}" FontWeight="Bold" Margin="0,0,0,6"
-                                                       Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button Width="100" Margin="0,0,6,0"
-                                                        Style="{DynamicResource Btn.Primary}"
-                                                        Command="{Binding DataContext.AcceptCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                                        CommandParameter="{Binding}">
+                                            <Grid Grid.Column="1">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                </Grid.RowDefinitions>
+                                                <StackPanel Orientation="Horizontal"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center">
+                                                    <Button Width="140"
+                                                            Style="{DynamicResource Btn.Primary}"
+                                                            Command="{Binding DataContext.AcceptCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                            CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="{ns:Loc Accept}">
                                                         <StackPanel Orientation="Horizontal">
                                                             <fa:ImageAwesome Icon="CheckCircle" Width="14" Height="14" VerticalAlignment="Center"
-                                                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
-                                                            <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Accept}"/>
-                                                        </StackPanel>
-                                                    </Button>
-                                                    <Button Width="100"
-                                                        Style="{DynamicResource Btn.Secondary}"
-                                                        Command="{Binding DataContext.DeclineCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                                        CommandParameter="{Binding}">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <fa:ImageAwesome Icon="TimesCircle" Width="14" Height="14" VerticalAlignment="Center"
-                                                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
-                                                            <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Decline}"/>
+                                                                 Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                            <TextBlock  Foreground="{DynamicResource Guide.ForegroundBrush}" Margin="8,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc Accept}"/>
                                                         </StackPanel>
                                                     </Button>
                                                 </StackPanel>
-
-                                            </StackPanel>
+                                            </Grid>
                                         </Grid>
                                     </Border>
                                 </Grid>

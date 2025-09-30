@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Windows.Media;
 using BookingApp.Domain.Models;
+using FontAwesome.WPF;
 
 namespace BookingApp.Services.DTO
 {
@@ -14,7 +16,6 @@ namespace BookingApp.Services.DTO
         public int TourReservationId { get; set; }
 
         public string JoinedKeyPointName { get; set; }
-        public double Rating { get; set; }
 
         private string _comment;
         public string Comment
@@ -29,6 +30,8 @@ namespace BookingApp.Services.DTO
                 }
             }
         }
+        public double Rating => Math.Round((GuideKnowledge + GuideLanguage + TourInterest) / 3.0, 1);
+        public double RoundedRating => Math.Round(Rating * 2, MidpointRounding.AwayFromZero) / 2.0;
 
         public bool IsValid { get; set; }
 
@@ -76,7 +79,44 @@ namespace BookingApp.Services.DTO
             }
         }
 
-        public string CurrentImagePath
+public int FullStars => (int)Math.Floor(Rating);
+    public bool HasHalfStar
+    {
+        get
+        {
+            var frac = Rating - Math.Floor(Rating);
+            return frac >= 0.25 && frac < 0.75;
+        }
+    }
+    public int EmptyStars
+    {
+        get
+        {
+            int count = 5 - FullStars - (HasHalfStar ? 1 : 0);
+            return count < 0 ? 0 : count;
+        }
+    }
+
+    public IReadOnlyList<FontAwesomeIcon> StarIcons
+    {
+        get
+        {
+            var list = new List<FontAwesomeIcon>();
+            for (int i = 0; i < FullStars && list.Count < 5; i++)
+                list.Add(FontAwesomeIcon.Star);
+
+            if (HasHalfStar && list.Count < 5)
+                list.Add(FontAwesomeIcon.StarHalfFull); 
+
+            while (list.Count < 5)
+                list.Add(FontAwesomeIcon.StarOutline);
+
+            return list;
+        }
+    }
+
+
+    public string CurrentImagePath
         {
             get
             {
@@ -100,7 +140,11 @@ namespace BookingApp.Services.DTO
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+
+
+            public double OverallRating => Math.Round((GuideKnowledge + GuideLanguage + TourInterest) / 3.0, 1);
+
+            public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
@@ -113,7 +157,8 @@ namespace BookingApp.Services.DTO
             GuideLanguage = r.GuideLanguage,
             TourInterest = r.TourInterest,
             IsReported = r.IsReported,
-            Images = r.Images?.Select(ImageToDto).ToList() ?? new List<ImageDTO>()
+            Images = r.Images?.Select(ImageToDto).ToList() ?? new List<ImageDTO>(),
+
 
         };
         private static ImageDTO ImageToDto(Domain.Models.Image i) => new ImageDTO { Id = i.Id, Path = i.Path };

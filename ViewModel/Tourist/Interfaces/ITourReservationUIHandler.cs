@@ -1,6 +1,6 @@
 ﻿using BookingApp.Domain.Models;
 using BookingApp.ViewModel.Tourist;
-using BookingApp.ViewModels;
+using BookingApp.ViewModel;
 using System.Collections.Generic;
 
 namespace BookingApp.ViewModel.Tourist.Interfaces

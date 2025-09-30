@@ -149,8 +149,12 @@ namespace BookingApp.ViewModel.Guide
                     CurrentView = new TourStatistics(LoggedInUser);
                     break;
                 case "stats.tourRequests":
+                    CurrentView = new TourRequestsStatistics(LoggedInUser);
+
                     break;
                 case "req.complex":
+                    CurrentView = new ComplexTourAccept(LoggedInUser);
+
                     break;
                 case "req.tour":
                     CurrentView = new TourRequests(LoggedInUser);
