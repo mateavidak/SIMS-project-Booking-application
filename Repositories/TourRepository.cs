@@ -8,15 +8,14 @@ using BookingApp.Serializer;
 using System.IO;
 using BookingApp.Domain.Models;
 using BookingApp.Domain.IRepositories;
+using BookingApp.Services; // DODAJ OVO za TourNotificationHelper
 
 namespace BookingApp.Repositories
 {
-    public class TourRepository :ITourRepository
+    public class TourRepository : ITourRepository
     {
         private const string FilePath = "../../../Resources/Data/tours.csv";
-
         private readonly Serializer<Tour> _serializer;
-
         private List<Tour> _tours;
 
         public TourRepository()
@@ -36,6 +35,19 @@ namespace BookingApp.Repositories
             _tours = _serializer.FromCSV(FilePath);
             _tours.Add(tour);
             _serializer.ToCSV(FilePath, _tours);
+
+            // DODAJ OVO - automatski kreiraj notifikacije kada se sačuva nova tura
+            try
+            {
+                TourNotificationHelper.NotifyRelevantTouristsAboutNewTour(tour);
+                Console.WriteLine($"Notifications processed for new tour: {tour.Name}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error processing notifications for tour {tour.Name}: {ex.Message}");
+                // Ne prekidaj čuvanje ture zbog greške u notifikacijama
+            }
+
             return tour;
         }
 
@@ -48,7 +60,6 @@ namespace BookingApp.Repositories
             }
             return _tours.Max(c => c.Id) + 1;
         }
-
 
         public void Delete(Tour tour)
         {

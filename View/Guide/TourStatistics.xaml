@@ -10,6 +10,9 @@
              TextOptions.TextFormattingMode="Display"
              TextOptions.TextRenderingMode="ClearType"
              Width="800" Height="600">
+    <UserControl.InputBindings>
+        <KeyBinding Key="P" Modifiers="Control" Command="{Binding GeneratePdfCommand}" />
+    </UserControl.InputBindings>
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -18,6 +21,20 @@
                 <ResourceDictionary Source="/Styles/Guide.Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            <Style x:Key="ThemedComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Guide.Control.BorderBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Background" Value="{DynamicResource Guide.Control.BackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Guide.Control.ForegroundBrush}"/>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -25,35 +42,34 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" HorizontalAlignment="Center">
             <TextBlock Text="{ns:Loc TourStatistics}"
                        FontSize="24" FontWeight="Bold"
-                       HorizontalAlignment="Center" Margin="0,0,0,10"
+                       HorizontalAlignment="Center" Margin="0,0,0,14"
                        Foreground="{DynamicResource Guide.ForegroundBrush}"/>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
-                <TextBlock Text="{ns:Loc MostVisitedTour}" VerticalAlignment="Center" Margin="0,0,10,0"
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,24">
+                <TextBlock Text="{ns:Loc MostVisitedTour}" VerticalAlignment="Center" Margin="0,0,12,0"
+                           FontSize="14"
                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
 
-                <ComboBox Width="120" Height="22" Margin="0,0,10,0"
-                          SelectionChanged="YearFilter_SelectionChanged"
-                          Background="{DynamicResource Guide.CardBrush}"
-                          BorderBrush="{DynamicResource Guide.BorderBrush}"
-                          Foreground="{DynamicResource Guide.ForegroundBrush}">
+                <ComboBox Width="140" Height="28" Margin="0,0,12,0"
+                          Style="{StaticResource ThemedComboBox}"
+                          SelectionChanged="YearFilter_SelectionChanged">
                     <ComboBoxItem Content="{ns:Loc AllTime}" IsSelected="True"/>
                     <ComboBoxItem Content="2025"/>
                     <ComboBoxItem Content="2024"/>
                 </ComboBox>
 
-                <Button Width="160"
+                <Button Width="170" Height="36"
                         Style="{DynamicResource Btn.Primary}"
                         Command="{Binding GeneratePdfCommand}">
-                    <StackPanel Orientation="Horizontal">
-                        <fa:ImageAwesome Icon="Play" Width="14" Height="14" VerticalAlignment="Center"
-                                         Foreground="{DynamicResource Guide.AccentBrush}"/>
-                        <TextBlock Margin="6,0,0,0" FontSize="14" FontWeight="Bold" Text="{ns:Loc GeneratePDF}"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <fa:ImageAwesome Icon="FilePdfOutline" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock FontSize="15" FontWeight="Bold" Text="{ns:Loc GeneratePDF}"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -69,7 +85,6 @@
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.12" Color="#000000"/>
                 </Border.Effect>
-
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="220"/>
@@ -113,7 +128,14 @@
                                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
                             </StackPanel>
 
-                            <ItemsControl ItemsSource="{Binding MostVisited.StartTimes}" Margin="0,0,0,6">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
+                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                <TextBlock Text="{Binding MostVisited.AttendedCount}"
+                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                            </StackPanel>
+
+                            <ItemsControl ItemsSource="{Binding MostVisited.StartTimes}" Margin="0,0,0,0">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
@@ -125,13 +147,6 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-
-                            <StackPanel Orientation="Horizontal">
-                                <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
-                                                 Foreground="{DynamicResource Guide.AccentBrush}"/>
-                                <TextBlock Text="{Binding MostVisited.AttendedCount}"
-                                           Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                            </StackPanel>
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -157,6 +172,8 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                               Background="{DynamicResource Guide.CardBrush}">
                     <ListBox ItemsSource="{Binding FinishedTourCards}"
+                             SelectedValue="{Binding SelectedTour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             SelectedValuePath="Tour"
                              BorderThickness="0"
                              Background="{DynamicResource Guide.CardBrush}"
                              HorizontalContentAlignment="Stretch"
@@ -207,7 +224,21 @@
                                                     </TextBlock>
                                                 </StackPanel>
 
-                                                <ItemsControl ItemsSource="{Binding Tour.TourStartTimes}" Margin="0,0,0,6">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                    <fa:ImageAwesome Icon="Language" Width="16" Height="16" Margin="0,0,6,0"
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                    <TextBlock Text="{Binding Tour.Language}"
+                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                    <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
+                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
+                                                    <TextBlock Text="{Binding Stats.Attended, StringFormat='{}{0}'}"
+                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                                                </StackPanel>
+
+                                                <ItemsControl ItemsSource="{Binding Tour.TourStartTimes}" Margin="0,0,0,8">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal"
@@ -221,34 +252,25 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
-
-                                                <StackPanel Orientation="Horizontal">
-                                                    <fa:ImageAwesome Icon="Users" Width="16" Height="16" Margin="0,0,6,0"
-                                                                     Foreground="{DynamicResource Guide.AccentBrush}"/>
-                                                    <TextBlock Text="{Binding Stats.Attended, StringFormat='{}{0}'}"
-                                                               Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-                                                </StackPanel>
                                             </StackPanel>
 
-                                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                            <StackPanel Grid.Column="1" Margin="12,0,0,0" HorizontalAlignment="Left">
                                                 <TextBlock Text="{ns:Loc TouristAgeColon}"
                                                            FontWeight="Bold"
+                                                           FontSize="16"
                                                            Margin="0,0,0,6"
                                                            Foreground="{DynamicResource Guide.ForegroundBrush}"/>
-
-                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <TextBlock FontSize="14" Foreground="{DynamicResource Guide.MutedTextBrush}">
                                                     <Run Text="{ns:Loc Under18Label}"/>
                                                     <Run Text=": "/>
                                                     <Run Text="{Binding Stats.Under18}"/>
                                                 </TextBlock>
-
-                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <TextBlock FontSize="14" Foreground="{DynamicResource Guide.MutedTextBrush}">
                                                     <Run Text="{ns:Loc Age18to50Label}"/>
                                                     <Run Text=": "/>
                                                     <Run Text="{Binding Stats.Between18And50}"/>
                                                 </TextBlock>
-
-                                                <TextBlock Foreground="{DynamicResource Guide.MutedTextBrush}">
+                                                <TextBlock FontSize="14" Foreground="{DynamicResource Guide.MutedTextBrush}">
                                                     <Run Text="{ns:Loc Over50Label}"/>
                                                     <Run Text=": "/>
                                                     <Run Text="{Binding Stats.Over50}"/>

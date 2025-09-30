@@ -1,28 +1,14 @@
-
-using BookingApp.ViewModel.Tourist;
-using BookingApp.ViewModel;
-using BookingApp.Domain.Models;
-using BookingApp.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Windows;
 using System.Windows.Controls;
+using BookingApp.ViewModel.Tourist;
 
 namespace BookingApp.View.Tourist
 {
-    public partial class CreateTourRequestView : Window
+    public partial class CreateTourRequestView : UserControl
     {
-        public CreateTourRequestView()
+        public CreateTourRequestView(NavigationWindowTouristViewModel navigationViewModel)
         {
             InitializeComponent();
-
-            var viewModel = new CreateTourRequestViewModel();
-            DataContext = viewModel;
-
-            viewModel.CloseAction = Close;
-
+            DataContext = new CreateTourRequestViewModel(navigationViewModel);
         }
-
-
     }
 }

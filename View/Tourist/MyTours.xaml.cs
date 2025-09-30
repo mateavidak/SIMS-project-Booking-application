@@ -1,17 +1,17 @@
-﻿using System.Windows;
-using BookingApp.ViewModels;
+﻿using BookingApp.ViewModel.Tourist;
+using System;
+using System.Windows.Controls;
 
-namespace BookingApp.View
+namespace BookingApp.View.Tourist
 {
-    public partial class MyTours : Window
+    public partial class MyTours : UserControl
     {
-        public MyTours()
+        public MyTours(NavigationWindowTouristViewModel navigationViewModel = null)
         {
+            Console.WriteLine($"MyTours constructor called with navigationViewModel: {navigationViewModel != null}");
             InitializeComponent();
-
-            var vm = new MyToursViewModel();
-            DataContext = vm;
-            vm.CloseAction = Close;
+            DataContext = new MyToursViewModel(navigationViewModel);
+            Console.WriteLine("MyTours initialized successfully");
         }
     }
 }

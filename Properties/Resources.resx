@@ -187,7 +187,7 @@
     <value>Language</value>
   </data>
   <data name="LanguageColon" xml:space="preserve">
-    <value>Language:&#x8;</value>
+    <value>Language:</value>
   </data>
   <data name="LastName" xml:space="preserve">
     <value>Last Name</value>
@@ -302,5 +302,131 @@
   </data>
   <data name="InfoTooltip" xml:space="preserve">
     <value>View detailed tour information</value>
+  </data>
+  <data name="SelectDate" xml:space="preserve">
+    <value>Select Date:</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="TourFollowLive" xml:space="preserve">
+    <value>Monitoring Tour</value>
+  </data>
+  <data name="TourDetails" xml:space="preserve">
+    <value>Tour Details</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="JoinedColon" xml:space="preserve">
+    <value>Joined:</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Name is required.</value>
+  </data>
+  <data name="NameInvalid" xml:space="preserve">
+    <value>Name must start with a capital letter.</value>
+  </data>
+  <data name="DescriptionRequired" xml:space="preserve">
+    <value>Description is required.</value>
+  </data>
+  <data name="DescriptionTooShort" xml:space="preserve">
+    <value>Description must be at least 10 characters.</value>
+  </data>
+  <data name="LanguageRequired" xml:space="preserve">
+    <value>Language is required.</value>
+  </data>
+  <data name="LanguageInvalid" xml:space="preserve">
+    <value>Language must contain only letters.</value>
+  </data>
+  <data name="LocationRequired" xml:space="preserve">
+    <value>Location is required.</value>
+  </data>
+  <data name="MaxTouristsInvalid" xml:space="preserve">
+    <value>Max tourists must be greater than 0.</value>
+  </data>
+  <data name="DurationInvalid" xml:space="preserve">
+    <value>Duration must be greater than 0.</value>
+  </data>
+  <data name="KeyPointsTooFew" xml:space="preserve">
+    <value>Please add at least 2 key points.</value>
+  </data>
+  <data name="StartTimesTooFew" xml:space="preserve">
+    <value>Please add at least 1 start time.</value>
+  </data>
+  <data name="ImagesTooFew" xml:space="preserve">
+    <value>Please add at least 1 image.</value>
+  </data>
+  <data name="TourRequests" xml:space="preserve">
+    <value>Tour Requests</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="NumberOfPeople" xml:space="preserve">
+    <value>Number of people</value>
+  </data>
+  <data name="Dates" xml:space="preserve">
+    <value>Dates</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Requests" xml:space="preserve">
+    <value>Requests</value>
+  </data>
+  <data name="MostRequestedLocation" xml:space="preserve">
+    <value>Most requested location</value>
+  </data>
+  <data name="MostRequestedLanguage" xml:space="preserve">
+    <value>Most requested language</value>
+  </data>
+  <data name="TotalRequestsColon" xml:space="preserve">
+    <value>Total requests: </value>
+  </data>
+  <data name="ComplexTourRequests" xml:space="preserve">
+    <value>Complex Tour Requests</value>
+  </data>
+  <data name="ComplexRequests" xml:space="preserve">
+    <value>Complex Tour Requests</value>
+  </data>
+  <data name="ComplexTourRequest" xml:space="preserve">
+    <value>Complex Tour</value>
+  </data>
+  <data name="Parts" xml:space="preserve">
+    <value>Parts</value>
+  </data>
+  <data name="PartsLower" xml:space="preserve">
+    <value>parts</value>
+  </data>
+  <data name="PeopleLower" xml:space="preserve">
+    <value>people</value>
+  </data>
+  <data name="ReviewReportedMessage" xml:space="preserve">
+    <value>Review is reported!</value>
+  </data>
+  <data name="TourAlreadyFinished" xml:space="preserve">
+    <value>Tour already finished!</value>
+  </data>
+  <data name="NoReservations" xml:space="preserve">
+    <value>No reservations!</value>
+  </data>
+  <data name="TourCancelledSuccess" xml:space="preserve">
+    <value>Tour cancelled successfully</value>
+  </data>
+  <data name="TourCancelledFail" xml:space="preserve">
+    <value>Tour could not be cancelled</value>
+  </data>
+  <data name="CancelTourTitle" xml:space="preserve">
+    <value>Cancel Tour</value>
   </data>
 </root>

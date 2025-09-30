@@ -9,6 +9,7 @@ using BookingApp.Repositories;
 using BookingApp.Serializer;
 using BookingApp.Services.DTO;
 using BookingApp.View.Guide;
+using BookingApp.Properties;
 
 namespace BookingApp.Services
 {
@@ -48,8 +49,12 @@ namespace BookingApp.Services
 
         public string? ValidateStartTimeStatus(TourStartTime st, Tour tour)
         {
-            if (st.Finished) return "Tour already finished.";
-            if (st.EmptySpots == tour.MaxTourists) return "You have no reservations.";
+            if (st.Finished)
+                return Resources.TourAlreadyFinished;
+
+            if (st.EmptySpots == tour.MaxTourists)
+                return Resources.NoReservations;
+
             return null;
         }
         public bool IsGuideActiveElsewhere(User guide, int excludeTourId)
@@ -121,8 +126,12 @@ namespace BookingApp.Services
 
         public string? ValidateStartTimeStatusDTO(TourStartTimeDTO st, TourDTO tour)
         {
-            if (st.Finished) return "Tour already finished.";
-            if (st.EmptySpots == tour.MaxTourists) return "You have no reservations.";
+            if (st.Finished)
+                return Resources.TourAlreadyFinished;
+
+            if (st.EmptySpots == tour.MaxTourists)
+                return Resources.NoReservations;
+
             return null;
         }
 

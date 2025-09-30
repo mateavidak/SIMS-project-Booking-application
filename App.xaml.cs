@@ -8,6 +8,7 @@ using System.Windows;
 using BookingApp.Domain.Models;
 using BookingApp.Localization;
 using System.Text;
+using QuestPDF.Infrastructure;
 
 namespace BookingApp
 {
@@ -25,6 +26,8 @@ namespace BookingApp
         {
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
+            QuestPDF.Settings.License = LicenseType.Community;
+            QuestPDF.Settings.CheckIfAllTextGlyphsAreAvailable = false;
             base.OnStartup(e);
         }
     }
