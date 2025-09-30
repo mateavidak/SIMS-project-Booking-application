@@ -8,7 +8,7 @@
       Background="White">
 
     <Page.Resources>
-        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+		<converters:BoolToVisibilityGuestConverter x:Key="BoolToVisibilityConverter"/>
         <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
     </Page.Resources>
 

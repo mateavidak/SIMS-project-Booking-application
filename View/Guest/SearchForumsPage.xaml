@@ -6,7 +6,7 @@
       Background="White">
 
     <Page.Resources>
-        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+		<converters:BoolToVisibilityGuestConverter x:Key="BoolToVisibilityConverter"/>
     </Page.Resources>
 
     <Grid>

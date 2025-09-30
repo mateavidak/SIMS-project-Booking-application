@@ -94,6 +94,10 @@ namespace BookingApp.View
             var guestReviewService = new GuestReviewService(new AccommodationRatingRepository(), new AccommodationRepository(), new AccommodationReservationRepository());
             var reservationService = new AccommodationReservationService(new AccommodationReservationRepository());
             var reschedulingService = new ReservationReschedulingRequestService(new ReservationReschedulingRequestRepository(), new AccommodationReservationRepository());
+            var imageService = new ImageService(new ImageRepository());
+            var notificationService = new NotificationService(guestRatingService);
+            var statisticsService = new StatisticsService(reservationService, accommodationService,reschedulingService);
+            var forumService = new ForumService(new ForumRepository(), new ForumCommentRepository(), new AccommodationRepository(), notificationService);
 
             return new OwnerMainService(
                 accommodationService,
@@ -101,7 +105,11 @@ namespace BookingApp.View
                 guestRatingService,
                 guestReviewService,
                 reschedulingService,
-                reservationService
+                reservationService,
+                imageService,
+                notificationService,
+                statisticsService,
+                forumService
             );
         }
 

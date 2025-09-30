@@ -1,12 +1,14 @@
-﻿using System;
+﻿using BookingApp.Domain.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Windows;
-using BookingApp.Domain.Models;
+using System.Windows.Input;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.Services.DTO
 {
@@ -124,10 +126,31 @@ namespace BookingApp.Services.DTO
                 }
             }
         }
+        private int _currentImageIndex;
+        public int CurrentImageIndex
+        {
+            get => _currentImageIndex;
+            set
+            {
+                if (value != _currentImageIndex)
+                {
+                    _currentImageIndex = value;
+                    OnPropertyChanged(nameof(CurrentImageIndex));
+                    OnPropertyChanged(nameof(CurrentImage));
+                }
+            }
+        }
 
+        public string CurrentImage =>
+            Images != null && Images.Count > 0 && CurrentImageIndex >= 0 && CurrentImageIndex < Images.Count
+                ? "../../" + Images[CurrentImageIndex].Path
+                : "../../placeholder.png";
+        public ICommand NextImageCommand { get; private set; }
+        public ICommand PreviousImageCommand { get; private set; }
         public AccommodationDTO()
         {
             Images = new List<Image>();
+            InitCommands();
         }
 
         public AccommodationDTO(Accommodation accommodation)
@@ -140,7 +163,9 @@ namespace BookingApp.Services.DTO
             CancellationDeadlineDays = accommodation.CancellationDeadlineDays;
             LocationId = accommodation.LocationId;
             OwnerId = accommodation.OwnerId;
-            Images = accommodation.Images;
+            Images = accommodation.Images ?? new List<Image>();
+            CurrentImageIndex = 0;
+            InitCommands();
         }
 
         public AccommodationDTO(string name, int locationId, AccommodationType type,
@@ -154,6 +179,8 @@ namespace BookingApp.Services.DTO
             CancellationDeadlineDays = cancellationDeadlineDays;
             OwnerId = ownerId;
             Images = images;
+            CurrentImageIndex = 0;
+            InitCommands();
         }
 
         public Accommodation ToAccommodation()
@@ -233,6 +260,25 @@ namespace BookingApp.Services.DTO
                 }
                 return true;
             }
+        }
+        private void InitCommands()
+        {
+            NextImageCommand = new RelayCommand(_ =>
+            {
+                if (Images != null && Images.Count > 0)
+                    CurrentImageIndex = (CurrentImageIndex + 1) % Images.Count;
+            });
+
+            PreviousImageCommand = new RelayCommand(_ =>
+            {
+                if (Images != null && Images.Count > 0)
+                    CurrentImageIndex = (CurrentImageIndex - 1 + Images.Count) % Images.Count;
+            });
+        }
+        public void RefreshImages()
+        {
+            CurrentImageIndex = 0;
+            OnPropertyChanged(nameof(CurrentImage));
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

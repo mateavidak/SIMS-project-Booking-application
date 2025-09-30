@@ -14,5 +14,7 @@ namespace BookingApp.Domain.IRepositories
         void Add(Accommodation newAccommodation);
         void DeleteById(int id);
         List<Accommodation> GetByOwnerId(int ownerId);
+        bool HasAccommodation(int ownerId, int locationId);
+        List<int> GetOwnerIdsByLocation(int locationId);
     }
 }

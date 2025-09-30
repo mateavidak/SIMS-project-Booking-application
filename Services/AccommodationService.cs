@@ -43,10 +43,17 @@ namespace BookingApp.Services
         public void AddAccommodation(Accommodation accommodation)
         {
             _accommodationRepository.Add(accommodation);
+
+            var locationRepo = new LocationRepository();
+            accommodation.Location = locationRepo.GetById(accommodation.LocationId);
         }
         public List<Accommodation> GetByOwnerId(int ownerId)
         {
             return _accommodationRepository.GetByOwnerId(ownerId);
+        }
+        public void DeleteById(int id)
+        {
+            _accommodationRepository.DeleteById(id);
         }
     }
 }

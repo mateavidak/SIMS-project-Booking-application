@@ -14,27 +14,13 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View.Owner
 {
-    public partial class CommentWindow : Window
+    public partial class DeclineComment : UserControl
     {
-        public string Comment { get; private set; }
 
-        public CommentWindow()
+        public DeclineComment()
         {
             InitializeComponent();
         }
 
-        private void Ok_Click(object sender, RoutedEventArgs e)
-        {
-            Comment = CommentTextBox.Text;
-            DialogResult = true;
-            Close();
-        }
-
-        private void Cancel_Click(object sender, RoutedEventArgs e)
-        {
-            DialogResult = false;
-            Close();
-        }
     }
 }
-
