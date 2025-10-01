@@ -131,7 +131,7 @@ namespace BookingApp.View.Guest
                 MessageBoxImage.Question);
 
             if (result != MessageBoxResult.Yes)
-                return; 
+                return;
 
             try
             {
@@ -144,13 +144,17 @@ namespace BookingApp.View.Guest
                                 MessageBoxButton.OK,
                                 MessageBoxImage.Information);
 
-                if (_page.DataContext is GuestReservationsViewModel guestVm)
-                {
-                    guestVm.RefreshData();
-                }
-
                 if (_page.NavigationService != null && _page.NavigationService.CanGoBack)
                     _page.NavigationService.GoBack();
+
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (((MobileAppWindow)Application.Current.MainWindow).MainFrame.Content is GuestReservationsPage guestPage &&
+                        guestPage.DataContext is GuestReservationsViewModel vm)
+                    {
+                        vm.RefreshData();
+                    }
+                }));
             }
             catch (Exception ex)
             {
@@ -160,6 +164,7 @@ namespace BookingApp.View.Guest
                                 MessageBoxImage.Error);
             }
         }
+
 
 
         private void Cancel()

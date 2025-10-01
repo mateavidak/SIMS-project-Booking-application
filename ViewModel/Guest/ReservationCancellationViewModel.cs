@@ -53,25 +53,38 @@ namespace BookingApp.View.Guest
                                 MessageBoxButton.OK, MessageBoxImage.Information);
 
                 var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
-                if (mainFrame.CanGoBack) mainFrame.GoBack();
-                if (mainFrame.Content is GuestReservationsPage guestPage && guestPage.DataContext is GuestReservationsViewModel vm)
+
+                if (mainFrame.CanGoBack)
+                    mainFrame.GoBack();
+
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    vm.RefreshData();
-                }
+                    if (mainFrame.Content is GuestReservationsPage guestPage &&
+                        guestPage.DataContext is GuestReservationsViewModel vm)
+                    {
+                        vm.RefreshData();
+                    }
+                }));
             }
-            
         }
-
-
 
         private void GoBack()
         {
             var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
-            if (mainFrame.CanGoBack) mainFrame.GoBack();
-            if (mainFrame.Content is GuestReservationsPage guestPage && guestPage.DataContext is GuestReservationsViewModel vm)
+
+            if (mainFrame.CanGoBack)
+                mainFrame.GoBack();
+
+            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
             {
-                vm.RefreshData();
-            }
+                if (mainFrame.Content is GuestReservationsPage guestPage &&
+                    guestPage.DataContext is GuestReservationsViewModel vm)
+                {
+                    vm.RefreshData();
+                }
+            }));
         }
+
+
     }
 }
