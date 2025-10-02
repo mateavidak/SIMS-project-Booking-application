@@ -13,6 +13,11 @@ namespace BookingApp.Services.DTO
         public string Creator { get; set; } = "";
         public bool IsClosed { get; set; }
         public List<ForumCommentDTO> Comments { get; set; } = new();
-        public bool IsVeryUseful { get; set; } 
+        public bool IsVeryUseful { get; set; }
+        public int LocationId { get; set; } 
+        public string Title { get; set; } = "";
+        public string Country { get; set; } = "";
+        public string City { get; set; } = "";
+
     }
 }

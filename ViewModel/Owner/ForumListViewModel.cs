@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BookingApp.ViewModel.Guide;
-using BookingApp.Services;
+﻿using BookingApp.Services;
 using BookingApp.Services.DTO;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -13,12 +8,11 @@ using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Owner
 {
-    public class ForumListViewModel //: INotifyPropertyChanged
-    {/*
+    public class ForumListViewModel : INotifyPropertyChanged
+    {
         private readonly ForumService _forumService;
 
         public ObservableCollection<ForumDTO> Forums { get; } = new();
-
         public ObservableCollection<string> AvailableCountries { get; } = new();
         public ObservableCollection<string> AvailableCities { get; } = new();
 
@@ -35,12 +29,10 @@ namespace BookingApp.ViewModel.Owner
             get => _country;
             set
             {
-                if (_country != value)
-                {
-                    _country = value;
-                    OnPropertyChanged();
-                    LoadCitiesForCountry(_country);
-                }
+                if (_country == value) return;
+                _country = value;
+                OnPropertyChanged();
+                LoadCities();
             }
         }
 
@@ -61,7 +53,7 @@ namespace BookingApp.ViewModel.Owner
         {
             _forumService = forumService;
 
-            SearchCommand = new RelayCommand(_ => Search());
+            SearchCommand = new RelayCommand(_ => LoadForums());
             OpenSelectedForumCommand = new RelayCommand(f =>
             {
                 if (f is ForumDTO forum)
@@ -69,34 +61,37 @@ namespace BookingApp.ViewModel.Owner
             });
 
             LoadCountries();
-            Search();
+            LoadForums();
         }
-        
+
         private void LoadCountries()
         {
             AvailableCountries.Clear();
             foreach (var c in _forumService.GetAllCountries())
                 AvailableCountries.Add(c);
+
+            AvailableCities.Clear();
+            City = null;
         }
 
-        private void LoadCitiesForCountry(string country)
+        private void LoadCities()
         {
             AvailableCities.Clear();
-            if (string.IsNullOrWhiteSpace(country)) return;
+            City = null;
+            if (string.IsNullOrWhiteSpace(Country)) return;
 
-            foreach (var city in _forumService.GetCitiesByCountry(country))
+            foreach (var city in _forumService.GetCitiesByCountry(Country))
                 AvailableCities.Add(city);
         }
 
-        private void Search()
+        private void LoadForums()
         {
             Forums.Clear();
             foreach (var f in _forumService.SearchForums(Country, City))
                 Forums.Add(f);
         }
-        
+
         private void OnPropertyChanged([CallerMemberName] string p = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
-        */
     }
 }

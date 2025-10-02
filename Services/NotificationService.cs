@@ -8,12 +8,14 @@ namespace BookingApp.Services
     public class NotificationService
     {
         private readonly GuestRatingService _guestRatingService;
+        private ForumService _forumService;
 
         private readonly List<Notification> _forumNotifications = new();
 
-        public NotificationService(GuestRatingService guestRatingService)
+        public NotificationService(GuestRatingService guestRatingService, ForumService forumService = null)
         {
             _guestRatingService = guestRatingService;
+            _forumService = forumService;
         }
 
         public List<Notification> GetNotificationsForOwner(int ownerId)
@@ -31,9 +33,41 @@ namespace BookingApp.Services
 
             var forumNotes = _forumNotifications.Where(n => n.OwnerId == ownerId);
 
-            return ratingReminders.Concat(forumNotes)
-                                  .OrderByDescending(n => n.CreatedAt)
-                                  .ToList();
+            var openForumNotes = new List<Notification>();
+            if (_forumService != null)
+            {
+                var forums = _forumService.GetAll()
+                    .Where(f => !f.IsClosed)
+                    .Where(f => _forumService.OwnerHasAccommodation(ownerId, f.LocationId));
+
+                foreach (var forum in forums)
+                {
+                    var details = _forumService.GetForumDetails(forum.Id, ownerId);
+                    var commentsCount = details?.Comments.Count ?? 0;
+
+                    string message;
+                    if (commentsCount == 1 || commentsCount > 1)
+                        message = $"Forum \"{forum.Title}\" in {forum.City}, {forum.Country} has been opened by {forum.Creator}.";
+                    else
+                        continue;
+
+                    openForumNotes.Add(new Notification
+                    {
+                        Id = Guid.NewGuid().GetHashCode(),
+                        OwnerId = ownerId,
+                        Message = message,
+                        CreatedAt = DateTime.Now,
+                        ExpirationDate = DateTime.Now.AddDays(7),
+                        IsRead = false
+                    });
+                }
+            }
+
+            return ratingReminders
+                .Concat(forumNotes)
+                .Concat(openForumNotes)
+                .OrderByDescending(n => n.CreatedAt)
+                .ToList();
         }
 
         public Notification AddForumNotification(int ownerId, string message)
@@ -50,5 +84,10 @@ namespace BookingApp.Services
             _forumNotifications.Add(n);
             return n;
         }
+        public void SetForumService(ForumService forumService)
+        {
+            _forumService = forumService;
+        }
+
     }
 }

@@ -1,56 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BookingApp.ViewModel.Guide;
-using BookingApp.Services;
+﻿using BookingApp.Services;
 using BookingApp.Services.DTO;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
 using System.Windows;
+using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Owner
 {
-    public class ForumDetailViewModel //: INotifyPropertyChanged
-    {/*
+    public class ForumDetailViewModel : INotifyPropertyChanged
+    {
         private readonly ForumService _forumService;
-        private readonly int _currentUserId;
-        private readonly bool _currentUserIsOwner;
-        private readonly string _currentUsername;
+        private readonly int _forumId;
+        private readonly int _ownerId;
+        private readonly string _ownerUsername;
 
-        public ForumDTO Forum { get; private set; }
+        public ForumDetailsDTO Forum { get; private set; }
         public ObservableCollection<ForumCommentDTO> Comments { get; } = new();
 
-        private string _newCommentText;
+        private string _newCommentText = "";
         public string NewCommentText
         {
             get => _newCommentText;
             set { _newCommentText = value; OnPropertyChanged(); }
         }
+
         private bool _canComment;
         public bool CanComment
         {
             get => _canComment;
-            set
-            {
-                _canComment = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(CannotComment));
-            }
+            set { _canComment = value; OnPropertyChanged(); }
         }
-        private bool _canReport;
-        public bool CanReport
-        {
-            get => _canReport;
-            set
-            {
-                _canReport = value;
-                OnPropertyChanged();
-            }
-        }
+        public bool IsVeryUseful => Forum?.IsVeryUseful ?? false;
 
         public bool CannotComment => !CanComment;
 
@@ -58,102 +40,89 @@ namespace BookingApp.ViewModel.Owner
         public ICommand ReportCommentCommand { get; }
         public ICommand CloseCommand { get; }
 
+        public event PropertyChangedEventHandler PropertyChanged;
+
         public ForumDetailViewModel(
             ForumService forumService,
             int forumId,
-            int currentUserId,
-            bool isOwner,
-            string currentUsername,
+            int ownerId,
+            string ownerUsername,
             Action onClose)
         {
             _forumService = forumService;
-            _currentUserId = currentUserId;
-            _currentUserIsOwner = isOwner;
-            _currentUsername = currentUsername;
+            _forumId = forumId;
+            _ownerId = ownerId;
+            _ownerUsername = ownerUsername;
 
-            Forum = _forumService.OpenForumAndNotifyOwners(forumId);
+            Load();
 
-            if (isOwner)
-            {
-                CanComment = _forumService.OwnerHasAccommodationAtLocation(currentUserId, Forum.LocationId);
-                CanReport = CanComment;
-            }
-            else
-            {
-                CanComment = true;
-                CanReport = false;
-            }
-
-            Reload();
-
-            AddCommentCommand = new RelayCommand(_ =>
-            {
-                if (!CanComment)
-                {
-                    MessageBox.Show("You cannot comment because you don't have an accommodation at this location.",
-                        "Not allowed", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
-
-                if (string.IsNullOrWhiteSpace(NewCommentText))
-                {
-                    MessageBox.Show("You must enter a comment before posting.",
-                        "Empty comment", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
-
-                bool hasVisited = !_currentUserIsOwner;
-                var result = _forumService.AddComment(Forum.Id, _currentUserId, _currentUsername, _currentUserIsOwner, hasVisited, NewCommentText);
-
-                if (result != null)
-                {
-                    MessageBox.Show("Comment posted successfully!",
-                        "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                    NewCommentText = "";
-                    Reload();
-                }
-                else
-                {
-                    MessageBox.Show("Your comment could not be posted.",
-                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            });
-
-            ReportCommentCommand = new RelayCommand(arg =>
-            {
-                if (arg is ForumCommentDTO c)
-                {
-                    try
-                    {
-                        _forumService.ReportGuestComment(_currentUserId, Forum.Id, c.Id);
-                        Reload();
-                    }
-                    catch (InvalidOperationException ex)
-                    {
-                        MessageBox.Show(ex.Message, "Report not allowed",
-                            MessageBoxButton.OK, MessageBoxImage.Warning);
-                    }
-                }
-            }, _ => _currentUserIsOwner);
-
+            AddCommentCommand = new RelayCommand(_ => AddComment());
+            ReportCommentCommand = new RelayCommand(arg => ReportComment(arg as ForumCommentDTO));
             CloseCommand = new RelayCommand(_ => onClose?.Invoke());
         }
 
-        private void Reload()
+        private void Load()
         {
             Comments.Clear();
-            var details = _forumService.GetDetails(Forum.Id);
 
-            Forum = details.forum;
-            foreach (var c in details.comments)
+            Forum = _forumService.GetForumDetails(_forumId, _ownerId);
+            if (Forum == null) return;
+
+            foreach (var c in Forum.Comments)
                 Comments.Add(c);
 
+            CanComment = !Forum.IsClosed &&
+                         _forumService.OwnerHasAccommodation(_ownerId, Forum.LocationId);
+
             OnPropertyChanged(nameof(Forum));
-            OnPropertyChanged(nameof(CanComment));
+            OnPropertyChanged(nameof(CannotComment));
+            OnPropertyChanged(nameof(IsVeryUseful));
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        private void AddComment()
+        {
+            if (string.IsNullOrWhiteSpace(NewCommentText))
+            {
+                MessageBox.Show("You must enter a comment.", "Warning",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            _forumService.AddComment(
+                _forumId,
+                _ownerId,
+                _ownerUsername,
+                isOwner: true,
+                hasVisitedLocation: false,
+                text: NewCommentText.Trim()
+            );
+
+            MessageBox.Show("Your comment has been added.", "Information",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+
+            NewCommentText = "";
+            Load();
+        }
+
+        private void ReportComment(ForumCommentDTO comment)
+        {
+            if (comment == null) return;
+
+            try
+            {
+                _forumService.ReportGuestComment(_ownerId, _forumId, comment.Id);
+                MessageBox.Show("Comment reported successfully.", "Information",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                Load();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void OnPropertyChanged([CallerMemberName] string p = null) =>
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));*/
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
     }
 }
