@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using BookingApp.Domain.IRepositories;
 using BookingApp.Domain.Models;
 using BookingApp.Services.DTO;
@@ -12,6 +13,8 @@ namespace BookingApp.Services
     {
         private readonly ITourRequestRepository _repo;
         private readonly GuideScheduleService _schedule;
+
+        private const double DEFAULT_PART_DURATION_HOURS = 2.0;
 
         public TourRequestService(ITourRequestRepository repo)
         {
@@ -52,19 +55,34 @@ namespace BookingApp.Services
         {
             var all = _repo.GetAll() ?? new List<TourRequest>();
             var req = all.FirstOrDefault(r => r.Id == requestId);
-            if (req == null) throw new InvalidOperationException("Tour request not found.");
+            if (req == null)
+            {
+                MessageBox.Show("Tour request not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
             if (chosenDateTime.Date < req.StartDate.Date || chosenDateTime.Date > req.EndDate.Date)
-                throw new InvalidOperationException("Chosen date is outside of request date range.");
+            {
+                MessageBox.Show("Chosen date is outside of request date range.", "Invalid date", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
             if (guideId <= 0) guideId = ResolveGuideIdForRequest(req);
 
-            if (!_schedule.IsGuideFree(guideId, chosenDateTime, durationHours))
-                throw new InvalidOperationException("Guide is not available at the chosen time.");
+            var dur = durationHours > 0 ? durationHours : DEFAULT_PART_DURATION_HOURS;
+
+            if (!EnsureNoComplexOverlap(requestId, chosenDateTime, dur))
+                return;
+
+            if (!_schedule.IsGuideFree(guideId, chosenDateTime, dur))
+            {
+                MessageBox.Show("Guide is not available at the chosen time.", "Not available", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
             req.Status = TourRequestStatus.Accepted;
             req.StartDate = chosenDateTime;
-            req.EndDate = durationHours > 0 ? chosenDateTime.AddHours(durationHours) : chosenDateTime;
+            req.EndDate = dur > 0 ? chosenDateTime.AddHours(dur) : chosenDateTime;
 
             _repo.Update(req);
         }
@@ -72,6 +90,42 @@ namespace BookingApp.Services
         private int ResolveGuideIdForRequest(TourRequest req)
         {
             return 0;
+        }
+
+        private bool EnsureNoComplexOverlap(int requestId, DateTime proposedStart, double durationHours)
+        {
+            var complexService = new ComplexTourService();
+            var allComplex = complexService.GetAll() ?? new List<ComplexTourRequestDTO>();
+
+            var complex = allComplex.FirstOrDefault(c => c?.TourRequests?.Any(p => p.Id == requestId) == true);
+            if (complex == null) return true;
+
+            var proposedEnd = proposedStart.AddHours(Math.Max(0, durationHours));
+
+            foreach (var p in complex.TourRequests.Where(p => p != null && p.Id != requestId && p.Status == TourRequestStatus.Accepted))
+            {
+                var existingStart = p.StartDate;
+                var hasEnd = p.EndDate > p.StartDate;
+                var existingEnd = hasEnd ? p.EndDate : p.StartDate.AddHours(durationHours);
+
+                if (Overlaps(existingStart, existingEnd, proposedStart, proposedEnd))
+                {
+                    MessageBox.Show(
+                        "Chosen time overlaps with another accepted part of this complex tour.",
+                        "Overlapping",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning
+                    );
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static bool Overlaps(DateTime aStart, DateTime aEnd, DateTime bStart, DateTime bEnd)
+        {
+            return aStart < bEnd && bStart < aEnd;
         }
     }
 }
