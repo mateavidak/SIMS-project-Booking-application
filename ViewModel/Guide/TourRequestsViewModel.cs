@@ -137,28 +137,25 @@ namespace BookingApp.ViewModel.Guide
         private void Accept(TourRequestDTO item)
         {
             if (item == null) return;
-
-            if (item.Status != TourRequestStatus.Pending)
-            {
-                return;
-            }
+            if (item.Status != TourRequestStatus.Pending) return;
 
             var win = new AcceptRequest(item, chosenDateTime =>
             {
-                _service.Accept(item.Id, chosenDateTime);
-                Search();
+                try
+                {
+                    _service.Accept(item.Id, chosenDateTime, _guide.Id);
+                    Search();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Cannot accept", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
             });
 
             win.ShowDialog();
         }
 
 
-        private void Decline(TourRequestDTO item)
-        {
-            if (item == null) return;
-            _service.Decline(item.Id);
-            Search();
-        }
 
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string n = null) =>
