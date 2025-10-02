@@ -141,15 +141,11 @@ namespace BookingApp.ViewModel.Guide
 
             var win = new AcceptRequest(item, chosenDateTime =>
             {
-                try
-                {
+
                     _service.Accept(item.Id, chosenDateTime, _guide.Id);
                     Search();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message, "Cannot accept", MessageBoxButton.OK, MessageBoxImage.Warning);
-                }
+
+
             });
 
             win.ShowDialog();
