@@ -30,10 +30,11 @@ namespace BookingApp.Services
         public IEnumerable<TourRequestDTO> Filter(int? locationId, string language, int? minPeople, DateTime? from, DateTime? to)
         {
             var all = _repo.GetAll() ?? new List<TourRequest>();
-            return all.Where(r =>
+            return all
+                .Where(r =>
                     (!locationId.HasValue || (r.Location != null && r.Location.Id == locationId.Value)) &&
                     (string.IsNullOrWhiteSpace(language) || string.Equals(r.Language, language, StringComparison.OrdinalIgnoreCase)) &&
-                    (!minPeople.HasValue || r.NumberOfPeople == minPeople.Value) &&
+                    (!minPeople.HasValue || r.NumberOfPeople >= minPeople.Value) &&
                     (!from.HasValue || r.EndDate.Date >= from.Value.Date) &&
                     (!to.HasValue || r.StartDate.Date <= to.Value.Date))
                 .OrderBy(r => r.CreatedAt)
@@ -42,56 +43,55 @@ namespace BookingApp.Services
 
         public void Accept(int requestId, DateTime chosenDateTime)
         {
-            Accept(requestId, chosenDateTime, guideId: 0, durationHours: 0);
+            var result = AcceptCore(requestId, chosenDateTime, 0, 0);
+            if (!result.success)
+            {
+                System.Windows.MessageBox.Show(result.message, "Accept failed", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+            }
         }
 
         public void Accept(int requestId, DateTime chosenDateTime, int guideId)
         {
-            Accept(requestId, chosenDateTime, guideId, durationHours: 0);
+            var result = AcceptCore(requestId, chosenDateTime, guideId, 0);
+            if (!result.success)
+            {
+                System.Windows.MessageBox.Show(result.message, "Accept failed", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+            }
         }
 
         public void Accept(int requestId, DateTime chosenDateTime, int guideId, double durationHours)
         {
+            var result = AcceptCore(requestId, chosenDateTime, guideId, durationHours);
+            if (!result.success)
+            {
+                System.Windows.MessageBox.Show(result.message, "Accept failed", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+            }
+        }
+
+        private (bool success, string message) AcceptCore(int requestId, DateTime chosenDateTime, int guideId, double durationHours)
+        {
             var all = _repo.GetAll() ?? new List<TourRequest>();
             var req = all.FirstOrDefault(r => r.Id == requestId);
-            if (req == null)
-            {
-                System.Windows.MessageBox.Show("Tour request not found.", "Error",
-                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
-                return;
-            }
+            if (req == null) return (false, "Tour request not found.");
 
-            if (req.Status != TourRequestStatus.Pending)
-            {
-                System.Windows.MessageBox.Show("Only pending requests can be accepted.", "Invalid status",
-                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
-                return;
-            }
+            if (req.Status != TourRequestStatus.Pending) return (false, "Only pending requests can be accepted.");
 
             if (chosenDateTime.Date < req.StartDate.Date || chosenDateTime.Date > req.EndDate.Date)
-            {
-                System.Windows.MessageBox.Show("Chosen date is outside of request date range.", "Invalid date",
-                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
-                return;
-            }
+                return (false, "Chosen date is outside of request date range.");
 
-            if (guideId <= 0)
-                guideId = ResolveGuideIdForRequest(req);
+            if (guideId <= 0) guideId = ResolveGuideIdForRequest(req);
+            if (guideId <= 0) return (false, "Guide is not specified.");
 
             var dur = durationHours > 0 ? durationHours : DEFAULT_PART_DURATION_HOURS;
 
             if (HasComplexOverlap(requestId, chosenDateTime, dur))
-                return;
+                return (false, "Overlapping with another accepted part of this complex tour.");
 
             if (!_schedule.IsGuideFree(guideId, chosenDateTime, dur))
-            {
-                System.Windows.MessageBox.Show("Guide is not available at the chosen time.", "Not available",
-                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
-                return;
-            }
+                return (false, "Guide is not available at the chosen time.");
 
             if (HasGuideOverlapWithOtherRequests(guideId, requestId, chosenDateTime, dur))
-                return;
+                return (false, "Guide already has an accepted tour request at the chosen time.");
 
             req.Status = TourRequestStatus.Accepted;
             req.StartDate = chosenDateTime;
@@ -99,6 +99,7 @@ namespace BookingApp.Services
             req.GuideId = guideId;
 
             _repo.Update(req);
+            return (true, "Accepted");
         }
 
         private int ResolveGuideIdForRequest(TourRequest req)
@@ -106,7 +107,6 @@ namespace BookingApp.Services
             return req != null && req.GuideId > 0 ? req.GuideId : -1;
         }
 
-        // Kept for backward compatibility if other code calls these names.
         private void EnsureNoComplexOverlapOrThrow(int requestId, DateTime proposedStart, double durationHours)
         {
             HasComplexOverlap(requestId, proposedStart, durationHours);
@@ -130,13 +130,7 @@ namespace BookingApp.Services
             {
                 var existingStart = p.StartDate;
                 var existingEnd = p.EndDate > p.StartDate ? p.EndDate : p.StartDate.AddHours(durationHours);
-
-                if (Overlaps(existingStart, existingEnd, proposedStart, proposedEnd))
-                {
-                    System.Windows.MessageBox.Show("Overlapping with another accepted part of this complex tour.", "Overlap",
-                        System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
-                    return true;
-                }
+                if (Overlaps(existingStart, existingEnd, proposedStart, proposedEnd)) return true;
             }
 
             return false;
@@ -151,13 +145,7 @@ namespace BookingApp.Services
             {
                 var existingStart = r.StartDate;
                 var existingEnd = r.EndDate > r.StartDate ? r.EndDate : r.StartDate.AddHours(durationHours);
-
-                if (Overlaps(existingStart, existingEnd, proposedStart, proposedEnd))
-                {
-                    System.Windows.MessageBox.Show("Guide already has an accepted tour request at the chosen time.", "Overlap",
-                        System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
-                    return true;
-                }
+                if (Overlaps(existingStart, existingEnd, proposedStart, proposedEnd)) return true;
             }
 
             return false;
