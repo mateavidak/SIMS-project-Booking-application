@@ -14,7 +14,6 @@ namespace BookingApp.ViewModel.Guide
     {
         private readonly TourRequestsStatisticsService _service;
         private readonly User _guide;
-
         public ObservableCollection<LocationDTO> Locations { get; } = new();
         public ObservableCollection<string> Languages { get; } = new();
         public ObservableCollection<YearOption> Years { get; } = new();
@@ -34,35 +33,30 @@ namespace BookingApp.ViewModel.Guide
             get => _locationId;
             set { _locationId = value; OnPropertyChanged(); }
         }
-
         private string _language;
         public string Language
         {
             get => _language;
             set { _language = value; OnPropertyChanged(); }
         }
-
         private string _mostLocation;
         public string MostDemandedLocation
         {
             get => _mostLocation;
             set { _mostLocation = value; OnPropertyChanged(); }
         }
-
         private string _mostLanguage;
         public string MostDemandedLanguage
         {
             get => _mostLanguage;
             set { _mostLanguage = value; OnPropertyChanged(); }
         }
-
         private int _total;
         public int TotalRequests
         {
             get => _total;
             set { _total = value; OnPropertyChanged(); }
         }
-
         public ICommand SearchCommand { get; }
         public ICommand ClearFiltersCommand { get; }
         public ICommand CreateTourByLocationCommand { get; }
@@ -127,21 +121,18 @@ namespace BookingApp.ViewModel.Guide
                     YearlyCounts.Add(new YearCountDTO(t.year, t.count));
             }
         }
-
         private void CreateTourByLocation()
         {
             var top = _service.GetMostDemandedLocationLastYear();
             if (top == null || top?.location == null) return;
             OpenCreateTourWithPreset(top.Value.location, null);
         }
-
         private void CreateTourByLanguage()
         {
             var top = _service.GetMostDemandedLanguageLastYear();
             if (string.IsNullOrWhiteSpace(top?.language)) return;
             OpenCreateTourWithPreset(null, top!.Value.language);
         }
-
         private void OpenCreateTourWithPreset(LocationDTO location, string language)
         {
             var win = new BookingApp.View.Guide.CreateTour(_guide);
@@ -170,14 +161,10 @@ namespace BookingApp.ViewModel.Guide
 
             win.ShowDialog();
         }
-
-
-
         public void ApplyYearFilter(int? year)
         {
             SelectedYear = year;
         }
-
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string n = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
     }

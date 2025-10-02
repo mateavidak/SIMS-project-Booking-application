@@ -73,7 +73,7 @@ namespace BookingApp.ViewModel.Guide
 
             var win = new AcceptRequest(part, chosenDateTime =>
             {
-                tourRequestService.Accept(part.Id, chosenDateTime);
+                tourRequestService.Accept(part.Id, chosenDateTime, Guide.Id);
                 Load();
             });
 

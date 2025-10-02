@@ -19,13 +19,10 @@ namespace BookingApp.ViewModel.Guide
     {
         private readonly TourRequestService _service;
         private readonly User _guide;
-
         private TourRequestDTO _selected;
-
         public ObservableCollection<TourRequestDTO> TourRequests { get; } = new();
         public ObservableCollection<string> Languages { get; } = new();
         public ObservableCollection<LocationDTO> Locations { get; } = new();
-
         private int? _locationId;
         public int? LocationId
         {
@@ -87,9 +84,7 @@ namespace BookingApp.ViewModel.Guide
             LoadSources();
             LoadAll();
         }
-
         public TourRequestsViewModel() : this(new User { Id = 0, Username = "(guide)" }) { }
-
         private void LoadSources()
         {
             Languages.Clear();
@@ -137,29 +132,19 @@ namespace BookingApp.ViewModel.Guide
         private void Accept(TourRequestDTO item)
         {
             if (item == null) return;
-
-            if (item.Status != TourRequestStatus.Pending)
-            {
-                return;
-            }
+            if (item.Status != TourRequestStatus.Pending) return;
 
             var win = new AcceptRequest(item, chosenDateTime =>
             {
-                _service.Accept(item.Id, chosenDateTime);
-                Search();
+
+                    _service.Accept(item.Id, chosenDateTime, _guide.Id);
+                    Search();
+
+
             });
 
             win.ShowDialog();
         }
-
-
-        private void Decline(TourRequestDTO item)
-        {
-            if (item == null) return;
-            _service.Decline(item.Id);
-            Search();
-        }
-
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string n = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
