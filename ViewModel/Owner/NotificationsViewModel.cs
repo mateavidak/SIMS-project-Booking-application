@@ -1,23 +1,41 @@
-﻿using System;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using BookingApp.Domain.Models;
 using BookingApp.Services;
-using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.ViewModel.Owner
 {
-    public class NotificationsViewModel
+    public class NotificationsViewModel : INotifyPropertyChanged
     {
+        private readonly NotificationService _notificationService;
+        private readonly int _ownerId;
+
         public ObservableCollection<Notification> Notifications { get; }
         public ICommand CloseCommand { get; }
 
-        public NotificationsViewModel(ObservableCollection<Notification> notifications, ICommand closeCommand)
+        public NotificationsViewModel(NotificationService notificationService, int ownerId, ICommand closeCommand)
         {
-            Notifications = notifications;
+            _notificationService = notificationService;
+            _ownerId = ownerId;
             CloseCommand = closeCommand;
+
+            Notifications = new ObservableCollection<Notification>(
+                _notificationService.GetNotificationsForOwner(ownerId)
+            );
         }
+
+        public void Refresh()
+        {
+            Notifications.Clear();
+            foreach (var n in _notificationService.GetNotificationsForOwner(_ownerId))
+                Notifications.Add(n);
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged([CallerMemberName] string prop = null)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
     }
+
 }

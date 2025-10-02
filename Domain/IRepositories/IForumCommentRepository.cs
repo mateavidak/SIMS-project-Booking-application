@@ -11,8 +11,7 @@ namespace BookingApp.Domain.IRepositories
     {
         List<ForumComment> GetByForumId(int forumId);
         void Save(ForumComment comment);
-       // IEnumerable<ForumComment> GetByForum(int forumId);
-       // ForumComment Add(ForumComment comment);
-       // void IncrementReport(int commentId);
+        public void Update(ForumComment comment);
+        ForumComment Add(ForumComment comment);
     }
 }

@@ -1,9 +1,10 @@
-﻿using System;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Repositories;
+using BookingApp.Services.DTO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BookingApp.Domain.Models;
-using BookingApp.Services.DTO;
 
 namespace BookingApp.Services
 {
@@ -113,9 +114,9 @@ namespace BookingApp.Services
         {
             return _statisticsService;
         }
-        public ForumService GetForumService() 
-        { 
-            return _forumService; 
+        public ForumService GetForumService()
+        {
+            return _forumService;
         }
     }
 }

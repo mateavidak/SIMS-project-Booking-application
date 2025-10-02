@@ -108,21 +108,27 @@ namespace BookingApp.ViewModel.Owner
                 )
             );
 
-            /*ShowForumsCommand = new RelayCommand(_ =>
+            ShowForumsCommand = new RelayCommand(_ =>
             {
                 CurrentView = BuildForumListViewModel();
-            });*/
+            });
 
 
             ShowNotificationsCommand = new RelayCommand(_ =>
             {
-                RefreshNotifications();
-                CurrentView = new NotificationsViewModel(Notifications, new RelayCommand(__ =>
-                {
-                    CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm => CurrentView = vm);
-                }));
+                var vm = new NotificationsViewModel(
+                    _mainService.GetNotificationService(),
+                    _currentUser.Id,
+                    new RelayCommand(__ =>
+                    {
+                        CurrentView = new MyAccommodationsViewModel(_currentUser.Id, _mainService, vm2 => CurrentView = vm2);
+                    })
+                );
+                vm.Refresh(); // <-- dodaj osvežavanje
+                CurrentView = vm;
                 HasNewNotifications = false;
             });
+
 
             CloseNotificationsCommand = new RelayCommand(_ => IsNotificationsVisible = false);
 
@@ -138,7 +144,7 @@ namespace BookingApp.ViewModel.Owner
 
             LogoutCommand = new RelayCommand(_ => Logout());
         }
-        /*private ForumListViewModel BuildForumListViewModel()
+        private ForumListViewModel BuildForumListViewModel()
         {
             var vm = new ForumListViewModel(_mainService.GetForumService());
 
@@ -148,14 +154,13 @@ namespace BookingApp.ViewModel.Owner
                     _mainService.GetForumService(),
                     forumId,
                     _currentUser.Id,
-                    true,
                     _currentUser.Username,
                     () => CurrentView = BuildForumListViewModel()
                 );
             };
 
             return vm;
-        }*/
+        }
 
         private void Logout()
         {

@@ -1,14 +1,16 @@
-﻿using System;
+﻿using BookingApp.Domain.Models;
+using BookingApp.Localization;
+using BookingApp.Repositories;
+using BookingApp.Services;
+using QuestPDF.Infrastructure;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using BookingApp.Domain.Models;
-using BookingApp.Localization;
-using System.Text;
-using QuestPDF.Infrastructure;
 
 namespace BookingApp
 {

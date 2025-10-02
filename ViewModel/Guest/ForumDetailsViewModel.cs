@@ -6,6 +6,7 @@ using BookingApp.ViewModel.Tourist;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Guest
@@ -23,12 +24,17 @@ namespace BookingApp.ViewModel.Guest
 
         public ObservableCollection<ForumCommentDTO> Comments { get; } = new();
 
-        public string NewComment { get; set; } = "";
+        private string _newComment = "";
+        public string NewComment
+        {
+            get => _newComment;
+            set { _newComment = value; OnPropertyChanged(); }
+        }
 
         public ICommand PostCommentCommand { get; }
         public ICommand GoBackCommand { get; }
         public ICommand OpenDrawerCommand { get; }
-        public ICommand CloseForumCommand { get; } 
+        public ICommand CloseForumCommand { get; }
 
         public event Action GoBackRequested;
         public event Action DrawerRequested;
@@ -47,71 +53,81 @@ namespace BookingApp.ViewModel.Guest
             GoBackCommand = new RelayCommand<object?>(_ => GoBackRequested?.Invoke());
             OpenDrawerCommand = new RelayCommand<object?>(_ => DrawerRequested?.Invoke());
             CloseForumCommand = new RelayCommand<object?>(_ => CloseForum(), _ => ShowCloseButton && !IsClosed);
-
         }
-
-        private void CloseForum()
-        {
-            var result = System.Windows.MessageBox.Show(
-                "Are you sure you want to close this forum? Once closed, no more comments can be added.",
-                "Confirm Close Forum",
-                System.Windows.MessageBoxButton.YesNo,
-                System.Windows.MessageBoxImage.Warning);
-
-            if (result != System.Windows.MessageBoxResult.Yes)
-                return;
-
-            _forumService.CloseForum(_forumId);
-            IsClosed = true;
-            OnPropertyChanged(nameof(IsClosed));
-        }
-
 
         private void Load()
         {
             Comments.Clear();
 
-            var dto = _forumService.GetDetails(_forumId);
+            ForumDetailsDTO dto = _forumService.GetForumDetails(_forumId);
             if (dto == null) return;
 
             LocationTitle = dto.LocationName;
             Creator = dto.Creator;
             IsClosed = dto.IsClosed;
+            FirstComment = dto.Title;
+
             OnPropertyChanged(nameof(LocationTitle));
             OnPropertyChanged(nameof(Creator));
             OnPropertyChanged(nameof(IsClosed));
             OnPropertyChanged(nameof(ShowCloseButton));
+            OnPropertyChanged(nameof(FirstComment));
+
 
             if (dto.Comments.Any())
             {
-                FirstComment = dto.Comments.First().Text;
-                OnPropertyChanged(nameof(FirstComment));
-
-                foreach (var c in dto.Comments.Skip(1))
+                foreach (var c in dto.Comments)
                     Comments.Add(c);
+
             }
         }
 
-
         private void PostComment()
         {
-            if (string.IsNullOrWhiteSpace(NewComment)) return;
+            if (string.IsNullOrWhiteSpace(NewComment))
+            {
+                MessageBox.Show("Please enter a comment.", "Warning",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
-            var result = System.Windows.MessageBox.Show(
+            var result = MessageBox.Show(
                 "Are you sure you want to post this comment?",
                 "Confirm Comment",
-                System.Windows.MessageBoxButton.YesNo,
-                System.Windows.MessageBoxImage.Question);
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
 
-            if (result != System.Windows.MessageBoxResult.Yes)
+            if (result != MessageBoxResult.Yes)
                 return;
 
-            _forumService.AddComment(_forumId, _currentUser.Username, NewComment.Trim());
+            _forumService.AddComment(
+                _forumId,
+                _currentUser.Id,
+                _currentUser.Username,
+                false,
+                false,
+                NewComment.Trim()
+            );
 
             NewComment = "";
             OnPropertyChanged(nameof(NewComment));
             Load();
         }
 
+        private void CloseForum()
+        {
+            var result = MessageBox.Show(
+                "Are you sure you want to close this forum? Once closed, no more comments can be added.",
+                "Confirm Close Forum",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            _forumService.CloseForum(_forumId);
+            IsClosed = true;
+            OnPropertyChanged(nameof(IsClosed));
+        }
     }
 }

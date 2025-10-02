@@ -78,7 +78,7 @@
                                         </StackPanel>
 
                                         <TextBlock FontSize="13" Foreground="Gray" Margin="0,2,0,0">
-                                            <Run Text="{Binding Country}"/>, <Run Text="{Binding City}"/>
+                                            <Run Text="{Binding City}"/>, <Run Text="{Binding Country}"/>
                                         </TextBlock>
                                         <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                             <TextBlock Text="Commented - Owners: "/>

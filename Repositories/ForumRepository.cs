@@ -47,15 +47,16 @@ namespace BookingApp.Repositories
             _forums.Add(forum);
             SaveAll();
         }
-
-        /*
-        public Forum Save(Forum forum)
+        public IEnumerable<Forum> Search(string? country, string? city)
         {
-            forum.Id = MockupData.NextForumId++;
-            MockupData.Forums.Add(forum);
-            MockupData.Comments[forum.Id] = new List<ForumComment>();
-            return forum;
-        }*/
+            var q = _forums.AsEnumerable();
+            if (!string.IsNullOrWhiteSpace(country))
+                q = q.Where(f => f.Country.Equals(country, StringComparison.OrdinalIgnoreCase));
+            if (!string.IsNullOrWhiteSpace(city))
+                q = q.Where(f => f.City.Equals(city, StringComparison.OrdinalIgnoreCase));
+            return q;
+        }
+
 
         public void Update(Forum forum)
         {
@@ -66,31 +67,6 @@ namespace BookingApp.Repositories
                 SaveAll();
             }
 
-            //var idx = MockupData.Forums.FindIndex(f => f.Id == forum.Id);
-            //if (idx >= 0) MockupData.Forums[idx] = forum;
         }
-
-        /*public Forum? GetById(int id) =>
-          MockupData.Forums.FirstOrDefault(f => f.Id == id);*/
-
-        /*public IEnumerable<Forum> Search(string? country, string? city)
-        {
-            var q = MockupData.Forums.AsEnumerable();
-            if (!string.IsNullOrWhiteSpace(country))
-                q = q.Where(f => f.Country.ToLower() == country.ToLower());
-            if (!string.IsNullOrWhiteSpace(city))
-                q = q.Where(f => f.City.ToLower() == city.ToLower());
-            return q;
-        }*/
-
-        /*public IEnumerable<Forum> GetAll()
-        {
-            return MockupData.Forums;
-        }*/
     }
 }
-
-        
-
-       
-
