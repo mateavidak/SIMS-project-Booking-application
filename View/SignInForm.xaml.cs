@@ -163,6 +163,7 @@ namespace BookingApp.View
                 ratingService,
                 reschedulingService,
                 reviewsService,
+                guestRatingService,
                 forumService,
                 locationService
             );

@@ -19,6 +19,7 @@ namespace BookingApp.View.Guest
         private readonly AccommodationReservationService _reservationService;
         private readonly AccommodationRatingService _ratingService;
         private readonly ReservationReschedulingRequestService _reschedulingService;
+        private readonly NotificationService _notificationService;
         private readonly Page _page;
 
 
@@ -68,12 +69,14 @@ namespace BookingApp.View.Guest
             AccommodationReservationService reservationService,
             AccommodationRatingService ratingService,
             ReservationReschedulingRequestService reschedulingService,
+            NotificationService notificationService,
             Page page)
         {
             _currentUser = user;
             _reservationService = reservationService;
             _ratingService = ratingService;
             _reschedulingService = reschedulingService;
+            _notificationService = notificationService;
             _page = page;
 
             RateReservationCommand = new RelayCommand<object?>(r => RateReservation((r as ReservationCard)?.Reservation));
@@ -201,7 +204,8 @@ namespace BookingApp.View.Guest
 
             var cancelPage = new ReservationCancellationPage(
                 freshReservation,
-                _reservationService
+                _reservationService,
+                _notificationService
             );
 
             var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;

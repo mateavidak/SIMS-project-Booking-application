@@ -10,10 +10,19 @@ namespace BookingApp.View.Guest
             User user,
             AccommodationReservationService reservationService,
             AccommodationRatingService ratingService,
-            ReservationReschedulingRequestService reschedulingService)
+            ReservationReschedulingRequestService reschedulingService,
+            NotificationService notificationService) 
         {
             InitializeComponent();
-            DataContext = new GuestReservationsViewModel(user, reservationService, ratingService, reschedulingService, this);
+            DataContext = new GuestReservationsViewModel(
+                user,
+                reservationService,
+                ratingService,
+                reschedulingService,
+                notificationService, 
+                this
+            );
         }
     }
+
 }

@@ -148,15 +148,40 @@ namespace BookingApp.ViewModel.Guest
         {
             IAccommodationReservationRepository repo = new AccommodationReservationRepository();
             var service = new AccommodationReservationService(repo);
+
             IAccommodationRatingRepository rateRepo = new AccommodationRatingRepository();
             var rateService = new AccommodationRatingService(rateRepo);
+
             IReservationReschedulingRequestRepository resRepo = new ReservationReschedulingRequestRepository();
             var resService = new ReservationReschedulingRequestService(resRepo, repo);
 
-            var reservationsPage = new BookingApp.View.Guest.GuestReservationsPage(_currentUser, service, rateService, resService);
+            var guestRatingRepo = new GuestRatingRepository();
+            var guestRatingService = new GuestRatingService(guestRatingRepo, repo); 
+
+            var forumRepo = new ForumRepository();
+            var forumCommentRepo = new ForumCommentRepository();
+            var accommodationRepo = new AccommodationRepository();
+            var locationRepo = new LocationRepository();
+
+            var forumService = new ForumService(forumRepo, forumCommentRepo, accommodationRepo, locationRepo, repo, null);
+
+            var notificationService = new NotificationService(guestRatingService, forumService);
+
+            forumService = new ForumService(forumRepo, forumCommentRepo, accommodationRepo, locationRepo, repo, notificationService);
+
+            var reservationsPage = new BookingApp.View.Guest.GuestReservationsPage(
+                _currentUser,
+                service,
+                rateService,
+                resService,
+                notificationService
+            );
+
             var mainFrame = ((BookingApp.View.Guest.MobileAppWindow)Application.Current.MainWindow).MainFrame;
             mainFrame.Navigate(reservationsPage);
         }
+
+
 
         private void OpenReviews()
         {
