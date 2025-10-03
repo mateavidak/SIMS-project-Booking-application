@@ -104,17 +104,6 @@ namespace BookingApp.Services
 
             _forumRepo.Save(forum);
 
-            if (_notificationService != null)
-            {
-                var ownerIds = _accRepo.GetOwnerIdsByLocation(location.Id).Distinct();
-                foreach (var oid in ownerIds)
-                {
-                    _notificationService.AddForumNotification(
-                        oid,
-                        $"A new forum \"{forum.Title}\" has been opened for {location.City}, {location.Country} by {creator}."
-                    );
-                }
-            }
         }
 
         public ForumCommentDTO? AddComment(int forumId, int userId, string username, bool isOwner, bool hasVisitedLocation, string text)

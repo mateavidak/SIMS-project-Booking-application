@@ -7,10 +7,12 @@ namespace BookingApp.View.Guest
     public partial class ReservationCancellationPage : Page
     {
         public ReservationCancellationPage(AccommodationReservation reservation,
-                                           AccommodationReservationService reservationService)
+                                    AccommodationReservationService reservationService,
+                                    NotificationService notificationService)
         {
             InitializeComponent();
-            DataContext = new ReservationCancellationViewModel(reservation, reservationService, this);
+            DataContext = new ReservationCancellationViewModel(reservation, reservationService, notificationService, this);
         }
+
     }
 }

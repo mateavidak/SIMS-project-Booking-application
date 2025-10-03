@@ -13,6 +13,7 @@ namespace BookingApp.View.Guest
     {
         private readonly AccommodationReservation _reservation;
         private readonly AccommodationReservationService _reservationService;
+        private readonly NotificationService _notificationService;
         private readonly Page _page;
 
         public AccommodationReservation Reservation => _reservation;
@@ -25,10 +26,12 @@ namespace BookingApp.View.Guest
         public ReservationCancellationViewModel(
             AccommodationReservation reservation,
             AccommodationReservationService reservationService,
+            NotificationService notificationService,
             Page page)
         {
             _reservation = reservation;
             _reservationService = reservationService;
+            _notificationService = notificationService;
             _page = page;
 
             ConfirmCancelCommand = new RelayCommand<object?>(_ => ConfirmCancel());
@@ -49,29 +52,50 @@ namespace BookingApp.View.Guest
                 _reservation.Status = ReservationStatus.Cancelled;
                 _reservationService.UpdateReservationStatus(_reservation);
 
+                var ownerId = _reservation.Accommodation.OwnerId;
+                string message = $"Reservation for accommodation {_reservation.Accommodation.Name} " +
+                                 $"({_reservation.StartDate:dd.MM.yyyy} - {_reservation.EndDate:dd.MM.yyyy}) " +
+                                 $"was cancelled by guest {_reservation.Guest.Username}.";
+
+                _notificationService.AddCancellationNotification(ownerId, message);
+
+
                 MessageBox.Show("Reservation canceled successfully.", "Canceled",
                                 MessageBoxButton.OK, MessageBoxImage.Information);
 
                 var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
-                if (mainFrame.CanGoBack) mainFrame.GoBack();
-                if (mainFrame.Content is GuestReservationsPage guestPage && guestPage.DataContext is GuestReservationsViewModel vm)
+
+                if (mainFrame.CanGoBack)
+                    mainFrame.GoBack();
+
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    vm.RefreshData();
-                }
+                    if (mainFrame.Content is GuestReservationsPage guestPage &&
+                        guestPage.DataContext is GuestReservationsViewModel vm)
+                    {
+                        vm.RefreshData();
+                    }
+                }));
             }
-            
         }
-
-
 
         private void GoBack()
         {
             var mainFrame = ((MobileAppWindow)Application.Current.MainWindow).MainFrame;
-            if (mainFrame.CanGoBack) mainFrame.GoBack();
-            if (mainFrame.Content is GuestReservationsPage guestPage && guestPage.DataContext is GuestReservationsViewModel vm)
+
+            if (mainFrame.CanGoBack)
+                mainFrame.GoBack();
+
+            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
             {
-                vm.RefreshData();
-            }
+                if (mainFrame.Content is GuestReservationsPage guestPage &&
+                    guestPage.DataContext is GuestReservationsViewModel vm)
+                {
+                    vm.RefreshData();
+                }
+            }));
         }
+
+
     }
 }

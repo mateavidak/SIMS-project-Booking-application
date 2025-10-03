@@ -9,11 +9,14 @@ namespace BookingApp.View.Guest
         private readonly User _currentUser;
         private readonly AccommodationService _accommodationService;
         private readonly AccommodationReservationService _reservationService;
+        private readonly GuestRatingService _guestRatingService;
         private readonly AccommodationRatingService _ratingService;
         private readonly ReservationReschedulingRequestService _reschedulingService;
         private readonly GuestReviewsService _reviewsService;
         private readonly ForumService _forumService;
         private readonly LocationService _locationService;
+        private readonly NotificationService _notificationService;
+
         public LocationService LocationService => _locationService;
 
         public MobileAppWindow(
@@ -23,6 +26,7 @@ namespace BookingApp.View.Guest
             AccommodationRatingService ratingService,
             ReservationReschedulingRequestService reschedulingService, 
             GuestReviewsService reviewsService,
+            GuestRatingService guestRatingService,
             ForumService forumService,
             LocationService locationService)
 
@@ -37,6 +41,8 @@ namespace BookingApp.View.Guest
             _reviewsService = reviewsService;
             _forumService = forumService;
             _locationService = locationService;
+            _guestRatingService = guestRatingService;
+            _notificationService = new NotificationService(_guestRatingService, _forumService);
 
             DrawerMenu.CurrentUser = _currentUser;
 
@@ -54,7 +60,8 @@ namespace BookingApp.View.Guest
                     _currentUser,
                     _reservationService,
                     _ratingService,
-                    _reschedulingService));
+                    _reschedulingService,
+                     _notificationService));
                 CloseDrawer();
             };
 
