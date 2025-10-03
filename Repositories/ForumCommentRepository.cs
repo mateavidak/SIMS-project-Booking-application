@@ -41,33 +41,36 @@ namespace BookingApp.Repositories
 
         public void Save(ForumComment comment)
         {
+            if (comment.Id == 0)
+            {
+                int nextId = _comments.Any() ? _comments.Max(c => c.Id) + 1 : 1;
+                comment.Id = nextId;
+            }
+
             _comments.Add(comment);
             SaveAll();
         }
-    }
-}
-/*
-        public IEnumerable<ForumComment> GetByForum(int forumId) =>
-            MockupData.Comments.TryGetValue(forumId, out var list) ? list : Enumerable.Empty<ForumComment>();
 
-        public ForumComment Add(ForumComment comment)
+        public void Update(ForumComment comment)
         {
-            comment.Id = MockupData.NextCommentId++;
-            if (!MockupData.Comments.ContainsKey(comment.ForumId))
-                MockupData.Comments[comment.ForumId] = new List<ForumComment>();
-            MockupData.Comments[comment.ForumId].Add(comment);
-            return comment;
-        }
-
-        public void IncrementReport(int commentId)
-        {
-            foreach (var kv in MockupData.Comments)
+            var idx = _comments.FindIndex(c => c.Id == comment.Id);
+            if (idx != -1)
             {
-                var c = kv.Value.FirstOrDefault(x => x.Id == commentId);
-                if (c != null) { c.ReportsCount++; return; }
+                _comments[idx] = comment;
+                SaveAll();
             }
         }
+        public ForumComment Add(ForumComment comment)
+        {
+            if (comment.Id == 0)
+            {
+                int nextId = _comments.Any() ? _comments.Max(c => c.Id) + 1 : 1;
+                comment.Id = nextId;
+            }
+
+            _comments.Add(comment);
+            SaveAll();
+            return comment;
+        }
     }
 }
-
-*/

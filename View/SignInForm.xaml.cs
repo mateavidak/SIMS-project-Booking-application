@@ -97,7 +97,8 @@ namespace BookingApp.View
             var imageService = new ImageService(new ImageRepository());
             var notificationService = new NotificationService(guestRatingService);
             var statisticsService = new StatisticsService(reservationService, accommodationService,reschedulingService);
-            var forumService = new ForumService(new ForumRepository(), new ForumCommentRepository(), new AccommodationRepository(), notificationService);
+            var forumService = new ForumService(new ForumRepository(), new ForumCommentRepository(), new AccommodationRepository(), new LocationRepository(), new AccommodationReservationRepository(), notificationService);
+            notificationService.SetForumService(forumService);
 
             return new OwnerMainService(
                 accommodationService,
@@ -142,7 +143,17 @@ namespace BookingApp.View
                 accommodationRepo  
             );
             var locationService = new LocationService(locationRepo);
-            var forumService = new ForumService(forumRepo, locationRepo, forumCommentRepo, reservationRepo, accommodationRepo);
+            var guestRatingService = new GuestRatingService(guestRatingRepo, reservationRepo);
+            var notificationService = new NotificationService(guestRatingService);
+
+            var forumService = new ForumService(
+                            forumRepo,
+                            forumCommentRepo,
+                            accommodationRepo,
+                            locationRepo,
+                            reservationRepo,
+                            notificationService
+                        );
             var forumCommentService = new ForumCommentService(forumCommentRepo);
 
             return new MobileAppWindow(
@@ -156,8 +167,6 @@ namespace BookingApp.View
                 locationService
             );
         }
-
-
 
         private void SignUpView(object sender, RoutedEventArgs e)
         {

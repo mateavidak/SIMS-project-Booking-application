@@ -25,5 +25,6 @@ namespace BookingApp.Services.DTO
         public int OwnerCommentsCount { get; set; }
         public int ValidGuestCommentsCount { get; set; }
         public int InvalidGuestCommentsCount { get; set; }
+
     }
 }

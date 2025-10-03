@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BookingApp.Domain.Models
 {
@@ -13,9 +10,17 @@ namespace BookingApp.Domain.Models
         public string Creator { get; set; }
         public bool IsClosed { get; set; } = false;
 
+        public string Country { get; set; } = "";
+        public string City { get; set; } = "";
+        public string Title { get; set; } = "";
+
+        public bool IsVeryUseful { get; set; }
+        public List<ForumComment> Comments { get; set; } = new();
+        public bool NotificationsSent { get; set; }
+
         public string ToCSV()
         {
-            return $"{Id}|{LocationId}|{Creator}|{IsClosed}";
+            return $"{Id}|{LocationId}|{Creator}|{IsClosed}|{Country}|{City}|{Title}|{IsVeryUseful}|{NotificationsSent}";
         }
 
         public static Forum FromCSV(string line)
@@ -26,15 +31,13 @@ namespace BookingApp.Domain.Models
                 Id = int.Parse(parts[0]),
                 LocationId = int.Parse(parts[1]),
                 Creator = parts[2],
-                IsClosed = bool.Parse(parts[3])
+                IsClosed = bool.Parse(parts[3]),
+                Country = parts[4],
+                City = parts[5],
+                Title = parts[6],
+                IsVeryUseful = bool.Parse(parts[7]),
+                NotificationsSent = bool.Parse(parts[8])
             };
         }
-        public string Country { get; set; } = "";
-        public string City { get; set; } = "";
-        public string Title { get; set; } = "";
-        public bool IsVeryUseful { get; set; }
-        public List<ForumComment> Comments { get; set; } = new();
-        public bool NotificationsSent { get; set; }
-
     }
 }
