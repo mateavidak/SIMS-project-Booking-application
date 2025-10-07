@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Services.DTO;
 
 namespace BookingApp.Services
 {
@@ -20,7 +21,19 @@ namespace BookingApp.Services
 
         public List<Notification> GetNotificationsForOwner(int ownerId)
         {
-            var ratingReminders = _guestRatingService.GetPendingRatingsForOwner(ownerId)
+            var ratingReminders = GetRatingReminders(ownerId);
+            var manualNotes = GetManualNotifications(ownerId);
+            var forumNotes = GetForumNotifications(ownerId);
+
+            return ratingReminders
+                .Concat(manualNotes)
+                .Concat(forumNotes)
+                .OrderByDescending(n => n.CreatedAt)
+                .ToList();
+        }
+        private IEnumerable<Notification> GetRatingReminders(int ownerId)
+        {
+            return _guestRatingService.GetPendingRatingsForOwner(ownerId)
                 .Select(r => new Notification
                 {
                     Id = Guid.NewGuid().GetHashCode(),
@@ -30,49 +43,47 @@ namespace BookingApp.Services
                     ExpirationDate = DateTime.Now.AddDays(5),
                     IsRead = false
                 });
-
-            var manualNotes = _manualNotifications.Where(n => n.OwnerId == ownerId);
-
-            var openForumNotes = new List<Notification>();
-            if (_forumService != null)
-            {
-                var forums = _forumService.GetAll()
-                    .Where(f => !f.IsClosed)
-                    .Where(f => _forumService.OwnerHasAccommodation(ownerId, f.LocationId));
-
-                foreach (var forum in forums)
-                {
-                    var details = _forumService.GetForumDetails(forum.Id, ownerId);
-                    var commentsCount = details?.Comments.Count ?? 0;
-
-                    bool onlyOpened = commentsCount == 0;
-
-                    string message = onlyOpened
-                        ? $"Forum \"{forum.Title}\" in {forum.City}, {forum.Country} has been opened by {forum.Creator}."
-                        : $"Forum \"{forum.Title}\" in {forum.City}, {forum.Country} is still open.";
-
-                    openForumNotes.Add(new Notification
-                    {
-                        Id = Guid.NewGuid().GetHashCode(),
-                        OwnerId = ownerId,
-                        Message = message,
-                        CreatedAt = DateTime.Now,
-                        ExpirationDate = DateTime.Now.AddDays(7),
-                        IsRead = false
-                    });
-                }
-            }
-
-            return ratingReminders
-                .Concat(manualNotes)   
-                .Concat(openForumNotes) 
-                .OrderByDescending(n => n.CreatedAt)
-                .ToList();
         }
 
-        public Notification AddForumNotification(int ownerId, string message)
+        private IEnumerable<Notification> GetManualNotifications(int ownerId)
         {
-            var n = new Notification
+            return _manualNotifications.Where(n => n.OwnerId == ownerId);
+        }
+
+        private IEnumerable<Notification> GetForumNotifications(int ownerId)
+        {
+            if (_forumService == null)
+                return Enumerable.Empty<Notification>();
+
+            var openForums = _forumService.GetAll()
+                .Where(f => !f.IsClosed)
+                .Where(f => _forumService.OwnerHasAccommodation(ownerId, f.LocationId));
+
+            var forumNotifications = new List<Notification>();
+
+            foreach (var forum in openForums)
+            {
+                var details = _forumService.GetForumDetails(forum.Id, ownerId);
+                int commentsCount = details?.Comments.Count ?? 0;
+                bool onlyOpened = commentsCount == 0;
+
+                string message = BuildForumMessage(forum, onlyOpened);
+                forumNotifications.Add(CreateForumNotification(ownerId, message));
+            }
+
+            return forumNotifications;
+        }
+
+        private static string BuildForumMessage(ForumDTO forum, bool onlyOpened)
+        {
+            return onlyOpened
+                ? $"Forum \"{forum.Title}\" in {forum.City}, {forum.Country} has been opened by {forum.Creator}."
+                : $"Forum \"{forum.Title}\" in {forum.City}, {forum.Country} is still open.";
+        }
+
+        private static Notification CreateForumNotification(int ownerId, string message)
+        {
+            return new Notification
             {
                 Id = Guid.NewGuid().GetHashCode(),
                 OwnerId = ownerId,
@@ -81,8 +92,6 @@ namespace BookingApp.Services
                 ExpirationDate = DateTime.Now.AddDays(7),
                 IsRead = false
             };
-            _manualNotifications.Add(n);
-            return n;
         }
 
         public Notification AddCancellationNotification(int ownerId, string message)
