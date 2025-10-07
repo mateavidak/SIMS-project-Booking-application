@@ -51,45 +51,52 @@ namespace BookingApp.Services
         public List<string> GetUnpopularLocations(int ownerId)
         {
             var cutoff = DateTime.Today.AddMonths(-1);
-
             var ownerAccs = _accommodationService.GetByOwnerId(ownerId);
+            var reservations = GetRecentReservationsForOwner(ownerAccs, cutoff);
 
-            var reservations = _reservationService.GetAllReservations()
-                .Where(r => r.StartDate >= cutoff && ownerAccs.Any(a => a.Id == r.Accommodation.Id))
-                .ToList();
-
-            var allOwnerLocations = ownerAccs
-                .GroupBy(a => LocKey(a))
-                .Select(g => new { Location = g.Key, AccIds = g.Select(a => a.Id).ToHashSet(), SampleAcc = g.First() })
-                .ToList();
-
+            var allOwnerLocations = GroupOwnerLocations(ownerAccs);
             var popularLocations = GetPopularLocations(ownerId).ToHashSet();
 
-            var ranked = allOwnerLocations
+            var unpopular = allOwnerLocations
                 .Where(loc => !popularLocations.Contains(loc.Location))
-                .Select(loc =>
-                {
-                    var res = reservations.Where(r => loc.AccIds.Contains(r.Accommodation.Id)).ToList();
-                    int resCount = res.Count;
-
-                    double occupancy = resCount == 0
-                        ? 0
-                        : res.Sum(r => r.GuestsNumber) / (double)res.Sum(r => r.Accommodation.MaxGuests);
-
-                    return new
-                    {
-                        loc.Location,
-                        Reservations = resCount,
-                        Occupancy = occupancy
-                    };
-                })
+                .Select(loc => CalculateLocationStats(loc, reservations))
                 .OrderBy(x => x.Reservations)
                 .ThenBy(x => x.Occupancy)
                 .Take(3)
                 .Select(x => x.Location)
                 .ToList();
 
-            return ranked;
+            return unpopular;
+        }
+
+        private List<AccommodationReservation> GetRecentReservationsForOwner(List<Accommodation> ownerAccs, DateTime cutoff)
+        {
+            var accIds = ownerAccs.Select(a => a.Id).ToHashSet();
+            return _reservationService.GetAllReservations()
+                .Where(r => r.StartDate >= cutoff && accIds.Contains(r.Accommodation.Id))
+                .ToList();
+        }
+
+        private List<(string Location, HashSet<int> AccIds)> GroupOwnerLocations(List<Accommodation> ownerAccs)
+        {
+            return ownerAccs
+                .GroupBy(a => LocKey(a))
+                .Select(g => (Location: g.Key, AccIds: g.Select(a => a.Id).ToHashSet()))
+                .ToList();
+        }
+
+        private (string Location, int Reservations, double Occupancy) CalculateLocationStats(
+            (string Location, HashSet<int> AccIds) loc,
+            List<AccommodationReservation> reservations)
+        {
+            var res = reservations.Where(r => loc.AccIds.Contains(r.Accommodation.Id)).ToList();
+            int resCount = res.Count;
+
+            double occupancy = resCount == 0
+                ? 0
+                : res.Sum(r => r.GuestsNumber) / (double)res.Sum(r => r.Accommodation.MaxGuests);
+
+            return (loc.Location, resCount, occupancy);
         }
 
         public List<Accommodation> GetOwnerAccommodationsAtLocation(int ownerId, string locationDisplay)
