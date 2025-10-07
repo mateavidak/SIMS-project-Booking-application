@@ -62,6 +62,7 @@ namespace BookingApp.Services
             req.GuideId = gid;
 
             _repo.Update(req);
+            new TourRequestNotificationService().CreateAcceptedRequestNotification(req);
             return (true, "Accepted");
         }
     }
