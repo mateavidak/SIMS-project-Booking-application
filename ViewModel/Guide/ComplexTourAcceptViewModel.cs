@@ -65,20 +65,24 @@ namespace BookingApp.ViewModel.Guide
         void AcceptPart(TourRequestDTO part)
         {
             if (part == null) return;
-
-            if (part.Status != TourRequestStatus.Pending)
-            {
-                return;
-            }
+            if (part.Status != TourRequestStatus.Pending) return;
 
             var win = new AcceptRequest(part, chosenDateTime =>
             {
-                tourRequestService.Accept(part.Id, chosenDateTime, Guide.Id);
+                var result = tourRequestService.Accept(part.Id, chosenDateTime, Guide.Id);
+                if (!result.success)
+                {
+                    System.Windows.MessageBox.Show(result.message, "Accept failed", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                    return;
+                }
+
+                System.Windows.MessageBox.Show("Tour request accepted!", "Success", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
                 Load();
             });
 
             win.ShowDialog();
         }
+
 
 
 
