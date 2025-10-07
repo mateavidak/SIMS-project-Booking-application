@@ -64,25 +64,6 @@ namespace BookingApp.Services
 
             return new ObservableCollection<Tour>(result);
         }
-
-        public (List<Tour> tours, List<TourStartTime> startTimes) GetFinishedTours(int? year)
-        {
-            var allTours = _tourRepository.GetAll() ?? new List<Tour>();
-
-            var finishedTours = new List<Tour>();
-            var finishedStartTimes = new List<TourStartTime>();
-
-            foreach (var tour in allTours)
-            {
-                var finished = GetFinishedStartTimesForTour(tour, year);
-                if (finished.Count == 0) continue;
-
-                finishedTours.Add(tour);
-                finishedStartTimes.AddRange(finished);
-            }
-
-            return (finishedTours, finishedStartTimes);
-        }
         public Tour GetMostVisitedTour(List<Tour> finishedTours, List<TourStartTime> filteredStartTimes)
         {
             if (finishedTours == null || finishedTours.Count == 0) return null;
@@ -94,51 +75,6 @@ namespace BookingApp.Services
                 .OrderByDescending(t => CountArrivedForTourStartTimes(t.Id, targetIds))
                 .FirstOrDefault();
         }
-
-        public (int under18, int between18And50, int over50)
-            GetTouristAgeCategories(Tour tour, TourStartTime startTime)
-        {
-            var tourists = _tourReservationService.GetByTourId(tour.Id)
-                .Where(r => r.Tour?.TourStartTimes != null &&
-                            r.Tour.TourStartTimes.Any(st => st.Id == startTime.Id))
-                .SelectMany(r => r.Tourists ?? Enumerable.Empty<Tourists>())
-                .Where(t => t.HasArrived);
-
-            return BucketAgeCounts(tourists);
-        }
-
-        public (Tour tour, List<TourStartTime> startTimes, int attendedCount)?
-            GetMostVisitedTourWithStats(List<Tour> tours, List<TourStartTime> startTimes)
-        {
-            var mostVisitedTour = GetMostVisitedTour(tours, startTimes);
-            if (mostVisitedTour == null) return null;
-
-            var finishedStartTimes = mostVisitedTour.TourStartTimes?
-                .Where(st => startTimes.Any(s => s.Id == st.Id))
-                .ToList() ?? new List<TourStartTime>();
-
-            var targetIds = new HashSet<int>(startTimes.Select(s => s.Id));
-            var finishedIds = new HashSet<int>(mostVisitedTour.TourStartTimes?
-                .Where(st => targetIds.Contains(st.Id))
-                .Select(st => st.Id) ?? Enumerable.Empty<int>());
-
-            var attendedCount = CountArrivedForTourStartTimes(mostVisitedTour.Id, finishedIds);
-
-            return (mostVisitedTour, finishedStartTimes, attendedCount);
-        }
-
-        public (DateTime date, int under18, int between18And50, int over50, int attendedCount)
-            GetTourStatistics(Tour tour, TourStartTime startTime)
-        {
-            var (under18, between18And50, over50) = GetTouristAgeCategories(tour, startTime);
-
-            var attendedCount = CountArrivedForTourStartTimes(
-                tour.Id,
-                new HashSet<int> { startTime.Id });
-
-            return (startTime.DateStart, under18, between18And50, over50, attendedCount);
-        }
-
         public (List<TourDTO> tours, List<TourStartTimeDTO> startTimes) GetFinishedToursDto(int? year)
         {
             var allTours = _tourRepository.GetAll() ?? new List<Tour>();
