@@ -116,6 +116,16 @@ namespace BookingApp.ViewModel.Owner
             if (SelectedRequest == null) return;
             if (!_byId.TryGetValue(SelectedRequest.Id, out var req)) return;
 
+            if (!SelectedRequest.Availability)
+            {
+                MessageBox.Show(
+                    "Reservation is not available for the requested dates. Please decline the request.",
+                    "Not Available",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
             try
             {
                 _reschedulingService.ApproveRequest(req);
