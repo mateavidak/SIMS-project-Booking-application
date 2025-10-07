@@ -29,46 +29,39 @@ namespace BookingApp.ViewModel.Guide
             get => _locationId;
             set { _locationId = value; OnPropertyChanged(); }
         }
-
         private string _language;
         public string Language
         {
             get => _language;
             set { _language = value; OnPropertyChanged(); }
         }
-
         private int? _numberOfPeople;
         public int? NumberOfPeople
         {
             get => _numberOfPeople;
             set { _numberOfPeople = value; OnPropertyChanged(); }
         }
-
         private DateTime? _from;
         public DateTime? From
         {
             get => _from;
             set { _from = value; OnPropertyChanged(); }
         }
-
         private DateTime? _to;
         public DateTime? To
         {
             get => _to;
             set { _to = value; OnPropertyChanged(); }
         }
-
         public TourRequestDTO Selected
         {
             get => _selected;
             set { _selected = value; OnPropertyChanged(); }
         }
-
         public ICommand SearchCommand { get; }
         public ICommand ClearCommand { get; }
         public ICommand AcceptCommand { get; }
         public ICommand DeclineCommand { get; }
-
         public TourRequestsViewModel(User guide)
         {
             _guide = guide ?? throw new ArgumentNullException(nameof(guide));
