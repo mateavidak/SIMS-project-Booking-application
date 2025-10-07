@@ -242,6 +242,44 @@ namespace BookingApp.Services
                 return 1;
             }
         }
+        public void CreateAcceptedRequestNotification(TourRequest req, Tour tourIfKnown = null)
+        {
+            try
+            {
+                var notificationId = GetNextNotificationId();
+                var title = "Your tour has been accepted";
+
+                var tourId = tourIfKnown?.Id ?? 0;
+                var tourName = tourIfKnown?.Name ?? "your tour";
+                var whenStr = req?.StartDate.ToString("yyyy-MM-dd HH:mm") ?? "";
+
+                var message = $"Good news! {tourName} has been accepted for {whenStr}. See details in your bookings.";
+
+                var csvLine = $"{notificationId}|6|{tourId}|{title}|{message}|{DateTime.Now:yyyy-MM-dd HH:mm:ss}|False";
+
+                var directory = Path.GetDirectoryName(NotificationsFilePath);
+                if (!Directory.Exists(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+
+                if (File.Exists(NotificationsFilePath))
+                {
+                    var lastText = File.ReadAllText(NotificationsFilePath);
+                    if (!lastText.EndsWith(Environment.NewLine))
+                    {
+                        File.AppendAllText(NotificationsFilePath, Environment.NewLine);
+                    }
+                }
+
+                File.AppendAllText(NotificationsFilePath, csvLine + Environment.NewLine, System.Text.Encoding.UTF8);
+                Console.WriteLine($"Created ACCEPTED notification {notificationId} (req #{req.Id})");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error creating ACCEPTED notification for tourist : {ex.Message}");
+            }
+        }
 
         /// <summary>
         /// Test metoda za kreiranje notifikacije za određenog turista

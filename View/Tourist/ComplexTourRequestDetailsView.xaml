@@ -1,0 +1,337 @@
+﻿<UserControl x:Class="BookingApp.View.Tourist.ComplexTourRequestDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#FFF0F5">
+
+    <UserControl.Resources>
+        <!-- Button Style -->
+        <Style x:Key="BackButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Background" Value="#FFDEE9"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderBrush" Value="#FFB6C1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFE4EC"/>
+                                <Setter Property="BorderBrush" Value="#FF9EBB"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFD6E2"/>
+                                <Setter Property="BorderBrush" Value="#FF7A9A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Converter -->
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+        <!-- Title Style -->
+        <Style x:Key="TitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2E4C6D"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <!-- Status badge styles za Complex Request -->
+        <Style x:Key="StatusBadge" TargetType="Border">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                    <Setter Property="Background" Value="#FFF3CD"/>
+                    <Setter Property="BorderBrush" Value="#FFEAA7"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Accepted">
+                    <Setter Property="Background" Value="#D4EDDA"/>
+                    <Setter Property="BorderBrush" Value="#C3E6CB"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="PartiallyAccepted">
+                    <Setter Property="Background" Value="#E2E3E5"/>
+                    <Setter Property="BorderBrush" Value="#D6D8DB"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                    <Setter Property="Background" Value="#F8D7DA"/>
+                    <Setter Property="BorderBrush" Value="#F5C6CB"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StatusText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                    <Setter Property="Foreground" Value="#856404"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Accepted">
+                    <Setter Property="Foreground" Value="#155724"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="PartiallyAccepted">
+                    <Setter Property="Foreground" Value="#383D41"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                    <Setter Property="Foreground" Value="#721C24"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- NOVO: Status badge styles za TourRequest (Simple Tour) -->
+        <Style x:Key="TourRequestStatusBadge" TargetType="Border">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,3"/>
+        </Style>
+
+        <Style x:Key="TourRequestStatusText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer Padding="30" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="900">
+
+            <!-- Header with back arrow -->
+            <Grid Margin="0,0,0,20">
+                <!-- Back Arrow -->
+                <Button HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Width="60" 
+                        Height="40"
+                        Background="#FFDEE9"
+                        BorderBrush="#FFB6C1"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Command="{Binding BackCommand}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8">
+                                <TextBlock Text="←" 
+                                           Foreground="#2E4C6D" 
+                                           FontSize="24" 
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FFE4EC"/>
+                                    <Setter Property="BorderBrush" Value="#FF9EBB"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#FFD6E2"/>
+                                    <Setter Property="BorderBrush" Value="#FF7A9A"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Title -->
+                <TextBlock Text="COMPLEX TOUR REQUEST DETAILS" 
+                           Style="{StaticResource TitleStyle}" 
+                           HorizontalAlignment="Center"/>
+            </Grid>
+
+            <!-- Request Overview -->
+            <Border BorderBrush="#FFDEE9" 
+                    BorderThickness="2" 
+                    CornerRadius="12"
+                    Background="White"
+                    Padding="20"
+                    Margin="0,0,0,30">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Description}" 
+                                       FontSize="20" 
+                                       FontWeight="Bold" 
+                                       Foreground="#2E4C6D" 
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding CreatedAtText}" 
+                                       FontSize="14" 
+                                       Foreground="Gray" 
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="{Binding ProgressText}" 
+                                       FontSize="16" 
+                                       FontWeight="SemiBold"
+                                       Foreground="Black"/>
+                        </StackPanel>
+
+                        <Border Grid.Column="1" 
+                                Style="{StaticResource StatusBadge}"
+                                VerticalAlignment="Top">
+                            <TextBlock Text="{Binding StatusText}" 
+                                       Style="{StaticResource StatusText}"/>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- IZMENJENO: Tour Requests List (umesto Tour Parts) -->
+            <TextBlock Text="Tour Requests" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Foreground="Black" 
+                       Margin="0,0,0,15"/>
+
+            <!-- KLJUČNA IZMENA: ItemsSource sada pokazuje na TourRequests umesto TourParts -->
+            <ItemsControl ItemsSource="{Binding TourRequests}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#FFDEE9" 
+                                BorderThickness="2" 
+                                CornerRadius="8" 
+                                Background="White" 
+                                Padding="20" 
+                                Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Part Details -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Description}" 
+                                               FontSize="16" 
+                                               FontWeight="Bold" 
+                                               Foreground="Black" 
+                                               Margin="0,0,0,10"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Left Column -->
+                                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                                <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                <!-- IZMENJENO: LocationText je property iz TourRequestDTO -->
+                                                <TextBlock Text="{Binding LocationText}" FontSize="14"/>
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                                <Image Source="../../Resources/Images/Owner/Icons/language.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                <TextBlock Text="{Binding Language}" FontSize="14"/>
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <Image Source="../../Resources/Images/Owner/Icons/people.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                <TextBlock Text="{Binding NumberOfPeople}" FontSize="14"/>
+                                                <TextBlock Text=" people" FontSize="14"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <!-- Right Column -->
+                                        <StackPanel Grid.Column="1">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                                <Image Source="../../Resources/Images/Owner/Icons/calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                <!-- IZMENJENO: DateRangeText je property iz TourRequestDTO -->
+                                                <TextBlock Text="{Binding DateRangeText}" FontSize="14"/>
+                                            </StackPanel>
+
+                                            <!-- IZMENJENO: TourRequestDTO nema AcceptedDate, možeš dodati ako treba -->
+                                            <TextBlock Text="{Binding CreatedAt, StringFormat='Created: {0:dd.MM.yyyy}'}" 
+                                                       FontSize="12" 
+                                                       Foreground="Gray"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- IZMENJENO: Status Badge za TourRequest (Pending/Accepted/Invalid) -->
+                                <Border Grid.Column="1" 
+                                        VerticalAlignment="Top"
+                                        Margin="10,0,0,0"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Padding="8,3">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <!-- TourRequestStatus: Pending, Accepted, Invalid -->
+                                                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                    <Setter Property="Background" Value="#FFF3CD"/>
+                                                    <Setter Property="BorderBrush" Value="#FFEAA7"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Accepted">
+                                                    <Setter Property="Background" Value="#D4EDDA"/>
+                                                    <Setter Property="BorderBrush" Value="#C3E6CB"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                                                    <Setter Property="Background" Value="#F8D7DA"/>
+                                                    <Setter Property="BorderBrush" Value="#F5C6CB"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+
+                                    <TextBlock FontSize="12" FontWeight="SemiBold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{Binding StatusText}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                        <Setter Property="Foreground" Value="#856404"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Accepted">
+                                                        <Setter Property="Foreground" Value="#155724"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                                                        <Setter Property="Foreground" Value="#721C24"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Action Button -->
+            <Button Content="BACK TO REQUESTS" 
+                    Style="{StaticResource BackButtonStyle}" 
+                    Width="180" 
+                    Height="45"
+                    FontSize="16"
+                    Margin="0,30,0,0"
+                    HorizontalAlignment="Center"
+                    Command="{Binding BackCommand}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
