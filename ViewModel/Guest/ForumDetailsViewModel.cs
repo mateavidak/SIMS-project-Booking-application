@@ -81,7 +81,6 @@ namespace BookingApp.ViewModel.Guest
 
             }
         }
-
         private void PostComment()
         {
             if (string.IsNullOrWhiteSpace(NewComment))
@@ -100,12 +99,14 @@ namespace BookingApp.ViewModel.Guest
             if (result != MessageBoxResult.Yes)
                 return;
 
+            bool hasVisited = _forumService.UserHasVisitedLocation(_currentUser.Id, _forumId);
+
             _forumService.AddComment(
                 _forumId,
                 _currentUser.Id,
                 _currentUser.Username,
                 false,
-                false,
+                hasVisited,
                 NewComment.Trim()
             );
 
