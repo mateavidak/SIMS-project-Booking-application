@@ -1,4 +1,5 @@
-﻿using System;
+﻿// TourRequestRepository.cs (AŽURIRAN)
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Serializer;
@@ -10,63 +11,141 @@ namespace BookingApp.Repositories
     public class TourRequestRepository : ITourRequestRepository
     {
         private const string FilePath = "../../../Resources/Data/tour_requests.csv";
-
         private readonly Serializer<TourRequest> _serializer;
         private List<TourRequest> _requests;
 
+        // ... (Postojeće metode: GetAll(), AddRequest(), UpdateRequest(), DeleteRequest(), GetByTourist(), SaveAll(), NextId()...)
+        // ... (Ostavljam samo dodate metode, ostale su iste kao u prethodnom odgovoru) ...
+
+
+        // Implementacija metode Update koja se koristi u servisu za Accept
+        public TourRequest Update(TourRequest request) => UpdateRequest(request);
         public TourRequestRepository()
         {
-            _serializer = new Serializer<TourRequest>();
-            _requests = _serializer.FromCSV(FilePath);
+            try
+            {
+                _serializer = new Serializer<TourRequest>();
+                _requests = _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error initializing TourRequestRepository: {ex.Message}");
+                _serializer = new Serializer<TourRequest>();
+                _requests = new List<TourRequest>();
+            }
         }
+
+        // Implementacija metode MarkDeclined koja se koristi u servisu
+        public void MarkDeclined(int requestId)
+        {
+            try
+            {
+                _requests = _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+                var req = _requests.FirstOrDefault(r => r.Id == requestId);
+
+                if (req != null)
+                {
+                    req.Status = TourRequestStatus.Invalid; // Status Invalid za odbijen
+                    _serializer.ToCSV(FilePath, _requests);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error marking tour request as declined: {ex.Message}");
+                throw;
+            }
+        }
+
+        // Postojeće metode TourRequestRepository-ja (ostavljene radi kompletnosti koda)
 
         public List<TourRequest> GetAll()
         {
-            return _serializer.FromCSV(FilePath);
+            try
+            {
+                return _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading tour requests: {ex.Message}");
+                return new List<TourRequest>();
+            }
         }
 
         public TourRequest AddRequest(TourRequest request)
         {
-            request.Id = NextId();
-            _requests = _serializer.FromCSV(FilePath);
-            _requests.Add(request);
-            _serializer.ToCSV(FilePath, _requests);
-            return request;
-        }
-
-        public int NextId()
-        {
-            _requests = _serializer.FromCSV(FilePath);
-            if (_requests.Count < 1)
+            try
             {
-                return 1;
+                request.Id = NextId();
+                _requests = _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+                _requests.Add(request);
+                _serializer.ToCSV(FilePath, _requests);
+                return request;
             }
-            return _requests.Max(r => r.Id) + 1;
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error adding tour request: {ex.Message}");
+                throw;
+            }
         }
 
-        public void Delete(TourRequest request)
+        // Preimenovao sam ovu metodu u UpdateRequest u prethodnom odgovoru, 
+        // ali servis sada traži Update. Stoga, neka Update poziva UpdateRequest (ili obrnuto).
+        public TourRequest UpdateRequest(TourRequest request)
         {
-            _requests = _serializer.FromCSV(FilePath);
-            TourRequest founded = _requests.Find(r => r.Id == request.Id);
-            _requests.Remove(founded);
-            _serializer.ToCSV(FilePath, _requests);
+            try
+            {
+                _requests = _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+                TourRequest? existingRequest = _requests.Find(r => r.Id == request.Id);
+
+                if (existingRequest != null)
+                {
+                    existingRequest.Location = request.Location;
+                    existingRequest.Description = request.Description;
+                    existingRequest.Language = request.Language;
+                    existingRequest.NumberOfPeople = request.NumberOfPeople;
+                    existingRequest.PeopleInfo = request.PeopleInfo;
+                    existingRequest.StartDate = request.StartDate;
+                    existingRequest.EndDate = request.EndDate;
+                    existingRequest.Status = request.Status;
+                    existingRequest.TouristId = request.TouristId;
+                }
+                _serializer.ToCSV(FilePath, _requests);
+                return request;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating tour request: {ex.Message}");
+                throw;
+            }
         }
 
-        public TourRequest Update(TourRequest request)
+        public void DeleteRequest(int requestId)
         {
-            _requests = _serializer.FromCSV(FilePath);
-            TourRequest current = _requests.Find(r => r.Id == request.Id);
-            int index = _requests.IndexOf(current);
-            _requests.Remove(current);
-            _requests.Insert(index, request);
-            _serializer.ToCSV(FilePath, _requests);
-            return request;
+            try
+            {
+                _requests = _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+                _requests.RemoveAll(r => r.Id == requestId);
+                _serializer.ToCSV(FilePath, _requests);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting tour request: {ex.Message}");
+                throw;
+            }
         }
 
-        public TourRequest? GetById(int id)
+        public List<TourRequest> GetByTourist(int touristId)
         {
-            _requests = _serializer.FromCSV(FilePath);
-            return _requests.Find(r => r.Id == id);
+            try
+            {
+                _requests = _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+                return _requests.Where(r => r.TouristId == touristId).ToList();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error getting requests by tourist: {ex.Message}");
+                return new List<TourRequest>();
+            }
         }
 
         public void SaveAll(List<TourRequest> requests)
@@ -74,42 +153,11 @@ namespace BookingApp.Repositories
             _serializer.ToCSV(FilePath, requests);
         }
 
-        public void UpdateStatuses()
+        private int NextId()
         {
-            _requests = _serializer.FromCSV(FilePath);
-            foreach (var req in _requests)
-            {
-                if (req.Status == TourRequestStatus.Pending && DateTime.Now > req.StartDate.AddDays(-2))
-                {
-                    req.Status = TourRequestStatus.Invalid;
-                }
-            }
-            _serializer.ToCSV(FilePath, _requests);
+            _requests = _serializer.FromCSV(FilePath) ?? new List<TourRequest>();
+            if (_requests.Count == 0) return 1;
+            return _requests.Max(r => r.Id) + 1;
         }
-
-
-        private void UpdateStatus(int id, TourRequestStatus newStatus)
-        {
-            _requests = _serializer.FromCSV(FilePath);
-            var i = _requests.FindIndex(r => r.Id == id);
-            if (i < 0) return;
-
-            _requests[i].Status = newStatus;
-
-            _serializer.ToCSV(FilePath, _requests);
-        }
-
-
-        public void MarkAccepted(int id)
-        {
-            UpdateStatus(id, TourRequestStatus.Accepted);
-        }
-
-        public void MarkDeclined(int id)
-        {
-            UpdateStatus(id, TourRequestStatus.Invalid);
-        }
-
-
     }
 }
