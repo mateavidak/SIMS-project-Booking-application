@@ -23,22 +23,40 @@ namespace BookingApp.Services
             return _accommodationRepository.GetAll();
         }
 
-        public List<Accommodation> SearchAccommodations(string name, string city, string country,
-                                                string type, int? guests, int? days)
+        public List<Accommodation> SearchAccommodations( string name, string city, string country, string type, int? guests, int? days)
         {
-            var accommodations = _accommodationRepository.GetAll();
+                var accommodations = _accommodationRepository.GetAll();
 
-            return accommodations.Where(a =>
-                (string.IsNullOrWhiteSpace(name) || a.Name.ToLower().Contains(name.ToLower())) &&
-                (string.IsNullOrWhiteSpace(city) || a.Location.City.ToLower().Contains(city.ToLower())) &&
-                (string.IsNullOrWhiteSpace(country) || a.Location.Country.ToLower().Contains(country.ToLower())) &&
-                (string.IsNullOrWhiteSpace(type) ||
-                    (Enum.TryParse(type, true, out AccommodationType parsedType) && a.Type == parsedType)) &&
-                (!guests.HasValue || guests.Value <= a.MaxGuests) &&
-                (!days.HasValue || days.Value >= a.MinReservationDays)
-            ).ToList();
+                return accommodations.Where(a =>
+                    MatchesName(a, name) &&
+                    MatchesCity(a, city) &&
+                    MatchesCountry(a, country) &&
+                    MatchesType(a, type) &&
+                    MatchesGuests(a, guests) &&
+                    MatchesDays(a, days)
+                ).ToList();
         }
 
+        private bool MatchesName(Accommodation a, string name)
+            => string.IsNullOrWhiteSpace(name) || a.Name.Contains(name, StringComparison.OrdinalIgnoreCase);
+
+        private bool MatchesCity(Accommodation a, string city)
+            => string.IsNullOrWhiteSpace(city) || a.Location.City.Contains(city, StringComparison.OrdinalIgnoreCase);
+
+        private bool MatchesCountry(Accommodation a, string country)
+            => string.IsNullOrWhiteSpace(country) || a.Location.Country.Contains(country, StringComparison.OrdinalIgnoreCase);
+
+        private bool MatchesType(Accommodation a, string type)
+        {
+            if (string.IsNullOrWhiteSpace(type)) return true;
+            return Enum.TryParse(type, true, out AccommodationType parsedType) && a.Type == parsedType;
+        }
+
+        private bool MatchesGuests(Accommodation a, int? guests)
+            => !guests.HasValue || guests.Value <= a.MaxGuests;
+
+        private bool MatchesDays(Accommodation a, int? days)
+            => !days.HasValue || days.Value >= a.MinReservationDays;
 
         public void AddAccommodation(Accommodation accommodation)
         {
