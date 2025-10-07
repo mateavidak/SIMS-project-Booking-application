@@ -1,16 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BookingApp.Domain.Models;
+﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
 using BookingApp.Services.DTO;
+using BookingApp.ViewModel.Guide;
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
-using BookingApp.ViewModel.Guide;
 
 namespace BookingApp.ViewModel.Owner
 {
@@ -52,7 +53,19 @@ namespace BookingApp.ViewModel.Owner
             get => _mostOccupiedMonths;
             set { _mostOccupiedMonths = value; OnPropertyChanged(); }
         }
-
+        private YearlyStatisticsDTO _selectedYear;
+        public YearlyStatisticsDTO SelectedYear
+        {
+            get => _selectedYear;
+            set
+            {
+                if (_selectedYear != value)
+                {
+                    _selectedYear = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         public ICommand ShowMonthlyStatisticsCommand { get; }
         public ICommand ShowSuggestionsCommand { get; }
         public ICommand ShowChartsCommand { get; }
@@ -102,10 +115,11 @@ namespace BookingApp.ViewModel.Owner
                 return;
             }
 
-            var year = YearlyStatistics.LastOrDefault()?.Year;
+            var year = SelectedYear?.Year;
             if (year == null)
             {
-                MostOccupiedMonths.Add("-");
+                MessageBox.Show("Please select a year from the table.", "Info",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -125,6 +139,7 @@ namespace BookingApp.ViewModel.Owner
                     MostOccupiedMonths.Add(m);
             }
         }
+
 
         private void ExecuteShowSuggestions()
         {

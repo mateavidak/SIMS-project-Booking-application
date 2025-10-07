@@ -7,6 +7,8 @@ namespace BookingApp.Domain.Models
     {
         public int Id { get; set; }
         public int ReservationId { get; set; }
+        public DateTime OldStartDate { get; set; }
+        public DateTime OldEndDate { get; set; }
         public DateTime NewStartDate { get; set; }
         public DateTime NewEndDate { get; set; }
         public string Status { get; set; }
@@ -23,6 +25,8 @@ namespace BookingApp.Domain.Models
             ReservationId = reservation.Id;
             NewStartDate = newStart;
             NewEndDate = newEnd;
+            OldStartDate = reservation.StartDate;
+            OldEndDate = reservation.EndDate;
             Status = "Pending";
             OwnerComment = "";
         }
@@ -33,6 +37,8 @@ namespace BookingApp.Domain.Models
             {
                 Id.ToString(),
                 ReservationId.ToString(),
+                OldStartDate.ToString("yyyy-MM-dd"),
+                OldEndDate.ToString("yyyy-MM-dd"),
                 NewStartDate.ToString("yyyy-MM-dd"),
                 NewEndDate.ToString("yyyy-MM-dd"),
                 Status,
@@ -45,11 +51,13 @@ namespace BookingApp.Domain.Models
         {
             Id = int.Parse(values[0]);
             ReservationId = int.Parse(values[1]);
-            NewStartDate = DateTime.Parse(values[2]);
-            NewEndDate = DateTime.Parse(values[3]);
-            Status = values[4];
-            OwnerComment = values[5];
-            GuestNotified = bool.Parse(values[6]);
+            OldStartDate = DateTime.Parse(values[2]);
+            OldEndDate = DateTime.Parse(values[3]);
+            NewStartDate = DateTime.Parse(values[4]);
+            NewEndDate = DateTime.Parse(values[5]);
+            Status = values[6];
+            OwnerComment = values[7];
+            GuestNotified = bool.Parse(values[8]);
         }
     }
 }
