@@ -17,6 +17,7 @@ namespace BookingApp.Services
         public AccommodationReservationService ReservationService => _reservationService;
         public AccommodationService AccommodationService => _accommodationService;
         public ReservationReschedulingRequestService ReschedulingService => _reschedulingService;
+
         public StatisticsService(AccommodationReservationService reservationService,
                                  AccommodationService accommodationService,
                                  ReservationReschedulingRequestService reschedulingService)

@@ -25,7 +25,11 @@ namespace BookingApp.Services
             if (reservation == null)
                 throw new Exception("Reservation not found.");
 
-            var request = new ReservationReschedulingRequest(reservation, newStart, newEnd);
+            var request = new ReservationReschedulingRequest(reservation, newStart, newEnd)
+            {
+                OldStartDate = reservation.StartDate,
+                OldEndDate = reservation.EndDate
+            };
             return _requestRepo.Save(request);
         }
 
