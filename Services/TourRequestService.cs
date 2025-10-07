@@ -11,13 +11,13 @@ namespace BookingApp.Services
     public class TourRequestService
     {
         private readonly ITourRequestRepository _repo;
-        private readonly GuideScheduleService _schedule;
+        private readonly TourRequestRules _rules;
         private const double DEFAULT_PART_DURATION_HOURS = 2.0;
 
         public TourRequestService(ITourRequestRepository repo)
         {
             _repo = repo;
-            _schedule = new GuideScheduleService();
+            _rules = new TourRequestRules(repo, DEFAULT_PART_DURATION_HOURS);
         }
 
         public ObservableCollection<TourRequestDTO> GetAll()
@@ -47,14 +47,14 @@ namespace BookingApp.Services
             if (req.Status != TourRequestStatus.Pending) return (false, "Only pending requests can be accepted.");
             if (chosenDateTime.Date < req.StartDate.Date || chosenDateTime.Date > req.EndDate.Date) return (false, "Chosen date is outside of request date range.");
 
-            var gid = guideId.HasValue && guideId.Value > 0 ? guideId.Value : (req.GuideId > 0 ? req.GuideId : -1);
+            var gid = _rules.ResolveGuideId(req, guideId);
             if (gid <= 0) return (false, "Guide is not specified.");
 
-            var dur = (durationHours.GetValueOrDefault() > 0 ? durationHours.Value : DEFAULT_PART_DURATION_HOURS);
+            var dur = _rules.NormalizeDuration(durationHours);
 
-            if (HasComplexOverlap(req.Id, chosenDateTime, dur)) return (false, "Overlapping with another accepted part of this complex tour.");
-            if (!_schedule.IsGuideFree(gid, chosenDateTime, dur)) return (false, "Guide is not available at the chosen time.");
-            if (HasGuideOverlapWithOtherRequests(gid, req.Id, chosenDateTime, dur)) return (false, "Guide already has an accepted tour request at the chosen time.");
+            if (_rules.HasComplexOverlap(req.Id, chosenDateTime, dur)) return (false, "Overlapping with another accepted part of this complex tour.");
+            if (!_rules.IsGuideFree(gid, chosenDateTime, dur)) return (false, "Guide is not available at the chosen time.");
+            if (_rules.HasGuideOverlapWithOtherRequests(gid, req.Id, chosenDateTime, dur)) return (false, "Guide already has an accepted tour request at the chosen time.");
 
             req.Status = TourRequestStatus.Accepted;
             req.StartDate = chosenDateTime;
@@ -63,48 +63,6 @@ namespace BookingApp.Services
 
             _repo.Update(req);
             return (true, "Accepted");
-        }
-
-        private bool HasComplexOverlap(int requestId, DateTime proposedStart, double durationHours)
-        {
-            var complexService = new ComplexTourService();
-            var complex = (complexService.GetAll() ?? new List<ComplexTourRequestDTO>())
-                .FirstOrDefault(c => c?.TourRequests?.Any(p => p.Id == requestId) == true);
-
-            if (complex == null) return false;
-
-            var proposedEnd = proposedStart.AddHours(Math.Max(0, durationHours));
-
-            return complex.TourRequests
-                .Where(p => p != null && p.Id != requestId && p.Status == TourRequestStatus.Accepted)
-                .Select(p =>
-                {
-                    var start = p.StartDate;
-                    var end = p.EndDate > p.StartDate ? p.EndDate : p.StartDate.AddHours(durationHours);
-                    return (start, end);
-                })
-                .Any(t => Overlaps(t.start, t.end, proposedStart, proposedEnd));
-        }
-
-        private bool HasGuideOverlapWithOtherRequests(int guideId, int requestId, DateTime proposedStart, double durationHours)
-        {
-            var all = _repo.GetAll() ?? new List<TourRequest>();
-            var proposedEnd = proposedStart.AddHours(Math.Max(0, durationHours));
-
-            return all
-                .Where(r => r.Id != requestId && r.Status == TourRequestStatus.Accepted && r.GuideId == guideId)
-                .Select(r =>
-                {
-                    var start = r.StartDate;
-                    var end = r.EndDate > r.StartDate ? r.EndDate : r.StartDate.AddHours(durationHours);
-                    return (start, end);
-                })
-                .Any(t => Overlaps(t.start, t.end, proposedStart, proposedEnd));
-        }
-
-        private static bool Overlaps(DateTime aStart, DateTime aEnd, DateTime bStart, DateTime bEnd)
-        {
-            return aStart < bEnd && bStart < aEnd;
         }
     }
 }
