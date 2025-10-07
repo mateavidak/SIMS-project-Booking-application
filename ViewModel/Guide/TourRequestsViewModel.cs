@@ -124,20 +124,24 @@ namespace BookingApp.ViewModel.Guide
 
         private void Accept(TourRequestDTO item)
         {
-            if (item == null) return;
-            if (item.Status != TourRequestStatus.Pending) return;
+            if (item == null || item.Status != TourRequestStatus.Pending) return;
 
             var win = new AcceptRequest(item, chosenDateTime =>
             {
+                var result = _service.Accept(item.Id, chosenDateTime, _guide?.Id ?? -1);
+                if (!result.success)
+                {
+                    System.Windows.MessageBox.Show(result.message, "Accept failed", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                    return;
+                }
 
-                    _service.Accept(item.Id, chosenDateTime, _guide.Id);
-                    Search();
-
-
+                System.Windows.MessageBox.Show("Tour request accepted!", "Success", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                Search();
             });
 
             win.ShowDialog();
         }
+
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string n = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
