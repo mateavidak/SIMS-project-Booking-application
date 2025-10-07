@@ -210,6 +210,25 @@ namespace BookingApp.Services.DTO
             }
         }
 
-
+        
+        public string InfoEmptySpots
+        {
+            get
+            {
+                var src = TourStartTimes?.OrderBy(t => t.DateStart) ?? Enumerable.Empty<TourStartTimeDTO>();
+                var sb = new StringBuilder();
+                foreach (var ts in src)
+                {
+                    string datum = ts.DateStart.ToString("dd.MM.yyyy. HH:mm");
+                    string info = ts.EmptySpots == 0
+                        ? $"{datum} - No available spots 😞"
+                        : ts.EmptySpots <= 2
+                            ? $"{datum} - Number of empty spots : {ts.EmptySpots}⚠️"
+                            : $"{datum} - Number of empty spots : {ts.EmptySpots}";
+                    sb.AppendLine(info);
+                }
+                return sb.ToString().TrimEnd();
+            }
+        }
     }
 }

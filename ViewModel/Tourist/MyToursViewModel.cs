@@ -4,38 +4,75 @@ using BookingApp.Repositories;
 using BookingApp.View.Tourist;
 using BookingApp.ViewModel.Tourist;
 using BookingApp.ViewModel; // Za RelayCommand
+using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
+using Microsoft.Win32;
 
 namespace BookingApp.ViewModel.Tourist
 {
     public class MyToursViewModel : INotifyPropertyChanged
     {
         private readonly NavigationWindowTouristViewModel _navigationViewModel;
+        private readonly PdfReportService _pdfReportService;
 
         public ObservableCollection<MyTourCardDto> TourCards { get; } = new();
+
+        // Date properties for PDF report
+        private DateTime _fromDate = DateTime.Now.AddMonths(-1);
+        private DateTime _toDate = DateTime.Now;
+
+        public DateTime FromDate
+        {
+            get => _fromDate;
+            set
+            {
+                if (_fromDate != value)
+                {
+                    _fromDate = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public DateTime ToDate
+        {
+            get => _toDate;
+            set
+            {
+                if (_toDate != value)
+                {
+                    _toDate = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         // Commands
         public ICommand ReviewCommand { get; }
         public ICommand TrackCommand { get; }
         public ICommand PreviousImageCommand { get; }
         public ICommand NextImageCommand { get; }
+        public ICommand GeneratePdfReportCommand { get; }
 
         public MyToursViewModel(NavigationWindowTouristViewModel navigationViewModel = null)
         {
             Console.WriteLine($"MyToursViewModel constructor called with navigationViewModel: {navigationViewModel != null}");
             _navigationViewModel = navigationViewModel;
+            _pdfReportService = new PdfReportService();
 
             ReviewCommand = new RelayCommand(param => Review(param));
             TrackCommand = new RelayCommand(param => Track(param));
             PreviousImageCommand = new RelayCommand(param => PreviousImage(param));
             NextImageCommand = new RelayCommand(param => NextImage(param));
+            GeneratePdfReportCommand = new RelayCommand(param => GeneratePdfReport());
 
             LoadMyTours();
             Console.WriteLine($"MyToursViewModel constructor finished. TourCards count: {TourCards.Count}");
@@ -74,6 +111,85 @@ namespace BookingApp.ViewModel.Tourist
             }
         }
 
+        private void GeneratePdfReport()
+        {
+            try
+            {
+                Console.WriteLine("Generating PDF report...");
+
+                // Validacija datuma
+                if (FromDate > ToDate)
+                {
+                    MessageBox.Show("Start date cannot be later than end date.", "Invalid Date Range",
+                                   MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Otvori Save File Dialog
+                SaveFileDialog saveFileDialog = new SaveFileDialog
+                {
+                    Filter = "PDF files (*.pdf)|*.pdf",
+                    Title = "Save Tour Reservations Report",
+                    FileName = $"TourReservationsReport_{FromDate:yyyyMMdd}_{ToDate:yyyyMMdd}.pdf"
+                };
+
+                if (saveFileDialog.ShowDialog() == true)
+                {
+                    string filePath = saveFileDialog.FileName;
+                    
+                    // Generiši PDF izvještaj
+                    _pdfReportService.GenerateTourReservationReport(
+                        TourCards.ToList(), 
+                        FromDate, 
+                        ToDate, 
+                        filePath);
+
+                    MessageBox.Show($"PDF report successfully generated!\n\nSaved to: {filePath}", 
+                                   "Report Generated", 
+                                   MessageBoxButton.OK, 
+                                   MessageBoxImage.Information);
+
+                    // Optionally open the PDF file
+                    var result = MessageBox.Show("Would you like to open the generated report?", 
+                                               "Open Report", 
+                                               MessageBoxButton.YesNo, 
+                                               MessageBoxImage.Question);
+
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        try
+                        {
+                            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                            {
+                                FileName = filePath,
+                                UseShellExecute = true
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show($"Could not open the PDF file: {ex.Message}", 
+                                           "Error Opening File", 
+                                           MessageBoxButton.OK, 
+                                           MessageBoxImage.Warning);
+                        }
+                    }
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "No Data Found", 
+                               MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error generating PDF report: {ex.Message}");
+                MessageBox.Show($"An error occurred while generating the PDF report:\n\n{ex.Message}", 
+                               "Error", 
+                               MessageBoxButton.OK, 
+                               MessageBoxImage.Error);
+            }
+        }
+
         private string GetTourStatus(TourReservation reservation)
         {
             var now = DateTime.Now;
@@ -103,6 +219,7 @@ namespace BookingApp.ViewModel.Tourist
             // Inače nije još počela
             return "Has Not Started";
         }
+
         private void Review(object param)
         {
             Console.WriteLine("=== Review method called! ===");

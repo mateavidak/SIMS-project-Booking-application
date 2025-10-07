@@ -6,49 +6,67 @@ namespace BookingApp.Services.DTO
     public class TouristDTO : INotifyPropertyChanged
     {
         private int _touristId;
-        public int TouristId 
-        { get => _touristId;
-            set { _touristId = value; OnPropertyChanged(nameof(TouristId)); } }
+        public int TouristId
+        {
+            get => _touristId;
+            set { _touristId = value; OnPropertyChanged(nameof(TouristId)); }
+        }
 
         private string _firstName;
         public string FirstName
-        { get => _firstName;
-            set { _firstName = value; OnPropertyChanged(nameof(FirstName)); } }
+        {
+            get => _firstName;
+            set { _firstName = value; OnPropertyChanged(nameof(FirstName)); }
+        }
 
         private string _lastName;
-        public string LastName 
-        { get => _lastName;
-            set { _lastName = value; OnPropertyChanged(nameof(LastName)); } }
+        public string LastName
+        {
+            get => _lastName;
+            set { _lastName = value; OnPropertyChanged(nameof(LastName)); }
+        }
 
         private int _age;
-        public int Age 
-        { get => _age;
-            set { _age = value; OnPropertyChanged(nameof(Age)); } }
+        public int Age
+        {
+            get => _age;
+            set { _age = value; OnPropertyChanged(nameof(Age)); }
+        }
 
         private int _reservationId;
-        public int ReservationId 
-        { get => _reservationId; 
-            set { _reservationId = value; OnPropertyChanged(nameof(ReservationId)); } }
+        public int ReservationId
+        {
+            get => _reservationId;
+            set { _reservationId = value; OnPropertyChanged(nameof(ReservationId)); }
+        }
 
         private int _tourStartTimeId;
-        public int TourStartTimeId 
-        { get => _tourStartTimeId; 
-            set { _tourStartTimeId = value; OnPropertyChanged(nameof(TourStartTimeId)); } }
+        public int TourStartTimeId
+        {
+            get => _tourStartTimeId;
+            set { _tourStartTimeId = value; OnPropertyChanged(nameof(TourStartTimeId)); }
+        }
 
         private int _joinedKeyPoint;
         public int JoinedKeyPoint
-        { get => _joinedKeyPoint;
-            set { _joinedKeyPoint = value; OnPropertyChanged(nameof(JoinedKeyPoint)); } }
+        {
+            get => _joinedKeyPoint;
+            set { _joinedKeyPoint = value; OnPropertyChanged(nameof(JoinedKeyPoint)); }
+        }
 
         private string _joinedKeyPointName;
         public string JoinedKeyPointName
-        { get => _joinedKeyPointName; 
-            set { _joinedKeyPointName = value; OnPropertyChanged(nameof(JoinedKeyPointName)); } }
+        {
+            get => _joinedKeyPointName;
+            set { _joinedKeyPointName = value; OnPropertyChanged(nameof(JoinedKeyPointName)); }
+        }
 
         private bool _hasArrived;
-        public bool HasArrived 
-        { get => _hasArrived;
-            set { _hasArrived = value; OnPropertyChanged(nameof(HasArrived)); } }
+        public bool HasArrived
+        {
+            get => _hasArrived;
+            set { _hasArrived = value; OnPropertyChanged(nameof(HasArrived)); }
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
@@ -86,6 +104,19 @@ namespace BookingApp.Services.DTO
                 HasArrived = this.HasArrived
             };
         }
+
+
+
+        public TouristDTO() { }
+
+        public TouristDTO(Tourists tourist)
+        {
+            TouristId = tourist.TouristId;
+            FirstName = tourist.FirstName;
+            LastName = tourist.LastName;
+            Age = tourist.Age;
+        }
+
     }
 }
 

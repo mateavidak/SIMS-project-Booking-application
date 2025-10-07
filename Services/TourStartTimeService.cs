@@ -44,34 +44,7 @@ namespace BookingApp.Services
         {
             return _tourStartTimeRepository.GetById(id);
         }
-        public TourStartTime? GetTodayStartTime(Tour tour, DateTime today)
-    => tour.TourStartTimes?.FirstOrDefault(t => t.DateStart.Date == today.Date);
 
-        public string? ValidateStartTimeStatus(TourStartTime st, Tour tour)
-        {
-            if (st.Finished)
-                return Resources.TourAlreadyFinished;
-
-            if (st.EmptySpots == tour.MaxTourists)
-                return Resources.NoReservations;
-
-            return null;
-        }
-        public bool IsGuideActiveElsewhere(User guide, int excludeTourId)
-        {
-            var activeOtherTours = GetAll()
-                .Where(s => s.Started && !s.Finished && s.TourId != excludeTourId)
-                .Select(s => s.TourId)
-                .Distinct();
-
-            foreach (var tourId in activeOtherTours)
-            {
-                var tour = _tourRepository.GetById(tourId);
-                if (tour != null && tour.GuideId == guide.Id)
-                    return true;
-            }
-            return false;
-        }
         public IReadOnlyList<TourStartTime> AddToTour(int tourId, int maxTourists, IEnumerable<TourStartTime> startTimes)
         {
             if (startTimes == null) return Array.Empty<TourStartTime>();
@@ -83,14 +56,6 @@ namespace BookingApp.Services
                 saved.Add(_tourStartTimeRepository.Save(startTime));
             }
             return saved;
-        }
-        public IReadOnlyList<TourStartTime> GetUpcomingCancelableStarts(Tour tour, DateTime now)
-        {
-            if (tour?.TourStartTimes == null) return Array.Empty<TourStartTime>();
-            return tour.TourStartTimes
-                .Where(st => st.DateStart > now && !st.Started && !st.Finished)
-                .OrderBy(st => st.DateStart)
-                .ToList();
         }
 
         public List<TourStartTimeDTO> GetAllDTO()

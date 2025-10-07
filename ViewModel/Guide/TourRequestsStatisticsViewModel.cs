@@ -19,14 +19,12 @@ namespace BookingApp.ViewModel.Guide
         public ObservableCollection<YearOption> Years { get; } = new();
         public ObservableCollection<MonthCountDTO> MonthlyCounts { get; } = new();
         public ObservableCollection<YearCountDTO> YearlyCounts { get; } = new();
-
         private int? _selectedYear;
         public int? SelectedYear
         {
             get => _selectedYear;
             set { _selectedYear = value; OnPropertyChanged(); Recalculate(); }
         }
-
         private int? _locationId;
         public int? LocationId
         {
@@ -91,7 +89,6 @@ namespace BookingApp.ViewModel.Guide
             CreateTourByLocationCommand = new RelayCommand<object>(_ => CreateTourByLocation());
             CreateTourByLanguageCommand = new RelayCommand<object>(_ => CreateTourByLanguage());
         }
-
         private void RefreshTopPicks()
         {
             var loc = _service.GetMostDemandedLocationLastYear();
@@ -99,9 +96,7 @@ namespace BookingApp.ViewModel.Guide
             var lang = _service.GetMostDemandedLanguageLastYear();
             MostDemandedLanguage = lang?.language ?? "—";
         }
-
         private static readonly string[] MonthNames = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
-
         private void Recalculate()
         {
             MonthlyCounts.Clear();
@@ -150,7 +145,6 @@ namespace BookingApp.ViewModel.Guide
             {
                 var locIdPi = tType.GetProperty("LocationId");
                 if (locIdPi?.CanWrite == true) locIdPi.SetValue(tour, location.Id);
-
             }
 
             if (!string.IsNullOrWhiteSpace(language))
@@ -158,7 +152,6 @@ namespace BookingApp.ViewModel.Guide
                 var langPi = tType.GetProperty("Language");
                 if (langPi?.CanWrite == true) langPi.SetValue(tour, language);
             }
-
             win.ShowDialog();
         }
         public void ApplyYearFilter(int? year)
