@@ -15,7 +15,6 @@ namespace BookingApp.Services
         private readonly IAccommodationReservationRepository _reservationRepo;
         private readonly NotificationService _notificationService;
         private readonly ForumCommentService _commentService;
-
         public ForumService(
             IForumRepository forumRepo,
             IForumCommentRepository commentRepo,
@@ -31,7 +30,6 @@ namespace BookingApp.Services
             _notificationService = notificationService;
             _commentService = new ForumCommentService(commentRepo, forumRepo, accRepo);
         }
-
         public List<ForumDTO> GetAll()
         {
             var forums = _forumRepo.GetAll();
@@ -140,5 +138,16 @@ namespace BookingApp.Services
                 .Distinct()
                 .OrderBy(c => c);
         }
+        public bool UserHasVisitedLocation(int userId, int forumId)
+        {
+            var forum = _forumRepo.GetById(forumId);
+            if (forum == null) return false;
+
+            return _reservationRepo.GetAll()
+                .Any(r => r.Guest != null &&
+                          r.Guest.Id == userId &&
+                          r.Accommodation.LocationId == forum.LocationId &&
+                          r.EndDate < DateTime.Now);
+        } 
     }
 }
