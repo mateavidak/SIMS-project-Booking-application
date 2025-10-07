@@ -17,6 +17,7 @@ namespace BookingApp.ViewModel.Guide
         public bool CanExecute(object? parameter) => _canExecute?.Invoke(Cast(parameter)) ?? true;
         public void Execute(object? parameter) => _execute(Cast(parameter));
 
+        
         public event EventHandler? CanExecuteChanged
         {
             add { CommandManager.RequerySuggested += value; }

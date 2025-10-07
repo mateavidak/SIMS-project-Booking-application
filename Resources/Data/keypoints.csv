@@ -1,8 +1,8 @@
 1|1|Novi Sad|1|True
 2|1|Belgrade|2|True
 3|1|Paris|3|True
-4|2|Novi Sad|1|True
-5|2|Belgrade|2|True
+4|8|Novi Sad|1|True
+5|8|Belgrade|2|True
 6|3|Novi Sad|1|True
 7|3|Belgrade|2|True
 8|3|Vienna|3|True
@@ -24,8 +24,8 @@
 24|1|Victor Monument|2|True
 25|1|Danube Rivers|3|True
 26|2|Colosseum|1|True
-27|2|Roman Forum|2|True
-28|2|Palatine Hill|3|True
+27|2|Roman Forum|2|False
+28|2|Palatine Hill|3|False
 29|3|Parliament Building|1|True
 30|3|Chain Bridge|2|True
 31|3|Buda Castle|3|True

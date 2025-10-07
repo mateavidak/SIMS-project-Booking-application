@@ -19,59 +19,49 @@ namespace BookingApp.ViewModel.Guide
     {
         private readonly TourRequestService _service;
         private readonly User _guide;
-
         private TourRequestDTO _selected;
-
         public ObservableCollection<TourRequestDTO> TourRequests { get; } = new();
         public ObservableCollection<string> Languages { get; } = new();
         public ObservableCollection<LocationDTO> Locations { get; } = new();
-
         private int? _locationId;
         public int? LocationId
         {
             get => _locationId;
             set { _locationId = value; OnPropertyChanged(); }
         }
-
         private string _language;
         public string Language
         {
             get => _language;
             set { _language = value; OnPropertyChanged(); }
         }
-
         private int? _numberOfPeople;
         public int? NumberOfPeople
         {
             get => _numberOfPeople;
             set { _numberOfPeople = value; OnPropertyChanged(); }
         }
-
         private DateTime? _from;
         public DateTime? From
         {
             get => _from;
             set { _from = value; OnPropertyChanged(); }
         }
-
         private DateTime? _to;
         public DateTime? To
         {
             get => _to;
             set { _to = value; OnPropertyChanged(); }
         }
-
         public TourRequestDTO Selected
         {
             get => _selected;
             set { _selected = value; OnPropertyChanged(); }
         }
-
         public ICommand SearchCommand { get; }
         public ICommand ClearCommand { get; }
         public ICommand AcceptCommand { get; }
         public ICommand DeclineCommand { get; }
-
         public TourRequestsViewModel(User guide)
         {
             _guide = guide ?? throw new ArgumentNullException(nameof(guide));
@@ -79,15 +69,15 @@ namespace BookingApp.ViewModel.Guide
 
             SearchCommand = new RelayCommand(Search);
             ClearCommand = new RelayCommand(Clear);
-            AcceptCommand = new RelayCommand<TourRequestDTO>(Accept, r => r != null);
-            DeclineCommand = new RelayCommand<TourRequestDTO>(Decline, r => r != null);
+            AcceptCommand = new RelayCommand<TourRequestDTO>(
+                execute: Accept,
+                canExecute: request => request != null && request.Status == TourRequestStatus.Pending
+            );
 
             LoadSources();
             LoadAll();
         }
-
         public TourRequestsViewModel() : this(new User { Id = 0, Username = "(guide)" }) { }
-
         private void LoadSources()
         {
             Languages.Clear();
@@ -134,22 +124,22 @@ namespace BookingApp.ViewModel.Guide
 
         private void Accept(TourRequestDTO item)
         {
-            if (item == null) return;
+            if (item == null || item.Status != TourRequestStatus.Pending) return;
 
             var win = new AcceptRequest(item, chosenDateTime =>
             {
-                _service.Accept(item.Id, chosenDateTime);
+                var result = _service.Accept(item.Id, chosenDateTime, _guide?.Id ?? -1);
+                if (!result.success)
+                {
+                    System.Windows.MessageBox.Show(result.message, "Accept failed", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                    return;
+                }
+
+                System.Windows.MessageBox.Show("Tour request accepted!", "Success", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
                 Search();
             });
 
             win.ShowDialog();
-        }
-
-        private void Decline(TourRequestDTO item)
-        {
-            if (item == null) return;
-            _service.Decline(item.Id);
-            Search();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

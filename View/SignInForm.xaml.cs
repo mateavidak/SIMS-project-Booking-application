@@ -80,10 +80,10 @@ namespace BookingApp.View
                 _ => new CommentsOverview(user)
             };
 
+            Application.Current.MainWindow = w;
             w.Show();
 
-            if (user.Type is not UserType.Guest)
-                Close();
+            Close();
         }
 
         private static OwnerMainService BuildOwnerService()
@@ -94,6 +94,11 @@ namespace BookingApp.View
             var guestReviewService = new GuestReviewService(new AccommodationRatingRepository(), new AccommodationRepository(), new AccommodationReservationRepository());
             var reservationService = new AccommodationReservationService(new AccommodationReservationRepository());
             var reschedulingService = new ReservationReschedulingRequestService(new ReservationReschedulingRequestRepository(), new AccommodationReservationRepository());
+            var imageService = new ImageService(new ImageRepository());
+            var notificationService = new NotificationService(guestRatingService);
+            var statisticsService = new StatisticsService(reservationService, accommodationService,reschedulingService);
+            var forumService = new ForumService(new ForumRepository(), new ForumCommentRepository(), new AccommodationRepository(), new LocationRepository(), new AccommodationReservationRepository(), notificationService);
+            notificationService.SetForumService(forumService);
 
             return new OwnerMainService(
                 accommodationService,
@@ -101,7 +106,11 @@ namespace BookingApp.View
                 guestRatingService,
                 guestReviewService,
                 reschedulingService,
-                reservationService
+                reservationService,
+                imageService,
+                notificationService,
+                statisticsService,
+                forumService
             );
         }
 
@@ -110,12 +119,54 @@ namespace BookingApp.View
             return new MainWindow(user, BuildOwnerService());
         }
 
-
         private static Window BuildGuestWindow(User user)
         {
-            IAccommodationRepository repo = new AccommodationRepository();
-            var service = new AccommodationService(repo);
-            return new AccommodationOverview(user, service);
+            var accommodationRepo = new AccommodationRepository();
+            var reservationRepo = new AccommodationReservationRepository();
+            var ratingRepo = new AccommodationRatingRepository();
+            var reschedulingRepo = new ReservationReschedulingRequestRepository();
+            var guestRatingRepo = new GuestRatingRepository();    
+            var userRepo = new UserRepository();
+            var forumRepo = new ForumRepository();
+            var locationRepo = new LocationRepository();
+            var forumCommentRepo = new ForumCommentRepository();
+
+            var accommodationService = new AccommodationService(accommodationRepo);
+            var reservationService = new AccommodationReservationService(reservationRepo);
+            var ratingService = new AccommodationRatingService(ratingRepo);
+            var reschedulingService = new ReservationReschedulingRequestService(reschedulingRepo, reservationRepo);
+
+            var reviewsService = new GuestReviewsService(
+                ratingRepo,        
+                guestRatingRepo,  
+                userRepo,         
+                accommodationRepo  
+            );
+            var locationService = new LocationService(locationRepo);
+            var guestRatingService = new GuestRatingService(guestRatingRepo, reservationRepo);
+            var notificationService = new NotificationService(guestRatingService);
+
+            var forumService = new ForumService(
+                            forumRepo,
+                            forumCommentRepo,
+                            accommodationRepo,
+                            locationRepo,
+                            reservationRepo,
+                            notificationService
+                        );
+            var forumCommentService = new ForumCommentService(forumCommentRepo);
+
+            return new MobileAppWindow(
+                user,
+                accommodationService,
+                reservationService,
+                ratingService,
+                reschedulingService,
+                reviewsService,
+                guestRatingService,
+                forumService,
+                locationService
+            );
         }
 
         private void SignUpView(object sender, RoutedEventArgs e)

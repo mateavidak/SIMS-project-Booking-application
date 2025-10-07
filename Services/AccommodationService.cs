@@ -24,27 +24,36 @@ namespace BookingApp.Services
         }
 
         public List<Accommodation> SearchAccommodations(string name, string city, string country,
-                                                        string type, int? guests, int? days)
+                                                string type, int? guests, int? days)
         {
             var accommodations = _accommodationRepository.GetAll();
 
             return accommodations.Where(a =>
-                a.Name.ToLower().Contains(name.ToLower()) &&
-                a.Location.City.ToLower().Contains(city.ToLower()) &&
-                a.Location.Country.ToLower().Contains(country.ToLower()) &&
-                (string.IsNullOrWhiteSpace(type) || a.Type.ToString().Equals(type, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(name) || a.Name.ToLower().Contains(name.ToLower())) &&
+                (string.IsNullOrWhiteSpace(city) || a.Location.City.ToLower().Contains(city.ToLower())) &&
+                (string.IsNullOrWhiteSpace(country) || a.Location.Country.ToLower().Contains(country.ToLower())) &&
+                (string.IsNullOrWhiteSpace(type) ||
+                    (Enum.TryParse(type, true, out AccommodationType parsedType) && a.Type == parsedType)) &&
                 (!guests.HasValue || guests.Value <= a.MaxGuests) &&
                 (!days.HasValue || days.Value >= a.MinReservationDays)
             ).ToList();
         }
 
+
         public void AddAccommodation(Accommodation accommodation)
         {
             _accommodationRepository.Add(accommodation);
+
+            var locationRepo = new LocationRepository();
+            accommodation.Location = locationRepo.GetById(accommodation.LocationId);
         }
         public List<Accommodation> GetByOwnerId(int ownerId)
         {
             return _accommodationRepository.GetByOwnerId(ownerId);
+        }
+        public void DeleteById(int id)
+        {
+            _accommodationRepository.DeleteById(id);
         }
     }
 }

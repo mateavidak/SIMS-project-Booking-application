@@ -26,12 +26,11 @@ namespace BookingApp.Domain.Models
         public string Language { get; set; }
         public int NumberOfPeople { get; set; }
         public List<Tourists> PeopleInfo { get; set; } = new();
-
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-
         public TourRequestStatus Status { get; set; } = TourRequestStatus.Pending;
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public int GuideId { get; set; } = -1;
 
         public TourRequest() { }
 
@@ -44,7 +43,8 @@ namespace BookingApp.Domain.Models
             DateTime startDate,
             DateTime endDate,
             TourRequestStatus status,
-            DateTime createdAt)
+            DateTime createdAt,
+            int guideId = -1)
         {
             Location = location;
             Description = description;
@@ -55,6 +55,7 @@ namespace BookingApp.Domain.Models
             EndDate = endDate;
             Status = status;
             CreatedAt = createdAt;
+            GuideId = guideId;
         }
 
         public string[] ToCSV()
@@ -79,7 +80,7 @@ namespace BookingApp.Domain.Models
 
         public void FromCSV(string[] values)
         {
-            if (values == null || values.Length < 9)
+            if (values == null || values.Length < 10)
                 throw new ArgumentException("Invalid CSV data for TourRequest.");
 
             Id = int.Parse(values[0]);
@@ -122,6 +123,8 @@ namespace BookingApp.Domain.Models
             {
                 PeopleInfo = new List<Tourists>();
             }
+
+            GuideId = values.Length > 10 ? int.Parse(values[10]) : -1;
         }
 
     }

@@ -81,27 +81,43 @@ namespace BookingApp.Services.DTO
         public ObservableCollection<KeyPointDTO> KeyPoints { get; set; } = new();
         public ObservableCollection<ImageDTO> Images { get; set; } = new();
 
-        // Image carousel functionality
+        public int KeyPointsCount => KeyPoints?.Count ?? 0;
+        public int TourStartTimesCount => TourStartTimes?.Count ?? 0;
+        public int ImagesCount => Images?.Count ?? 0;
         private int _currentImageIndex = 0;
 
         public Location Location => new Location { City = City, Country = Country };
 
         private static readonly TourDTOValidator _validator = new();
         public string Error => null;
-
         public string this[string columnName] => _validator.Validate(this, columnName);
+
+        private double averageRating;
+        public double AverageRating
+        {
+            get => averageRating;
+            set { if (Math.Abs(averageRating - value) > 1e-9) { averageRating = value; OnPropertyChanged(); } }
+        }
+
+        private int reviewCount;
+        public int ReviewCount
+        {
+            get => reviewCount;
+            set { if (reviewCount != value) { reviewCount = value; OnPropertyChanged(); } }
+        }
+
+        public bool HasReviews => ReviewCount > 0;
+
 
         public bool IsValid
         {
             get
             {
                 if (!_validator.ValidateAll(this)) return false;
-
                 bool collectionsOk =
-                    TourStartTimes != null && TourStartTimes.Count > 0 &&
-                    KeyPoints != null && KeyPoints.Count > 0 &&
-                    Images != null && Images.Count > 0;
-
+                    KeyPointsCount >= 2 &&
+                    TourStartTimesCount >= 1 &&
+                    ImagesCount >= 1;
                 return collectionsOk;
             }
         }
@@ -110,11 +126,38 @@ namespace BookingApp.Services.DTO
         protected void OnPropertyChanged([CallerMemberName] string prop = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
 
-        public TourDTO() { }
+        public TourDTO()
+        {
+            HookCollections();
+        }
 
         public TourDTO(Tour tour)
         {
             TourMapper.PopulateDto(this, tour);
+            HookCollections();
+        }
+
+        void HookCollections()
+        {
+            if (KeyPoints == null) KeyPoints = new ObservableCollection<KeyPointDTO>();
+            if (TourStartTimes == null) TourStartTimes = new ObservableCollection<TourStartTimeDTO>();
+            if (Images == null) Images = new ObservableCollection<ImageDTO>();
+
+            KeyPoints.CollectionChanged += (_, __) =>
+            {
+                OnPropertyChanged(nameof(KeyPointsCount));
+                OnPropertyChanged(nameof(KeyPoints));
+            };
+            TourStartTimes.CollectionChanged += (_, __) =>
+            {
+                OnPropertyChanged(nameof(TourStartTimesCount));
+                OnPropertyChanged(nameof(TourStartTimes));
+            };
+            Images.CollectionChanged += (_, __) =>
+            {
+                OnPropertyChanged(nameof(ImagesCount));
+                OnPropertyChanged(nameof(Images));
+            };
         }
 
         public Tour ToTour()
@@ -124,8 +167,9 @@ namespace BookingApp.Services.DTO
 
         public string LocationText => $"{City}, {Country}";
 
-        // Updated ImagePath to support carousel
-        public string ImagePath => CurrentImagePath;
+        public string ImagePath => Images != null && Images.Count > 0
+            ? Images[0].Path
+            : "../../Resources/Images/Owner/Icons/tour_default.png";
 
         public string CurrentImagePath
         {
@@ -138,11 +182,10 @@ namespace BookingApp.Services.DTO
             }
         }
 
-        public bool HasMultipleImages => true; // Always show navigation
+        public bool HasMultipleImages => true; 
 
         public string ImageCounterText => Images != null && Images.Count > 0 ? $"{_currentImageIndex + 1}/{Images.Count}" : "0/0";
 
-        // For backward compatibility - some kod možda koristi TourName
         public string TourName => Name;
 
         public void NextImage()

@@ -46,6 +46,7 @@ namespace BookingApp.Services
         public void SaveGuestRating(GuestRating rating)
         {
             _guestRatingRepository.Save(rating);
+
         }
 
         public bool HasOwnerRatedAllGuests(int ownerId)
@@ -76,7 +77,5 @@ namespace BookingApp.Services
             return reservations;
         }
 
-
     }
 }
-

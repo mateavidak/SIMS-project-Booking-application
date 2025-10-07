@@ -14,7 +14,8 @@ namespace BookingApp.Domain.Models
         Requested,
         Approved,
         Declined,
-        Past
+        Past,
+        Cancelled
     }
 
     public class AccommodationReservation : ISerializable

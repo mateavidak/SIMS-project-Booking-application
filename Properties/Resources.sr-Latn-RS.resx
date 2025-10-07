@@ -306,4 +306,127 @@
   <data name="SelectDate" xml:space="preserve">
     <value>Izaberite datum:</value>
   </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+  <data name="TourFollowLive" xml:space="preserve">
+    <value>Praćenje ture</value>
+  </data>
+  <data name="TourDetails" xml:space="preserve">
+    <value>Detalji o turi</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Prihvati</value>
+  </data>
+  <data name="JoinedColon" xml:space="preserve">
+    <value>Pridružio se:</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Naziv je obavezan.</value>
+  </data>
+  <data name="NameInvalid" xml:space="preserve">
+    <value>Naziv mora počinjati velikim slovom.</value>
+  </data>
+  <data name="DescriptionRequired" xml:space="preserve">
+    <value>Opis je obavezan.</value>
+  </data>
+  <data name="DescriptionTooShort" xml:space="preserve">
+    <value>Opis mora imati najmanje 10 znakova.</value>
+  </data>
+  <data name="LanguageRequired" xml:space="preserve">
+    <value>Jezik je obavezan.</value>
+  </data>
+  <data name="LanguageInvalid" xml:space="preserve">
+    <value>Jezik može sadržati samo slova.</value>
+  </data>
+  <data name="LocationRequired" xml:space="preserve">
+    <value>Lokacija je obavezna.</value>
+  </data>
+  <data name="MaxTouristsInvalid" xml:space="preserve">
+    <value>Broj turista mora biti veći od 0.</value>
+  </data>
+  <data name="DurationInvalid" xml:space="preserve">
+    <value>Trajanje mora biti veće od 0.</value>
+  </data>
+  <data name="KeyPointsTooFew" xml:space="preserve">
+    <value>Dodaj najmanje 2 ključne tačke.</value>
+  </data>
+  <data name="StartTimesTooFew" xml:space="preserve">
+    <value>Dodaj najmanje 1 termin početka.</value>
+  </data>
+  <data name="ImagesTooFew" xml:space="preserve">
+    <value>Dodaj najmanje 1 sliku.</value>
+  </data>
+  <data name="TourRequests" xml:space="preserve">
+    <value>Zahtjevi za turu</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Lokacija</value>
+  </data>
+  <data name="NumberOfPeople" xml:space="preserve">
+    <value>Broj osoba</value>
+  </data>
+  <data name="Dates" xml:space="preserve">
+    <value>Datumi</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Pretraži</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Očisti</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Očisti filtere</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Godina</value>
+  </data>
+  <data name="Requests" xml:space="preserve">
+    <value>Zahtjevi</value>
+  </data>
+  <data name="MostRequestedLocation" xml:space="preserve">
+    <value>Najtraženija lokacija</value>
+  </data>
+  <data name="MostRequestedLanguage" xml:space="preserve">
+    <value>Najtraženiji jezik</value>
+  </data>
+  <data name="TotalRequestsColon" xml:space="preserve">
+    <value>Ukupno zahtjeva: </value>
+  </data>
+  <data name="ComplexTourRequests" xml:space="preserve">
+    <value>Zahtjevi za kompleksne ture</value>
+  </data>
+  <data name="ComplexRequests" xml:space="preserve">
+    <value>Zahtjevi za kompleksne ture</value>
+  </data>
+  <data name="ComplexTourRequest" xml:space="preserve">
+    <value>Kompleksna tura</value>
+  </data>
+  <data name="Parts" xml:space="preserve">
+    <value>Dijelovi</value>
+  </data>
+  <data name="PartsLower" xml:space="preserve">
+    <value>dijela</value>
+  </data>
+  <data name="PeopleLower" xml:space="preserve">
+    <value>osoba</value>
+  </data>
+  <data name="ReviewReportedMessage" xml:space="preserve">
+    <value>Recenzija je prijavljena!</value>
+  </data>
+  <data name="TourAlreadyFinished" xml:space="preserve">
+    <value>Tura je završena!</value>
+  </data>
+  <data name="NoReservations" xml:space="preserve">
+    <value>Nema rezervacija!</value>
+  </data>
+  <data name="TourCancelledSuccess" xml:space="preserve">
+    <value>Tura je uspješno otkazana</value>
+  </data>
+  <data name="TourCancelledFail" xml:space="preserve">
+    <value>Turu nije moguće otkazati</value>
+  </data>
+  <data name="CancelTourTitle" xml:space="preserve">
+    <value>Otkazivanje ture</value>
+  </data>
 </root>

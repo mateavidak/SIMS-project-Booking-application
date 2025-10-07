@@ -10,6 +10,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace BookingApp.View.Owner
@@ -17,13 +18,11 @@ namespace BookingApp.View.Owner
     /// <summary>
     /// Interaction logic for Notifications.xaml
     /// </summary>
-     public partial class Notifications : Window
-     {
-         public Notifications(List<string> notifications)
-         {
-                InitializeComponent();
-                NotificationList.ItemsSource = notifications;
-         }
-     }
-    
+    public partial class Notifications : UserControl
+    {
+        public Notifications()
+        {
+            InitializeComponent();
+        }
+    }
 }

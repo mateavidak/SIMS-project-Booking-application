@@ -17,7 +17,6 @@
         <KeyBinding Key="F" Modifiers="Control" Command="{Binding ShortcutsCommand}"/>
     </Window.InputBindings>
 
-
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -60,6 +59,9 @@
                             <TextBlock Text="{ns:Loc Language}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
+                    <MenuItem.ItemContainerStyle>
+                        <StaticResource ResourceKey="Guide.SubmenuItem"/>
+                    </MenuItem.ItemContainerStyle>
                     <MenuItem Header="{ns:Loc English}" Command="{Binding EnglishCommand}" InputGestureText="Ctrl+Shift+L">
                         <MenuItem.Icon>
                             <Image Source="/Resources/Images/GuideIcons/england.png" Width="20" Height="15"/>
@@ -71,17 +73,30 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
-
                 <MenuItem>
                     <MenuItem.Header>
                         <StackPanel Orientation="Horizontal">
-                            <fa:ImageAwesome Icon="MoonOutline" Style="{StaticResource Icon.Primary}" Width="14" Height="14"/>
+                            <fa:ImageAwesome Icon="Adjust" Style="{StaticResource Icon.Primary}" Width="14" Height="14"/>
                             <TextBlock Text="{ns:Loc Theme}" Margin="6,0,0,0"/>
                         </StackPanel>
                     </MenuItem.Header>
-                    <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+Shift+D"/>
-                    <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+Shift+D"/>
+                    <MenuItem.ItemContainerStyle>
+                        <StaticResource ResourceKey="Guide.SubmenuItem"/>
+                    </MenuItem.ItemContainerStyle>
+
+                    <MenuItem Header="Light" Command="{Binding ThemeLightCommand}" InputGestureText="Ctrl+Shift+D">
+                        <MenuItem.Icon>
+                            <fa:ImageAwesome Icon="SunOutline" Width="14" Height="14" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem Header="Dark" Command="{Binding ThemeDarkCommand}" InputGestureText="Ctrl+Shift+D">
+                        <MenuItem.Icon>
+                            <fa:ImageAwesome Icon="MoonOutline" Width="14" Height="14" Foreground="{DynamicResource Guide.ForegroundBrush}"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
+
 
                 <MenuItem Command="{Binding ShortcutsCommand}">
                     <MenuItem.Header>
@@ -93,7 +108,6 @@
                         </StackPanel>
                     </MenuItem.Header>
                 </MenuItem>
-
 
                 <MenuItem>
                     <MenuItem.Header>
