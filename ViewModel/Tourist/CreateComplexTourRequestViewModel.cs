@@ -112,6 +112,10 @@ namespace BookingApp.ViewModel.Tourist
         {
             try
             {
+                Console.WriteLine("\n========================================");
+                Console.WriteLine("=== CREATE COMPLEX REQUEST STARTED ===");
+                Console.WriteLine("========================================\n");
+
                 // Proveri validaciju pre kreiranja
                 var invalidParts = TourParts.Where(p => !p.IsValid()).ToList();
                 if (invalidParts.Any())
@@ -161,31 +165,139 @@ namespace BookingApp.ViewModel.Tourist
 
                 if (App.CurrentUser == null)
                 {
+                    Console.WriteLine("ERROR: App.CurrentUser is null");
                     MessageBox.Show("User not logged in.", "Error",
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
+                Console.WriteLine($"Tourist ID: {App.CurrentUser.Id}");
+                Console.WriteLine($"Description: '{Description}'");
+                Console.WriteLine($"Number of parts: {TourParts.Count}");
+
+                // KLJUČNO: Iteriraj kroz delove i ispiši SVE podatke
+                for (int i = 0; i < TourParts.Count; i++)
+                {
+                    var part = TourParts[i];
+                    Console.WriteLine($"\n--- Part {i + 1} ---");
+                    Console.WriteLine($"  City: '{part.City}'");
+                    Console.WriteLine($"  State: '{part.State}'");
+                    Console.WriteLine($"  Language: '{part.Language}'");
+                    Console.WriteLine($"  Description: '{part.Description}'");
+                    Console.WriteLine($"  NumberOfPeople: {part.NumberOfPeople}");
+                    Console.WriteLine($"  StartDate: {part.StartDate?.ToString("yyyy-MM-dd HH:mm:ss") ?? "NULL"}");
+                    Console.WriteLine($"  EndDate: {part.EndDate?.ToString("yyyy-MM-dd HH:mm:ss") ?? "NULL"}");
+                    Console.WriteLine($"  Tourists count: {part.Tourists?.Count ?? 0}");
+                }
+
+                // KONVERTUJ U DTO - OVDE PADA!
+                Console.WriteLine("\n=== Converting to DTOs ===");
+
+                var tourRequestDtos = new List<TourRequestDTO>();
+
+                for (int i = 0; i < TourParts.Count; i++)
+                {
+                    try
+                    {
+                        Console.WriteLine($"\nConverting part {i + 1}...");
+                        var dto = TourParts[i].ToTourRequestDTO();
+                        tourRequestDtos.Add(dto);
+                        Console.WriteLine($"✓ Part {i + 1} converted successfully");
+                        Console.WriteLine($"  DTO City: '{dto.City}'");
+                        Console.WriteLine($"  DTO Country: '{dto.Country}'");
+                        Console.WriteLine($"  DTO LocationId: {dto.LocationId}");
+                        Console.WriteLine($"  DTO Language: '{dto.Language}'");
+                        Console.WriteLine($"  DTO Description: '{dto.Description}'");
+                        Console.WriteLine($"  DTO NumberOfPeople: {dto.NumberOfPeople}");
+                        Console.WriteLine($"  DTO StartDate: {dto.StartDate:yyyy-MM-dd HH:mm:ss}");
+                        Console.WriteLine($"  DTO EndDate: {dto.EndDate:yyyy-MM-dd HH:mm:ss}");
+                    }
+                    catch (Exception partEx)
+                    {
+                        Console.WriteLine($"\n✗ ERROR converting part {i + 1}:");
+                        Console.WriteLine($"  Exception Type: {partEx.GetType().Name}");
+                        Console.WriteLine($"  Message: {partEx.Message}");
+                        Console.WriteLine($"  Stack trace:\n{partEx.StackTrace}");
+
+                        if (partEx.InnerException != null)
+                        {
+                            Console.WriteLine($"\n  Inner Exception:");
+                            Console.WriteLine($"    Type: {partEx.InnerException.GetType().Name}");
+                            Console.WriteLine($"    Message: {partEx.InnerException.Message}");
+                        }
+
+                        throw;
+                    }
+                }
+
+                Console.WriteLine("\n=== Creating ComplexTourRequestDTO ===");
                 var requestDto = new ComplexTourRequestDTO
                 {
                     TouristId = App.CurrentUser.Id,
                     Description = Description?.Trim() ?? string.Empty,
                     Status = ComplexTourRequestStatus.Pending,
                     CreatedAt = DateTime.Now,
-                    TourParts = TourParts.Select(p => p.ToDTO()).ToList()
+                    TourRequests = tourRequestDtos
                 };
 
+                Console.WriteLine($"ComplexTourRequestDTO created:");
+                Console.WriteLine($"  TouristId: {requestDto.TouristId}");
+                Console.WriteLine($"  Description: '{requestDto.Description}'");
+                Console.WriteLine($"  Status: {requestDto.Status}");
+                Console.WriteLine($"  TourRequests count: {requestDto.TourRequests.Count}");
+
+                Console.WriteLine("\n=== Calling service.Create ===");
                 var savedRequest = _service.Create(requestDto);
+
+                Console.WriteLine($"\n✓✓✓ SUCCESS! Created complex request ID: {savedRequest.Id} ✓✓✓");
+                Console.WriteLine("========================================\n");
 
                 MessageBox.Show("Complex tour request created successfully!", "Success",
                     MessageBoxButton.OK, MessageBoxImage.Information);
 
                 _navigationViewModel?.RequestsCommand?.Execute(null);
             }
+            catch (FormatException fex)
+            {
+                Console.WriteLine("\n========================================");
+                Console.WriteLine("=== FORMAT EXCEPTION ===");
+                Console.WriteLine("========================================");
+                Console.WriteLine($"Message: {fex.Message}");
+                Console.WriteLine($"Stack trace:\n{fex.StackTrace}");
+
+                if (fex.InnerException != null)
+                {
+                    Console.WriteLine($"\nInner Exception:");
+                    Console.WriteLine($"  Type: {fex.InnerException.GetType().Name}");
+                    Console.WriteLine($"  Message: {fex.InnerException.Message}");
+                    Console.WriteLine($"  Stack: {fex.InnerException.StackTrace}");
+                }
+
+                Console.WriteLine("========================================\n");
+
+                MessageBox.Show($"Format error: {fex.Message}\n\nCheck Output window (View → Output) for details.", "Format Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error creating complex tour request: {ex.Message}");
-                MessageBox.Show($"Error creating request: {ex.Message}", "Error",
+                Console.WriteLine("\n========================================");
+                Console.WriteLine("=== GENERAL EXCEPTION ===");
+                Console.WriteLine("========================================");
+                Console.WriteLine($"Exception Type: {ex.GetType().Name}");
+                Console.WriteLine($"Message: {ex.Message}");
+                Console.WriteLine($"Stack trace:\n{ex.StackTrace}");
+
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine($"\nInner Exception:");
+                    Console.WriteLine($"  Type: {ex.InnerException.GetType().Name}");
+                    Console.WriteLine($"  Message: {ex.InnerException.Message}");
+                    Console.WriteLine($"  Stack: {ex.InnerException.StackTrace}");
+                }
+
+                Console.WriteLine("========================================\n");
+
+                MessageBox.Show($"Error: {ex.Message}\n\nCheck Output window (View → Output) for details.", "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -203,7 +315,7 @@ namespace BookingApp.ViewModel.Tourist
         }
     }
 
-    // KLASA ComplexTourPartViewModel - DODAJ U ISTI FAJL
+    // KLASA ComplexTourPartViewModel - UI helper za unos dela kompleksne ture
     public class ComplexTourPartViewModel : INotifyPropertyChanged
     {
         private int _partNumber;
@@ -273,7 +385,6 @@ namespace BookingApp.ViewModel.Tourist
             {
                 _numberOfPeople = value;
                 OnPropertyChanged();
-                // Validiraj kad se promeni broj ljudi
                 CheckTouristCount();
             }
         }
@@ -380,7 +491,7 @@ namespace BookingApp.ViewModel.Tourist
             return !string.IsNullOrWhiteSpace(FirstName) &&
                    !string.IsNullOrWhiteSpace(LastName) &&
                    int.TryParse(AgeText, out int age) && age > 0 && age < 150 &&
-                   Tourists.Count < NumberOfPeople; // Ne dozvoljava više od potrebnog broja
+                   Tourists.Count < NumberOfPeople;
         }
 
         private void AddPerson()
@@ -459,94 +570,108 @@ namespace BookingApp.ViewModel.Tourist
                    StartDate.HasValue &&
                    EndDate.HasValue &&
                    StartDate <= EndDate &&
-                   Tourists.Count == NumberOfPeople; // KLJUČNO: Mora imati tačno broj turista
+                   Tourists.Count == NumberOfPeople;
         }
 
-        public ComplexTourPartDTO ToDTO()
+        // KLJUČNA METODA: Konvertuje unos u TourRequestDTO
+        public TourRequestDTO ToTourRequestDTO()
         {
-            Console.WriteLine($"=== ComplexTourPartViewModel ToDTO ===");
-            Console.WriteLine($"City: '{City}', State: '{State}'");
+            Console.WriteLine($"\n=== ToTourRequestDTO START ===");
+            Console.WriteLine($"City: '{City}'");
+            Console.WriteLine($"State: '{State}'");
+            Console.WriteLine($"Language: '{Language}'");
+            Console.WriteLine($"Description: '{Description}'");
+            Console.WriteLine($"NumberOfPeople: {NumberOfPeople}");
+            Console.WriteLine($"StartDate: {StartDate?.ToString("yyyy-MM-dd HH:mm:ss") ?? "NULL"}");
+            Console.WriteLine($"EndDate: {EndDate?.ToString("yyyy-MM-dd HH:mm:ss") ?? "NULL"}");
 
-            // ISPRAVKA: Kreiraj Location objekat sa ID-jem ako je potrebno
-            Location location = null;
-            if (!string.IsNullOrWhiteSpace(City) && !string.IsNullOrWhiteSpace(State))
+            try
             {
-                try
+                // Kreiraj/nađi lokaciju
+                Location location = null;
+                if (!string.IsNullOrWhiteSpace(City) && !string.IsNullOrWhiteSpace(State))
                 {
-                    // Pokušaj da nađeš postojeću lokaciju
-                    var locationRepo = new LocationRepository();
-                    var existingLocation = locationRepo.GetAll()
-                        .FirstOrDefault(l => l.City.Equals(City.Trim(), StringComparison.OrdinalIgnoreCase) &&
-                                       l.Country.Equals(State.Trim(), StringComparison.OrdinalIgnoreCase));
-
-                    if (existingLocation != null)
+                    Console.WriteLine("Searching for location...");
+                    try
                     {
-                        location = existingLocation;
-                        Console.WriteLine($"Found existing location: ID={location.Id}");
-                    }
-                    else
-                    {
-                        // Kreiraj novu lokaciju
-                        location = new Location
-                        {
-                            City = City.Trim(),
-                            Country = State.Trim()
-                        };
-
-                        // ISPRAVKA: Add metoda ne vraća objekat
-                        locationRepo.Add(location);
-
-                        // Ponovo učitaj lokaciju da dobijaš ID
-                        var savedLocation = locationRepo.GetAll()
+                        var locationRepo = new LocationRepository();
+                        var existingLocation = locationRepo.GetAll()
                             .FirstOrDefault(l => l.City.Equals(City.Trim(), StringComparison.OrdinalIgnoreCase) &&
                                            l.Country.Equals(State.Trim(), StringComparison.OrdinalIgnoreCase));
 
-                        if (savedLocation != null)
+                        if (existingLocation != null)
                         {
-                            location = savedLocation;
-                            Console.WriteLine($"Created and found location: ID={location.Id}");
+                            location = existingLocation;
+                            Console.WriteLine($"Found existing location: ID={location.Id}");
                         }
                         else
                         {
-                            Console.WriteLine($"Location created but ID not assigned");
+                            Console.WriteLine("Creating new location...");
+                            location = new Location
+                            {
+                                City = City.Trim(),
+                                Country = State.Trim()
+                            };
+                            locationRepo.Add(location);
+
+                            var savedLocation = locationRepo.GetAll()
+                                .FirstOrDefault(l => l.City.Equals(City.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                                               l.Country.Equals(State.Trim(), StringComparison.OrdinalIgnoreCase));
+                            if (savedLocation != null)
+                            {
+                                location = savedLocation;
+                                Console.WriteLine($"Created and found location: ID={location.Id}");
+                            }
+                            else
+                            {
+                                Console.WriteLine($"Location created but ID not assigned, using temp");
+                            }
                         }
                     }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Error with location repository: {ex.Message}");
-                    // Fallback - kreiraj lokaciju bez ID-ja
-                    location = new Location
+                    catch (Exception locEx)
                     {
-                        City = City.Trim(),
-                        Country = State.Trim(),
-                        Id = 0
-                    };
+                        Console.WriteLine($"ERROR with location repository: {locEx.Message}");
+                        location = new Location
+                        {
+                            City = City.Trim(),
+                            Country = State.Trim(),
+                            Id = 0
+                        };
+                    }
                 }
-            }
 
-            var dto = new ComplexTourPartDTO
-            {
-                City = City?.Trim() ?? string.Empty,
-                Country = State?.Trim() ?? string.Empty,
-                LocationId = location?.Id ?? 0,
-                Location = location,
-                Language = Language?.Trim() ?? string.Empty,
-                Description = Description?.Trim() ?? string.Empty,
-                NumberOfPeople = NumberOfPeople,
-                StartDate = StartDate ?? DateTime.Now,
-                EndDate = EndDate ?? DateTime.Now,
-                Status = ComplexTourRequestStatus.Pending,
-                PeopleInfo = Tourists?.Select(t => new TouristDTO
+                Console.WriteLine("Creating TourRequestDTO...");
+                var dto = new TourRequestDTO
                 {
-                    FirstName = t.FirstName,
-                    LastName = t.LastName,
-                    Age = t.Age
-                }).ToList() ?? new List<TouristDTO>()
-            };
+                    Location = location,
+                    LocationId = location?.Id ?? 0,
+                    City = City?.Trim() ?? string.Empty,
+                    Country = State?.Trim() ?? string.Empty,
+                    Language = Language?.Trim() ?? string.Empty,
+                    Description = Description?.Trim() ?? string.Empty,
+                    NumberOfPeople = NumberOfPeople,
+                    StartDate = StartDate ?? DateTime.Now,
+                    EndDate = EndDate ?? DateTime.Now,
+                    Status = TourRequestStatus.Pending,
+                    CreatedAt = DateTime.Now
+                };
 
-            Console.WriteLine($"DTO created: City='{dto.City}', Country='{dto.Country}', LocationId={dto.LocationId}");
-            return dto;
+                Console.WriteLine($"TourRequestDTO created successfully:");
+                Console.WriteLine($"  LocationId: {dto.LocationId}");
+                Console.WriteLine($"  City: '{dto.City}'");
+                Console.WriteLine($"  Country: '{dto.Country}'");
+                Console.WriteLine("=== ToTourRequestDTO END ===\n");
+
+                return dto;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"\n✗✗✗ EXCEPTION in ToTourRequestDTO ✗✗✗");
+                Console.WriteLine($"Type: {ex.GetType().Name}");
+                Console.WriteLine($"Message: {ex.Message}");
+                Console.WriteLine($"Stack: {ex.StackTrace}");
+                throw;
+            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

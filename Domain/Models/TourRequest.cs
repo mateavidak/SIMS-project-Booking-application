@@ -85,6 +85,7 @@ namespace BookingApp.Domain.Models
 
             Id = int.Parse(values[0]);
             TouristId = int.Parse(values[1]);
+
             int locationId = int.TryParse(values[2], out var lid) ? lid : 0;
             var locationRepo = new LocationRepository();
             Location = locationId > 0
@@ -95,7 +96,7 @@ namespace BookingApp.Domain.Models
             Language = values[4];
             NumberOfPeople = int.Parse(values[5]);
 
-            // DODAJ SAFE PARSING
+            // Safe parsing za datume
             StartDate = DateTime.TryParse(values[6], out var startDate) ? startDate : DateTime.Now;
             EndDate = DateTime.TryParse(values[7], out var endDate) ? endDate : DateTime.Now;
 
@@ -106,13 +107,19 @@ namespace BookingApp.Domain.Models
 
             CreatedAt = DateTime.TryParse(values[9], out var createdAt) ? createdAt : DateTime.Now;
 
-            // Ostatak koda za PeopleInfo...
+            // KRITIČNA IZMENA: Safe parsing za GuideId
+            if (values.Length > 10 && !string.IsNullOrWhiteSpace(values[10]) && int.TryParse(values[10], out int guideId))
+                GuideId = guideId;
+            else
+                GuideId = -1;
+
+            // Parse PeopleInfo
             var touristRepo = new TouristRepository();
-            if (values.Length > 10 && !string.IsNullOrWhiteSpace(values[10])) // PROMENI SA 9 NA 10
+            if (values.Length > 10 && !string.IsNullOrWhiteSpace(values[10]))
             {
                 var ids = values[10].Split(',')
                                    .Select(s => s.Trim())
-                                   .Where(s => s.Length > 0)
+                                   .Where(s => s.Length > 0 && int.TryParse(s, out _))
                                    .Select(int.Parse)
                                    .ToHashSet();
                 PeopleInfo = touristRepo.GetAll()
@@ -123,8 +130,6 @@ namespace BookingApp.Domain.Models
             {
                 PeopleInfo = new List<Tourists>();
             }
-
-            GuideId = values.Length > 10 ? int.Parse(values[10]) : -1;
         }
 
     }

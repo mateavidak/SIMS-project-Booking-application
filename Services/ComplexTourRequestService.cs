@@ -1,5 +1,4 @@
-﻿// ComplexTourRequestService.cs - ISPRAVLJENA VERZIJA
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -12,51 +11,17 @@ namespace BookingApp.Services
     public class ComplexTourRequestService
     {
         private readonly ComplexTourRequestRepository _requestRepo;
-        private readonly ComplexTourPartRepository _partRepo;
+        private readonly TourRequestRepository _tourRequestRepo;
 
         public ComplexTourRequestService()
         {
             _requestRepo = new ComplexTourRequestRepository();
-            _partRepo = new ComplexTourPartRepository();
-        }
-
-        // NOVA METODA: Učitaj delove i osiguraj da imaju Location objekte
-        private void LoadPartsWithLocations(ComplexTourRequest request)
-        {
-            if (request != null)
-            {
-                request.TourParts = _partRepo.GetByComplexRequest(request.Id);
-
-                // KLJUČNA IZMENA: Osiguraj da svaki deo ima Location objekat
-                foreach (var part in request.TourParts)
-                {
-                    if (part.Location == null &&
-                        !string.IsNullOrEmpty(part.City) &&
-                        !string.IsNullOrEmpty(part.Country))
-                    {
-                        // Stvori Location objekat na osnovu City i Country
-                        part.Location = new Location
-                        {
-                            City = part.City,
-                            Country = part.Country,
-                            Id = 0 // Temp ID jer nema pravu lokaciju iz baze
-                        };
-                    }
-
-                    // DEBUG ispis
-                    Console.WriteLine($"Part {part.Id}: City='{part.City}', Country='{part.Country}', Location={(part.Location != null ? $"'{part.Location.City}, {part.Location.Country}'" : "NULL")}");
-                }
-            }
+            _tourRequestRepo = new TourRequestRepository();
         }
 
         public ObservableCollection<ComplexTourRequestDTO> GetAll()
         {
             var requests = _requestRepo.GetAll();
-            // Učitaj delove sa lokacijama
-            foreach (var r in requests)
-            {
-                LoadPartsWithLocations(r);
-            }
             return new ObservableCollection<ComplexTourRequestDTO>(
                 requests.Select(r => new ComplexTourRequestDTO(r)));
         }
@@ -64,11 +29,6 @@ namespace BookingApp.Services
         public ObservableCollection<ComplexTourRequestDTO> GetByTourist(int touristId)
         {
             var requests = _requestRepo.GetByTourist(touristId);
-            // Učitaj delove sa lokacijama
-            foreach (var r in requests)
-            {
-                LoadPartsWithLocations(r);
-            }
             return new ObservableCollection<ComplexTourRequestDTO>(
                 requests.Select(r => new ComplexTourRequestDTO(r)));
         }
@@ -76,11 +36,6 @@ namespace BookingApp.Services
         public ComplexTourRequestDTO GetById(int id)
         {
             var request = _requestRepo.GetById(id);
-            if (request != null)
-            {
-                // Učitaj delove sa lokacijama
-                LoadPartsWithLocations(request);
-            }
             return request != null ? new ComplexTourRequestDTO(request) : null;
         }
 
@@ -88,21 +43,109 @@ namespace BookingApp.Services
         {
             try
             {
-                var request = requestDto.ToDomain();
-                var savedRequest = _requestRepo.Add(request);
+                Console.WriteLine("=== Creating Complex Tour Request ===");
+                Console.WriteLine($"TouristId: {requestDto.TouristId}");
+                Console.WriteLine($"Description: {requestDto.Description}");
+                Console.WriteLine($"TourRequests count: {requestDto.TourRequests?.Count ?? 0}");
 
-                foreach (var partDto in requestDto.TourParts)
+                if (requestDto.TourRequests == null || !requestDto.TourRequests.Any())
                 {
-                    partDto.ComplexTourRequestId = savedRequest.Id;
-                    var part = partDto.ToDomain();
-                    _partRepo.Add(part);
+                    throw new ArgumentException("Complex tour request must have at least one tour request part.");
                 }
 
-                return GetById(savedRequest.Id);
+                var createdTourRequestIds = new List<int>();
+
+                foreach (var tourRequestDto in requestDto.TourRequests)
+                {
+                    Console.WriteLine($"\n--- Processing tour request part ---");
+                    Console.WriteLine($"Description: {tourRequestDto.Description}");
+                    Console.WriteLine($"City: {tourRequestDto.City}");
+                    Console.WriteLine($"Country: {tourRequestDto.Country}");
+                    Console.WriteLine($"Language: {tourRequestDto.Language}");
+                    Console.WriteLine($"NumberOfPeople: {tourRequestDto.NumberOfPeople}");
+                    Console.WriteLine($"StartDate: {tourRequestDto.StartDate}");
+                    Console.WriteLine($"EndDate: {tourRequestDto.EndDate}");
+
+                    // Postavi obavezne vrednosti
+                    tourRequestDto.TouristId = requestDto.TouristId;
+                    tourRequestDto.Status = TourRequestStatus.Pending;
+                    tourRequestDto.CreatedAt = DateTime.Now;
+
+                    // Validacija
+                    if (string.IsNullOrWhiteSpace(tourRequestDto.City))
+                    {
+                        throw new ArgumentException("City is required for all tour parts.");
+                    }
+
+                    if (string.IsNullOrWhiteSpace(tourRequestDto.Country))
+                    {
+                        throw new ArgumentException("Country is required for all tour parts.");
+                    }
+
+                    if (tourRequestDto.StartDate == default || tourRequestDto.StartDate == DateTime.MinValue)
+                    {
+                        throw new ArgumentException("Valid start date is required for all tour parts.");
+                    }
+
+                    if (tourRequestDto.EndDate == default || tourRequestDto.EndDate == DateTime.MinValue)
+                    {
+                        throw new ArgumentException("Valid end date is required for all tour parts.");
+                    }
+
+                    if (string.IsNullOrWhiteSpace(tourRequestDto.Language))
+                    {
+                        throw new ArgumentException("Language is required for all tour parts.");
+                    }
+
+                    if (tourRequestDto.NumberOfPeople <= 0)
+                    {
+                        throw new ArgumentException("Number of people must be greater than 0.");
+                    }
+
+                    // Konvertuj u domain model
+                    var tourRequest = tourRequestDto.ToDomain();
+
+                    if (tourRequest.Location == null)
+                    {
+                        throw new ArgumentException("Location could not be created for tour request.");
+                    }
+
+                    Console.WriteLine($"Domain model created - LocationId: {tourRequest.Location?.Id ?? 0}");
+
+                    // Sačuvaj
+                    var savedTourRequest = _tourRequestRepo.AddRequest(tourRequest);
+                    createdTourRequestIds.Add(savedTourRequest.Id);
+
+                    Console.WriteLine($"✓ Created tour request {savedTourRequest.Id}");
+                }
+
+                // Kreiraj complex request
+                var complexRequest = new ComplexTourRequest
+                {
+                    TouristId = requestDto.TouristId,
+                    Description = requestDto.Description ?? string.Empty,
+                    Status = ComplexTourRequestStatus.Pending,
+                    CreatedAt = DateTime.Now,
+                    TourRequestIds = createdTourRequestIds
+                };
+
+                var savedComplexRequest = _requestRepo.Add(complexRequest);
+                Console.WriteLine($"\n✓ Created complex tour request {savedComplexRequest.Id}");
+                Console.WriteLine($"  - Contains {createdTourRequestIds.Count} tour requests");
+
+                return GetById(savedComplexRequest.Id);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error creating complex tour request: {ex.Message}");
+                Console.WriteLine($"\n=== ERROR in ComplexTourRequestService.Create ===");
+                Console.WriteLine($"Message: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine($"Inner exception: {ex.InnerException.Message}");
+                }
+
                 throw;
             }
         }
@@ -113,10 +156,6 @@ namespace BookingApp.Services
             {
                 var request = requestDto.ToDomain();
                 var updatedRequest = _requestRepo.Update(request);
-
-                // Učitaj delove sa lokacijama
-                LoadPartsWithLocations(updatedRequest);
-
                 return new ComplexTourRequestDTO(updatedRequest);
             }
             catch (Exception ex)
@@ -133,11 +172,12 @@ namespace BookingApp.Services
                 var request = _requestRepo.GetById(requestId);
                 if (request != null)
                 {
-                    var parts = _partRepo.GetByComplexRequest(requestId);
-                    foreach (var part in parts)
+                    // Obriši sve povezane simple tour requests
+                    foreach (var tourRequestId in request.TourRequestIds)
                     {
-                        _partRepo.Delete(part);
+                        _tourRequestRepo.DeleteRequest(tourRequestId);
                     }
+
                     _requestRepo.Delete(request);
                 }
             }
@@ -148,42 +188,38 @@ namespace BookingApp.Services
             }
         }
 
+        // Ažurira status kompleksnog zahteva na osnovu statusa simple tour requests
         public void UpdateAllRequestStatuses()
         {
             var requests = _requestRepo.GetAll();
 
             foreach (var request in requests)
             {
-                if (request.Status == ComplexTourRequestStatus.Pending)
+                if (request.Status == ComplexTourRequestStatus.Pending && request.TourRequests.Any())
                 {
-                    // Učitaj delove sa lokacijama
-                    LoadPartsWithLocations(request);
+                    var firstPart = request.TourRequests.OrderBy(tr => tr.StartDate).FirstOrDefault();
 
-                    if (request.TourParts.Any())
+                    if (firstPart != null && DateTime.Now >= firstPart.StartDate.AddDays(-2))
                     {
-                        var firstPart = request.TourParts.OrderBy(p => p.StartDate).First();
+                        bool allAccepted = request.TourRequests.All(tr => tr.Status == TourRequestStatus.Accepted);
+                        bool someAccepted = request.TourRequests.Any(tr => tr.Status == TourRequestStatus.Accepted);
 
-                        if (DateTime.Now >= firstPart.StartDate.AddDays(-2))
+                        ComplexTourRequestStatus newStatus = ComplexTourRequestStatus.Invalid;
+
+                        if (allAccepted)
                         {
-                            bool allAccepted = request.TourParts.All(p => p.Status == ComplexTourRequestStatus.Accepted);
-                            bool someAccepted = request.TourParts.Any(p => p.Status == ComplexTourRequestStatus.Accepted);
+                            newStatus = ComplexTourRequestStatus.Accepted;
+                        }
+                        else if (someAccepted)
+                        {
+                            newStatus = ComplexTourRequestStatus.PartiallyAccepted;
+                        }
 
-                            ComplexTourRequestStatus newStatus = ComplexTourRequestStatus.Invalid;
-
-                            if (allAccepted)
-                            {
-                                newStatus = ComplexTourRequestStatus.Accepted;
-                            }
-                            else if (someAccepted)
-                            {
-                                newStatus = ComplexTourRequestStatus.PartiallyAccepted;
-                            }
-
-                            if (request.Status != newStatus)
-                            {
-                                request.Status = newStatus;
-                                _requestRepo.Update(request);
-                            }
+                        if (request.Status != newStatus)
+                        {
+                            request.Status = newStatus;
+                            _requestRepo.Update(request);
+                            Console.WriteLine($"Updated complex request {request.Id} status to {newStatus}");
                         }
                     }
                 }

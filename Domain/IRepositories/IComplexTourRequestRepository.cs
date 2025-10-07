@@ -6,11 +6,12 @@ namespace BookingApp.Domain.IRepositories
     public interface IComplexTourRequestRepository
     {
         List<ComplexTourRequest> GetAll();
-        ComplexTourRequest Add(ComplexTourRequest request);
-        int NextId();
-        void Delete(ComplexTourRequest request);
-        ComplexTourRequest Update(ComplexTourRequest request);
+        List<ComplexTourRequest> GetByTourist(int touristId);
         ComplexTourRequest? GetById(int id);
+        ComplexTourRequest Add(ComplexTourRequest request);
+        ComplexTourRequest Update(ComplexTourRequest request);
+        void Delete(ComplexTourRequest request);
         void SaveAll(List<ComplexTourRequest> requests);
+        int NextId();
     }
 }

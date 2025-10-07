@@ -1,5 +1,4 @@
-﻿// ComplexTourRequestRepository.cs - FIXED
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Serializer;
@@ -12,29 +11,52 @@ namespace BookingApp.Repositories
     {
         private const string FilePath = "../../../Resources/Data/complex_tour_requests.csv";
         private readonly Serializer<ComplexTourRequest> _serializer;
+        private readonly TourRequestRepository _tourRequestRepo;
         private List<ComplexTourRequest> _requests;
 
         public ComplexTourRequestRepository()
         {
             _serializer = new Serializer<ComplexTourRequest>();
+            _tourRequestRepo = new TourRequestRepository();
             _requests = _serializer.FromCSV(FilePath) ?? new List<ComplexTourRequest>();
+        }
+
+        private void LoadTourRequests(ComplexTourRequest request)
+        {
+            if (request == null || request.TourRequestIds == null || !request.TourRequestIds.Any())
+            {
+                request.TourRequests = new List<TourRequest>();
+                return;
+            }
+
+            var allTourRequests = _tourRequestRepo.GetAll();
+            request.TourRequests = allTourRequests
+                .Where(tr => request.TourRequestIds.Contains(tr.Id))
+                .ToList();
+
+            Console.WriteLine($"Loaded {request.TourRequests.Count} tour requests for complex request {request.Id}");
         }
 
         public List<ComplexTourRequest> GetAll()
         {
-            return _serializer.FromCSV(FilePath) ?? new List<ComplexTourRequest>();
+            var requests = _serializer.FromCSV(FilePath) ?? new List<ComplexTourRequest>();
+            foreach (var req in requests)
+            {
+                LoadTourRequests(req);
+            }
+            return requests;
         }
 
         public List<ComplexTourRequest> GetByTourist(int touristId)
         {
-            _requests = _serializer.FromCSV(FilePath) ?? new List<ComplexTourRequest>();
-            return _requests.Where(r => r.TouristId == touristId).ToList();
+            var allRequests = GetAll();
+            return allRequests.Where(r => r.TouristId == touristId).ToList();
         }
 
         public ComplexTourRequest? GetById(int id)
         {
-            _requests = _serializer.FromCSV(FilePath) ?? new List<ComplexTourRequest>();
-            return _requests.Find(r => r.Id == id);
+            var requests = GetAll();
+            return requests.FirstOrDefault(r => r.Id == id);
         }
 
         public ComplexTourRequest Add(ComplexTourRequest request)
@@ -56,18 +78,14 @@ namespace BookingApp.Repositories
                 existingRequest.TouristId = request.TouristId;
                 existingRequest.Status = request.Status;
                 existingRequest.Description = request.Description;
-                existingRequest.City = request.City;            // Koristite City umesto Location
-                existingRequest.Country = request.Country;      // Koristite Country umesto Location
-                existingRequest.Language = request.Language;
-                existingRequest.NumberOfPeople = request.NumberOfPeople;
-                existingRequest.StartDate = request.StartDate;
-                existingRequest.EndDate = request.EndDate;
                 existingRequest.CreatedAt = request.CreatedAt;
-                existingRequest.TourParts = request.TourParts;
+                existingRequest.TourRequestIds = request.TourRequestIds;
             }
 
             _serializer.ToCSV(FilePath, _requests);
-            return request;
+
+            var updated = GetById(request.Id);
+            return updated ?? request;
         }
 
         public void Delete(ComplexTourRequest request)
@@ -82,7 +100,7 @@ namespace BookingApp.Repositories
             _serializer.ToCSV(FilePath, requests);
         }
 
-        private int NextId()
+        public int NextId()
         {
             _requests = _serializer.FromCSV(FilePath) ?? new List<ComplexTourRequest>();
             if (_requests.Count == 0) return 1;

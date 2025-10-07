@@ -51,7 +51,7 @@
             <Setter Property="Margin" Value="0,0,0,20"/>
         </Style>
 
-        <!-- Status badge styles -->
+        <!-- Status badge styles za Complex Request -->
         <Style x:Key="StatusBadge" TargetType="Border">
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="12"/>
@@ -93,6 +93,18 @@
                     <Setter Property="Foreground" Value="#721C24"/>
                 </DataTrigger>
             </Style.Triggers>
+        </Style>
+
+        <!-- NOVO: Status badge styles za TourRequest (Simple Tour) -->
+        <Style x:Key="TourRequestStatusBadge" TargetType="Border">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,3"/>
+        </Style>
+
+        <Style x:Key="TourRequestStatusText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
     </UserControl.Resources>
 
@@ -184,14 +196,15 @@
                 </StackPanel>
             </Border>
 
-            <!-- Tour Parts List -->
-            <TextBlock Text="Tour Parts" 
+            <!-- IZMENJENO: Tour Requests List (umesto Tour Parts) -->
+            <TextBlock Text="Tour Requests" 
                        FontSize="18" 
                        FontWeight="Bold" 
                        Foreground="Black" 
                        Margin="0,0,0,15"/>
 
-            <ItemsControl ItemsSource="{Binding TourParts}">
+            <!-- KLJUČNA IZMENA: ItemsSource sada pokazuje na TourRequests umesto TourParts -->
+            <ItemsControl ItemsSource="{Binding TourRequests}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border BorderBrush="#FFDEE9" 
@@ -224,6 +237,7 @@
                                         <StackPanel Grid.Column="0" Margin="0,0,20,0">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                                 <Image Source="../../Resources/Images/Owner/Icons/location.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                <!-- IZMENJENO: LocationText je property iz TourRequestDTO -->
                                                 <TextBlock Text="{Binding LocationText}" FontSize="14"/>
                                             </StackPanel>
 
@@ -243,24 +257,64 @@
                                         <StackPanel Grid.Column="1">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                                 <Image Source="../../Resources/Images/Owner/Icons/calendar.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                <!-- IZMENJENO: DateRangeText je property iz TourRequestDTO -->
                                                 <TextBlock Text="{Binding DateRangeText}" FontSize="14"/>
                                             </StackPanel>
 
-                                            <TextBlock Text="{Binding AcceptedDateText}" 
+                                            <!-- IZMENJENO: TourRequestDTO nema AcceptedDate, možeš dodati ako treba -->
+                                            <TextBlock Text="{Binding CreatedAt, StringFormat='Created: {0:dd.MM.yyyy}'}" 
                                                        FontSize="12" 
                                                        Foreground="Gray"
-                                                       Visibility="{Binding IsAccepted, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                       Margin="0,5,0,0"/>
                                         </StackPanel>
                                     </Grid>
                                 </StackPanel>
 
-                                <!-- Part Status -->
+                                <!-- IZMENJENO: Status Badge za TourRequest (Pending/Accepted/Invalid) -->
                                 <Border Grid.Column="1" 
-                                        Style="{StaticResource StatusBadge}"
                                         VerticalAlignment="Top"
-                                        Margin="10,0,0,0">
-                                    <TextBlock Text="{Binding StatusText}" 
-                                               Style="{StaticResource StatusText}"/>
+                                        Margin="10,0,0,0"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Padding="8,3">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <!-- TourRequestStatus: Pending, Accepted, Invalid -->
+                                                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                    <Setter Property="Background" Value="#FFF3CD"/>
+                                                    <Setter Property="BorderBrush" Value="#FFEAA7"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Accepted">
+                                                    <Setter Property="Background" Value="#D4EDDA"/>
+                                                    <Setter Property="BorderBrush" Value="#C3E6CB"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                                                    <Setter Property="Background" Value="#F8D7DA"/>
+                                                    <Setter Property="BorderBrush" Value="#F5C6CB"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+
+                                    <TextBlock FontSize="12" FontWeight="SemiBold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{Binding StatusText}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                        <Setter Property="Foreground" Value="#856404"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Accepted">
+                                                        <Setter Property="Foreground" Value="#155724"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Invalid">
+                                                        <Setter Property="Foreground" Value="#721C24"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </Border>
                             </Grid>
                         </Border>
