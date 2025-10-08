@@ -39,7 +39,7 @@ namespace BookingApp.Repositories
             // DODAJ OVO - automatski kreiraj notifikacije kada se sačuva nova tura
             try
             {
-                TourNotificationHelper.NotifyRelevantTouristsAboutNewTour(tour);
+                TourNotificationHelper.NotifyRelevantTourists(tour);
                 Console.WriteLine($"Notifications processed for new tour: {tour.Name}");
             }
             catch (Exception ex)

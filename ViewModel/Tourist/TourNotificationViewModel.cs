@@ -15,10 +15,11 @@ namespace BookingApp.ViewModel.Tourist
 {
     public class TourNotificationsViewModel : INotifyPropertyChanged
     {
+        private const string NotificationsPath = "../../../Resources/Data/tour_notifications.csv";
         private readonly User _currentUser;
         private readonly NavigationWindowTouristViewModel _navigationViewModel;
         private readonly TourReservationViewService _reservationService;
-        private const string NotificationsFilePath = "../../../Resources/Data/tour_notifications.csv";
+        private readonly TourRepository _tourRepo;
 
         public ObservableCollection<TourNotificationDTO> Notifications { get; } = new();
 
@@ -26,25 +27,16 @@ namespace BookingApp.ViewModel.Tourist
         public TourNotificationDTO SelectedNotification
         {
             get => _selectedNotification;
-            set
-            {
-                _selectedNotification = value;
-                OnPropertyChanged();
-            }
+            set { _selectedNotification = value; OnPropertyChanged(); }
         }
 
         private bool _isDetailViewOpen;
         public bool IsDetailViewOpen
         {
             get => _isDetailViewOpen;
-            set
-            {
-                _isDetailViewOpen = value;
-                OnPropertyChanged();
-            }
+            set { _isDetailViewOpen = value; OnPropertyChanged(); }
         }
 
-        // Commands
         public ICommand ViewNotificationCommand { get; }
         public ICommand DeleteNotificationCommand { get; }
         public ICommand BackToListCommand { get; }
@@ -57,51 +49,40 @@ namespace BookingApp.ViewModel.Tourist
         {
             _currentUser = currentUser;
             _navigationViewModel = navigationViewModel;
+            _tourRepo = new TourRepository();
             _reservationService = new TourReservationViewService(
                 new TourReservationRepository(),
                 new TourStartTimeRepository(),
-                new TourRepository()
+                _tourRepo
             );
 
-            // Initialize commands
             ViewNotificationCommand = new RelayCommand(param => ViewNotification(param as TourNotificationDTO));
             DeleteNotificationCommand = new RelayCommand(param => DeleteNotification(param as TourNotificationDTO));
             BackToListCommand = new RelayCommand(_ => BackToList());
-            NextImageCommand = new RelayCommand(param => NextImage(param as TourNotificationDTO));
-            PreviousImageCommand = new RelayCommand(param => PreviousImage(param as TourNotificationDTO));
+            NextImageCommand = new RelayCommand(param => (param as TourNotificationDTO)?.NextImage());
+            PreviousImageCommand = new RelayCommand(param => (param as TourNotificationDTO)?.PreviousImage());
             BookTourCommand = new RelayCommand(_ => BookTour());
-            RefreshNotificationsCommand = new RelayCommand(_ => RefreshAllNotifications());
+            RefreshNotificationsCommand = new RelayCommand(_ => RefreshNotifications());
 
             LoadNotifications();
         }
 
-        private void RefreshAllNotifications()
+        private void RefreshNotifications()
         {
             try
             {
-                Console.WriteLine("Refreshing all notifications...");
-
-                // Pokreni skeniranje svih tura za notifikacije
                 TourNotificationHelper.CheckAllExistingTours();
-
-                // Ponovo učitaj notifikacije da pokažeš nove
                 LoadNotifications();
 
                 System.Windows.MessageBox.Show(
-                    $"Notifications refreshed! You now have {Notifications.Count} notifications.\n\n" +
-                    "The system has scanned all existing tours and created notifications for those matching your requests.",
-                    "Notifications Refreshed",
+                    $"Notifications refreshed! You now have {Notifications.Count} notifications.",
+                    "Success",
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error refreshing notifications: {ex.Message}");
-                System.Windows.MessageBox.Show(
-                    $"Error refreshing notifications:\n{ex.Message}",
-                    "Error",
-                    System.Windows.MessageBoxButton.OK,
-                    System.Windows.MessageBoxImage.Error);
+                ShowError($"Error refreshing: {ex.Message}");
             }
         }
 
@@ -111,77 +92,52 @@ namespace BookingApp.ViewModel.Tourist
 
             try
             {
-                Console.WriteLine($"Loading notifications for user ID: {_currentUser.Id}");
+                if (!File.Exists(NotificationsPath)) return;
 
-                if (!File.Exists(NotificationsFilePath))
-                {
-                    Console.WriteLine("No notifications file found");
-                    return;
-                }
-
-                var lines = File.ReadAllLines(NotificationsFilePath);
-                if (lines.Length == 0)
-                {
-                    Console.WriteLine("Notifications file is empty");
-                    return;
-                }
-
-                var tourRepo = new TourRepository();
-
+                var lines = File.ReadAllLines(NotificationsPath);
                 foreach (var line in lines)
                 {
-                    if (string.IsNullOrWhiteSpace(line)) continue;
-
-                    var parts = line.Split('|');
-                    if (parts.Length < 7) continue;
-
-                    try
+                    var notification = ParseNotification(line);
+                    if (notification != null && notification.TouristId == _currentUser.Id)
                     {
-                        var notificationId = int.Parse(parts[0]);
-                        var touristId = int.Parse(parts[1]);
-                        var tourId = int.Parse(parts[2]);
-                        var title = parts[3];
-                        var message = parts[4];
-                        var dateCreated = DateTime.Parse(parts[5]);
-                        var isRead = bool.Parse(parts[6]);
-
-                        // Only load notifications for current user
-                        if (touristId != _currentUser.Id) continue;
-
-                        // Load actual tour from repository
-                        var tour = tourRepo.GetById(tourId);
-                        if (tour == null)
+                        var tour = _tourRepo.GetById(notification.TourId);
+                        if (tour != null)
                         {
-                            Console.WriteLine($"Tour with ID {tourId} not found");
-                            continue;
+                            notification.Tour = tour;
+                            Notifications.Add(new TourNotificationDTO(notification));
                         }
-
-                        var notification = new TourNotification
-                        {
-                            NotificationId = notificationId,
-                            TouristId = touristId,
-                            TourId = tourId,
-                            Title = title,
-                            Message = message,
-                            DateCreated = dateCreated,
-                            IsRead = isRead,
-                            Tour = tour
-                        };
-
-                        Notifications.Add(new TourNotificationDTO(notification));
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine($"Error parsing notification: {ex.Message}");
-                        continue;
                     }
                 }
-
-                Console.WriteLine($"Loaded {Notifications.Count} notifications");
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error loading notifications: {ex.Message}");
+            }
+        }
+
+        private TourNotification ParseNotification(string line)
+        {
+            if (string.IsNullOrWhiteSpace(line)) return null;
+
+            var parts = line.Split('|');
+            if (parts.Length < 7) return null;
+
+            try
+            {
+                return new TourNotification
+                {
+                    NotificationId = int.Parse(parts[0]),
+                    TouristId = int.Parse(parts[1]),
+                    TourId = int.Parse(parts[2]),
+                    Title = parts[3],
+                    Message = parts[4],
+                    DateCreated = DateTime.Parse(parts[5]),
+                    IsRead = bool.Parse(parts[6])
+                };
+            }
+            catch
+            {
+                return null;
             }
         }
 
@@ -195,7 +151,7 @@ namespace BookingApp.ViewModel.Tourist
             if (!notification.IsRead)
             {
                 notification.IsRead = true;
-                UpdateNotificationInFile(notification);
+                UpdateNotificationStatus(notification.NotificationId, true);
             }
         }
 
@@ -203,72 +159,40 @@ namespace BookingApp.ViewModel.Tourist
         {
             if (notification == null) return;
 
-            // Show confirmation dialog
-            var messagePreview = string.IsNullOrEmpty(notification.Message)
-                ? "No message"
-                : notification.Message.Length > 100
-                    ? notification.Message.Substring(0, 100) + "..."
-                    : notification.Message;
-
             var result = System.Windows.MessageBox.Show(
-                "Are you sure you want to delete this notification?\n\n" +
-                $"Tour: {notification.TourName}\n" +
-                $"Message: {messagePreview}",
-                "Delete Notification",
+                $"Delete notification for '{notification.TourName}'?",
+                "Confirm Delete",
                 System.Windows.MessageBoxButton.YesNo,
-                System.Windows.MessageBoxImage.Question,
-                System.Windows.MessageBoxResult.No);
+                System.Windows.MessageBoxImage.Question);
 
-            // Only delete if user confirmed
             if (result == System.Windows.MessageBoxResult.Yes)
             {
-                try
-                {
-                    Notifications.Remove(notification);
-                    RemoveNotificationFromFile(notification.NotificationId);
+                Notifications.Remove(notification);
+                RemoveFromFile(notification.NotificationId);
 
-                    // If this was the selected notification in detail view, go back to list
-                    if (IsDetailViewOpen && SelectedNotification?.NotificationId == notification.NotificationId)
-                    {
-                        BackToList();
-                    }
-
-                    Console.WriteLine($"Notification {notification.NotificationId} deleted successfully");
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Error deleting notification: {ex.Message}");
-                    System.Windows.MessageBox.Show(
-                        $"Error deleting notification:\n{ex.Message}",
-                        "Delete Error",
-                        System.Windows.MessageBoxButton.OK,
-                        System.Windows.MessageBoxImage.Error);
-                }
+                if (IsDetailViewOpen && SelectedNotification?.NotificationId == notification.NotificationId)
+                    BackToList();
             }
         }
 
-        private void UpdateNotificationInFile(TourNotificationDTO notification)
+        private void UpdateNotificationStatus(int notificationId, bool isRead)
         {
             try
             {
-                if (!File.Exists(NotificationsFilePath)) return;
+                if (!File.Exists(NotificationsPath)) return;
 
-                var lines = File.ReadAllLines(NotificationsFilePath).ToList();
-
+                var lines = File.ReadAllLines(NotificationsPath).ToList();
                 for (int i = 0; i < lines.Count; i++)
                 {
-                    if (string.IsNullOrWhiteSpace(lines[i])) continue;
-
                     var parts = lines[i].Split('|');
-                    if (parts.Length >= 7 && int.Parse(parts[0]) == notification.NotificationId)
+                    if (parts.Length >= 7 && int.Parse(parts[0]) == notificationId)
                     {
-                        parts[6] = "True";
+                        parts[6] = isRead.ToString();
                         lines[i] = string.Join("|", parts);
                         break;
                     }
                 }
-
-                File.WriteAllLines(NotificationsFilePath, lines);
+                File.WriteAllLines(NotificationsPath, lines);
             }
             catch (Exception ex)
             {
@@ -276,21 +200,20 @@ namespace BookingApp.ViewModel.Tourist
             }
         }
 
-        private void RemoveNotificationFromFile(int notificationId)
+        private void RemoveFromFile(int notificationId)
         {
             try
             {
-                if (!File.Exists(NotificationsFilePath)) return;
+                if (!File.Exists(NotificationsPath)) return;
 
-                var lines = File.ReadAllLines(NotificationsFilePath).ToList();
-                lines.RemoveAll(line =>
-                {
-                    if (string.IsNullOrWhiteSpace(line)) return false;
-                    var parts = line.Split('|');
-                    return parts.Length >= 1 && int.TryParse(parts[0], out int id) && id == notificationId;
-                });
+                var lines = File.ReadAllLines(NotificationsPath)
+                    .Where(line => {
+                        var parts = line.Split('|');
+                        return parts.Length < 1 || !int.TryParse(parts[0], out int id) || id != notificationId;
+                    })
+                    .ToList();
 
-                File.WriteAllLines(NotificationsFilePath, lines);
+                File.WriteAllLines(NotificationsPath, lines);
             }
             catch (Exception ex)
             {
@@ -304,45 +227,32 @@ namespace BookingApp.ViewModel.Tourist
             SelectedNotification = null;
         }
 
-        private void NextImage(TourNotificationDTO notification)
-        {
-            notification?.NextImage();
-        }
-
-        private void PreviousImage(TourNotificationDTO notification)
-        {
-            notification?.PreviousImage();
-        }
-
         private void BookTour()
         {
             if (SelectedNotification?.TourId == null) return;
 
             try
             {
-                var tourRepo = new TourRepository();
-                var tour = tourRepo.GetById(SelectedNotification.TourId);
-
+                var tour = _tourRepo.GetById(SelectedNotification.TourId);
                 if (tour != null)
-                {
                     _navigationViewModel.OpenTourReservations(tour, _reservationService);
-                }
                 else
-                {
-                    System.Windows.MessageBox.Show("Tour not found.", "Error",
-                        System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
-                }
+                    ShowError("Tour not found.");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error booking tour: {ex.Message}");
-                System.Windows.MessageBox.Show("Error opening tour booking.", "Error",
-                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                ShowError($"Error booking tour: {ex.Message}");
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        private void ShowError(string message)
+        {
+            System.Windows.MessageBox.Show(message, "Error",
+                System.Windows.MessageBoxButton.OK,
+                System.Windows.MessageBoxImage.Error);
+        }
 
+        public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

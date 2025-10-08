@@ -12,8 +12,8 @@ namespace BookingApp.Services
         private readonly ITourStartTimeRepository _tourStartRepo;
         private readonly ITourRepository _tourRepo;
 
-        private int currentReservationId;
-        private int currentTouristId;
+        private int _currentReservationId;
+        private int _currentTouristId;
 
         public TourReservationViewService(ITourReservationRepository reservationRepo,
                                           ITourStartTimeRepository tourStartRepo,
@@ -23,17 +23,22 @@ namespace BookingApp.Services
             _tourStartRepo = tourStartRepo;
             _tourRepo = tourRepo;
 
-            currentReservationId = _reservationRepo.GetAll().Count > 0 ?
-                                   _reservationRepo.GetAll().Max(r => r.TourReservationId) + 1 : 1;
-
-            currentTouristId = _reservationRepo.GetAll()
-                                   .SelectMany(r => r.Tourists)
-                                   .DefaultIfEmpty(new Tourists { TouristId = 0 })
-                                   .Max(t => t.TouristId) + 1;
+            InitializeIds();
         }
 
-        public int GenerateUniqueReservationId() => currentReservationId++;
-        public int GenerateUniqueTouristId() => currentTouristId++;
+        private void InitializeIds()
+        {
+            var allReservations = _reservationRepo.GetAll().ToList();
+            _currentReservationId = allReservations.Any() ? allReservations.Max(r => r.TourReservationId) + 1 : 1;
+
+            _currentTouristId = allReservations
+                .SelectMany(r => r.Tourists)
+                .DefaultIfEmpty(new Tourists { TouristId = 0 })
+                .Max(t => t.TouristId) + 1;
+        }
+
+        public int GenerateUniqueReservationId() => _currentReservationId++;
+        public int GenerateUniqueTouristId() => _currentTouristId++;
 
         public bool ValidatePeopleCount(string text, out int numberOfPeople)
         {
@@ -45,23 +50,19 @@ namespace BookingApp.Services
 
         public (bool success, string message) ConfirmReservation(Tour selectedTour, List<Tourists> enteredTourists, int numberOfPeople, TourStartTime tourStartTime)
         {
-            if (!CheckTourStartTimeCapacity(tourStartTime, numberOfPeople, out string msg))
+            if (!HasAvailableSpots(tourStartTime, numberOfPeople, out string msg))
                 return (false, msg);
 
-            UpdateTourStartTime(tourStartTime, numberOfPeople);
-            var newReservation = CreateReservation(selectedTour, enteredTourists, tourStartTime);
+            ReserveSpots(tourStartTime, numberOfPeople);
 
-            foreach (var t in enteredTourists)
-            {
-                t.TourStartTimeId = tourStartTime.Id;
-                t.ReservationId = newReservation.TourReservationId;
-            }
+            var reservation = BuildReservation(selectedTour, enteredTourists, tourStartTime);
+            AssignTouristsToReservation(enteredTourists, reservation, tourStartTime);
 
-            _reservationRepo.Save(newReservation);
+            _reservationRepo.Save(reservation);
             return (true, "Reservation successful!");
         }
 
-        private bool CheckTourStartTimeCapacity(TourStartTime tourStartTime, int numberOfPeople, out string message)
+        private bool HasAvailableSpots(TourStartTime tourStartTime, int numberOfPeople, out string message)
         {
             if (tourStartTime.EmptySpots == 0)
             {
@@ -79,24 +80,33 @@ namespace BookingApp.Services
             return true;
         }
 
-        private void UpdateTourStartTime(TourStartTime tourStartTime, int numberOfPeople)
+        private void ReserveSpots(TourStartTime tourStartTime, int numberOfPeople)
         {
             tourStartTime.EmptySpots -= numberOfPeople;
             _tourStartRepo.Update(tourStartTime);
         }
 
-        private TourReservation CreateReservation(Tour selectedTour, List<Tourists> enteredTourists, TourStartTime tourStartTime)
+        private TourReservation BuildReservation(Tour selectedTour, List<Tourists> tourists, TourStartTime tourStartTime)
         {
             return new TourReservation
             {
-                TourReservationId = 0, // Biće postavljen u Save()
+                TourReservationId = 0,
                 TourId = selectedTour.Id,
                 TourStartTimeId = tourStartTime.Id,
                 TourName = selectedTour.Name,
                 ReservationDate = DateTime.Now,
                 Tour = selectedTour,
-                Tourists = new List<Tourists>(enteredTourists)
+                Tourists = new List<Tourists>(tourists)
             };
+        }
+
+        private void AssignTouristsToReservation(List<Tourists> tourists, TourReservation reservation, TourStartTime tourStartTime)
+        {
+            foreach (var t in tourists)
+            {
+                t.TourStartTimeId = tourStartTime.Id;
+                t.ReservationId = reservation.TourReservationId;
+            }
         }
 
         public List<Tour> GetAllTours()
@@ -109,22 +119,22 @@ namespace BookingApp.Services
 
         public List<Tour> GetAlternativeTours(Location location, Tour originalTour, int numberOfPeople)
         {
-            var allTours = GetAllTours();
+            return GetAllTours()
+                .Where(t => IsAlternativeTour(t, originalTour, location, numberOfPeople))
+                .ToList();
+        }
+
+        private bool IsAlternativeTour(Tour tour, Tour originalTour, Location location, int numberOfPeople)
+        {
+            if (tour.Id == originalTour.Id || tour.Location == null || tour.TourStartTimes == null)
+                return false;
 
             var city = location.City?.Trim().ToLower();
             var country = location.Country?.Trim().ToLower();
 
-            return allTours
-                .Where(t =>
-                    t.Id != originalTour.Id &&
-                    t.Location != null &&
-                    string.Equals(t.Location.City?.Trim().ToLower(), city) &&
-                    string.Equals(t.Location.Country?.Trim().ToLower(), country) &&
-                    t.TourStartTimes != null &&
-                    t.TourStartTimes.Any(st => st.EmptySpots >= numberOfPeople)
-                )
-                .ToList();
+            return string.Equals(tour.Location.City?.Trim().ToLower(), city) &&
+                   string.Equals(tour.Location.Country?.Trim().ToLower(), country) &&
+                   tour.TourStartTimes.Any(st => st.EmptySpots >= numberOfPeople);
         }
-
     }
 }

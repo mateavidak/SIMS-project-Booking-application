@@ -29,41 +29,90 @@ namespace BookingApp.Services
         public IEnumerable<TourRequestDTO> Filter(int? locationId, string language, int? minPeople, DateTime? from, DateTime? to)
         {
             var all = _repo.GetAll() ?? new List<TourRequest>();
-            return all
-                .Where(r => !locationId.HasValue || (r.Location != null && r.Location.Id == locationId.Value))
-                .Where(r => string.IsNullOrWhiteSpace(language) || string.Equals(r.Language, language, StringComparison.OrdinalIgnoreCase))
-                .Where(r => !minPeople.HasValue || r.NumberOfPeople >= minPeople.Value)
-                .Where(r => !from.HasValue || r.EndDate.Date >= from.Value.Date)
-                .Where(r => !to.HasValue || r.StartDate.Date <= to.Value.Date)
+            var query = all.AsEnumerable();
+
+            query = ApplyFilters(query, locationId, language, minPeople, from, to);
+
+            return query
                 .OrderBy(r => r.CreatedAt)
                 .Select(r => new TourRequestDTO(r));
         }
 
+        private IEnumerable<TourRequest> ApplyFilters(IEnumerable<TourRequest> query,
+            int? locationId, string language, int? minPeople, DateTime? from, DateTime? to)
+        {
+            if (locationId.HasValue)
+                query = query.Where(r => r.Location != null && r.Location.Id == locationId.Value);
+
+            if (!string.IsNullOrWhiteSpace(language))
+                query = query.Where(r => string.Equals(r.Language, language, StringComparison.OrdinalIgnoreCase));
+
+            if (minPeople.HasValue)
+                query = query.Where(r => r.NumberOfPeople >= minPeople.Value);
+
+            if (from.HasValue)
+                query = query.Where(r => r.EndDate.Date >= from.Value.Date);
+
+            if (to.HasValue)
+                query = query.Where(r => r.StartDate.Date <= to.Value.Date);
+
+            return query;
+        }
+
         public (bool success, string message) Accept(int requestId, DateTime chosenDateTime, int? guideId = null, double? durationHours = null)
         {
-            var all = _repo.GetAll() ?? new List<TourRequest>();
-            var req = all.FirstOrDefault(r => r.Id == requestId);
+            var req = GetRequestById(requestId);
             if (req == null) return (false, "Tour request not found.");
-            if (req.Status != TourRequestStatus.Pending) return (false, "Only pending requests can be accepted.");
-            if (chosenDateTime.Date < req.StartDate.Date || chosenDateTime.Date > req.EndDate.Date) return (false, "Chosen date is outside of request date range.");
+
+            var validation = ValidateRequest(req, chosenDateTime);
+            if (!validation.success) return validation;
 
             var gid = _rules.ResolveGuideId(req, guideId);
             if (gid <= 0) return (false, "Guide is not specified.");
 
             var dur = _rules.NormalizeDuration(durationHours);
 
-            if (_rules.HasComplexOverlap(req.Id, chosenDateTime, dur)) return (false, "Overlapping with another accepted part of this complex tour.");
-            if (!_rules.IsGuideFree(gid, chosenDateTime, dur)) return (false, "Guide is not available at the chosen time.");
-            if (_rules.HasGuideOverlapWithOtherRequests(gid, req.Id, chosenDateTime, dur)) return (false, "Guide already has an accepted tour request at the chosen time.");
+            if (!CheckAvailability(req.Id, gid, chosenDateTime, dur))
+                return (false, "Guide is not available at the chosen time or overlapping detected.");
 
+            ApplyAcceptance(req, chosenDateTime, gid, dur);
+
+            return (true, "Accepted");
+        }
+
+        private TourRequest GetRequestById(int requestId)
+        {
+            var all = _repo.GetAll() ?? new List<TourRequest>();
+            return all.FirstOrDefault(r => r.Id == requestId);
+        }
+
+        private (bool success, string message) ValidateRequest(TourRequest req, DateTime chosenDateTime)
+        {
+            if (req.Status != TourRequestStatus.Pending)
+                return (false, "Only pending requests can be accepted.");
+
+            if (chosenDateTime.Date < req.StartDate.Date || chosenDateTime.Date > req.EndDate.Date)
+                return (false, "Chosen date is outside of request date range.");
+
+            return (true, string.Empty);
+        }
+
+        private bool CheckAvailability(int requestId, int guideId, DateTime chosenDateTime, double duration)
+        {
+            return !_rules.HasComplexOverlap(requestId, chosenDateTime, duration)
+                   && _rules.IsGuideFree(guideId, chosenDateTime, duration)
+                   && !_rules.HasGuideOverlapWithOtherRequests(guideId, requestId, chosenDateTime, duration);
+        }
+
+        private void ApplyAcceptance(TourRequest req, DateTime chosenDateTime, int guideId, double duration)
+        {
             req.Status = TourRequestStatus.Accepted;
             req.StartDate = chosenDateTime;
-            req.EndDate = chosenDateTime.AddHours(dur);
-            req.GuideId = gid;
+            req.EndDate = chosenDateTime.AddHours(duration);
+            req.GuideId = guideId;
 
             _repo.Update(req);
-            new TourRequestNotificationService().CreateAcceptedRequestNotification(req);
-            return (true, "Accepted");
+            new TourNotificationService().CreateAcceptedRequestNotification(req);
         }
     }
 }

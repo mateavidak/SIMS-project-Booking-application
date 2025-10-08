@@ -8,6 +8,7 @@ namespace BookingApp.Services.DTO
 {
     public class TourNotificationDTO : INotifyPropertyChanged
     {
+        // Basic properties
         public int NotificationId { get; set; }
         public int TouristId { get; set; }
         public int TourId { get; set; }
@@ -16,20 +17,19 @@ namespace BookingApp.Services.DTO
         public DateTime DateCreated { get; set; }
         public bool IsRead { get; set; }
 
-        // Tour details for display
+        // Display properties
         public string TourName { get; set; }
         public string LocationText { get; set; }
         public string Language { get; set; }
         public double DurationHours { get; set; }
         public int MaxTourists { get; set; }
         public string Description { get; set; }
-        public string FormattedDate { get; set; }
-        public string TimeAgo { get; set; }
+        public string FormattedDate => DateCreated.ToString("dd.MM.yyyy HH:mm");
+        public string TimeAgo => CalculateTimeAgo();
 
-        // Carousel properties
+        // Image carousel
         private int _currentImageIndex;
         public string[] ImagePaths { get; set; }
-
         public int CurrentImageIndex
         {
             get => _currentImageIndex;
@@ -42,15 +42,12 @@ namespace BookingApp.Services.DTO
             }
         }
 
-        public string CurrentImagePath => ImagePaths != null && ImagePaths.Length > 0
+        public string CurrentImagePath => ImagePaths?.Length > 0
             ? ImagePaths[CurrentImageIndex]
             : "pack://application:,,,/Resources/Images/Tourist/default_tour.png";
 
-        public bool HasMultipleImages => ImagePaths != null && ImagePaths.Length > 1;
-
-        public string ImageCounterText => HasMultipleImages
-            ? $"{CurrentImageIndex + 1}/{ImagePaths.Length}"
-            : "";
+        public bool HasMultipleImages => ImagePaths?.Length > 1;
+        public string ImageCounterText => HasMultipleImages ? $"{CurrentImageIndex + 1}/{ImagePaths.Length}" : "";
 
         public TourNotificationDTO(TourNotification notification)
         {
@@ -62,68 +59,60 @@ namespace BookingApp.Services.DTO
             DateCreated = notification.DateCreated;
             IsRead = notification.IsRead;
 
-            FormattedDate = DateCreated.ToString("dd.MM.yyyy HH:mm");
-            TimeAgo = GetTimeAgo(DateCreated);
+            LoadTourData(notification.Tour);
+        }
 
-            if (notification.Tour != null)
+        private void LoadTourData(Tour tour)
+        {
+            if (tour == null)
             {
-                TourName = notification.Tour.Name;
-                LocationText = $"{notification.Tour.Location?.City}, {notification.Tour.Location?.Country}";
-                Language = notification.Tour.Language;
-                DurationHours = notification.Tour.DurationHours;
-                MaxTourists = notification.Tour.MaxTourists;
-                Description = notification.Tour.Description;
+                SetDefaultImages();
+                return;
+            }
 
-                // Setup image carousel from Tour.Images
-                ImagePaths = notification.Tour.Images?.Select(img => img.Path).ToArray() ?? new string[0];
-                if (ImagePaths.Length == 0)
-                {
-                    ImagePaths = new[] { "pack://application:,,,/Resources/Images/Tourist/default_tour.png" };
-                }
-                CurrentImageIndex = 0;
-            }
-            else
-            {
-                // Fallback for mock data or when Tour is not loaded
-                ImagePaths = new[] { "pack://application:,,,/Resources/Images/Tourist/default_tour.png" };
-                CurrentImageIndex = 0;
-            }
+            TourName = tour.Name;
+            LocationText = $"{tour.Location?.City}, {tour.Location?.Country}";
+            Language = tour.Language;
+            DurationHours = tour.DurationHours;
+            MaxTourists = tour.MaxTourists;
+            Description = tour.Description;
+
+            ImagePaths = tour.Images?.Select(img => img.Path).ToArray() ?? new string[0];
+            if (ImagePaths.Length == 0)
+                SetDefaultImages();
+
+            CurrentImageIndex = 0;
+        }
+
+        private void SetDefaultImages()
+        {
+            ImagePaths = new[] { "pack://application:,,,/Resources/Images/Tourist/default_tour.png" };
+            CurrentImageIndex = 0;
         }
 
         public void NextImage()
         {
             if (HasMultipleImages)
-            {
                 CurrentImageIndex = (CurrentImageIndex + 1) % ImagePaths.Length;
-            }
         }
 
         public void PreviousImage()
         {
             if (HasMultipleImages)
-            {
                 CurrentImageIndex = CurrentImageIndex > 0 ? CurrentImageIndex - 1 : ImagePaths.Length - 1;
-            }
         }
 
-        private string GetTimeAgo(DateTime dateTime)
+        private string CalculateTimeAgo()
         {
-            var timeSpan = DateTime.Now - dateTime;
-
-            if (timeSpan.TotalMinutes < 1)
-                return "Just now";
-            if (timeSpan.TotalHours < 1)
-                return $"{(int)timeSpan.TotalMinutes} min ago";
-            if (timeSpan.TotalDays < 1)
-                return $"{(int)timeSpan.TotalHours} h ago";
-            if (timeSpan.TotalDays < 7)
-                return $"{(int)timeSpan.TotalDays} days ago";
-
-            return dateTime.ToString("dd.MM.yyyy");
+            var timeSpan = DateTime.Now - DateCreated;
+            if (timeSpan.TotalMinutes < 1) return "Just now";
+            if (timeSpan.TotalHours < 1) return $"{(int)timeSpan.TotalMinutes} min ago";
+            if (timeSpan.TotalDays < 1) return $"{(int)timeSpan.TotalHours} h ago";
+            if (timeSpan.TotalDays < 7) return $"{(int)timeSpan.TotalDays} days ago";
+            return DateCreated.ToString("dd.MM.yyyy");
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
