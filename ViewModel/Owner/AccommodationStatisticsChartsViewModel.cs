@@ -1,15 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using BookingApp.ViewModel.Guide;
-using System.Threading.Tasks;
+﻿using BookingApp.Domain.Models;
 using BookingApp.Services;
+using BookingApp.ViewModel.Guide;
 using LiveCharts;
 using LiveCharts.Wpf;
-using System.Windows.Input;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace BookingApp.ViewModel.Owner
 {
@@ -25,12 +26,23 @@ namespace BookingApp.ViewModel.Owner
         {
             var allAccommodations = statisticsService.GetAccommodationsByOwner(ownerId);
 
+            var allReservations = statisticsService.ReservationService
+                .GetAllReservations()
+                .Where(r => r.Accommodation.OwnerId == ownerId &&
+                            (r.Status == ReservationStatus.Active ||
+                             r.Status == ReservationStatus.Past))
+                .ToList();
+
             var reservations = allAccommodations
                 .GroupJoin(
-                    statisticsService.GetReservationsByOwner(ownerId),
+                    allReservations,
                     acc => acc.Id,
                     r => r.Accommodation.Id,
-                    (acc, res) => new { Name = acc.Name, Count = res.Count() }
+                    (acc, res) => new
+                    {
+                        Name = acc.Name,
+                        Count = res.Count()
+                    }
                 )
                 .OrderByDescending(x => x.Count)
                 .ToList();

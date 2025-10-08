@@ -17,6 +17,7 @@ namespace BookingApp.Services
         public AccommodationReservationService ReservationService => _reservationService;
         public AccommodationService AccommodationService => _accommodationService;
         public ReservationReschedulingRequestService ReschedulingService => _reschedulingService;
+
         public StatisticsService(AccommodationReservationService reservationService,
                                  AccommodationService accommodationService,
                                  ReservationReschedulingRequestService reschedulingService)
@@ -33,28 +34,29 @@ namespace BookingApp.Services
 
         public List<YearlyStatisticsDTO> GetYearlyStatistics(int accommodationId, int ownerId)
         {
-            var reservations = _reservationService
-                .GetAllReservations()
+            var reservations = GetReservationsForAccommodation(accommodationId);
+            var reschedulings = GetApprovedReschedulingsForOwner(ownerId, accommodationId);
+
+            return GroupYearlyStatistics(reservations, reschedulings);
+        }
+
+        private List<AccommodationReservation> GetReservationsForAccommodation(int accommodationId)
+        {
+            return _reservationService.GetAllReservations()
                 .Where(r => r.Accommodation.Id == accommodationId)
                 .ToList();
+        }
 
-            var reschedulings = _reschedulingService
-                .GetRequestsForOwner(ownerId)
-                .Where(r => r.Reservation.Accommodation.Id == accommodationId && r.Status == "Approved")
-                .ToList();
-
+        private List<YearlyStatisticsDTO> GroupYearlyStatistics(List<AccommodationReservation> reservations,
+                                                                List<ReservationReschedulingRequest> reschedulings)
+        {
             return reservations
                 .GroupBy(r => r.StartDate.Year)
                 .Select(g => new YearlyStatisticsDTO
                 {
                     Year = g.Key,
-
-                    Reservations = g.Count(r => r.Status == ReservationStatus.Active
-                                             || r.Status == ReservationStatus.Approved
-                                             || r.Status == ReservationStatus.Past),
-
+                    Reservations = CountValidReservations(g),
                     Cancellations = g.Count(r => r.Status == ReservationStatus.Cancelled),
-
                     Reschedulings = reschedulings.Count(r => r.NewStartDate.Year == g.Key)
                 })
                 .Where(s => s.Reservations > 0 || s.Cancellations > 0 || s.Reschedulings > 0)
@@ -62,38 +64,59 @@ namespace BookingApp.Services
                 .ToList();
         }
 
-
         public List<MonthlyStatisticsDTO> GetMonthlyStatistics(int accommodationId, int year, int ownerId)
         {
-            var reservations = _reservationService
-                .GetAllReservations()
+            var reservations = GetReservationsForAccommodationAndYear(accommodationId, year);
+            var reschedulings = GetApprovedReschedulingsForOwner(ownerId, accommodationId);
+
+            var monthlyStats = GroupMonthlyStatistics(reservations, reschedulings, year);
+            return monthlyStats;
+        }
+
+        private List<AccommodationReservation> GetReservationsForAccommodationAndYear(int accommodationId, int year)
+        {
+            return _reservationService.GetAllReservations()
                 .Where(r => r.Accommodation.Id == accommodationId && r.StartDate.Year == year)
                 .ToList();
+        }
 
-            var reschedulings = _reschedulingService
-                .GetRequestsForOwner(ownerId)
+        private List<ReservationReschedulingRequest> GetApprovedReschedulingsForOwner(int ownerId, int accommodationId)
+        {
+            return _reschedulingService.GetRequestsForOwner(ownerId)
                 .Where(r => r.Reservation.Accommodation.Id == accommodationId && r.Status == "Approved")
                 .ToList();
+        }
 
+        private List<MonthlyStatisticsDTO> GroupMonthlyStatistics(List<AccommodationReservation> reservations,
+                                                                  List<ReservationReschedulingRequest> reschedulings,
+                                                                  int year)
+        {
             return reservations
                 .GroupBy(r => r.StartDate.Month)
                 .Select(g => new MonthlyStatisticsDTO
                 {
                     Month = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(g.Key),
-
-                    Reservations = g.Count(r => r.Status == ReservationStatus.Active
-                                             || r.Status == ReservationStatus.Approved
-                                             || r.Status == ReservationStatus.Past),
-
+                    Reservations = CountValidReservations(g),
                     Cancellations = g.Count(r => r.Status == ReservationStatus.Cancelled),
-
-                    Reschedulings = reschedulings.Count(r => r.NewStartDate.Year == year
-                                                          && r.NewStartDate.Month == g.Key)
+                    Reschedulings = CountReschedulingsForMonth(reschedulings, year, g.Key)
                 })
                 .Where(s => s.Reservations > 0 || s.Cancellations > 0 || s.Reschedulings > 0)
                 .OrderBy(s => DateTime.ParseExact(s.Month, "MMMM", CultureInfo.CurrentCulture).Month)
                 .ToList();
         }
+
+        private int CountValidReservations(IGrouping<int, AccommodationReservation> g)
+        {
+            return g.Count(r => r.Status == ReservationStatus.Active ||
+                                r.Status == ReservationStatus.Approved ||
+                                r.Status == ReservationStatus.Past);
+        }
+
+        private int CountReschedulingsForMonth(List<ReservationReschedulingRequest> reschedulings, int year, int month)
+        {
+            return reschedulings.Count(r => r.NewStartDate.Year == year && r.NewStartDate.Month == month);
+        }
+
 
         public string GetMostOccupiedYear(int accommodationId)
         {

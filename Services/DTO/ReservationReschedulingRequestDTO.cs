@@ -8,10 +8,6 @@ namespace BookingApp.Services.DTO
     {
         public int Id { get; set; }
         public int ReservationId { get; set; }
-       // public DateTime NewStartDate { get; set; }
-        //public DateTime NewEndDate { get; set; }
-       // public string Status { get; set; }
-        //public string OwnerComment { get; set; }
         public AccommodationReservationDTO Reservation { get; set; }
         public DateTime CreatedAt { get; set; }
         public bool GuestNotified { get; set; }
@@ -42,6 +38,19 @@ namespace BookingApp.Services.DTO
         {
             get => endDate;
             set { endDate = value; OnPropertyChanged(nameof(EndDate)); }
+        }
+        private DateTime oldStartDate;
+        public DateTime OldStartDate
+        {
+            get => oldStartDate;
+            set { oldStartDate = value; OnPropertyChanged(nameof(OldStartDate)); }
+        }
+
+        private DateTime oldEndDate;
+        public DateTime OldEndDate
+        {
+            get => oldEndDate;
+            set { oldEndDate = value; OnPropertyChanged(nameof(OldEndDate)); }
         }
 
         private DateTime newStartDate;
@@ -87,6 +96,8 @@ namespace BookingApp.Services.DTO
             ReservationId = request.ReservationId;
             NewStartDate = request.NewStartDate;
             NewEndDate = request.NewEndDate;
+            OldStartDate = request.OldStartDate;
+            OldEndDate = request.OldEndDate;
             Status = request.Status;
             OwnerComment = request.OwnerComment;
             GuestNotified = request.GuestNotified;
@@ -104,6 +115,8 @@ namespace BookingApp.Services.DTO
             {
                 Id = this.Id,
                 ReservationId = this.ReservationId,
+                OldStartDate = this.OldStartDate,
+                OldEndDate = this.OldEndDate,
                 NewStartDate = this.NewStartDate,
                 NewEndDate = this.NewEndDate,
                 Status = this.Status,

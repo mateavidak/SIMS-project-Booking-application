@@ -154,7 +154,6 @@ namespace BookingApp.View
                             reservationRepo,
                             notificationService
                         );
-            var forumCommentService = new ForumCommentService(forumCommentRepo);
 
             return new MobileAppWindow(
                 user,

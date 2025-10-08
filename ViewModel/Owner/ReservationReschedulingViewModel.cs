@@ -99,8 +99,8 @@ namespace BookingApp.ViewModel.Owner
                     ReservationId = r.Reservation.Id,
                     GuestUsername = r.Reservation.Guest.Username,
                     AccommodationName = r.Reservation.Accommodation.Name,
-                    StartDate = r.Reservation.StartDate,
-                    EndDate = r.Reservation.EndDate,
+                    StartDate = r.OldStartDate,
+                    EndDate = r.OldEndDate,
                     NewStartDate = r.NewStartDate,
                     NewEndDate = r.NewEndDate,
                     Status = r.Status,
@@ -115,6 +115,16 @@ namespace BookingApp.ViewModel.Owner
         {
             if (SelectedRequest == null) return;
             if (!_byId.TryGetValue(SelectedRequest.Id, out var req)) return;
+
+            if (!SelectedRequest.Availability)
+            {
+                MessageBox.Show(
+                    "Reservation is not available for the requested dates. Please decline the request.",
+                    "Not Available",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
 
             try
             {
